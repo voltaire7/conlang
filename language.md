@@ -12,10 +12,22 @@
 
 - The language is modal: there is descriptive, where nothing gets executed; and then there is instructive(?) which is basically the programming language.
 
-- Consonants: (silence) m n p t k s l j b d f g h (jp r) v sh (fr r)
+- Consonants: (silence) m n p t k s l j b d f g h (jp r) v sh (fr r) (en r) z
 - Vowels:     (silence) a i e o u eu ein ou on un
 Maybe the remaining five can be used for instructions? Or modal modifier? Like things that shouldn't be said out loud?
 Still, that is 80 possible phonemes or whatever down the drain...
 
 - I should probably make it so that the numbers start with different consonants, to remove repetition.
+- Okay. I now have 18*11 or 198 possible phonemes to work with. I can make the others be modifiers for tone and stuff. I'll see. It's a shame that I can't make the first hex a consonant and the last a vowel. There's a large gap between the number of vowels and consonants, and it sucks.
+- Void/nothing and photon combine to become darkness.
+- Should be able to say the jp 'wara wara'
+- Maybe the remaining vowels are there but for tone?
+- Number are multiplicative and therefore can be big endian and small endian.
+- or not, because how do you express decimal?
+- 32 bits is like 4,294,967,296 possible words, so I should avoid making words larger than 4 bytes.
+- I new people would have already tried what I tried, because actually original ideas are scarce, but anyway, it's called: 'Oligosynthetic language'. aUI, Ygyde, Sona, Kali-sise, Vuyamu, are apperently so.
+- I should still explore logic and philosophical languages, like Loglan, Toki Pona, Kēlen, Ithkuil, and so forth.
+- Don't forget to learn Sanskrit.
+- Also, maybe italian and japanese.
+- By the way, the 'Natural semantic metalanguage' would be useful as a starting point.
 
