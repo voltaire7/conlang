@@ -31,3 +31,11 @@ Still, that is 80 possible phonemes or whatever down the drain...
 - Also, maybe italian and japanese.
 - By the way, the 'Natural semantic metalanguage' would be useful as a starting point.
 
+- Damn, I really wish I could've said 0F was vowel only, and F0 was consonant only. I really wish.
+- I might have to abandon the idea to use hex as the proto-script: the initial reason why I wanted to use it was the thing above.
+- Maybe I could make it so some vowels modify the consonant?
+- Yeah, I'm not going to touch phonetics until I figure this out. This language is intended to be elegance first, and it can't be if such a fundamental feature is lacking.
+- Also, I guess I'll do morphology (or orthology) first. I also have to think of phonemes as bits, not bytes; machine instructions are similar like that, in that the hex representation doesn't make sense, but binary does.
+- I shouldn't forget that everything is small-endian, or read left-to-right. Although the business with number multiplication thing should be explored further.
+
+
