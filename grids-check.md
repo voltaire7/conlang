@@ -74,16 +74,16 @@ There were 17. This is what fitted, and what keeps it out now:
 ## Why some were too wide
 
 1. **A mind isn't what happens in it.** A cup can break, but nothing in it holds *that* it is broken. So most words about minds now start with "what is in here is that ...", as fear always did.
-2. **"Different" is less than "apart".** The place around a tree can change and still be the same place.
+2. **"Distinct" is less than "disjoint".** The place around a tree can change and still be the same place.
 3. **A count alone says little.** An atom also has the opposite around it, and together they are nothing.
 
-The first round had 5 wrong words. Four of them were wrong because "more" and "less" said where something is going, or because of what was built on that, so now they say how something is. The fifth was person, which fitted an acorn better. It is a number now.
+The first round had 5 wrong words. Four of them were wrong because "excess" and "deficit" said where something is going, or because of what was built on that, so now they say how something is. The fifth was person, which fitted an acorn better. It is a number now.
 
 ## Found on the way
 
 - You can be in pain without being broken, and love someone who doesn't love you back. The old words didn't allow either.
 - An animal is what *can* feel, so it still is one when it sleeps.
-- Mother and child are the same word, with it and that swapped.
+- Mother and child are the same word, with x and y swapped.
 - sleep = less(feel)
 
-The atoms of person are the atoms of chimp with one *before* added, because 23 comes before 24.
+The atoms of person are the atoms of chimp with one *predecessor* added, because 23 comes before 24.

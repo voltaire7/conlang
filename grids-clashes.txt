@@ -10,43 +10,43 @@ clash: change stay
 clash: joy pain
 clash: alive dead
 fine:  alive / dead
-fine:  pain joined(inside it, inside it)       # it hurts, but nothing is broken
-fine:  apart(inside it, inside it) different(inside it, apart(inside it, inside it))   # a broken cup: not one, and it doesn't hold that
-fine:  love different(inside that, joined(inside it, inside that))   # it loves the other, who doesn't love it back
-clash: go joined(outside it, before outside it)   # a tree when the weather changes: still the same place
+fine:  pain union(interior x, interior x)       # it hurts, but nothing is broken
+fine:  disjoint(interior x, interior x) distinct(interior x, disjoint(interior x, interior x))   # a broken cup: not one, and it doesn't hold that
+fine:  love distinct(interior y, union(interior x, interior y))   # it loves the other, who doesn't love it back
+clash: go union(exterior x, predecessor exterior x)   # a tree when the weather changes: still the same place
 clash: hydrogen oxygen
-clash: hydrogen same(outside inside it, 1)     # a purse with a coin has nothing below zero
+clash: hydrogen equal(exterior interior x, 1)     # a purse with a coin has nothing below zero
 clash: hot cold
-fine:  hot cold(that)                 # it is hot, and the other is cold
+fine:  hot cold(y)                 # it is hot, and the other is cold
 clash: know want                      # what you want isn't there yet
 fine:  love / leave                   # what is inside them can be one when they are not
-clash: find / leave(before it, before that)  # they can't come together and apart at the same moment
-clash: leave / find(before it, before that)
+clash: find / leave(predecessor x, predecessor y)  # they can't come together and apart at the same moment
+clash: leave / find(predecessor x, predecessor y)
 fine:  leave / find
 clash: leave / leave                  # they were not one any more
 clash: Rex Marie                      # nobody is two people
-fine:  Rex Marie(that)
-clash: Rex different(it, 2)            # this is Rex, and isn't Rex
-fine:  Rex different(it, 3)
+fine:  Rex Marie(y)
+clash: Rex distinct(x, 2)            # this is Rex, and isn't Rex
+fine:  Rex distinct(x, 3)
 clash: person dog                     # 23 kinds in the core, or 39
 fine:  Rex cold / Marie hot / Rex cold       # each has their own moments
-clash: Rex cold / Marie hot / Rex hot(before before it)
+clash: Rex cold / Marie hot / Rex hot(predecessor predecessor x)
 fine:  Rex cold / Rex hot
 clash: Rex cold / Rex stay hot
 clash: because(leave, cold) hot       # because says that both happened
 clash: although(leave, cold) hot
 fine:  if(cold, near) hot
-clash: if(cold, hot(that)) cold cold(that)   # it is cold, so the other would be hot
-fine:  if(cold, hot(that)) cold hot(that)
-fine:  either(old, cold) young
-clash: either(old, cold) young hot
+clash: if(cold, hot(y)) cold cold(y)   # it is cold, so the other would be hot
+fine:  if(cold, hot(y)) cold hot(y)
+fine:  or(old, cold) young
+clash: or(old, cold) young hot
 clash: nothing                        # nothing is what isn't even itself
 clash: because(cold, slow) although(cold, slow)
 
 # Sets. The first word says: if the same is inside them, they are the same.
 # The last word is the opposite of what is to be proved. If it clashes, that's the proof.
-clash: if(same(inside it, inside that), same(it, that)) same(inside it, 0) same(inside that, 0) different(it, that)   # there is only one empty set
-fine:  same(inside it, 0) same(inside that, 0) different(it, that)                                                    # which needs the first word
-clash: if(same(inside it, inside that), same(it, that)) same(inside that, joined inside it inside that) same(inside it, joined inside that inside it) different(it, that)   # if each holds all of the other, they are the same
-fine:  if(same(inside it, inside that), same(it, that)) same(inside that, joined inside it inside that) different(it, that)
-clash: if(same(inside it, joined it inside it), different(inside it, joined it inside it)) if(different(inside it, joined it inside it), same(inside it, joined it inside it))   # Russell: it is inside itself exactly when it isn't
+clash: if(equal(interior x, interior y), equal(x, y)) equal(interior x, 0) equal(interior y, 0) distinct(x, y)   # there is only one empty set
+fine:  equal(interior x, 0) equal(interior y, 0) distinct(x, y)                                                    # which needs the first word
+clash: if(equal(interior x, interior y), equal(x, y)) equal(interior y, union interior x interior y) equal(interior x, union interior y interior x) distinct(x, y)   # if each holds all of the other, they are the same
+fine:  if(equal(interior x, interior y), equal(x, y)) equal(interior y, union interior x interior y) distinct(x, y)
+clash: if(equal(interior x, union x interior x), distinct(interior x, union x interior x)) if(distinct(interior x, union x interior x), equal(interior x, union x interior x))   # Russell: it is inside itself exactly when it isn't

@@ -20,11 +20,11 @@ from grids import HERE, INK, SOFT, Problem, facts, fits, split
 
 FOLDER = HERE / "foundations"
 DUELS = HERE / "duels"
-SLOTS = ("it", "that", *(str(-n) for n in range(1, 10)))
-MEANS = {  # what "joined", "both" and "apart" do in each kind of foundation
+SLOTS = ("x", "y", *(str(-n) for n in range(1, 10)))
+MEANS = {  # what "union", "and" and "disjoint" do in each kind of foundation
     "sets": {},
-    "numbers": {"joined": "sum", "both": "product"},
-    "ways": {"joined": "sum", "both": "product", "apart": "way"},
+    "numbers": {"union": "sum", "and": "product"},
+    "ways": {"union": "sum", "and": "product", "disjoint": "way"},
 }
 KINDS = {"sets": {"many"}, "numbers": set(), "ways": {"way", "any"}}  # what a pointer can be, if not one thing
 
@@ -47,7 +47,7 @@ class Foundation:
                         self.read(line)
                 except Problem as problem:
                     raise Problem(f"{file.name} line {number}: {problem}") from None
-        self.who = {"it": "it", "that": "that", "free": MEANS[self.about]}
+        self.who = {"x": "x", "y": "y", "free": MEANS[self.about]}
 
     def read(self, line):
         first, _, rest = line.partition(" ")
@@ -64,7 +64,7 @@ class Foundation:
             self.steps[self.last] = int(rest)
         elif first in ("by", "start", "step") and self.last:
             self.proofs[self.last].setdefault(first, []).extend(split(rest, " "))
-        elif match := re.fullmatch(r"(word|axiom|theorem) (\S+)((?: (?:many|way|any|it|that|-\d))*) = (.+) : (.+)", line):
+        elif match := re.fullmatch(r"(word|axiom|theorem) (\S+)((?: (?:many|way|any|x|y|-\d))*) = (.+) : (.+)", line):
             kind, name, pointers, text, says = match.groups()
             if name in self.kind:
                 raise Problem(f"'{name}' is already taken")
@@ -81,14 +81,14 @@ class Foundation:
             rows = [[self.latis.about(word) for word in split(part, " ")] for part in (given, goal)]
             if kind == "theorem":
                 self.proofs[name] = {}
-                if len(rows[1]) != 1 or rows[1][0][0] not in ("same", "different", "joined", "apart"):
-                    raise Problem("what is proved has to be one word that starts with same, different, joined or apart")
+                if len(rows[1]) != 1 or rows[1][0][0] not in ("equal", "distinct", "union", "disjoint"):
+                    raise Problem("what is proved has to be one word that starts with equal, distinct, union or disjoint")
             self.known[name] = rows
         else:
             raise Problem(f"can't read '{line}'")
 
     def pointers(self, words):
-        """Which pointers aren't one thing: way it that -> {"it": "way", "that": "way"}"""
+        """Which pointers aren't one thing: way x y -> {"x": "way", "y": "way"}"""
         out, kind = {}, None
         for word in words:
             if word in SLOTS and kind:
@@ -103,7 +103,7 @@ class Foundation:
         return [f for row in rows for f in facts(self.latis.parse(row), self.who, 0)]
 
     def use(self, text, inside, sofar):
-        """What an axiom or a proved theorem says about something, like pairing(it, that)."""
+        """What an axiom or a proved theorem says about something, like pairing(x, y)."""
         match = re.fullmatch(r"([^\s()]+)(?:\((.+)\))?", text)
         name = match and match[1]
         if name not in self.known:
@@ -138,15 +138,15 @@ class Foundation:
             kind = inside.get(tree[0] if len(tree) == 1 else str(n), "one")
             return {"any": {"any"}, "many": set()}.get(kind, {kind})
         if self.about == "sets":
-            return {"one"} if tree[0] == "outside" else set()
+            return {"one"} if tree[0] == "exterior" else set()
         if n == 0:
             return {"way", "size", "any"}
         parts = [self.sort(t, inside) for t in tree[1:]]
-        if tree[0] == "apart" and all("one" in part for part in parts):
+        if tree[0] == "disjoint" and all("one" in part for part in parts):
             return {"way"}
-        if tree[0] == "both" and all("way" in part for part in parts):
+        if tree[0] == "and" and all("way" in part for part in parts):
             return {"size"}
-        if tree[0] in ("joined", "more", "less"):
+        if tree[0] in ("union", "excess", "deficit"):
             return set.intersection(*parts) - {"one"}
         return set()
 
@@ -158,7 +158,7 @@ class Foundation:
         if set(proof) == {"by"}:
             parts = [("", told, goal, proof["by"])]
         elif set(proof) == {"start", "step"} and self.about == "numbers" and not told:
-            parts = [("start: ", [], about(goal, ["different", "it", "it"]), proof["start"]), ("step: ", [goal], about(goal, ["after", "it"]), proof["step"])]
+            parts = [("start: ", [], about(goal, ["distinct", "x", "x"]), proof["start"]), ("step: ", [goal], about(goal, ["successor", "x"]), proof["step"])]
         else:
             return "it needs 'by', or 'start' and 'step' if everything is a number"
         for part, given, wanted, used in parts:

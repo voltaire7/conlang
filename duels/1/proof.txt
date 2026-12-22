@@ -4,10 +4,10 @@
 # you can use are in foundations/geometry.txt. After "by", name the ones you
 # need, and say what they are about:
 #
-#   by path(it, that, -1) swap(apart(it, that), 0)
+#   by path(x, y, -1) swap(disjoint(x, y), 0)
 #
 # The order doesn't matter, and you can use as many lines of "by" as you like.
-# Once you have won a round, you can use it too, as round-1(it, that, -1).
+# Once you have won a round, you can use it too, as round-1(x, y, -1).
 
 round 1
   by

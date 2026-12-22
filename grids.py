@@ -23,7 +23,7 @@ TABLE = HERE / "grids.txt"
 STORY = HERE / "grids-story.txt"
 CLASHES = HERE / "grids-clashes.txt"
 LONGEST = 10
-SWAPS = {"same", "different", "joined", "apart", "both", "either"}  # the order of what these take says nothing
+SWAPS = {"equal", "distinct", "union", "disjoint", "and", "or"}  # the order of what these take says nothing
 
 
 class Problem(Exception):
@@ -91,7 +91,7 @@ class Latis:
         return settle(self.parse(row))
 
     def about(self, text):
-        """The atoms of a word in a sentence: cold, cold(outside it), dog(that, it) or because(cold, hot(that))."""
+        """The atoms of a word in a sentence: cold, cold(exterior x), dog(y, x) or because(cold, hot(y))."""
         match = re.fullmatch(r"([^\s(),]+)(?:\((.+)\))?", text)
         if not match:
             raise Problem(f"can't read '{text}'")
@@ -106,14 +106,14 @@ class Latis:
         if name not in self.words:
             raise Problem(f"I don't know the word '{name}'")
         if len(given) > 2 and not any(value(t) == -1 for t in subtrees(self.parse(self.words[name]))):
-            raise Problem(f"'{text}' can only say what 'it' and 'that' are")
-        if missing := [slot for slot, _ in zip(("it", "that"), given) if slot not in self.words[name]]:
+            raise Problem(f"'{text}' can only say what x and y are")
+        if missing := [slot for slot, _ in zip(("x", "y"), given) if slot not in self.words[name]]:
             raise Problem(f"'{name}' has no '{missing[0]}' to replace")
         return self.replace(self.words[name], given)
 
     def replace(self, row, given):
-        """A row about something else: what to put for "it", for "that", and for the pointers after that, -1, -2 and so on."""
-        instead = dict(zip(("it", "that", *range(-1, -20, -1)), given))
+        """A row about something else: what to put for "x", for "y", and for the pointers after that, -1, -2 and so on."""
+        instead = dict(zip(("x", "y", *range(-1, -20, -1)), given))
 
         def swap(tree):
             if (n := value(tree)) is not None:  # any other number points at nobody
@@ -152,17 +152,17 @@ class Latis:
         return row
 
 
-# Numbers: nothing is 0, "after" adds one, "more" doubles, and their opposites undo that.
+# Numbers: nothing is 0, "successor" adds one, "excess" doubles, and their opposites undo that.
 
 
 @cache
 def counted(n):
     """A whole number as the shortest row of atoms."""
     if n == 0:
-        return ("different", "it", "it")
+        return ("distinct", "x", "x")
     if n % 2 == 0:
-        return ("more", *counted(n // 2))
-    one_less, one_more = ("after", n - 1), ("before", n + 1)
+        return ("excess", *counted(n // 2))
+    one_less, one_more = ("successor", n - 1), ("predecessor", n + 1)
     if abs(n) == 1:
         ways = [one_less if n > 0 else one_more]
     else:
@@ -172,10 +172,10 @@ def counted(n):
 
 def value(tree):
     """The number that a tree is, or None if it isn't one."""
-    if tree[0] == "different" and tree[1] == tree[2]:
+    if tree[0] == "distinct" and tree[1] == tree[2]:
         return Fraction(0)
-    if tree[0] in ("after", "before", "more", "less") and (n := value(tree[1])) is not None:
-        return {"after": n + 1, "before": n - 1, "more": n * 2, "less": n / 2}[tree[0]]
+    if tree[0] in ("successor", "predecessor", "excess", "deficit") and (n := value(tree[1])) is not None:
+        return {"successor": n + 1, "predecessor": n - 1, "excess": n * 2, "deficit": n / 2}[tree[0]]
     return None
 
 
@@ -506,8 +506,8 @@ def draw(latis):
 
 # ---- Contradictions ----
 #
-# A sentence is one moment, and the next sentence is the next moment. "Before it"
-# is the same someone, one moment earlier. So things can change from sentence to
+# A sentence is one moment, and the next sentence is the next moment. "Predecessor
+# x" is the same someone, one moment earlier. So things can change from sentence to
 # sentence, unless a text says that they stayed the same.
 #
 # Everything a text says is taken as a fact: two things are the same or different,
@@ -515,7 +515,7 @@ def draw(latis):
 # same can stand in for each other everywhere. A text contradicts itself if two
 # facts then turn out to be opposites, or if two different numbers are the same.
 
-STATES = {"same", "different", "joined", "apart", "both", "either", "more", "less"}  # what these begin can be true
+STATES = {"equal", "distinct", "union", "disjoint", "and", "or", "excess", "deficit"}  # what these begin can be true
 
 
 def shift(term, moments):
@@ -531,14 +531,14 @@ def term(tree, who, now):
         return timeless(tree, who)
     if (n := value(tree)) is not None:
         return ("number", n)
-    if tree[0] in ("it", "that"):
+    if tree[0] in ("x", "y"):
         return ("who", who[tree[0]], now)
-    if tree[0] in ("before", "after"):
-        return shift(term(tree[1], who, now), 1 if tree[0] == "after" else -1)
-    if tree[0] in ("more", "less") and tree[1][0] in ("before", "after") and value(tree[1]) is None:
+    if tree[0] in ("predecessor", "successor"):
+        return shift(term(tree[1], who, now), 1 if tree[0] == "successor" else -1)
+    if tree[0] in ("excess", "deficit") and tree[1][0] in ("predecessor", "successor") and value(tree[1]) is None:
         return (tree[0], (tree[1][0], term(tree[1][1], who, now)))  # how much came before it, not what
     inside = [term(t, who, now) for t in tree[1:]]
-    if tree[0] == "joined" and inside[0] == inside[1] and value(tree[1]) is None:
+    if tree[0] == "union" and inside[0] == inside[1] and value(tree[1]) is None:
         return ("one", *inside)  # putting it together with itself does nothing, so this says that it is one
     return (tree[0], *(sorted(inside, key=str) if tree[0] in SWAPS else inside))
 
@@ -550,7 +550,7 @@ def timeless(tree, who):
     if n is not None and n.denominator == 1:
         out = ("number", 0)
         for _ in range(int(n)):
-            out = ("after", out)
+            out = ("successor", out)
         return out
     if len(tree) == 1:
         return ("who", tree[0], 0)
@@ -561,33 +561,33 @@ def facts(tree, who, now):
     """What a tree says is true."""
     head = tree[0]
     if value(tree) is not None:
-        return [("different", *[term(tree[1], who, now)] * 2)] if head == "different" else []
-    if head == "both":
+        return [("distinct", *[term(tree[1], who, now)] * 2)] if head == "distinct" else []
+    if head == "and":
         return facts(tree[1], who, now) + facts(tree[2], who, now)
-    if head == "either":
-        return [("either", facts(tree[1], who, now), facts(tree[2], who, now))]
-    if head in ("same", "different"):
+    if head == "or":
+        return [("or", facts(tree[1], who, now), facts(tree[2], who, now))]
+    if head in ("equal", "distinct"):
         for first, second in (tree[1:], tree[:0:-1]):
             # because and although say that both happened, and if says that one brings the other
-            if first[0] == "possible" and first[1][0] == "after" and second[0] in ("actual", "possible"):
+            if first[0] == "potential" and first[1][0] == "successor" and second[0] in ("actual", "potential"):
                 cause, effect = first[1][1], second[1]
                 if cause[0] in STATES and effect[0] in STATES and value(cause) is None and value(effect) is None:
                     link = [] if "free" in who else [(head, term(first, who, now), term(second, who, now))]
                     if second[0] == "actual":
                         return link + facts(cause, who, now) + facts(effect, who, now)
-                    return link + ([("if", facts(cause, who, now), facts(effect, who, now))] if head == "same" else [])
-    if head in ("same", "different", "joined", "apart"):
+                    return link + ([("if", facts(cause, who, now), facts(effect, who, now))] if head == "equal" else [])
+    if head in ("equal", "distinct", "union", "disjoint"):
         return [(head, term(tree[1], who, now), term(tree[2], who, now))]
-    return [term(tree, who, now)] if head in ("more", "less") else []
+    return [term(tree, who, now)] if head in ("excess", "deficit") else []
 
 
-TURNED = {"same": "different", "different": "same", "joined": "apart", "apart": "joined", "more": "not more", "less": "not less"}
+TURNED = {"equal": "distinct", "distinct": "equal", "union": "disjoint", "disjoint": "union", "excess": "not excess", "deficit": "not deficit"}
 
 
 def possible(plain):
     """Whether some plain facts can all be true together.
 
-    A thing can be one or many, and "joined" puts many together, whatever the
+    A thing can be one or many, and "union" puts many together, whatever the
     order and however often. So everything is a set of parts, and "a is b"
     means: whoever has all parts of a has those of b too, and the other way
     round. Parts made in the same way from the same things are the same.
@@ -598,10 +598,10 @@ def possible(plain):
         """The parts of something, as bits."""
         if t == ("number", 0):
             return 0
-        if t[0] == "joined" and not any(p[0] == "number" and p[1] for p in t[1:]):
+        if t[0] == "union" and not any(p[0] == "number" and p[1] for p in t[1:]):
             return of(t[1]) | of(t[2])
-        if t[0] == "inside" and t[1][0] == "joined" and not any(p[0] == "number" for p in t[1][1:]):
-            return of(("inside", t[1][1])) | of(("inside", t[1][2]))
+        if t[0] == "interior" and t[1][0] == "union" and not any(p[0] == "number" for p in t[1][1:]):
+            return of(("interior", t[1][1])) | of(("interior", t[1][2]))
         if t not in parts:
             parts[t] = 1 << len(parts)
             if t[0] not in ("who", "number"):
@@ -628,7 +628,7 @@ def possible(plain):
     facts_ = [(f[0], *(of(p) for p in f[1:])) for f in plain]
     of(("number", 0))
     for f in facts_:
-        if f[0] == "same":
+        if f[0] == "equal":
             sides.update(f[1:])
             link(f[1], f[2])
             link(f[2], f[1])
@@ -643,7 +643,7 @@ def possible(plain):
             if key in made:
                 going |= link(bit, made[key]) | link(made[key], bit)
             made[key] = bit
-        insides = {of(t[1]): bit for t, bit in parts.items() if t[0] == "inside"}
+        insides = {of(t[1]): bit for t, bit in parts.items() if t[0] == "interior"}
         for one, bit in insides.items():
             for other, other_bit in insides.items():
                 if whole(one) | other == whole(one):  # what is among it has its insides among its insides
@@ -659,20 +659,20 @@ def possible(plain):
                         going |= link(both_ways, bit)  # with all of their insides, there is nothing left out
     held = {(f[0], *sorted(whole(p) for p in f[1:])) for f in facts_}
     claims = {(t[0], *sorted(whole(of(p)) for p in t[1:])): whole(bit) for t, bit in list(parts.items()) if t[0] not in ("who", "number")}
-    for a, b in (("same", "different"), ("one", "apart"), ("more", "less")):
+    for a, b in (("equal", "distinct"), ("one", "disjoint"), ("excess", "deficit")):
         if any(key[0] == a and claims.get((b, *key[1:])) == bit for key, bit in claims.items()):
             return False  # something would be its own opposite
     fixed = [whole(bit) for t, bit in parts.items() if t[0] == "number"] + [whole(0)]
-    opposites = (("joined", "apart"), ("more", "less"), ("more", "not more"), ("less", "not less"))
-    return len(set(fixed)) == len(fixed) and not any(f[0] == "different" and f[1] == f[2] or any(f[0] == a and (b, *f[1:]) in held for a, b in opposites) for f in held)
+    opposites = (("union", "disjoint"), ("excess", "deficit"), ("excess", "not excess"), ("deficit", "not deficit"))
+    return len(set(fixed)) == len(fixed) and not any(f[0] == "distinct" and f[1] == f[2] or any(f[0] == a and (b, *f[1:]) in held for a, b in opposites) for f in held)
 
 
 def fits(known):
     """Whether some facts can all be true together, also those that leave a choice."""
-    plain = [f for f in known if f[0] not in ("either", "if")]
+    plain = [f for f in known if f[0] not in ("or", "if")]
     choices = []
     for f in known:
-        if f[0] == "either":
+        if f[0] == "or":
             choices.append([f[1], f[2]])
         elif f[0] == "if" and all(c[0] in TURNED for c in f[1]):
             choices.append([[(TURNED[c[0]], *c[1:])] for c in f[1]] + [f[2]])
@@ -681,13 +681,13 @@ def fits(known):
     while choices:
         left, moved = [], False
         for ways in choices:
-            open_ = [way for way in ways if possible(plain + [f for f in way if f[0] not in ("either", "if")])]
+            open_ = [way for way in ways if possible(plain + [f for f in way if f[0] not in ("or", "if")])]
             if not open_:
                 return False
             if len(open_) == 1:
                 new = open_[0]
-                plain += [f for f in new if f[0] not in ("either", "if")]
-                left += [[f[1], f[2]] if f[0] == "either" else [[(TURNED[c[0]], *c[1:])] for c in f[1]] + [f[2]] for f in new if f[0] == "either" or f[0] == "if" and all(c[0] in TURNED for c in f[1])]
+                plain += [f for f in new if f[0] not in ("or", "if")]
+                left += [[f[1], f[2]] if f[0] == "or" else [[(TURNED[c[0]], *c[1:])] for c in f[1]] + [f[2]] for f in new if f[0] == "or" or f[0] == "if" and all(c[0] in TURNED for c in f[1])]
                 moved = True
             else:
                 left.append(open_)
@@ -709,20 +709,20 @@ def fits_ways(known, ways):
 
 def clash(latis, sentences):
     """The first words that can't be true together, as (sentence, word) numbers, or None. Sentences are lists of rows."""
-    who, said = {"it": "it", "that": "that"}, []
+    who, said = {"x": "x", "y": "y"}, []
     for now, rows in enumerate(sentences):
         trees, named = [latis.parse(row) for row in rows], {}
         for i, tree in enumerate(trees):
-            # "same it 2" says who it is, from now on
-            if tree[0] == "same" and tree[1][0] in who and (n := value(tree[2])) is not None:
+            # "equal x 2" says who it is, from now on
+            if tree[0] == "equal" and tree[1][0] in who and (n := value(tree[2])) is not None:
                 if named.setdefault(tree[1][0], (n, i))[0] != n:
                     return [(now, named[tree[1][0]][1]), (now, i)]
         who |= {pointer: n for pointer, (n, _) in named.items()}
         names = {i for _, i in named.values()}
         for i, tree in enumerate(trees):
-            if tree[0] == "different" and tree[1][0] in who and value(tree) is None and value(tree[2]) == who[tree[1][0]] is not None:
+            if tree[0] == "distinct" and tree[1][0] in who and value(tree) is None and value(tree[2]) == who[tree[1][0]] is not None:
                 return [(now, j) for j in sorted({i, *(j for n, j in named.values() if n == who[tree[1][0]])})]
-        said += [((now, i), facts(tree, who, now)) for i, tree in enumerate(trees) if i not in names and not (tree[0] == "same" and tree[1][0] in who and value(tree[2]) is not None)]
+        said += [((now, i), facts(tree, who, now)) for i, tree in enumerate(trees) if i not in names and not (tree[0] == "equal" and tree[1][0] in who and value(tree[2]) is not None)]
         if not fits([f for _, some in said for f in some]):
             guilty = said
             for one in said:  # leave out everything that isn't needed

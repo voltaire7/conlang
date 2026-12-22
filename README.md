@@ -14,16 +14,16 @@ There are eight, each with an opposite:
 
 | Atom | Opposite | Takes | It says |
 |---|---|---|---|
-| it | that | nothing | the thing in question / the other thing |
-| same | different | two things | one is the other / isn't the other |
-| joined | apart | two things | they are one / not one |
-| both | either | two things | both are so / at least one is |
-| more | less | one thing | more of it than usual / less |
-| after | before | one thing | what comes after it / came before it |
-| inside | outside | one thing | what is within it / around it |
-| possible | actual | one thing | the ways it could be / the way it is |
+| x | y | nothing | the thing in question / the other thing |
+| equal | distinct | two things | one is the other / isn't the other |
+| union | disjoint | two things | they are one / not one |
+| and | or | two things | both are so / at least one is |
+| excess | deficit | one thing | more of it than usual / less |
+| successor | predecessor | one thing | what comes after it / came before it |
+| interior | exterior | one thing | what is within it / around it |
+| potential | actual | one thing | the ways it could be / the way it is |
 
-You can think of them as **points** (*it*, *that*), **lines** between two things, and **vectors** that lead away from one.
+You can think of them as **points** (*x*, *y*), **lines** between two things, and **vectors** that lead away from one.
 
 ## Words
 
@@ -31,25 +31,25 @@ An atom comes before what it takes, and always takes the same number of things. 
 
 | Word | Atoms | It says |
 |---|---|---|
-| old | more before it | a lot came before it |
-| change | different it before it | it isn't what it was |
-| hear | same inside it outside that | what is in here is what the other gives off |
-| fear | same inside it possible apart inside it inside it | what is in here is that its insides could come apart |
-| because | same possible after it actual that | everything that could come after it is that |
+| old | excess predecessor x | a lot came before it |
+| change | distinct x predecessor x | it isn't what it was |
+| hear | equal interior x exterior y | what is in here is what the other gives off |
+| fear | equal interior x potential disjoint interior x interior x | what is in here is that its insides could come apart |
+| because | equal potential successor x actual y | everything that could come after it is that |
 
-There are no nouns or verbs. Turn the first atom around and you often get the opposite word: *old* and *young*, *know* and *want*, *because* and *although*.
+There are no nouns or verbs. In the captions, *x* is "it" and *y* is "the other". Turn the first atom around and you often get the opposite word: *old* and *young*, *know* and *want*, *because* and *although*.
 
-**Numbers** need no atoms of their own. *Nothing* is 0, *after* adds one and *more* doubles, so 5 is "after more more after nothing". Numbers name people, and they say what things are made of. Water is an 8, a 1 and a 1, joined. A person has 23 kinds of chromosome and a chimp has 24, so *person* is *chimp* with one *before* added.
+**Numbers** need no atoms of their own. *Nothing* is 0, *successor* adds one and *excess* doubles, so 5 is "successor excess excess successor nothing". Numbers name people, and they say what things are made of. Water is an 8, a 1 and a 1, joined. A person has 23 kinds of chromosome and a chimp has 24, so *person* is *chimp* with one *predecessor* added.
 
 **Minds** hold that something is so. *Pain* is not that its insides are broken, but that *in here is that* they are. So a broken cup isn't in pain, and someone can be in pain without being broken.
 
 ## Sentences
 
-A sentence is a few words side by side, all about the same *it* and *that*. `old slow` says that it's old and slow.
+A sentence is a few words side by side, all about the same *x* and *y*. `old slow` says that it's old and slow.
 
-- **Brackets** make a word about something else: `cold(outside it)` means it's cold around it, and `because(leave, fear)` means the leaving led to the fear. You only need them when you type. In the script, the atoms are simply put in.
-- **A number says who** *it* or *that* is, until a new number comes.
-- **Each sentence comes after the one before.** `find(before it, before that)` goes back in time.
+- **Brackets** make a word about something else: `cold(exterior x)` means it's cold around it, and `because(leave, fear)` means the leaving led to the fear. You only need them when you type. In the script, the atoms are simply put in.
+- **A number says who** *x* or *y* is, until a new number comes.
+- **Each sentence comes after the one before.** `find(predecessor x, predecessor y)` goes back in time.
 
 ## Contradictions
 
@@ -75,12 +75,11 @@ A **foundation** is a file of axioms, and you can swap it. The atoms stay the sa
 | [`peano.txt`](foundations/peano.txt) | everything is a number | 2 and 2 is 4, it and that is that and it, no number is its own next one |
 | [`geometry.txt`](foundations/geometry.txt) | everything is a point, or a way from one to another | Pythagoras, Thales, and that the middles of any four sides make a parallelogram |
 
-In set theory, *inside* is what a set holds, and *outside* is the one thing around that. So "two sets with the same things inside are the same" becomes "it is what is around its insides". In Peano's arithmetic, *nothing* is 0 and *after* is the next number. His first two axioms are also proved from sets, so one foundation can partly stand on the other. In geometry, *apart* is the way from one point to another, *joined* is one way and then the other, and *both* multiplies two ways, which gives lengths and right angles.
+In set theory, *interior* is what a set holds, and *exterior* is the one thing around that. So "two sets with the same things inside are the same" becomes "it is what is around its insides". In Peano's arithmetic, *nothing* is 0 and *successor* is the next number. His first two axioms are also proved from sets, so one foundation can partly stand on the other. In geometry, *disjoint* is the way from one point to another, *union* is one way and then the other, and *and* multiplies two ways, which gives lengths and right angles.
 
 ![The axioms and theorems of geometry](foundations/geometry.svg)
 
 What's missing is the axiom of replacement, Peano's induction proved from sets, and a geometry with lines that go on forever, areas and angles other than right ones. The program only checks proofs. Finding them is up to you. In a drawn theorem, the last word is what's proved, and the words before it are what's given.
-
 
 ### Duels
 
@@ -115,7 +114,7 @@ You need Python 3.9 or newer, and nothing else.
 ```bash
 ./grids.py                      # check every word, every glyph and the story
 ./grids.py show fear            # take a word apart
-./grids.py read more before it  # find out what a row of atoms says
+./grids.py read excess predecessor x  # find out what a row of atoms says
 ./grids.py count 2026           # a number as atoms
 ./grids.py clash "young / stay old"   # look for a contradiction, "/" ends a sentence
 ./grids.py draw                 # draw the words and the story again
@@ -124,7 +123,7 @@ You need Python 3.9 or newer, and nothing else.
 ./proofs.py draw                # draw the foundations
 ```
 
-To add a word, put a line in `grids.txt`, such as `old = more before it : a lot came before it`. To write a text, change `grids-story.txt`. Then run `./grids.py`.
+To add a word, put a line in `grids.txt`, such as `old = excess predecessor x : a lot came before it`. To write a text, change `grids-story.txt`. Then run `./grids.py`.
 
 ## What it can't do yet
 
