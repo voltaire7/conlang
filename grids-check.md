@@ -32,8 +32,8 @@ nothing, change, stay, entropy, because, although, if, hydrogen, oxygen, and the
 | dog | a wolf, a chicken |
 | cat | a tiger, a pig |
 | water | a box with an eight, a one and a one, unless you know that it counts cores |
-| alive | a fire |
-| dead | a candle burning down |
+| alive | a seed, a virus |
+| dead | a cell that can no longer divide |
 | pain | an alarm that says something is broken |
 | joy | a machine that says it is in one piece |
 | feel | a machine that keeps track of itself |
@@ -41,14 +41,14 @@ nothing, change, stay, entropy, because, although, if, hydrogen, oxygen, and the
 | lie | keeping a secret, wearing a disguise |
 | remember | a diary |
 | love | friendship |
-| child | a clone, or a drop that split off another |
-| mother | a father, or the first of those drops |
+| child | a grandchild |
+| mother | a grandmother, or a father for his half |
 | animal | a robot that keeps track of itself |
-| day | a tide, or one turn on a merry-go-round |
-| yesterday | the tide before |
+| day | a month, if you only watch the moon |
+| yesterday | last month, in the same way |
 | go | being carried, a rolling stone |
 
-The weakest are alive, dead, child, mother and day. A fire, a candle, a drop and a merry-go-round aren't far away, but they aren't what the word means either.
+Alive, dead, child, mother and day were the weakest of these. They used to fit a fire, a candle burning down, a drop that split in two and one turn on a merry-go-round. A fire has nothing written in its core, and a merry-go-round doesn't move the sky.
 
 ## Too wide: something unrelated fits (0)
 
@@ -56,16 +56,16 @@ There were 17. This is what fitted, and what keeps it out now:
 
 | Word | Used to fit | What changed |
 |---|---|---|
-| alive | a crystal | more of it comes from inside it |
-| dead | a cloud | less of it comes from inside it |
+| alive | a crystal | in the core of its insides is *that* more comes after it |
+| dead | a cloud | in the core is *that* little comes after it |
 | pain, joy | a broken cup, a stone | in here is *that* its insides are not one, or are |
 | feel, sleep | a kettle, a stone | in here is *that* its insides changed, or less of that |
 | lie | an egg | in here is *that* it isn't what shows |
 | remember | a photo, a jar of jam | in here is how it once saw what was out there |
 | love | two rooms with a door | in here is *that* they are one |
-| child, mother | a letter and its envelope | they are of the same kind, and were one |
+| child, mother | a letter and its envelope | in the core of the child is *that* it was inside the other |
 | animal | a stove | it can feel |
-| day, yesterday | a year | the round is a short one |
+| day, yesterday | a year | the round is a short one, and the sky goes round |
 | go | a tree, when the weather changes | the two places are apart, not only different |
 | hydrogen, oxygen | a purse with one coin, a box of eight eggs | the opposite number is around the core |
 
@@ -82,6 +82,7 @@ The first round had 5 wrong words. Four of them were wrong because "excess" and 
 ## Found on the way
 
 - You can be in pain without being broken, and love someone who doesn't love you back. The old words didn't allow either.
+- Alive and dead are one atom apart, and so are old and young. Old and young are about what came before, alive and dead about what comes after.
 - An animal is what *can* feel, so it still is one when it sleeps.
 - Mother and child are the same word, with x and y swapped.
 - sleep = less(feel)

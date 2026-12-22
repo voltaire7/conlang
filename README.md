@@ -127,7 +127,7 @@ To add a word, put a line in `grids.txt`, such as `old = excess predecessor x : 
 
 ## What it can't do yet
 
-- **Many words fit a little too much.** *Alive* also fits a fire, and *mother* fits a father. [`grids-check.md`](grids-check.md) goes through all of them.
+- **Many words fit a little too much.** *Hear* also fits seeing, and *pain* fits an alarm that says something is broken. [`grids-check.md`](grids-check.md) goes through all of them.
 - **It only finds some contradictions.** It knows what's the opposite of what, but it doesn't know that a cat isn't a stone.
 - **It can't say what is being counted.** *Dog* is 39 kinds of something in the core of its cells, but a chicken has 39 too.
 - **It has no word for light, night, a house or "me".** *You* is number 0, because you aren't in the story.

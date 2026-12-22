@@ -10,6 +10,9 @@ clash: change stay
 clash: joy pain
 clash: alive dead
 fine:  alive / dead
+clash: alive / stay dead
+fine:  person person(y) alive dead(y)         # two people, and one of them is dead
+fine:  person child person(y) alive dead(y)   # a child can outlive its mother
 fine:  pain union(interior x, interior x)       # it hurts, but nothing is broken
 fine:  disjoint(interior x, interior x) distinct(interior x, disjoint(interior x, interior x))   # a broken cup: not one, and it doesn't hold that
 fine:  love distinct(interior y, union(interior x, interior y))   # it loves the other, who doesn't love it back
