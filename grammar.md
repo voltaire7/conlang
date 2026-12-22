@@ -13,7 +13,7 @@ What each part of grammar does in Latis, where the idea is also found, and where
 | **He, she and it** | A number says who a pointer is, until a new number comes. The one being talked about keeps its pointer, even when the other one acts. | the [near and far "he"](https://wikipedia.com/wiki/Obviative) of Algonquian languages, [places in the air](https://doi.org/10.1017/s0332586500002596) in sign languages, and *anuvṛtti*, where a word in one of Pāṇini's rules carries over to the next |
 | **Tense** | `predecessor(…)` and `successor(…)`, on any claim. In a story the past goes without saying, and only what came before that is marked. | [Chinese has no tense](https://doi.org/10.1093/jos/ffh033) |
 | **Can, may** | `potential(…)` | |
-| **Will, should** | `successor(…)`, and `goal(x, …)` for what someone is after | |
+| **Will, should** | `successor(…)`, and `want(x, …)` for what someone is after | |
 | **Not** | Turn the first atom into its opposite. "Not both" becomes "not one, or not the other". | |
 | **Questions** | All the answers: `or(old, not(old))` is "is it old?". For *who*, a pointer is `unknown`. | [questions as sets of answers](https://doi.org/10.1093/oso/9780198814788.003.0009) |
 | **Very, hardly** | `excess(…)` and `deficit(…)`, on any claim: `excess(fly)` is "flies a lot" | |

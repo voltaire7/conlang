@@ -15,7 +15,7 @@ nothing, change, stay, entropy, because, although, if, hydrogen, oxygen, part, s
 | forget | a map that gets out of date |
 | expect | a weather forecast |
 | imagine | a blueprint |
-| want | being wrong |
+| want | trusting a medicine |
 | fear | a warning on a glass box |
 | hear | see, smell, copy |
 | leave | break off |
@@ -107,6 +107,7 @@ The first round had 5 wrong words. Four of them were wrong because "excess" and 
 - Mother and child are the same word, with x and y swapped.
 - sleep = deficit(feel)
 - Some feelings are a shape with "in here is that" in front: joy is that and whole, fear is that and vulnerability, and love is that and sharing, without having to say that they are two.
+- Want used to be the exact opposite of know, so "she doesn't know" said "she wants". Now it is that something would make you whole, and you can want what you know.
 - Chaos is a lot of entropy, and structure is little of it.
 
 The atoms of person are the atoms of chimp with one *predecessor* added, because 23 comes before 24.

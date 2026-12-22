@@ -71,7 +71,7 @@ class Ideas:
             return {word}, set()
         if word not in self.seen:
             pieces, text = self.shortest(self.latis.parse(self.latis.words[word]))
-            parts = [p for p in self.latis.parts(word) if p != "_"]
+            parts = [p for p in self.latis.parts(word) if p in self.latis.words]
             if parts and pieces > MOST:
                 found = [self.made_of(p) for p in parts]
                 self.seen[word] = set().union(*(a for a, _ in found)), set().union(*(b for _, b in found))

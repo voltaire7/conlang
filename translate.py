@@ -41,7 +41,7 @@ PLACE = {"in": "", "at": "", "on": "", "inside": "", "by": "", "near": "", "besi
 OTHERS = {"about", "for", "without", "like", "during", "after", "before", "since", "until", "than", "as"}
 JOINS = {"because": "because", "although": "although", "though": "although", "if": "if", "since": "because", "when": "when", "while": "when",
          "after": "after", "before": "before", "until": "before"}
-HOLD = {"think": "have", "believe": "have", "know": "true", "hope": "goal", "wish": "goal", "want": "goal", "try": "goal", "decide": "goal",
+HOLD = {"think": "have", "believe": "have", "know": "true", "hope": "want", "wish": "want", "want": "want", "try": "goal", "decide": "goal",
         "fear": "fear", "imagine": "may", "dream": "may", "expect": "will", "remember": "was", "forget": "forget", "feel": "have",
         "say": "declare", "tell": "declare", "promise": "declare", "claim": "declare", "see": "true", "hear": "true", "learn": "true",
         "like": "good", "love": "good", "hate": "bad"}
@@ -667,7 +667,7 @@ class Translator:
         first += new
         body = " ".join(more + claim) or "exist"
         way = HOLD[verb]
-        out = {"have": f"have({sx}, {body})", "true": f"have({sx}, {body}) true(x, {body})" if False else f"have({sx}, {body})", "goal": f"goal({sx}, {body})",
+        out = {"have": f"have({sx}, {body})", "true": f"have({sx}, {body}) true(x, {body})" if False else f"have({sx}, {body})", "goal": f"goal({sx}, {body})", "want": f"want({sx}, {body})",
                "fear": f"have({sx}, potential({body})) have({sx}, bad(y, {sx}))" if False else f"have({sx}, potential({body}))", "may": f"have({sx}, potential({body}))", "will": f"have({sx}, successor({body}))",
                "was": f"have({sx}, predecessor({body}))", "forget": f"not(have({sx}, {body}))", "declare": f"declare({sx}, {body})",
                "good": f"goal({sx}, {body})", "bad": f"have({sx}, not({body}))"}[way]

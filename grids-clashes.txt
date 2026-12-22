@@ -35,7 +35,8 @@ clash: goal distinct(interior x, y)   # a goal is something you have in mind
 fine:  goal disjoint(x, y)            # and you aren't there yet
 clash: hierarchy deficit(y)
 fine:  hot cold(y)                 # it is hot, and the other is cold
-clash: know want                      # what you want isn't there yet
+fine:  know want                      # you can want what you know
+fine:  want / know                   # and what you don't
 fine:  love / leave                   # what is inside them can be one when they are not
 clash: find / leave(predecessor x, predecessor y)  # they can't come together and apart at the same moment
 clash: leave / find(predecessor x, predecessor y)

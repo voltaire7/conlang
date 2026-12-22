@@ -29,6 +29,8 @@ atom and / or 2 : the two are so / at least one is
 # A word should have at most 10 atoms. If it doesn't, its definition isn't good
 # enough, unless it needs a big number. Alive and dead have 11: the core of what
 # is dead still says what it always said, so both have to say what really comes.
+# Want has 11 as well: shorter ones said the same as not knowing, or not what is
+# wanted.
 
 nothing = distinct x x : what differs from itself
 change = distinct x predecessor x : it isn't what it was
@@ -51,7 +53,7 @@ forget = distinct potential interior successor x actual exterior successor x : a
 remember = equal interior x predecessor equal interior x exterior x : what is in here is how, before, what was in here was what was out there
 expect = equal interior x successor exterior x : what is in here is what comes next out there
 imagine = equal interior x potential exterior x : what is in here is what could be out there
-want = distinct potential interior x actual exterior x : what could be, in here, isn't what is, out there
+want = equal interior x equal successor y union interior x interior x : what is in here is that after the other, its insides are one: the other would make it whole
 
 love = equal interior x equal interior x interior y : what is in here is that the same thing is inside both
 child = equal interior interior x equal predecessor x predecessor interior y : in the core of its insides is that what it was, was inside the other

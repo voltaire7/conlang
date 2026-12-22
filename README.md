@@ -37,7 +37,7 @@ An atom comes before what it takes, and always takes the same number of things. 
 | fear | equal interior x potential disjoint interior x interior x | what is in here is that its insides could come apart |
 | because | equal potential successor x actual y | everything that could come after it is that |
 
-There are no nouns or verbs. In the captions, *x* is "it" and *y* is "the other". Turn the first atom around and you often get the opposite word: *old* and *young*, *know* and *want*, *because* and *although*.
+There are no nouns or verbs. In the captions, *x* is "it" and *y* is "the other". Turn the first atom around and you often get the opposite word: *old* and *young*, *learn* and *forget*, *because* and *although*.
 
 **Numbers** need no atoms of their own. *Nothing* is 0, *successor* adds one and *excess* doubles, so 5 is "successor excess excess successor nothing". Numbers name people, and they say what things are made of. Water is an 8, a 1 and a 1, joined. A person has 23 kinds of chromosome and a chimp has 24, so *person* is *chimp* with one *predecessor* added.
 
