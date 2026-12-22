@@ -59,7 +59,7 @@ How that compares with other languages, and with Sanskrit most of all, is in [`g
 
 ## The dictionary
 
-The story needs 76 words. [`dictionary/`](dictionary) adds about 3,200 more, and 1,300 other names for them. They're made from each other, but never in a circle, so every one of them unfolds into atoms:
+The story needs 76 words. [`dictionary/`](dictionary) adds about 4,500 more, and 1,450 other names for them. They're made from each other, but never in a circle, so every one of them unfolds into atoms:
 
 | Word | Made of | So it says |
 |---|---|---|

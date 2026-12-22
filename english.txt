@@ -3,73 +3,100 @@
 # the word classes that macOS has for English, and corrected by hand.)
 
 adjectives:
-  able able-bodied abrupt absent abstract absurd abundant academic accidental accurate active addicted additional
-  adequate afraid ageing aggressive aging alert alike alike-looking alive alone amazed ambitious ancient angry annual
-  anonymous anxious apparent arrogant artificial ashamed astonished attractive audible authentic automatic available
-  awake aware awful awkward bald bankrupt bare basic beautiful big binary bitter blind blunt bold bored boring born
-  brave breathtaking brief bright brilliant broad broke broken brutal bumpy burnt busy calm capable careful careless
-  casual cautionary cautious central certain charming cheap cheerful chilly chimp civil classic clean clear clever close
-  closed clumsy coarse cold-hearted colourful comfortable commercial common compatible competent complicated concentrate
-  condition-good confident confused connected conscious conservative contagious contaminated contradictory convenient
-  cool cooperative corporate correct corrupt costly cosy countable courageous courteous cowardly cozy crazy creative
-  creepy crisp crispy critical crooked crowded crucial cruel cunning curious curly current curved custom-made cute daily
-  damp dangerous daring deadly deaf decent decimal dedicated deep defiant definite delayed deliberate delicate delicious
-  delightful delirious dense dependent deprived desirable desperate devoted diagonal different difficult diligent dim
-  dimensional direct dirty disabled disagreeable disappointed disgusting dishonest distant distracted diverse dizzy
-  domestic domesticated dominant double dramatic dreary drunk dry due dull dumb dumbfounded durable dynamic eager early
-  earthly eastern easy eccentric eco-friendly edible efficient elastic elderly electric elegant elementary eligible
-  embarrassed emotional empty enchanted endangered endless energetic enormous enough entire entropy envious essential
-  eternal ethical everyday evident ex exact excellent exceptional excited exhausted exotic expensive exponential extinct
-  extra extreme fabulous fair faithful fake falling false familiar famous fancy fantastic far fascinating fast fat fatal
-  favorite favourite feeble fellow feminine fertile fierce filthy final firm first flat flavourful flaw-less flexible
-  fluent fluffy flush foggy fond foolish foreign formal former fortunate forward fourth fragile frank free frequent
-  fresh friendly frozen frugal frustrated full functional fundamental funny furious futuristic generous gentle genuine
-  giant gigantic glad golden gone gradual grand grateful gray great greedy grey gross grown-up guilty handsome happy
-  hard hard-solid hard-working harmful harmless hasty heal healthy heartless heavy helpful helpless high holy honest
-  hopeless horrible hot huge humble humid humorous hungry hurt hybrid hydraulic identical idle ignorant ill illegal
-  immediate immoral immortal immune impatient impolite important impossible independent indifferent infinite infinite-
-  small infinitesimal infrared inner innocent insane instinctive intelligent intentional interested international
-  invisible jealous joy junior just-right keen kind-hearted lame large late lazy legal lethal lightweight likely linear
-  little lively local lofty logical lone lonely long loose loud lovely low loyal lucky lukewarm lunar mad magnetic mean
-  mean-hearted mental mighty mild miserable missing modern modest moist moral mortal most motionless much multiple mute
-  naive naked narrow natural near neat necessary negative nervous new next nice noble noisy normal nuclear nude numerous
-  obedient obese obvious odd only opaque open ordinary original other outer oval overlapping own packed painful pale
-  parallel paralyzed passive peaceful perfect permanent perpendicular personal physical pink pleasant polite political
-  polluted popular possible powerful practical precious precise pregnant previous private probable proper proud public-
-  open pure purple quick quiet random rapid rare rational raw real recent reckless regular religious remarkable remote
-  responsible ridiculous rigid ripe romantic rotten rough royal rude rural sacred sad safe salty same sane satisfied
-  savage scared secure selfish sensitive serene serious severe shallow sharp shining short shy signal significant silent
-  silly similar simple simultaneous sincere single skinny sleepy slight slim slow sly small smart smooth social soft
-  solar sole solemn sore sorry sour spare special specific spectacular speechless spicy splendid spoiled state-good
-  steady steep sterile stiff stink straight strange strict strong stubborn stupid successful such sudden sufficient
-  sunny sure surprised surrounding suspicious sweet swift symmetric tall tasty temporary tender terrible thankful thick
-  thin third thirsty thorough thrifty tidy tight timid tiny tired tough toxic traditional transparent trivial true truly
-  ugly uncertain uncountable underground unfair unhappy unimportant unique unknown unnecessary unpleasant unreal untidy
-  unusual upset upward urban urgent useful useless usual vacant vague vain valuable various vast violent virtual visible
-  void vulgar vulnerability weak wealthy weary weighty weird wet wicked wide wireless wise wonderful worthy yearly
-  yellow
+  able able-bodied abrupt absent absent-minded absolute abstract absurd abundant academic accidental accurate active
+  addicted additional adequate aerial afraid ageing aggressive aging alert alike alike-looking alive alone amazed
+  ambitious ancient angry annual anonymous anxious apparent arrogant artificial ashamed astonished attractive audible
+  authentic automatic available awake aware awful awkward backward bald bankrupt bare basic beautiful big binary
+  bitter blind blonde blunt bold bored boring born brave breathtaking brief bright brilliant broad broke broken brutal
+  bumpy burnt busy calm capable careful careless casual cautionary cautious central certain charming cheap cheerful
+  chilly chimp civil classic clean clear clear-idea clever close closed clumsy coarse cold-hearted colourful
+  comfortable commercial common commonplace compassionate compatible competent complicated concentrate condition-good
+  confident confused connected conscious conservative contagious contaminated contemporary contradictory convenient
+  convertible cool cooperative corporate correct corrupt costly cosy countable courageous courteous cowardly cozy
+  crazy creative creepy crisp crispy critical crooked crowded crucial cruel cultural cunning curious curly current
+  curved custom-made cute daily damp dangerous daring deadly deaf dear decent decimal dedicated deep defensive defiant
+  definite delayed deliberate delicate delicious delightful delirious democratic dense dependent deprived descriptive
+  desirable desperate devoted diagonal different difficult diligent dim dimensional direct dirty disabled disagreeable
+  disappointed disgusted disgusting dishonest distant distinct distracted diverse dizzy domestic domesticated dominant
+  double dramatic dreamy dreary drunk dry due dull dumb dumbfounded durable dynamic eager early earthly eastern easy
+  eccentric eco-friendly economic edible effective efficient elastic elderly electric electronic elegant elementary
+  eligible embarrassed emotional empty enchanted endangered endless energetic enormous enough enthusiastic entire
+  entropy envious essential eternal ethical everyday evident ex exact excellent exceptional excited exhausted exotic
+  expensive exponential external extinct extra extraordinary extreme fabulous fair faithful fake falling false
+  familiar famous fancy fantastic far fascinating fashionable fast fat fatal favorite favourite federal feeble fellow
+  feminine fertile fierce filthy final financial firm first flat flavourful flaw-less flexible fluent fluffy flush
+  foggy fond foolish foreign formal former fortunate forward fourth fragile frank free frequent fresh friendly frozen
+  frugal frustrated full functional fundamental funny furious futuristic generous gentle genuine giant gigantic glad
+  global golden gone gradual grand grateful gray great greedy grey gross grown-up guilty handsome happy hard
+  hard-solid hard-working harmful harmless hasty heal healthy heartless heavy helpful helpless heroic high historic
+  historical holy homely honest hopeless horizontal horrible hostile hot hourly huge humble humid humorous hungry hurt
+  hybrid hydraulic icy identical idle ignorant ill illegal imaginary immediate immoral immortal immune impatient
+  imperial impolite important impossible impressive incredible independent indifferent indoor industrial inevitable
+  inferior infinite infinite- infinitesimal informal infrared inner innocent insane instinctive intelligent intense
+  intentional interested internal international intimate invisible irrelevant jealous joy junior just-right keen
+  kind-hearted lame large late lazy legal legendary lethal lightweight likely linear literary little lively local
+  lofty logical lone lonely long loose loud lovely low loyal lucky lukewarm lunar mad magnetic magnificent main
+  martial massive mature mean mean-hearted mechanical medical medieval mental metallic mighty mild miserable missing
+  mobile moderate modern modest moist monthly moral mortal most motionless much multiple musical mute mutual naive
+  naked narrow nasty national natural naughty near neat necessary negative nervous neutral new newborn newsworthy next
+  nice noble noisy normal northern nuclear nude numb numerous obedient obese obvious odd offensive only opaque open
+  optimistic optional ordinary organic original other outdoor outer outstanding oval overall overlapping overseas
+  overweight own packed painful pale parallel paralyzed passive pathetic peaceful peculiar perfect permanent
+  perpendicular personal pessimistic physical pink pleasant poetic poisonous polite political polluted popular
+  possible powerful practical precious precise pregnant premature previous primary primitive prior private probable
+  profitable prompt proper prosperous proud public- punctual pure purple quick quiet racial racist radical random
+  rapid rare rational raw real reasonable recent reckless regular relevant religious reluctant remarkable remote
+  responsible restless ridiculous rigid ripe romantic rotten rough royal rude rural sacred sad safe salty same sane
+  satisfactory satisfied savage scarce scared seasonal secure selfish sensible sensitive serene serious severe sexual
+  shallow sharp shining short shy signal significant silent silly similar simple simultaneous sincere single sketchy
+  skilled skinny sleepy slight slim slow sly small smart smooth social soft solar sole solemn sore sorry sour southern
+  spare special specific spectacular speechless spicy spiritual splendid spoiled spontaneous stale state-good static
+  steady steep sterile stern stiff stink straight strange strict strong stubborn stupid subjective substantial subtle
+  successful such sudden sufficient suitable sunny superior supernatural supreme sure surprised surrounding suspicious
+  sweet swift symmetric sympathetic talented talkative tall tasty technical teenage temporary tender terrible thankful
+  theoretical thick thin third thirsty thorough thrifty tidy tight timid tiny tired tough toxic traditional tragic
+  transparent tremendous trivial tropical true truly typical ugly ultimate unanimous uncertain unconscious uncountable
+  underground underwater unfair unhappy unimportant unique universal unknown unnecessary unpleasant unreal unstable
+  untidy unusual upper upset upward urban urgent useful useless usual vacant vague vain valid valuable various vast
+  vertical victorious violent virtual visible visual vital vivid vocal void voluntary vulgar vulnerability vulnerable
+  waterproof weak wealthy weary weekly weighty weird western wet wicked wide willing wireless wise wonderful woolen
+  worldwide worthy yearly yellow
 
 adjectives and nouns:
   acid adult alien alternative amateur antique average bad black blue bottom brown centre chemical chief cold compact
   complete complex concrete constant content criminal dark dead divine east evil executive female fit fluid front fun
-  future general gold good grave green half hollow human ideal instant key kind last level light liquid magic male mass
-  material maximum middle military mineral minimum north official old opposite orange particular past patient plain
-  plastic plural poor present prime public ready red relative rich right round second secret senior separate sick silver
-  singular solid south square subject top total twin uniform variable violet warm west white whole wild wrong young
+  future general gold good grave green half hollow human ideal individual instant intellectual jazz key kind last
+  level liberal light liquid magic major male marine mass material maximum medium middle military mineral minimum
+  minor native north objective official old opposite orange particular past patient plain plastic plural poor positive
+  potential premium present prime principal professional public ready red relative representative rich right round
+  second secret senior separate sick silver singular solid south square subject top total twin uniform variable
+  vegetarian violet virgin warm west white whole wild wrong young
 
 only verbs:
-  absorb accept adapt adopt agree aim-at allow amuse analyse approve arrive ask assign bake become beg begin begin-it
-  believe betray bleed blush borrow breathe bring bring-along bring-up build bury buy call-out carry celebrate change-it
-  choose classify clean- close-it come come-back compute concern confuse congratulate conquer continue cooperate create
-  criticize curse-at decide describe deserve destroy deteriorate develop dig disappear disappoint discuss dismiss do
-  drip drop-it eat embark emit empty-it endure enter entertain establish excite exist expect explain faint feed feel-it
-  find finish finish-it fire-at flee flow-out follow forbid force-it forget forgive free-it freeze frighten fulfill
-  gather give glance go-on grow hand-over hang-out happen harvest-it hate have hear hesitate hold-on ignore imagine
-  impress improve insist inspect introduce invade it join keep kill kneel know learn lend let lie lie-down lie-to like
-  live look-for lose lower make marry meditate melt milk-it miss-it mix-it modify mould-it name-it obey obtain occur
-  offend open-it operate oppose order-it pay perform permit pet-it plant-it point-at polish possess pray preach predict
-  prepare preserve pronounce protect punish react receive recognize refuse regret rely remember remind repeat represent
-  rest-up retire rule-over sail satisfy scare scold scrape see seek sell send set-down settle sew shape-it shove sing
-  sink sit sleep-it smell-it speak speak-with spend spoil spot-it stand starve steal steer stop-it supply support
-  surrender survive suspect swim take-in taste-it teach tear-up tease tell tempt tend terrify thank think throw-away
-  turn-into understand upload vanish wake want water-it wave-at wear weave wither worry worship write yield
+  absorb abstain accept accomplish achieve adapt adopt adore agree aim-at allow amuse analyse appreciate approve
+  arrive ask assign assure attend bake become beg begin begin-it believe betray bleed blush borrow breathe bring
+  bring-along bring-up broadcast build bury buy call-out carry celebrate change-it choke choose clarify classify
+  clean- close-it come come-back compute concern condemn confuse congratulate conquer conserve contaminate continue
+  cooperate correspond create criticize cultivate curb curse-at decide dedicate define demonstrate depress derive
+  descend describe deserve destroy deteriorate determine devastate develop devote diagnose dig disappear disappoint
+  discuss disgust dismiss distinguish do drip drop-it dwell-on eat eliminate embark emit empty-it endure enforce
+  enlarge enter entertain establish excite exclaim exclude execute exist expect explain faint feed feel-it find finish
+  finish-it fire-at flee flourish flow-out follow forbid force-it forget forgive free-it freeze frighten fulfill gasp
+  gather give glance go-on graduate grin grind grow grumble hand-over hang-out happen harvest-it haul have hear
+  hesitate hike hold-on identify ignore illustrate imagine imply impose impress imprison improve include indicate
+  infect injure innovate insert insist inspect inspire install interact interpret intervene introduce intrude invade
+  investigate involve isolate it join justify keep kidnap kill kneel know learn lend let lie lie-down lie-to like live
+  locate look-for lose lower maintain make marry meditate melt memorize milk-it mislead miss-it mix-it moan modify
+  motivate mould-it mount mourn mutter name-it narrate navigate neglect negotiate obey oblige obtain occupy occur
+  offend omit open-it operate oppose order-it originate overlook overtake participate pay peel perceive perform permit
+  persist pet-it plant-it point-at polish pollute portray possess postpone pray preach precede predict prepare
+  preserve prevail pronounce propose prosecute prosper protect provoke punish qualify react receive recite reckon
+  recognize reconcile recruit refresh refuse regret rehearse relate relieve rely remember remind renew repeat
+  represent resemble resign resolve rest-up restore restrain restrict resume retire review revise revolt rinse
+  rule-over sail satisfy scan scare scold scrape see seek sell send set-down settle sew shape-it shiver shorten shove
+  shrink shrug shudder simplify sing sink sit sleep-it smell-it soar speak speak-with speculate spend spoil spot-it
+  sprinkle stand startle starve steal steer stimulate stop-it stray strengthen stroll stumble stun submit subscribe
+  substitute suffocate summarize supply support suppress surrender survive suspect suspend sway swim take-in taste-it
+  teach tear-up tease tell tempt tend terrify thank think throw-away tolerate transact transfer transform transmit
+  turn-into underestimate undergo underline undermine understand undertake undo unveil upload vanish violate wake want
+  water-it wave-at wear weave withdraw wither worry worship wrestle write yield

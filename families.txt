@@ -16,7 +16,15 @@ too much       | over-                             | verb       | excess(W) bad
 again          | re-                               | verb       | W again
 making so      | -en                               | adjective  | make(x, W(y))
 a little       | -ish                              | adjective  | deficit(W)
+full of it     | -y                                | noun       | excess(W)
+undoing        | un-                               | verb       | end(W)
+badly          | mis-                              | verb       | W bad
 who does it    | -er -or                           | verb       | someone potential(W)
+
+# Latis has no nouns and no verbs, so "discover" and "discovery" are one word.
+
+the same       | -ation -ition -ion -ment -ance -ence -ancy -ency -al -ure -ery -y | verb | W
+the same       | -bility -ity -ty -ence -ance -ency -ancy -cy | adjective  | W
 
 # These have no ending in English, so only the dictionary uses them.
 
@@ -29,4 +37,8 @@ wanting to     |                                   | verb       | want(x, W)
 not family: resign reserve restore resort relay resent relate refund reform recount recess remark retire repose reclaim remove repeat undergo understand undertake overcome overlook overtake overthrow overhear invest intend indent invent inform impress impose impact dispose dislocate cooker counter toaster meter matter better number under corner finger over ever never other proper paper supper tower power redress repress reprove resolve represent
 not family: disclose disclosed infirm infancy incurrent insole impale impassive intender intense imbitter inclose immute imprint inborn inburnt inpatient invaluable infamous indifferent informal informer incorporate indue inform influent insure inflat intoxic inalien ingross indurable inshining infalling insightful indevoted dispatchful distender discriminal discutable discute discordful disvulnerability
 not family: handful mouthful spoonful cupful armful bagful bottleful boxful bowlful plateful roomful houseful earful eyeful glassful jarful manful panful potful pocketful fistful pitiful
+not family: compartment apartment department ornament moment garment pigment ointment pavement basement shipment tenement figment segment regiment sediment testament ration portion lotion potion mention passion mansion pension tension mission fusion session section fraction auction caution junction function faction diction petition edition addition condition tradition position ammunition ambition
+not family: gravy ivy jelly folly rugby trophy pastry hobby battery misery factory gallery grocery bakery nursery lottery pottery poultry delivery machinery cutlery scenery surgery archery celery artery monastery mystery treaty county bounty liberty property poverty puberty dowry ferry sentry fairy dairy diary canary missionary military stationary secretary treasury granary quarry worry sorry marry carry
+not family: reality penalty faculty quality equality quantity entity identity charity deity city cavity gravity density vanity humanity community university eternity dignity facility utility locality personality nationality specialty nobility mortal portal pedal petal rental medal sandal vandal scandal vital formal normal animal animals terminal trial rival final total rural plural manual annual actual casual usual visual ritual mutual spiritual loyal royal coral moral oral mental dental metal hospital capital digital orbital postal costal
+not family: pressure measure treasure pleasure leisure creature feature future nature mature picture lecture texture culture mixture torture gesture posture pasture structure fracture capture venture adventure furniture temperature literature signature figure secure injure picture sentence absence presence essence silence science audience sequence consequence influence conscience licence romance entrance balance advance finance distance instance substance chance glance dance lance France tendency currency emergency urgency agency frequency pregnancy infancy vacancy
 not family: comer countor countor waster rubber saver solder ringer hanger closer cutter lighter printer stapler setter copper pepper bitter batter fatter
