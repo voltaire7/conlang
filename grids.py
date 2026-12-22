@@ -59,7 +59,7 @@ class Latis:
         name, row, says = match.groups()
         if name in self.words or name in self.takes:
             raise Problem(f"'{name}' is already taken")
-        row = spell(row)
+        row = [atom for part in split(row, " ") for atom in self.piece(part)] if "(" in row else spell(row)
         self.parse(row)
         self.words[name], self.says[name] = row, says
 
@@ -107,19 +107,23 @@ class Latis:
             raise Problem(f"I don't know the word '{name}'")
         if len(given) > 2:
             raise Problem(f"'{text}' can only say what 'it' and 'that' are")
-        instead = dict(zip(("it", "that"), given))
-        if missing := [slot for slot in instead if slot not in self.words[name]]:
+        if missing := [slot for slot, _ in zip(("it", "that"), given) if slot not in self.words[name]]:
             raise Problem(f"'{name}' has no '{missing[0]}' to replace")
+        return self.replace(self.words[name], given)
+
+    def replace(self, row, given):
+        """A row about something else: what to put for "it", for "that", and for the third pointer, -1."""
+        instead = dict(zip(("it", "that", -1), given))
 
         def swap(tree):
-            if value(tree) is not None:  # a number points at nobody
-                return flat(tree)
+            if (n := value(tree)) is not None:  # any other number points at nobody
+                return instead.get(n) or flat(tree)
             return [tree[0], *(atom for t in tree[1:] for atom in swap(t))] if len(tree) > 1 else instead.get(tree[0], [tree[0]])
 
-        return swap(self.parse(self.words[name]))
+        return swap(self.parse(row))
 
     def piece(self, text):
-        return [text] if text in self.takes else spell(text) if text.isdecimal() else self.about(text)
+        return [text] if text in self.takes else spell(text) if re.fullmatch(r"-?\d+", text) else self.about(text)
 
     # The position picks the prime, and the atom is its power. That is Goedel's
     # way to turn a row into one number that can only be read one way.
@@ -194,7 +198,7 @@ def split(text, at):
 
 
 def spell(text):
-    return [atom for part in text.split() for atom in (counted(int(part)) if part.isdecimal() else [part])]
+    return [atom for part in text.split() for atom in (counted(int(part)) if re.fullmatch(r"-?\d+", part) else [part])]
 
 
 def primes():
@@ -510,6 +514,8 @@ def shift(term, moments):
 
 def term(tree, who, now):
     """What a tree points at, at a moment."""
+    if "free" in who:  # in a proof there is no time, and only the axioms say what a number is
+        return timeless(tree, who)
     if (n := value(tree)) is not None:
         return ("number", n)
     if tree[0] in ("it", "that"):
@@ -520,6 +526,20 @@ def term(tree, who, now):
         return (tree[0], (tree[1][0], term(tree[1][1], who, now)))  # how much came before it, not what
     inside = [term(t, who, now) for t in tree[1:]]
     return (tree[0], *(sorted(inside, key=str) if tree[0] in SWAPS else inside))
+
+
+def timeless(tree, who):
+    n = value(tree)
+    if n is not None and n < 0:
+        return ("who", str(n), 0)
+    if n is not None and n.denominator == 1:
+        out = ("number", 0)
+        for _ in range(int(n)):
+            out = ("after", out)
+        return out
+    if len(tree) == 1:
+        return ("who", tree[0], 0)
+    return (who["free"].get(tree[0], tree[0]), *(timeless(t, who) for t in tree[1:]))
 
 
 def facts(tree, who, now):
@@ -537,7 +557,7 @@ def facts(tree, who, now):
             if first[0] == "possible" and first[1][0] == "after" and second[0] in ("actual", "possible"):
                 cause, effect = first[1][1], second[1]
                 if cause[0] in STATES and effect[0] in STATES and value(cause) is None and value(effect) is None:
-                    link = [(head, term(first, who, now), term(second, who, now))]
+                    link = [] if "free" in who else [(head, term(first, who, now), term(second, who, now))]
                     if second[0] == "actual":
                         return link + facts(cause, who, now) + facts(effect, who, now)
                     return link + ([("if", facts(cause, who, now), facts(effect, who, now))] if head == "same" else [])
@@ -546,60 +566,126 @@ def facts(tree, who, now):
     return [term(tree, who, now)] if head in ("more", "less") else []
 
 
-def fits(known):
-    """Whether some facts can all be true together."""
-    for i, fact in enumerate(known):
-        rest = known[:i] + known[i + 1 :]
-        if fact[0] == "either":
-            return fits(rest + fact[1]) or fits(rest + fact[2])
-        if fact[0] == "if":
-            swapped = {"same": "different", "different": "same", "joined": "apart", "apart": "joined", "more": "not more", "less": "not less"}
-            return fits(rest + fact[2]) or any(f[0] not in swapped or fits(rest + [(swapped[f[0]], *f[1:])]) for f in fact[1])
+TURNED = {"same": "different", "different": "same", "joined": "apart", "apart": "joined", "more": "not more", "less": "not less"}
 
-    leader = {}
 
-    def add(t):
-        if t not in leader:
-            leader[t] = t
+def possible(plain):
+    """Whether some plain facts can all be true together.
+
+    A thing can be one or many, and "joined" puts many together, whatever the
+    order and however often. So everything is a set of parts, and "a is b"
+    means: whoever has all parts of a has those of b too, and the other way
+    round. Parts made in the same way from the same things are the same.
+    """
+    parts, rules, sides = {}, set(), set()
+
+    def of(t):
+        """The parts of something, as bits."""
+        if t == ("number", 0):
+            return 0
+        if t[0] == "joined" and not any(p[0] == "number" and p[1] for p in t[1:]):
+            return of(t[1]) | of(t[2])
+        if t[0] == "inside" and t[1][0] == "joined" and not any(p[0] == "number" for p in t[1][1:]):
+            return of(("inside", t[1][1])) | of(("inside", t[1][2]))
+        if t not in parts:
+            parts[t] = 1 << len(parts)
             if t[0] not in ("who", "number"):
-                for part in t[1:]:
-                    add(part)
+                for p in t[1:]:
+                    sides.add(of(p))
+        return parts[t]
 
-    def find(t):
-        while leader[t] != t:
-            t = leader[t]
-        return t
+    def whole(bits):
+        while True:
+            more = bits
+            for first, second in rules:
+                if first & more == first:
+                    more |= second
+            if more == bits:
+                return bits
+            bits = more
 
-    def join(a, b):
-        a, b = find(a), find(b)
-        if a != b:
-            leader[a if b[0] == "number" else b] = b if b[0] == "number" else a
+    def link(first, second):
+        if whole(first) | second != whole(first):
+            rules.add((first, second))
+            return True
+        return False
 
-    for fact in known:
-        for part in fact[1:]:
-            add(part)
-    for fact in known:
-        if fact[0] == "same":
-            if find(fact[1])[0] == find(fact[2])[0] == "number" and find(fact[1]) != find(fact[2]):
-                return False
-            join(*fact[1:])
-    while True:  # things made in the same way from the same things are the same
-        seen, before = {}, sum(leader[t] == t for t in leader)
-        for t in list(leader):
+    facts_ = [(f[0], *(of(p) for p in f[1:])) for f in plain]
+    of(("number", 0))
+    for f in facts_:
+        if f[0] == "same":
+            sides.update(f[1:])
+            link(f[1], f[2])
+            link(f[2], f[1])
+    going = True
+    while going:
+        going, made = False, {}
+        for t, bit in list(parts.items()):
             if t[0] in ("who", "number"):
                 continue
-            parts = [find(p) for p in t[1:]]
-            key = (t[0], *(sorted(parts, key=str) if t[0] in SWAPS else parts))
-            if key in seen:
-                if find(t)[0] == find(seen[key])[0] == "number" and find(t) != find(seen[key]):
-                    return False
-                join(t, seen[key])
-            seen[key] = t
-        if sum(leader[t] == t for t in leader) == before:
-            break
-    held = {(f[0], *sorted((find(p) for p in f[1:]), key=str)) for f in known}
+            made_of = [whole(of(p)) for p in t[1:]]
+            key = (t[0], *(sorted(made_of) if t[0] in SWAPS else made_of))
+            if key in made:
+                going |= link(bit, made[key]) | link(made[key], bit)
+            made[key] = bit
+        insides = {of(t[1]): bit for t, bit in parts.items() if t[0] == "inside"}
+        for one, bit in insides.items():
+            for other, other_bit in insides.items():
+                if whole(one) | other == whole(one):  # what is among it has its insides among its insides
+                    going |= link(bit, other_bit)
+            for side in list(sides):
+                if side and whole(side) == whole(one):
+                    pieces_ = [1 << i for i in range(len(parts)) if side >> i & 1]
+                    within = [next((b for other, b in insides.items() if whole(other) == whole(p)), None) for p in pieces_]
+                    if None not in within:
+                        both_ways = 0
+                        for b in within:
+                            both_ways |= b
+                        going |= link(both_ways, bit)  # with all of their insides, there is nothing left out
+    held = {(f[0], *sorted(whole(p) for p in f[1:])) for f in facts_}
+    fixed = [whole(bit) for t, bit in parts.items() if t[0] == "number"] + [whole(0)]
     opposites = (("joined", "apart"), ("more", "less"), ("more", "not more"), ("less", "not less"))
-    return not any(f[0] == "different" and f[1] == f[2] or any(f[0] == a and (b, *f[1:]) in held for a, b in opposites) for f in held)
+    return len(set(fixed)) == len(fixed) and not any(f[0] == "different" and f[1] == f[2] or any(f[0] == a and (b, *f[1:]) in held for a, b in opposites) for f in held)
+
+
+def fits(known):
+    """Whether some facts can all be true together, also those that leave a choice."""
+    plain = [f for f in known if f[0] not in ("either", "if")]
+    choices = []
+    for f in known:
+        if f[0] == "either":
+            choices.append([f[1], f[2]])
+        elif f[0] == "if" and all(c[0] in TURNED for c in f[1]):
+            choices.append([[(TURNED[c[0]], *c[1:])] for c in f[1]] + [f[2]])
+    if not possible(plain):
+        return False
+    while choices:
+        left, moved = [], False
+        for ways in choices:
+            open_ = [way for way in ways if possible(plain + [f for f in way if f[0] not in ("either", "if")])]
+            if not open_:
+                return False
+            if len(open_) == 1:
+                new = open_[0]
+                plain += [f for f in new if f[0] not in ("either", "if")]
+                left += [[f[1], f[2]] if f[0] == "either" else [[(TURNED[c[0]], *c[1:])] for c in f[1]] + [f[2]] for f in new if f[0] == "either" or f[0] == "if" and all(c[0] in TURNED for c in f[1])]
+                moved = True
+            else:
+                left.append(open_)
+        if not possible(plain):
+            return False
+        choices = left
+        if choices and not moved:
+            rest = [("ways", ways) for ways in choices[1:]]
+            return any(fits_ways(plain + way, [w for _, w in rest]) for way in choices[0])
+    return True
+
+
+def fits_ways(known, ways):
+    """The same, with choices of two or more ways left."""
+    if not ways:
+        return fits(known)
+    return any(fits_ways(known + way, ways[1:]) for way in ways[0]) if fits(known) else False
 
 
 def clash(latis, sentences):

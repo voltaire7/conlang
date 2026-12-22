@@ -1,0 +1,43 @@
+# Peano's arithmetic. Everything is a number.
+#
+# "After it" is the next number. Joining two numbers adds them, and "both" of
+# them multiplies them: each of it with each of that. 1 is short for "after
+# nothing", 2 for "after after nothing", and so on. -1 is any third number.
+#
+# The last axiom, induction, is a way to prove things: what is true of nothing
+# ("start"), and of the next number whenever it is true of one ("step"), is true
+# of every number.
+
+joined adds
+
+axiom start = different(after it, 0) : what comes after a number is never nothing
+axiom step = if(same(after it, after that), same(it, that)) : if the next ones are the same, they are the same
+axiom add-nothing = same(joined it 0, it) : adding nothing changes nothing
+axiom add-next = same(joined it after that, after joined it that) : adding the next one gives the next one
+axiom times-nothing = same(both it 0, 0) : nothing times it is nothing
+axiom times-next = same(both it after that, joined both it that it) : once more is one more of it
+
+theorem one-and-one = -> same(joined 1 1, 2) : 1 and 1 is 2
+  by add-next(1, 0) add-nothing(1)
+theorem two-and-two = -> same(joined 2 2, 4) : 2 and 2 is 4
+  by add-next(2, 1) add-next(2, 0) add-nothing(2)
+theorem two-times-two = -> same(both 2 2, 4) : 2 times 2 is 4
+  by times-next(2, 1) times-next(2, 0) times-nothing(2) add-next(0, 1) add-next(0, 0) add-nothing(0) two-and-two
+theorem two-is-not-one = -> different(2, 1) : 2 isn't 1
+  by step(1, 0) start(0)
+
+theorem nothing-first = -> same(joined 0 it, it) : it doesn't matter if nothing comes first
+  start add-nothing(0)
+  step add-next(0, it)
+theorem next-first = -> same(joined after that it, after joined that it) : or if the next one comes first
+  start add-nothing(after that) add-nothing(that)
+  step add-next(after that, it) add-next(that, it)
+theorem either-way = -> same(joined it that, joined that it) : it and that is that and it
+  start nothing-first(that) add-nothing(that)
+  step next-first(that, it) add-next(that, it)
+theorem any-grouping = -> same(joined joined -1 that it, joined -1 joined that it) : it doesn't matter which two come first
+  start add-nothing(joined -1 that) add-nothing(that)
+  step add-next(joined -1 that, it) add-next(that, it) add-next(-1, joined that it)
+theorem never-its-own-next = -> different(after it, it) : no number is its own next one
+  start start(0)
+  step step(after it, it)

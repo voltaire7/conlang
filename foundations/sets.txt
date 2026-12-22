@@ -1,0 +1,57 @@
+# Set theory. Everything is a set.
+#
+# "Inside it" is all that it holds, which can be many things at once. "Outside"
+# is the way back: the one thing around them. "Joined" puts many together.
+# It and that are any two things, -1 is any third one. A number below nothing
+# can't count anything, so it is free to stand for something. -2 is the endless
+# thing. A pointer after "many" can also be many things, or none.
+
+word among many it that = same(that, joined it that) : adding it to that changes nothing
+word in many it = same(inside that, joined it inside that) : adding it to what is inside that changes nothing
+word part = same(inside that, joined inside it inside that) : adding all that is inside it to what is inside that changes nothing
+word one many it = both(different(it, 0), same(outside inside it, it)) : it is something, and it is what is around its insides
+word next = outside joined it inside it : the thing around it and all it holds
+
+axiom thing = one : everything is something, and is what is around its insides
+axiom single many that = if(among(that, it), either(same(that, 0), same(that, it))) : what is among one thing is nothing, or that thing
+axiom split many it that -1 = if(both(one(-1), among(-1, joined it that)), either(among(-1, it), among(-1, that))) : one thing among it and that is among one of them
+axiom shared many it that -1 = if(both(different(-1, 0), both(among(-1, it), among(-1, that))), joined(it, that)) : if something is among both, they aren't apart
+axiom empty = same(inside outside 0, 0) : inside the thing around nothing is nothing
+axiom pairing = same(inside outside joined it that, joined it that) : inside the thing around it and that are it and that
+axiom union = same(inside outside inside inside it, inside inside it) : what is inside its insides can have one thing around it
+axiom power = same(inside outside possible it, possible it) if(part(that, it), among(that, possible it)) if(among(that, possible it), part(that, it)) : all the ways it could be, with less inside, can have one thing around them
+axiom separation many that = if(among(that, inside it), same(inside outside that, that)) : many things inside it can have a thing of their own around them
+axiom infinity = in(outside 0, -2) if(in(it, -2), in(next, -2)) : the endless thing holds the empty one, and the next of all it holds
+axiom choice = either(same(inside it, 0), both(one(actual inside it), in(actual inside it, it))) : if there is something inside it, one of that is the actual one
+axiom foundation = either(same(inside it, 0), apart(inside actual inside it, inside it)) : and what is inside the actual one is apart from what is inside it
+
+theorem one-empty = same(inside it, 0) same(inside that, 0) -> same(it, that) : there is only one empty set
+  by thing(it) thing(that)
+theorem same-insides = part(it, that) part(that, it) -> same(it, that) : two sets that hold all of each other are the same
+  by thing(it) thing(that)
+theorem empty-is-a-way = -> among(outside 0, possible it) : being empty is one of the ways it could be
+  by power(it, outside 0) empty
+theorem next-holds = -> same(inside next, joined it inside it) : the next one holds it, and all it holds
+  by pairing(it, it) pairing(it, outside it) union(outside joined it outside it)
+theorem endless-holds-one = -> in(next(outside 0), -2) : the endless thing holds the one after the empty one
+  by infinity(outside 0)
+
+# No two things are inside each other. Otherwise take both of them: neither is
+# apart from the two.
+theorem no-loop = in(it, that) -> different(inside it, joined that inside it) : if it is in that, that isn't in it
+  by thing(it) thing(that) pairing(it, that) choice(outside joined it that) foundation(outside joined it that)
+  by split(it, that, actual joined it that) single(it, actual joined it that) single(that, actual joined it that)
+  by shared(inside it, joined it that, that) shared(inside that, joined it that, it)
+theorem not-in-itself = -> different(inside it, joined it inside it) : nothing is inside itself
+  by no-loop(it, it)
+
+# Russell. That is all in it that isn't inside itself. The thing around that can't be in it.
+theorem nothing-holds-all many that = among(that, inside it) if(among(outside that, that), different(inside outside that, joined outside that inside outside that)) if(both(in(outside that, it), different(inside outside that, joined outside that inside outside that)), among(outside that, that)) -> different(inside it, joined outside that inside it) : there is always something that isn't inside it
+  by separation(it, that)
+
+# Peano's first two axioms, proved. The empty set is nothing, and "next" is "after".
+theorem peano-start = -> different(next, outside 0) : the next one is never the empty one
+  by next-holds(it) empty thing(it)
+theorem peano-step = same(next, next(that)) -> same(it, that) : if the next ones are the same, they are the same
+  by next-holds(it) next-holds(that) thing(it) thing(that) no-loop(it, that)
+  by split(that, inside that, it) split(it, inside it, that)

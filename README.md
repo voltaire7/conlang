@@ -59,7 +59,25 @@ A program can check whether a text contradicts itself. No list of opposites is n
 | young, then still the same and old | contradiction |
 | because he left, she was cold, and she was hot | contradiction |
 
-That also makes it a small proof checker: say the opposite of what you want to prove, and if that contradicts the rest, it's proved. It can already show that there is only one empty set. More examples are in [`grids-clashes.txt`](grids-clashes.txt).
+More examples are in [`grids-clashes.txt`](grids-clashes.txt).
+
+## Proofs
+
+That's enough to do mathematics. To prove something, say the opposite, and if that contradicts the axioms, it's proved. This is how people wrote proofs before there were symbols: in sentences.
+
+A **foundation** is a file of axioms, and you can swap it. The atoms stay the same.
+
+| Foundation | It says | Proved so far |
+|---|---|---|
+| [`sets.txt`](foundations/sets.txt) | everything is a set | there is only one empty set, nothing is inside itself, nothing holds everything (Russell) |
+| [`peano.txt`](foundations/peano.txt) | everything is a number | 2 and 2 is 4, it and that is that and it, no number is its own next one |
+
+In set theory, *inside* is what a set holds, and *outside* is the one thing around that. So "two sets with the same things inside are the same" becomes "it is what is around its insides". In Peano's arithmetic, *nothing* is 0 and *after* is the next number. His first two axioms are also proved from sets, so one foundation can partly stand on the other.
+
+![The axioms and theorems of set theory](foundations/sets.svg)
+
+What's missing is the axiom of replacement, and Peano's induction proved from sets. The program only checks proofs. Finding them is up to you.
+
 
 ## The script
 
@@ -90,6 +108,9 @@ You need Python 3.9 or newer, and nothing else.
 ./grids.py count 2026           # a number as atoms
 ./grids.py clash "young / stay old"   # look for a contradiction, "/" ends a sentence
 ./grids.py draw                 # draw the words and the story again
+./proofs.py                     # check every proof
+./proofs.py peano either-way    # look at one theorem
+./proofs.py draw                # draw the foundations
 ```
 
 To add a word, put a line in `grids.txt`, such as `old = more before it : a lot came before it`. To write a text, change `grids-story.txt`. Then run `./grids.py`.
@@ -111,6 +132,8 @@ To add a word, put a line in `grids.txt`, such as `old = more before it : a lot 
 | `grids-story.txt` | the story, with English |
 | `grids-clashes.txt` | short texts and proofs, with the verdict they should get |
 | `grids.py` | the tool |
+| `foundations/` | axioms and theorems, one file for each foundation |
+| `proofs.py` | the proof checker |
 | `grids.svg`, `grids-story.svg` | the drawings |
 | `grids-check.md` | what else each word could mean |
 | `AGENTS.md`, `CLAUDE.md` | the rules that anything working on Latis has to follow |
