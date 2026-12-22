@@ -38,4 +38,19 @@ Still, that is 80 possible phonemes or whatever down the drain...
 - Also, I guess I'll do morphology (or orthology) first. I also have to think of phonemes as bits, not bytes; machine instructions are similar like that, in that the hex representation doesn't make sense, but binary does.
 - I shouldn't forget that everything is small-endian, or read left-to-right. Although the business with number multiplication thing should be explored further.
 
+- Exclamations should be just the word itself, stripped of it's meaning.
+- I think I might have to coin words as I need them.
 
+- Ah, eto... bleh?
+
+- Every letter should have a IPA equivalent. But only some have meaning.
+
+- "kuto" should mean knife, like "couteau".
+
+- Maybe the language has different modes? Like how a french speaker can just use english words? or how people sometime speak one language with some people, another language with others?
+
+- 亞
+
+- maybe the language should be highly homophonous? to help define things like squirrel and shit?
+
+- I am a man. I am a woman. -> doesn't compile?

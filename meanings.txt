@@ -1,30 +1,30 @@
-00 :
-01 :
-02 :
-03 :
-04 :
-05 :
-06 :
-07 :
-08 :
-09 :
-0A :
-0B :
-0C :
-0D :
-0E :
-0F :
-10 :
-11 :
-12 :
-13 :
-14 :
-15 :
-16 :
-17 :
-18 :
-19 :
-1A :
+00 : null terminator
+01 : number 1
+02 : number 2
+03 : number 3
+04 : number 4
+05 : number 5
+06 : number 6
+07 : number 7
+08 : number 8
+09 : number 9
+0A : number A
+0B : number B
+0C : number C
+0D : number D
+0E : number E
+0F : number F
+10 : number 0
+11 : position
+12 : close
+13 : energy
+14 : substance
+15 : aim
+16 : receiver
+17 : not
+18 : and
+19 : or
+1A : xor
 1B :
 1C :
 1D :
@@ -251,6 +251,6 @@ F9 :
 FA :
 FB :
 FC :
-FD :
-FE :
-FF :
+FD : (silence)
+FE : ' ['
+FF : '] '
