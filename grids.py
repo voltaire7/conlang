@@ -4,6 +4,7 @@
   grids.py                 check every word in grids.txt, and the story in grids-story.txt
   grids.py show WORD       a word, its number and its opposite
   grids.py read NUMBER     a number back into atoms
+  grids.py count N         a number as a row of atoms
   grids.py read ATOMS...   whether a row of atoms can be read, and how
   grids.py draw            draw the atoms and all words (grids.svg),
                            and the story (grids-story.svg)
@@ -11,6 +12,7 @@
 import re
 import sys
 from collections import Counter, defaultdict
+from fractions import Fraction
 from functools import cache
 from itertools import combinations, count, product
 from pathlib import Path
@@ -55,8 +57,9 @@ class Latis:
         name, row, says = match.groups()
         if name in self.words or name in self.takes:
             raise Problem(f"'{name}' is already taken")
-        self.parse(row.split())
-        self.words[name], self.says[name] = row.split(), says
+        row = spell(row)
+        self.parse(row)
+        self.words[name], self.says[name] = row, says
 
     def parse(self, row):
         """A row of atoms as a tree. There is only one way to do it."""
@@ -78,6 +81,8 @@ class Latis:
     def meaning(self, row):
         """The tree, with whatever can swap places in a fixed order."""
         def settle(tree):
+            if (n := value(tree)) is not None:
+                return (str(n),)
             taken = [settle(t) for t in tree[1:]]
             return (tree[0], *(sorted(taken) if tree[0] in SWAPS else taken))
 
@@ -89,9 +94,13 @@ class Latis:
         if not match:
             raise Problem(f"can't read '{text}'")
         name, inside = match.groups()
+        given = [spell(part) for part in inside.split(",")] if inside else []
+        if name in self.takes:
+            row = [name, *(atom for part in given for atom in (self.words.get(part[0], part) if len(part) == 1 else part))]
+            self.parse(row)
+            return row
         if name not in self.words:
             raise Problem(f"I don't know the word '{name}'")
-        given = [part.split() for part in inside.split(",")] if inside else []
         if len(given) > 2:
             raise Problem(f"'{text}' can only say what 'it' and 'that' are")
         for part in given:
@@ -99,7 +108,13 @@ class Latis:
         instead = dict(zip(("it", "that"), given))
         if missing := [slot for slot in instead if slot not in self.words[name]]:
             raise Problem(f"'{name}' has no '{missing[0]}' to replace")
-        return [atom for slot in self.words[name] for atom in instead.get(slot, [slot])]
+
+        def swap(tree):
+            if value(tree) is not None:  # a number points at nobody
+                return flat(tree)
+            return [tree[0], *(atom for t in tree[1:] for atom in swap(t))] if len(tree) > 1 else instead.get(tree[0], [tree[0]])
+
+        return swap(self.parse(self.words[name]))
 
     # The position picks the prime, and the atom is its power. That is Goedel's
     # way to turn a row into one number that can only be read one way.
@@ -126,6 +141,35 @@ class Latis:
             row.append(names[power])
         self.parse(row)
         return row
+
+
+# Numbers: nothing is 0, "after" adds one, "more" doubles, and their opposites undo that.
+
+
+def counted(n):
+    """A whole number as a row of atoms."""
+    if n == 0:
+        return ["different", "it", "it"]
+    if n % 2 == 0:
+        return ["more", *counted(n // 2)]
+    return ["after", *counted(n - 1)] if n > 0 else ["before", *counted(n + 1)]
+
+
+def value(tree):
+    """The number that a tree is, or None if it isn't one."""
+    if tree[0] == "different" and tree[1] == tree[2]:
+        return Fraction(0)
+    if tree[0] in ("after", "before", "more", "less") and (n := value(tree[1])) is not None:
+        return {"after": n + 1, "before": n - 1, "more": n * 2, "less": n / 2}[tree[0]]
+    return None
+
+
+def flat(tree):
+    return [tree[0], *(atom for t in tree[1:] for atom in flat(t))]
+
+
+def spell(text):
+    return [atom for part in text.split() for atom in (counted(int(part)) if part.isdecimal() else [part])]
 
 
 def primes():
@@ -156,6 +200,7 @@ def primes():
 # right, middle is none, and / is \.
 
 PER_GRID = 3
+WIDTH = 13  # cells in a row of text
 INK, SOFT, PAPER = "#5dff62", "#3f8f49", "#000000"
 POINTS = list(product(range(3), repeat=2))
 LINES = [(a, b) for a, b in combinations(POINTS, 2) if max(abs(a[0] - b[0]), abs(a[1] - b[1])) == 1]
@@ -283,20 +328,45 @@ def from_grids(latis, drawn):
     return row
 
 
-def read_all(latis, drawn):
-    """A row of grids into words, without any spaces: a word ends when its atoms have what they take."""
-    names, words, row, open_places = {n: a for a, n in atom_numbers(latis).items()}, [], [], 1
-    for shape in drawn:
-        for n in numbers(shape):
-            row.append(names[n])
-            open_places += latis.takes[names[n]] - 1
-            if not open_places:
-                words.append(row)
-                row, open_places = [], 1
-                break
-    if row:
-        raise Problem("the last word isn't finished")
-    return words
+def set_out(latis, sentences, width):
+    """Sentences on one big grid. Every cell is a glyph, or empty: that is a space. An empty row ends a sentence."""
+    page = []
+    for rows in sentences:
+        line = []
+        for row in rows:
+            word = write(latis, row)
+            if len(word) > width:
+                raise Problem(f"a word needs {len(word)} cells, and a row has {width}")
+            if len(line) + len(word) + bool(line) > width:
+                page.append(line)
+                line = []
+            line = [*line, *([None] if line else []), *word]
+        page += [line, []]
+    return [line + [None] * (width - len(line)) for line in page[:-1]]
+
+
+def read_page(latis, page):
+    """The page back into sentences, from nothing but its cells."""
+    names, sentences, words = {n: a for a, n in atom_numbers(latis).items()}, [], []
+    for line in [*page, [None]]:
+        if not any(line):
+            sentences.append(words)
+            words = []
+            continue
+        row, open_places = [], 1
+        for cell in [*line, None]:
+            if cell is None:
+                if row:
+                    raise Problem("there is a space inside a word")
+                continue
+            for n in numbers(cell):
+                row.append(names[n])
+                open_places += latis.takes[names[n]] - 1
+                if not open_places:
+                    words.append(row)
+                    row, open_places = [], 1
+                    break
+    return sentences
 
 
 def story(latis):
@@ -334,22 +404,21 @@ def page(name, out, width, height):
 
 
 def draw_story(latis):
-    out = []
+    out, step, lines = [], 16, story(latis)
     put, text = pen(out)
-    text(48, 60, "Rex and the snow", 24, INK)
-    y = 98
-    for english, words, rows, says in story(latis):
-        x = 48
-        for row in rows:
-            for shape in write(latis, row):
-                put(x, y, 28, shape)
-                x += 69
-            x += 26
-        text(620, y + 18, english, 19, INK)
-        text(620, y + 39, says, 14)
-        text(620, y + 57, " ".join(words), 12)
-        y += 100
-    page("grids-story.svg", out, 1200, y)
+    text(48, 56, "Rex and the snow", 24, INK)
+    page_ = set_out(latis, [rows for _, _, rows, _ in lines], WIDTH)
+    starts = [i for i in range(len(page_)) if i == 0 or not any(page_[i - 1])]
+    for i, line in enumerate(page_):
+        for j, shape in enumerate(line):
+            if shape:
+                put(48 + j * 3 * step, 90 + i * 3 * step, step, shape)
+    for i, (english, words, _, says) in zip(starts, lines):
+        x, y = 48 + WIDTH * 3 * step + 20, 90 + i * 3 * step
+        text(x, y + 12, english, 17, INK)
+        text(x, y + 32, says, 12)
+        text(x, y + 49, " ".join(words), 11)
+    page("grids-story.svg", out, 1300, 90 + len(page_) * 3 * step + 30)
 
 
 def draw(latis):
@@ -358,12 +427,12 @@ def draw(latis):
     text(48, 56, "Words", 24, INK)
     half = (len(latis.words) + 1) // 2
     for i, (name, row) in enumerate(latis.words.items()):
-        x, y = 48 + i // half * 560, 88 + i % half * 84
+        x, y = 48 + i // half * 760, 88 + i % half * 60
         for j, shape in enumerate(write(latis, row)):
-            put(x + j * 62, y, 25, shape)
-        text(x + 262, y + 22, name, 19, INK)
-        text(x + 262, y + 43, " ".join(row), 11)
-    y = 88 + half * 84 + 40
+            put(x + j * 42, y, 14, shape)
+        text(x + 312, y + 11, name, 17, INK)
+        text(x + 312, y + 29, latis.says[name], 12)
+    y = 88 + half * 60 + 40
     text(48, y, "Atoms: the 1st in a grid is in its level lines, the 2nd in its upright lines, the 3rd in its slanted lines", 20, INK)
     level_at = {0: [], 1: [2], 2: [0], 3: [1]}
     for i, (name, n) in enumerate(atom_numbers(latis).items()):
@@ -378,7 +447,7 @@ def draw(latis):
             put(x + j * 40, top, 14, part, INK, 0.22)
         text(x + 54, top + 52, name, 14, anchor="middle")
     height = y + 34 + 224
-    page("grids.svg", out, 1290, height)
+    page("grids.svg", out, 1560, height)
 
 
 # ---- Checking ----
@@ -407,18 +476,21 @@ def check(latis):
             wrong.append(f"{name} can't be read back from its lines")
     lines = story(latis)
     for english, _, rows, _ in lines:
-        whole = [shape for row in rows for shape in write(latis, row)]
-        wrong += [f"'{english}' {rule}" for shape in whole for rule in broken(shape)]
-        if read_all(latis, whole) != rows:
-            wrong.append(f"'{english}' can't be read back from its lines")
+        wrong += [f"'{english}' {rule}" for row in rows for shape in write(latis, row) for rule in broken(shape)]
+    text = [rows for _, _, rows, _ in lines]
+    if read_page(latis, set_out(latis, text, WIDTH)) != text:
+        wrong.append("the story can't be read back from its page")
+    for n in range(-1000, 1001):
+        if value(latis.parse(counted(n))) != n:
+            wrong.append(f"{n} doesn't read back as a number")
     wrong += [f"{' and '.join(names)} mean the same" for names in same.values() if len(names) > 1]
     wrong += [f"{' and '.join(names)} look the same" for names in drawn.values() if len(names) > 1]
     print(f"The rules allow {size} shapes. All {len(found)} rows of three atoms have one, and it reads back.")
     print(f"{len(latis.words)} words from {len(latis.atoms)} atoms and their opposites, {grids_used / len(latis.words):.1f} grids long on average")
     print(f"More than {LONGEST} atoms: {', '.join(n for n, row in latis.words.items() if len(row) > LONGEST) or 'none'}")
     print(f"{len(lines)} sentences, {sum(len(write(latis, row)) for _, _, rows, _ in lines for row in rows) / len(lines):.1f} grids long on average")
-    used = {atom for row in latis.words.values() for atom in row}
-    print(f"Atoms that no word uses: {', '.join(a for pair in latis.atoms for a in pair if a not in used) or 'none'}")
+    used = {atom for rows in [latis.words.values(), *text] for row in rows for atom in row}
+    print(f"Atoms that nothing uses: {', '.join(a for pair in latis.atoms for a in pair if a not in used) or 'none'}")
     for problem in wrong[:20]:
         print(f"WRONG: {problem}")
     print("Every glyph follows the rules, and every word and sentence reads back." if not wrong else f"{len(wrong)} problems")
@@ -457,6 +529,9 @@ def main(args):
     if args == ["draw"]:
         draw(latis)
         return draw_story(latis)
+    if len(args) == 2 and args[0] == "count" and re.fullmatch(r"-?\d+", args[1]):
+        row = counted(int(args[1]))
+        return print(f"{args[1]}: {' '.join(row)}  ({len(row)} atoms, {len(write(latis, row))} grids)")
     if len(args) == 2 and args[0] == "show":
         return show(latis, args[1])
     if len(args) > 1 and args[0] == "read":

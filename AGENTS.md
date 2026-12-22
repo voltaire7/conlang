@@ -17,3 +17,7 @@ All 8,192 accelerando glyphs follow these rules. Follow the rules, but don't cop
 A program makes every glyph from its meaning by rule, and can turn it back into that meaning. No glyph is drawn or picked by hand, and there is no table of shapes to look up.
 
 Anything that draws glyphs must check these rules for every glyph it makes.
+
+## Text is a grid too
+
+Every glyph sits in its own 3×3 cell, and all cells lie on one big grid. A space between words is an empty 3×3 cell, and nothing else. There is an empty row between sentences.

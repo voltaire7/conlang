@@ -7,6 +7,10 @@
 # An atom comes before what it takes, and always takes the same number of
 # things, so a row of grids can only be read one way.
 
+# A number is a row of atoms too. Nothing is 0, "after" is one more, and "more"
+# is twice as much, so 5 is: after more more after nothing. Their opposites are
+# one less and half as much. In this file, 5 is short for that.
+
 atom it / that 0 : the thing in question / the other thing
 atom same / different 2 : the first is the same as the second / differs from it
 atom more / less 1 : there is more and more of it / less and less
@@ -58,3 +62,18 @@ go = different outside it before outside it : what is around it isn't what was a
 fear = more different possible inside it after outside it : the gap opens between what could be, in here, and what comes next
 hear = same inside it outside that : what is in here is what the other gives off
 leave = both joined before it before that apart it that : they were one, and now they are not
+find = both apart before it before that joined it that : they were not one, and now they are
+near = joined outside it outside that : what is around them is one
+young = less before it : there is less and less behind it
+
+# Numbers: what is inside something can be counted
+hydrogen = same inside it 1 : there is 1 in its core
+oxygen = same inside it 8 : there are 8 in its core
+water = same inside it joined 8 joined 1 1 : an 8, a 1 and a 1, joined
+
+# Who is who: someone is a number
+you = same it 0 : number nothing, because you aren't in the story
+Marie = same it 1 : number 1
+Rex = same it 2 : number 2
+third = same it 3 : number 3
+fourth = same it 4 : number 4
