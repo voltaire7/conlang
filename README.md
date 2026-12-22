@@ -39,7 +39,11 @@ An atom comes before what it takes, and always takes the same number of things. 
 
 There are no nouns or verbs. In the captions, *x* is "it" and *y* is "the other". Turn the first atom around and you often get the opposite word: *old* and *young*, *learn* and *forget*, *because* and *although*.
 
-**Numbers** need no atoms of their own. *Nothing* is 0, *successor* adds one and *excess* doubles, so 5 is "successor excess excess successor nothing". Numbers name people, and they say what things are made of. Water is an 8, a 1 and a 1, joined. A person has 23 kinds of chromosome and a chimp has 24, so *person* is *chimp* with one *predecessor* added.
+**Not** isn't the opposite. *Not old* only says that nothing is so of "a lot came before it", and *young* says that little did. Something can be neither.
+
+**Numbers** need no atoms of their own. *Nothing* is 0, *successor* adds one and *excess* doubles, so 5 is "successor excess excess successor nothing". Numbers count, and they say what things are made of. Water is an 8, a 1 and a 1, joined. A person has 23 kinds of chromosome and a chimp has 24, so *person* is *chimp* with one *predecessor* added.
+
+**Names** are numbers below zero, so nobody can be mistaken for a count. −2 is the first one in a text, −3 the next. And −1 is what is being said right now. That's all it takes for *I* (what gives it off), *you* (it will be in you), *here*, *now* and *this*.
 
 **Minds** hold that something is so. *Pain* is not that its insides are broken, but that *in here is that* they are. So a broken cup isn't in pain, and someone can be in pain without being broken.
 
@@ -48,14 +52,14 @@ There are no nouns or verbs. In the captions, *x* is "it" and *y* is "the other"
 A sentence is a few words side by side, all about the same *x* and *y*. `old slow` says that it's old and slow.
 
 - **Brackets** make a word about something else: `cold(exterior x)` means it's cold around it, and `because(leave, fear)` means the leaving led to the fear. You only need them when you type. In the script, the atoms are simply put in.
-- **A number says who** *x* or *y* is, until a new number comes.
+- **A number below zero says who** *x* or *y* is, until a new one comes.
 - **Each sentence comes after the one before.** `find(predecessor x, predecessor y)` goes back in time.
 
 How that compares with other languages, and with Sanskrit most of all, is in [`grammar.md`](grammar.md).
 
 ## The dictionary
 
-The story needs 76 words. [`dictionary/`](dictionary) adds about 2,900 more, and 1,200 other names for them. They're made from each other, but never in a circle, so every one of them unfolds into atoms:
+The story needs 76 words. [`dictionary/`](dictionary) adds about 3,200 more, and 1,300 other names for them. They're made from each other, but never in a circle, so every one of them unfolds into atoms:
 
 | Word | Made of | So it says |
 |---|---|---|
@@ -63,19 +67,22 @@ The story needs 76 words. [`dictionary/`](dictionary) adds about 2,900 more, and
 | seed | successor(plant) | it will be a plant |
 | fruit | seed(interior x) | what's inside it is a seed |
 | money | sign trade | it stands for something, and changes hands |
-| tiger | animal alone eat animal(y) line(exterior x) | it is alone, eats animals and has lines on it |
-| bat | animal fly dark hear | it flies in the dark, and hears |
+| bat | animal potential(fly dark hear) | it can fly in the dark, by hearing |
 | gene | equal x interior interior alive | it is the core of something alive |
 
 No two words mean the same, none contradicts itself, and none has more than 60 atoms.
 
+**Can you guess them?** A language model that had never seen the dictionary got 100 definitions, each with the right word and its four closest neighbours. It got 85 right from the words, and 65 when it saw only atoms. After I fixed the words it missed, it got 89 right on 100 other words. Luck would give 20. Picking from five is easier than guessing freely, though.
+
 ## The translator
 
-[`translate.py`](translate.py) turns simple English into Latis:
+[`translate.py`](translate.py) turns English into Latis:
 
 ![A few sentences, translated](translation.svg)
 
-It works by rules, so it never makes anything up. Words that it doesn't know are left out, and it says so. On 30 sentences that it had never seen, 22 came out right.
+It works by rules, so it never makes anything up. Words that it doesn't know are left out, and it says so. On the last 40 sentences that it had never seen, 33 came out right. I wrote and judged those sentences myself.
+
+[`english.py`](english.py) reads the English, and `translate.py` says it in Latis. It can handle lists, questions, commands, quotes, and clauses such as "the bridge that the soldiers destroyed".
 
 ## Are the atoms the real building blocks?
 
@@ -167,9 +174,11 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 
 - **Many words fit a little too much.** *Hear* also fits seeing, and *pain* fits an alarm that says something is broken. [`grids-check.md`](grids-check.md) goes through all of them.
 - **It only finds some contradictions.** It knows what's the opposite of what, but it doesn't know that a cat isn't a stone.
+- **It has no senses.** *Red* can only be measured. What red looks like has no atoms.
 - **It can't say what is being counted.** *Dog* is 39 kinds of something in the core of its cells, but a chicken has 39 too.
-- **The big dictionary is coarse.** Many of its words say enough to be told apart, but not enough to be guessed. *Bean* is a seed with 11 kinds of chromosome.
-- **The translator gets lost** in long sentences, in three people at once, and in words with two meanings. It can't do anything to two things at once yet, as in "she saw a dog and a cat", but it says what it left out.
+- **The big dictionary is coarse.** Many of its words say enough to be told apart, but not enough to be guessed. *Art* is something beautiful that was imagined and made, and so is a garden.
+- **The translator gets lost** in long sentences, with four people at once, and in words with two meanings. It says what it left out, but not when it misreads something: "we drink coffee in the morning and tea in the afternoon" comes out wrong.
+- **"Neither true nor false" is a contradiction.** *True* and *false* leave no room between them.
 - **There's no room for more atoms.** The script holds eight and their opposites.
 - **It has no sound.**
 
@@ -183,7 +192,8 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 | `grids.py` | the tool |
 | `dictionary/`, `dictionary.py` | the big dictionary, and the tool for it |
 | `ideas.txt`, `ideas.py` | a draft of 60 ideas between the atoms and the words, and a tool that says words with them |
-| `translate.py`, `translate-tests.txt` | the translator, and sentences it has to get right |
+| `translate.py`, `translate-tests.txt` | the translator, and 309 sentences with what they should become |
+| `english.py`, `english.txt` | what reads the English, and what kind of word each English word is |
 | `grammar.md` | the grammar, next to other languages |
 | `vectors/` | the comparison with a neural network's word vectors |
 | `foundations/` | axioms and theorems, one file for each foundation |
@@ -191,7 +201,7 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 | `proofs.py` | the proof checker, and the judge in a duel |
 | `grids.svg`, `grids-story.svg` | the drawings |
 | `grids-check.md` | what else each word could mean |
-| `AGENTS.md`, `CLAUDE.md` | the rules that anything working on Latis has to follow |
+| `AGENTS.md` | the rules that anything working on Latis has to follow |
 
 ## The first version
 

@@ -8,13 +8,21 @@ What each part of grammar does in Latis, where the idea is also found, and where
 | **Order in a word** | An atom comes before what it takes. | verb-first languages, and Polish notation |
 | **Order in a sentence** | Free. All words of a sentence are true at once. | Sanskrit, where endings and not order say who does what |
 | **Who does what** | Two pointers, *x* and *y*. | |
+| **Names, counts** | Numbers below zero name someone, numbers above it count. | [Lojban](https://lojban.org/publications/cll/) also keeps the two apart |
+| **I, you, here, now, this** | All made from −1, "what is being said now". *I* give it off, and it will be in *you*. | semantic metalanguage takes *I*, *you* and *this* as [three of its 65 basic ideas](https://nsm-approach.net/wp-content/uploads/2022/05/Chart-of-NSM-Semantic-Primes_English_v20_May-2022.pdf) |
 | **Everyone else** | An atom on a pointer: `exterior x` is where, `predecessor exterior x` is from where, `successor exterior x` is to where, `interior y` is what someone gets. | Pāṇini's six *kārakas*: doer, goal, means, receiver, source and place |
 | **Voice** | Swap the pointers: `find` is "it found the other" and `find(y, x)` is "it was found". `hear(x, x)` is "hears itself". | Sanskrit's active, passive and middle |
 | **He, she and it** | A number says who a pointer is, until a new number comes. The one being talked about keeps its pointer, even when the other one acts. | the [near and far "he"](https://wikipedia.com/wiki/Obviative) of Algonquian languages, [places in the air](https://doi.org/10.1017/s0332586500002596) in sign languages, and *anuvṛtti*, where a word in one of Pāṇini's rules carries over to the next |
 | **Tense** | `predecessor(…)` and `successor(…)`, on any claim. In a story the past goes without saying, and only what came before that is marked. | [Chinese has no tense](https://doi.org/10.1093/jos/ffh033) |
 | **Can, may** | `potential(…)` | |
-| **Will, should** | `successor(…)`, and `want(x, …)` for what someone is after | |
-| **Not** | Turn the first atom into its opposite. "Not both" becomes "not one, or not the other". | |
+| **Will** | `successor(…)` | |
+| **Should, must, do it!** | Someone else wants it: `want(exterior x, …)`. If there's no way around it, `not(potential(not(…)))`. | |
+| **On purpose** | `goal(x, …)` next to the claim, and `not(goal(x, …))` for an accident. A goal doesn't say that it happens. | [Ithkuil](https://ithkuil.net/newithkuil_03_morphology.htm) marks it on every verb |
+| **Let, prevent, resist** | Two forces: letting is getting out of the way of what could happen. | [Talmy's force dynamics](https://www.acsu.buffalo.edu/~talmy/talmyweb/Volume1/chap7.pdf) |
+| **Not** | "That it is so is nothing." This isn't the opposite: *not old* leaves room for *middle-aged*, and *young* doesn't. "Not both" becomes "not one, or not the other". | Lojban has [separate words](https://lojban.org/publications/cll/) for *not* and *the opposite* |
+| **Every, no** | `if(dog, sleep)`: if it's a dog, it sleeps. In `if(dog, cat(exterior x) see(x, exterior x))` each dog can see a different cat. | logic |
+| **Begins, goes on, ends** | `begin(…)`, `stay(…)`, `end(…)` and `again(…)`, on any claim | [Ithkuil](https://ithkuil.net/newithkuil_03_morphology.htm) has a long list of phases |
+| **Habits** | `potential(…)`: a bat can fly in the dark. A sleeping bat is still a bat. | |
 | **Questions** | All the answers: `or(old, not(old))` is "is it old?". For *who*, a pointer is `unknown`. | [questions as sets of answers](https://doi.org/10.1093/oso/9780198814788.003.0009) |
 | **Very, hardly** | `excess(…)` and `deficit(…)`, on any claim: `excess(fly)` is "flies a lot" | |
 | **Bigger than** | "This one is big, that one is small." | [one of the most common ways](https://doi.org/10.1111/lnc3.70016) in the world's languages |
@@ -24,6 +32,27 @@ What each part of grammar does in Latis, where the idea is also found, and where
 | **Thinks, says** | `have(x, …)` is "in it is that …", and `declare(x, …)` is "what it gives off is that …" | |
 | **How you know** | Optional: put `see`, `hear` or `believe` around a claim. | [a quarter of all languages](https://openalex.org/W1786932231) make you say it. Pāṇini has a past tense for [what you didn't see yourself](https://doi.org/10.1075/sl.18031.gre) |
 | **Whose** | `friend(y, x)` if the word is about two, and `have` if it isn't | |
+
+## Other languages built from few pieces
+
+| Language | Pieces | How it compares |
+|---|---|---|
+| [aUI](https://en.wikipedia.org/wiki/AUI_(constructed_language)) | 31 | The closest in spirit: space, movement, above and inside. But *life*, *feeling* and *good* are pieces too. |
+| [Vuyamu](http://tfy.atspace.com/languages/vuyamu/roots.htm) | 99 | roots that are joined in a row |
+| [Ygyde](https://orenwatson.be/saved/ygyde.htm) | 180 | Each letter of a word is a piece, and what they add up to is agreed on. |
+| [Sona](https://en.wikipedia.org/wiki/Sona_(constructed_language)) | 375 | 360 roots and 15 helpers |
+| [Kali-sise](https://arkaia.gitlab.io/www.langmaker.com/kalisiseroots.htm) | about 410 | small everyday roots |
+| [Toki Pona](https://en.wikipedia.org/wiki/Toki_Pona) | about 130 | Its words are wide on purpose, and the situation says the rest. |
+| [Semantic metalanguage](https://nsm-approach.net/wp-content/uploads/2022/05/Chart-of-NSM-Semantic-Primes_English_v20_May-2022.pdf) | 65 | Not made up, but looked for in real languages. |
+| Latis | 16 | eight and their opposites, and all of them abstract |
+
+**More pieces don't cure vagueness.** In all of these a compound makes sense once it's explained, but often can't be guessed. That's why Latis still has 16 atoms, although it could have more.
+
+**What Latis does differently:** an atom always takes the same number of things, so a word is a sentence with exactly one reading, and not a row of hints. Its atoms come in opposites. And its numbers aren't extra.
+
+[Kēlen](https://terjemar.net/kelen/relats2.php) has no verbs, only four words for how things relate, which is close to `equal` and `union`. [UNLWS](https://s.ai/nlws/) is drawn on a plane and never spoken, so it's the closest relative of the script.
+
+**What semantic metalanguage showed:** of its 65 basic ideas, Latis could say 27 well, 23 loosely and 15 badly. The worst were *not*, *make*, *I*, *this*, *do* and *say*, and they've been rewritten since. What's still weak is *some*, *more*, *word* and the emotions.
 
 ## Sanskrit
 
@@ -65,3 +94,4 @@ The words are already close to the best order. Changing it would win 8%, but the
 - **What a sentence is.** One English claim becomes one sentence.
 - **Two pointers.** They're subject and object in most sentences, although either one can be the doer.
 - **Because, although and if.** They join two claims like in English. Many languages just put the claims side by side.
+- **Word families aren't regular yet.** Sanskrit makes the doer, the tool and the place from a root in a fixed way. Latis has `someone potential(…)`, `tool(x, …)` and `place(x, …)`, but not every word follows them.

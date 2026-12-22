@@ -4,18 +4,18 @@ Short answer: they're *a* set of building blocks, not *the* set. Neural networks
 
 ## What was measured
 
-[`measure.py`](measure.py) takes 2,510 words that are both in Latis and in the word vectors that macOS has for English. It asks for the 10 nearest words of each, and counts how many are the same in both.
+[`measure.py`](measure.py) takes 2,720 words that are both in Latis and in the word vectors that macOS has for English. It asks for the 10 nearest words of each, and counts how many are the same in both.
 
 | Compared with the English vectors | Same neighbours |
 |---|---|
-| another English model from macOS | 17.0% |
-| Latis, with the core words left closed | 12.1% |
-| Latis, with every word taken apart into atoms | 10.6% |
-| Latis, with the meanings of the core words mixed up | 10.0% |
-| Latis, only counting atoms | 6.6% |
+| another English model from macOS | 16.1% |
+| Latis, with the core words left closed | 11.7% |
+| Latis, with every word taken apart into atoms | 9.9% |
+| Latis, with the meanings of the core words mixed up | 9.4% |
+| Latis, only counting atoms | 6.1% |
 | chance | 0.4% |
 
-So Latis agrees with English far more often than chance, and about two thirds as often as another English model does. But nearly all of that comes from **which words are made of which**. If *fear* gets the atoms of *hot*, and every other core word is mixed up as well, 10.0% are still the same. The atoms themselves add less than one point, and closing the core words works better than opening them.
+So Latis agrees with English far more often than chance, and about two thirds as often as another English model does. But nearly all of that comes from **which words are made of which**. If *fear* gets the atoms of *hot*, and every other core word is mixed up as well, 9.4% are still the same. The atoms themselves add less than one point, and closing the core words works better than opening them.
 
 A network does have directions for the atoms, but better ones for bigger ideas. This is how often one direction tells which of two words has something in it:
 
@@ -41,7 +41,7 @@ A draft of such a middle layer is in [`ideas.txt`](../ideas.txt). Its 60 ideas c
 
 ## Would they work as vectors?
 
-Not by adding them up. Then *mother* and *child* are almost the same, because they have the same atoms in other places, and 110 words can't be told apart at all. An atom has to act on what it takes, like a matrix and not like an arrow. [Tensor products](https://openalex.org/W2100839956) and [similar methods](https://doi.org/10.1162/neco_a_00467) do that with ordinary vectors, so a network could hold Latis exactly.
+Not by adding them up. Then *mother* and *child* are almost the same, because they have the same atoms in other places, and 129 words can't be told apart at all. An atom has to act on what it takes, like a matrix and not like an arrow. [Tensor products](https://openalex.org/W2100839956) and [similar methods](https://doi.org/10.1162/neco_a_00467) do that with ordinary vectors, so a network could hold Latis exactly.
 
 ## Is it what the Platonic Representation Hypothesis expects?
 
@@ -52,5 +52,5 @@ It's still debated. A [recent check](https://doi.org/10.48550/arxiv.2611.12869) 
 ## Don't trust this too much
 
 - A language model wrote the definitions, and it learned from English. So part of the match with English was put in by hand.
-- Both English models come from Apple, and may share their training text. That makes 17.0% look better than it should.
+- Both English models come from Apple, and may share their training text. That makes 16.1% look better than it should.
 - Only English was tried, and only the 10 nearest words.
