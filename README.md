@@ -53,15 +53,17 @@ A sentence is a few words side by side, all about the same *it* and *that*. `old
 
 ![Every word and atom](grids.svg)
 
-A glyph is a few lines on a grid of 3 by 3 points, and holds three atoms, one in each direction:
+A glyph is a few lines on a grid of 3 by 3 points, and holds two atoms. The first is in its **level** lines and the second in its **upright** lines. The slanted lines only join them up.
 
-1. the first is in its **level** lines
-2. the second is in its **upright** lines
-3. the third is in its **slanted** lines
+To read one, look at each half of the grid. There are three places for a line there, and what counts is the odd one out: the only one that's drawn, or the only one that's missing. The bottom of the picture shows which atom that makes.
 
-No glyph is drawn by hand. A program finds all 50,091 shapes that are joined up, never cross, fill the grid, have 3 to 8 lines and no small triangles. Then it picks one for each of the 4,096 rows of three atoms. The exact rules for reading them are in [`grids.py`](grids.py).
+No glyph is drawn by hand. A program finds every shape that follows these rules, then picks one for each of the 256 pairs of atoms:
 
-Those five shape rules come from [accelerando-8192](https://github.com/gillverd/accelerando-8192), an alien alphabet for ordinary text. Latis follows its rules, but doesn't use its glyphs or its code. Now and then both land on the same shape.
+- it's joined up, fills the grid and has 3 to 8 lines
+- no lines cross, and there are no closed loops
+- at most three lines meet at a point, and at most two corners are sharp
+
+The rules come from [accelerando-8192](https://github.com/gillverd/accelerando-8192), an alien alphabet for ordinary text. 12,098 shapes follow them. Accelerando has the simplest 8,192, and Latis only uses shapes that it doesn't have.
 
 A text is one big grid. A space is an empty 3 by 3 cell, and an empty row ends a sentence.
 

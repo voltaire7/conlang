@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Latis on 3 by 3 grids: three atoms in a grid, and a word is a row of grids.
+"""Latis on 3 by 3 grids: two atoms in a grid, and a word is a row of grids.
 
   grids.py                 check every word in grids.txt, and the story in grids-story.txt
   grids.py show WORD       a word, its number and its opposite
@@ -205,28 +205,35 @@ def primes():
 
 # ---- Glyphs: the rules in AGENTS.md make every shape, and nothing is drawn by hand ----
 #
-# A grid is 3 by 3 points, and holds three atoms, one in each direction:
-# the first in its level lines, the second in its upright lines, the third in
-# its slanted ones. An atom is a number from 0 to 15, so it has two halves
-# from 0 to 3, and each half is seen in its own half of the grid:
+# A grid is 3 by 3 points, and holds two atoms: the first in its level lines, the
+# second in its upright lines. The slanted lines only join them up, and say nothing.
+#
+# An atom is a number from 0 to 15, so it has two halves from 0 to 3, and each
+# half is seen in its own half of the grid. There are three places for a line
+# there, and what counts is the odd one out: the only one that is drawn, or the
+# only one that is missing.
 #
 #   level     left half, right half:  0 none, 1 bottom, 2 top, 3 middle
 #   upright   top half, bottom half:  0 none, 1 right, 2 left, 3 middle
-#             If there are two lines, the one that is missing counts.
-#             All three count as none.
-#   slanted   left half, right half:  0 //, 1 /\, 2 \/, 3 \\ (upper, then lower)
-#             If only the upper one is there, the lower one leans the same way.
-#             If only the lower one is there, the upper one leans the other way.
-#             None at all counts as //.
 #
 # The number of an opposite is 15 minus its atom's: top is bottom, left is
-# right, middle is none, and / is \.
+# right, and middle is none.
 
-PER_GRID = 3
+PER_GRID = 2
 WIDTH = 13  # cells in a row of text
+TAKEN = 18  # accelerando has the simplest shapes, up to this effort, so Latis takes harder ones
 INK, SOFT, PAPER = "#5dff62", "#3f8f49", "#000000"
 POINTS = list(product(range(3), repeat=2))
 LINES = [(a, b) for a, b in combinations(POINTS, 2) if max(abs(a[0] - b[0]), abs(a[1] - b[1])) == 1]
+
+
+def meeting(shape):
+    """The lines that meet at each point, as directions away from it."""
+    out = defaultdict(list)
+    for a, b in shape:
+        out[a].append((b[0] - a[0], b[1] - a[1]))
+        out[b].append((a[0] - b[0], a[1] - b[1]))
+    return out
 
 
 def pieces(shape):
@@ -240,9 +247,18 @@ def pieces(shape):
     return out
 
 
+def sharp(shape):
+    """How many corners are narrower than a right angle."""
+    return sum(a[0] * b[0] + a[1] * b[1] > 0 for ways in meeting(shape).values() for a, b in combinations(ways, 2))
+
+
+def effort(shape):
+    return 2 * len(shape) + 3 * sharp(shape)
+
+
 def broken(shape):
     """The rules in AGENTS.md that a shape breaks."""
-    out, points = [], {p for a in shape for p in a}
+    out, points = [], meeting(shape)
     middles = [(a[0] + b[0], a[1] + b[1]) for a, b in shape]
     if pieces(shape) != 1:
         out.append("isn't joined up")
@@ -252,69 +268,66 @@ def broken(shape):
         out.append("doesn't fill the grid")
     if not 3 <= len(shape) <= 8 or not set(shape) <= set(LINES):
         out.append("doesn't have 3 to 8 lines between neighbours")
-    if any(set(combinations(three, 2)) <= shape for three in combinations(sorted(points), 3)):
-        out.append("has a small triangle")
+    if len(shape) - len(points) + pieces(shape) != 0:
+        out.append("has a closed loop")
+    if any(len(ways) > 3 for ways in points.values()):
+        out.append("has more than 3 lines at a point")
+    if sharp(shape) > 2:
+        out.append("has more than 2 sharp corners")
     return out
 
 
+def odd_one_out(first, second, third):
+    return 2 * (first ^ second) + (second ^ third)
+
+
 def level(shape, half):
-    top, middle, bottom = (((half, y), (half + 1, y)) in shape for y in range(3))
-    return 2 * (top ^ middle) + (middle ^ bottom)
+    return odd_one_out(*(((half, y), (half + 1, y)) in shape for y in range(3)))
 
 
 def upright(shape, half):
-    left, middle, right = (((x, half), (x, half + 1)) in shape for x in range(3))
-    return 2 * (left ^ middle) + (middle ^ right)
-
-
-def slanted(shape, half):
-    def lean(y):
-        return 0 if ((half, y + 1), (half + 1, y)) in shape else 1 if ((half, y), (half + 1, y + 1)) in shape else None
-
-    upper, lower = lean(0), lean(1)
-    if upper is None:
-        upper = 0 if lower is None else 1 - lower
-    if lower is None:
-        lower = upper if lean(0) is not None else 0
-    return 2 * upper + lower
+    return odd_one_out(*(((x, half), (x, half + 1)) in shape for x in range(3)))
 
 
 def numbers(shape):
-    """The three atoms in a shape, as numbers."""
-    return tuple(4 * see(shape, 0) + see(shape, 1) for see in (level, upright, slanted))
+    """The two atoms in a shape, as numbers."""
+    return tuple(4 * see(shape, 0) + see(shape, 1) for see in (level, upright))
 
 
 def beauty(shape):
-    """Which of the shapes with the same meaning to draw: about six lines, then few loose ends."""
-    ends = Counter(p for a in shape for p in a)
-    return abs(len(shape) - 6), sum(n == 1 for n in ends.values()), sorted(shape)
+    """Which of the shapes with the same meaning to draw: the one closest to accelerando's, but harder, with the most loose ends."""
+    ends = sum(len(ways) == 1 for ways in meeting(shape).values())
+    work = effort(shape)
+    return work <= TAKEN, abs(work - TAKEN), -ends, sorted(shape)
 
 
 @cache
 def glyphs():
-    """Every shape the rules allow, and for each three atoms the best of them."""
+    """Every shape the rules allow, and for each two atoms the best of them."""
     found, size = {}, 0
-    crossed = [{a, b} for a, b in combinations(LINES, 2) if all(a[0][k] + a[1][k] == b[0][k] + b[1][k] for k in (0, 1))]
-    triangles = [{*combinations(t, 2)} for t in combinations(POINTS, 3) if {*combinations(t, 2)} <= set(LINES)]
-    bit = {a: 1 << i for i, a in enumerate(LINES)}
-    never = [sum(bit[a] for a in some) for some in crossed + triangles]
-    sides = [sum(bit[a] for a in LINES if any(p[k] == edge for p in a)) for k in (0, 1) for edge in (0, 2)]
+    crossed = {a: {b for b in LINES if b != a and all(a[0][k] + a[1][k] == b[0][k] + b[1][k] for k in (0, 1))} for a in LINES}
 
-    def grow(start, lines, mask):
+    def grow(start, lines, group):
         nonlocal size
-        if len(lines) >= 3 and all(mask & side for side in sides) and pieces(lines) == 1:
-            size += 1
+        if len(lines) >= 3:
             shape = frozenset(lines)
-            key = numbers(shape)
-            if key not in found or beauty(shape) < beauty(found[key]):
-                found[key] = shape
-        if len(lines) < 8:
-            for i in range(start, len(LINES)):
-                new = mask | 1 << i
-                if not any(new & some == some for some in never):
-                    grow(i + 1, [*lines, LINES[i]], new)
+            if not broken(shape):
+                size += 1
+                key = numbers(shape)
+                if key not in found or beauty(shape) < beauty(found[key]):
+                    found[key] = shape
+        if len(lines) == 8:
+            return
+        for i in range(start, len(LINES)):
+            a, b = LINES[i]
+            if group[a] == group[b] or crossed[LINES[i]] & set(lines):  # a loop, or a crossing
+                continue
+            new = [*lines, LINES[i]]
+            if max(sum(p in some for some in new) for p in (a, b)) > 3 or sharp(new) > 2:
+                continue
+            grow(i + 1, new, {p: group[a] if g == group[b] else g for p, g in group.items()})
 
-    grow(0, [], 0)
+    grow(0, [], {p: p for p in POINTS})
     return found, size
 
 
@@ -327,7 +340,7 @@ def atom_numbers(latis):
 
 @cache
 def fill(some):
-    """The best shape for three atoms, or for fewer: then what is left can be anything."""
+    """The best shape for two atoms, or for one: then the other can be anything."""
     found, _ = glyphs()
     return min((found[some + rest] for rest in product(range(16), repeat=PER_GRID - len(some))), key=beauty)
 
@@ -450,27 +463,26 @@ def draw(latis):
     text(48, 56, "Words", 24, INK)
     half = (len(latis.words) + 1) // 2
     for i, (name, row) in enumerate(latis.words.items()):
-        x, y = 48 + i // half * 760, 88 + i % half * 60
+        x, y = 48 + i // half * 780, 88 + i % half * 60
         for j, shape in enumerate(write(latis, row)):
-            put(x + j * 42, y, 14, shape)
-        text(x + 312, y + 11, name, 17, INK)
-        text(x + 312, y + 29, latis.says[name], 12)
+            put(x + j * 36, y, 12, shape)
+        text(x + 376, y + 11, name, 17, INK)
+        text(x + 376, y + 29, latis.says[name], 12)
     y = 88 + half * 60 + 40
-    text(48, y, "Atoms: the 1st in a grid is in its level lines, the 2nd in its upright lines, the 3rd in its slanted lines", 20, INK)
+    text(48, y, "Atoms: the 1st in a grid is in its level lines, the 2nd in its upright lines. In each half, look for the odd one out", 20, INK)
     level_at = {0: [], 1: [2], 2: [0], 3: [1]}
     for i, (name, n) in enumerate(atom_numbers(latis).items()):
-        x, top = 48 + i // 2 * 136, y + 34 + i % 2 * 112
+        x, top = 48 + i // 2 * 124, y + 34 + i % 2 * 112
         parts = [
             [((h, k), (h + 1, k)) for h, v in enumerate(divmod(n, 4)) for k in level_at[v]],
             [((k, h), (k, h + 1)) for h, v in enumerate(divmod(n, 4)) for k in level_at[v]],
-            [((h, k), (h + 1, k + 1)) if lean else ((h, k + 1), (h + 1, k)) for h, v in enumerate(divmod(n, 4)) for k, lean in enumerate(divmod(v, 2))],
         ]
         for j, part in enumerate(parts):
-            put(x + j * 40, top, 14, LINES, "#123216", 0.05)
-            put(x + j * 40, top, 14, part, INK, 0.22)
-        text(x + 54, top + 52, name, 14, anchor="middle")
+            put(x + j * 44, top, 14, LINES, "#123216", 0.05)
+            put(x + j * 44, top, 14, part, INK, 0.22)
+        text(x + 36, top + 52, name, 14, anchor="middle")
     height = y + 34 + 224
-    page("grids.svg", out, 1560, height)
+    page("grids.svg", out, 1640, height)
 
 
 # ---- Checking ----
@@ -508,7 +520,8 @@ def check(latis):
             wrong.append(f"{n} doesn't read back as a number")
     wrong += [f"{' and '.join(names)} mean the same" for names in same.values() if len(names) > 1]
     wrong += [f"{' and '.join(names)} look the same" for names in drawn.values() if len(names) > 1]
-    print(f"The rules allow {size} shapes. All {len(found)} rows of three atoms have one, and it reads back.")
+    print(f"The rules allow {size} shapes. All {len(found)} pairs of atoms have one, and it reads back.")
+    print(f"Pairs that need a shape as simple as accelerando's: {sum(effort(shape) <= TAKEN for shape in found.values())}")
     print(f"{len(latis.words)} words from {len(latis.atoms)} atoms and their opposites, {grids_used / len(latis.words):.1f} grids long on average")
     print(f"More than {LONGEST} atoms: {', '.join(n for n, row in latis.words.items() if len(row) > LONGEST) or 'none'}")
     print(f"{len(lines)} sentences, {sum(len(write(latis, row)) for _, _, rows, _ in lines for row in rows) / len(lines):.1f} grids long on average")

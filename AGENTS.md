@@ -8,9 +8,11 @@ This is a hard constraint. Every glyph is one 3×3 grid of points, and:
 2. No two lines cross. They only meet at points.
 3. It fills the grid: it touches all four sides.
 4. It has 3 to 8 lines, each between two neighbouring points.
-5. It has no small closed triangles (three points, all neighbours, joined by three lines).
+5. It has no closed loops, so it is always open, like a twig.
+6. At most 3 lines meet at a point.
+7. It has at most 2 sharp corners, narrower than a right angle.
 
-All 8,192 accelerando glyphs follow these rules. Follow the rules, but don't copy its glyphs.
+12,098 shapes follow these rules. Accelerando's 8,192 are the simplest of them, with the fewest lines and sharp corners. Follow the rules, but don't copy its glyphs: use the harder shapes, which it doesn't have.
 
 ## Glyphs are procedural
 
