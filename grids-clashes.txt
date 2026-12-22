@@ -11,6 +11,7 @@ clash: joy pain
 clash: alive dead
 fine:  alive / dead
 clash: alive / stay dead
+clash: alive deficit(successor x)      # more is written in it, but little comes: that is dead
 fine:  person person(y) alive dead(y)         # two people, and one of them is dead
 fine:  person child person(y) alive dead(y)   # a child can outlive its mother
 fine:  pain union(interior x, interior x)       # it hurts, but nothing is broken

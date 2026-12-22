@@ -27,15 +27,16 @@ atom and / or 2 : the two are so / at least one is
 
 # Words:  name = its atoms : what they say
 # A word should have at most 10 atoms. If it doesn't, its definition isn't good
-# enough, unless it needs a big number.
+# enough, unless it needs a big number. Alive and dead have 11: the core of what
+# is dead still says what it always said, so both have to say what really comes.
 
 nothing = distinct x x : what differs from itself
 change = distinct x predecessor x : it isn't what it was
 stay = equal x predecessor x : it is what it was
 entropy = equal potential x actual x : the ways it could be that are the same as the way it is
 # What lives has something written in the core of its insides. A fire doesn't.
-alive = equal interior interior x excess successor x : in the core of its insides is that more comes after it
-dead = equal interior interior x deficit successor x : in the core of its insides is that little comes after it
+alive = and equal interior interior x excess successor x excess successor x : in the core of its insides is that more comes after it, and more does
+dead = and equal interior interior x excess successor x deficit successor x : in the core of its insides is that more comes after it, but little does
 pain = equal interior x disjoint interior x interior x : what is in here is that its insides are not one
 joy = equal interior x union interior x interior x : what is in here is that its insides are one
 

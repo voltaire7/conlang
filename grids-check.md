@@ -33,7 +33,7 @@ nothing, change, stay, entropy, because, although, if, hydrogen, oxygen, and the
 | cat | a tiger, a pig |
 | water | a box with an eight, a one and a one, unless you know that it counts cores |
 | alive | a seed, a virus |
-| dead | a cell that can no longer divide |
+| dead | someone who is dying, a seed that never grew |
 | pain | an alarm that says something is broken |
 | joy | a machine that says it is in one piece |
 | feel | a machine that keeps track of itself |
@@ -56,8 +56,8 @@ There were 17. This is what fitted, and what keeps it out now:
 
 | Word | Used to fit | What changed |
 |---|---|---|
-| alive | a crystal | in the core of its insides is *that* more comes after it |
-| dead | a cloud | in the core is *that* little comes after it |
+| alive | a crystal | in the core of its insides is *that* more comes after it, and more does |
+| dead | a cloud | the core still says that more comes after it, but little does |
 | pain, joy | a broken cup, a stone | in here is *that* its insides are not one, or are |
 | feel, sleep | a kettle, a stone | in here is *that* its insides changed, or less of that |
 | lie | an egg | in here is *that* it isn't what shows |
