@@ -209,3 +209,9 @@ boring = make(x, bored(y))
 amaze, amazing = make(x, amazed(y))
 embarrass, embarrassing = make(x, embarrassed(y))
 worry-it, worrying = make(x, worry(y))
+
+inability, unable = not(can)
+
+torment = pain(y) again long
+dismay = sudden sad
+relish = joy taste

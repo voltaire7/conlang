@@ -82,7 +82,7 @@ PLURAL = {"men": "man", "women": "woman", "children": "child", "feet": "foot", "
 MANY = {"people", "clothes", "police", "cattle"}
 SAMES = {"sheep", "fish", "deer"}
 COMPARE = {"better": ("good", "er"), "best": ("good", "est"), "worse": ("bad", "er"), "worst": ("bad", "est"), "farther": ("far", "er"), "further": ("far", "er"), "elder": ("old", "er"), "eldest": ("old", "est")}
-SAME = {"live": "alive", "die": "death", "remain": "stay", "need": "want", "seem": "appearance", "appear": "emerge", "die-out": "extinct", "warm-up": "heat", "woods": "forest", "lie-on": "lie-down",
+SAME = {"live": "alive", "die": "death", "remain": "stay", "need": "want", "require": "want", "seem": "appearance", "appear": "emerge", "die-out": "extinct", "warm-up": "heat", "woods": "forest", "lie-on": "lie-down",
         "lay": "put", "heal": "cure", "start": "begin", "shut": "close", "wonder": "ask", "prefer": "like", "intend": "goal", "attempt": "try", "reside": "alive", "dwell": "alive", "tear": "tear-up", "asleep": "sleep",
         "force": "force-it", "order": "order-it", "find-out": "discover", "god": "god", "wish": "want", "wooden": "wood", "merry": "happy", "beneath": "below", "earthen": "earth", "own": "own", "mum": "mother", "dad": "father",
         "speak": "say", "talk": "say", "wake-up": "wake", "awaken": "wake", "sit-down": "sit", "stand-up": "stand", "perish": "death", "gaze": "look", "clothe": "dress", "till": "until", "alike": "same", "bring": "bring-along", "warmth": "heat", "look-after": "care",  "equal": "same", "traveler": "traveller", "left": "left",
@@ -167,7 +167,7 @@ class English:
             kinds[name.strip()] = set(words.split())
         self.adjectives, self.both, self.only_verbs = kinds["adjectives"], kinds["adjectives and nouns"], kinds["only verbs"]
         self.verbs = {n for n in self.known if latis.topic.get(self.known[n]) == "04-doing"} | THAT | TOVERBS | INGS | MAKE | set((
-            "do ignite absorb adapt adjust adopt advertise advise announce annoy appeal appear approach approve arise arrest ask assign avoid awaken bark become "
+            "do ignite require absorb adapt adjust adopt advertise advise announce annoy appeal appear approach approve arise arrest ask assign avoid awaken bark become "
             "begin behave believe belong betray bite bleed bless blink blush boast boil bounce burn cancel care carve cause change cheat climb clothe "
             "collapse come communicate complicate confess confirm confront conquer consider consume contribute convince cool cooperate cope crave "
             "criticize cure curse dare debate decorate defeat demand depart depend deserve destroy die differ digest disappear discourage dismiss "
@@ -222,6 +222,8 @@ class English:
                 roots = [verb for verb, form in self.forms(stem) if form == "part"]
             for root in roots:
                 made = self.word(root)
+                if name in ("not", "undone", "undoing", "badly", "again", "too much") and (self.derived.get(root) or ("can be done",))[0] not in ("can be done", "full of", "making so"):
+                    continue  # discovery isn't "not covery"
                 if not made or kind in ("verb", "participle") and not self.is_verb(root) or kind == "adjective" and not self.is_adjective(root) or kind == "noun" and not self.is_noun(root):
                     continue
                 two = "y" in self.latis.words[self.latis.find(made)]

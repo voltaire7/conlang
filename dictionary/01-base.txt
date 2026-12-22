@@ -36,7 +36,7 @@ impossible = distinct x potential x
 certain, sure = deficit potential x
 random, uncertain = excess potential x
 chance, luck = equal actual x random
-again, repeat = equal successor x predecessor x
+again, repeat, repetition = equal successor x predecessor x
 often, frequent = excess again
 seldom, rare = deficit again
 always, forever, eternal = equal potential successor x x
@@ -145,3 +145,5 @@ example, instance = one-of sign
 declare, assert = equal successor exterior x y
 tiny-bit = deficit(small)
 descending = down slow
+
+slippery = potential(slide(y))

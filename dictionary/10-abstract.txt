@@ -471,7 +471,7 @@ runway = road plane(y)
 
 list = group order number
 main = core big
-mention = say short(x)
+mention, refer = say short(x)
 dear = love good
 
 more = more-than(x, predecessor x)

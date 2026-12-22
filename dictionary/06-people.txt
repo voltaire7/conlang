@@ -160,7 +160,7 @@ millionaire = someone rich excess(money)
 
 society, community, public = people structure
 country, nation, state = people land
-kingdom, empire = country king
+kingdom, empire, monarchy = country king
 republic = country distinct(successor hierarchy, hierarchy)
 government, authority = hierarchy people(y)
 politics = goal hierarchy
@@ -657,3 +657,8 @@ ransom = money free-it(y)
 rap = say rhythm
 solo = do alone
 ward = part hospital(y)
+
+unemployment, unemployed = idle pain
+pastor = priest guide
+
+vocation = work love

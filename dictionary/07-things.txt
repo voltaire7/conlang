@@ -436,3 +436,12 @@ counter = high flat sell(exterior x)
 pant = breathe fast
 ranch = farm animal(y)
 rag = cloth old
+
+heater = tool(x, hot(y))
+locker = box lock(y, x)
+slipper = shoe sleep
+dresser = table clothes(interior x)
+escalator = stairs movement
+opener = tool(x, open-it)
+
+pigment = powder colour
