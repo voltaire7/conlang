@@ -1,0 +1,11 @@
+# Who is who:  number  Name : what's known about them
+#
+# A name is a number. "Marie" is short for "the 1 something", and that is all
+# an array holds, so nobody can tell who it's about without this list.
+#
+# Names start with a capital letter. What comes after the colon is optional,
+# and uses words from words.txt. Someone with two names has two lines with the
+# same number.
+
+1 Marie : woman
+2 Rex : dog

@@ -24,6 +24,7 @@ from typing import NamedTuple
 HERE = Path(__file__).resolve().parent
 PARTICLES = HERE / "particles.txt"
 WORDS = HERE / "words.txt"
+NAMES = HERE / "names.txt"
 SENTENCES = HERE / "sentences.txt"
 GLYPHS = 8192  # accelerando-8192 can show 0 to 8191 with a single glyph
 
@@ -250,9 +251,32 @@ def unroll(node):
     return describers, node
 
 
+def load_names(lang):
+    """Names to numbers, and what is known about each number."""
+    numbers, facts = {}, {}
+    for where, line in lines(NAMES) if NAMES.exists() else ():
+        match = re.fullmatch(r"(\d+)\s+([^\s:().*]+)\s*(?::\s*(.*))?", line)
+        if not match or not match[2][0].isupper():
+            raise Problem(f"{where}: expected 'number Name : words', with a capital letter")
+        number, name = int(match[1]), match[2]
+        if name in numbers:
+            raise Problem(f"{where}: '{name}' is listed twice")
+        numbers[name] = number
+        try:
+            known = combine((match[3] or "").split(), lang.primes, lang.read)
+        except Problem as problem:
+            raise Problem(f"{where}: {problem}") from None
+        facts[number] = facts.get(number, Meaning(Counter())) | known
+        if clash := lang.clash(facts[number]):
+            raise Problem(f"{where}: {name} can't be all of that, because of {', '.join(clash)}")
+    return numbers, facts
+
+
 class Grammar:
     def __init__(self, lang):
         self.lang = lang
+        self.names, self.facts = load_names(lang)
+        self.called = {n: name for name, n in reversed(self.names.items())}  # the first name listed is the one shown
         self.special = {lang.read(w).key(): w for w in (*NUMBERED, *NOT_NOW, *LINKS, *AMOUNTS, *UNIQUE, "all")}
 
     def kind(self, node):
@@ -265,6 +289,11 @@ class Grammar:
         if text == "not":
             return NOT
         parts = text.split("*")
+        if parts[0][:1].isupper():
+            if parts[0] not in self.names:
+                raise Problem(f"I don't know who '{parts[0]}' is: give them a number in names.txt")
+            rest = self.word("*".join(parts[1:])) if len(parts) > 1 else Word(Meaning(Counter()))
+            return Joined(Word(self.lang.read("the"), self.names[parts[0]]), rest)
         for part in parts:
             if part[:1] in MARKS and part[1:] not in self.lang.primes:
                 raise Problem(f"only a particle can follow '{part[0]}', not '{part[1:]}'")
@@ -305,9 +334,21 @@ class Grammar:
         return statements
 
     def to_words(self, node):
+        describers, last = unroll(node)
+        last = self.name(last)
+        if person := self.person(node):
+            describers, last = describers[:-1], person
+        out = [self.person(d) or f"({self.to_words(d)})" if isinstance(d, Joined) else self.name(d) for d in describers]
+        return " ".join([*out, last])
+
+    def person(self, node):
+        """The name a node ends in, with its role: Marie, or Marie*doer."""
         describers, head = unroll(node)
-        out = [f"({self.to_words(d)})" if isinstance(d, Joined) else self.name(d) for d in describers]
-        return " ".join([*out, self.name(head)])
+        if not describers or self.kind(describers[-1]) != "the" or describers[-1].number not in self.called:
+            return None
+        if not isinstance(head, Word) or head.number is not None or set(head.meaning.has) - set(ROLES) or head.meaning.lacks or head.meaning.usual:
+            return None
+        return self.called[describers[-1].number] + "".join(f"*{r}" for r in ROLES if head.meaning.has[r])
 
     # -- arrays --
 
@@ -410,7 +451,9 @@ class Grammar:
     def tree(self, node, depth=0):
         """The word it's about, with what describes it underneath."""
         describers, head = unroll(node)
-        out = [f"{'  ' * depth}{self.name(head)}"]
+        person = self.person(node)
+        describers = describers[:-1] if person else describers
+        out = [f"{'  ' * depth}{person or self.name(head)}"]
         for d in describers:
             out += self.tree(d, depth + 1)
         return out
@@ -468,7 +511,17 @@ class Grammar:
         marks = [d for d in describers if self.kind(d) in ("the", "all")]
         if len(marks) != 1 and not (self.kind(head) in UNIQUE and not marks):
             return None
-        return " ".join([*map(self.name, marks), self.name(head)]), head.meaning, bool(marks) and self.kind(marks[0]) == "all", NOT in describers, describers
+        name, start = " ".join([*map(self.name, marks), self.name(head)]), head.meaning
+        if marks and self.kind(marks[0]) == "the" and not head.meaning:  # a name, or a number without one
+            name, start = self.called.get(marks[0].number, name), self.facts.get(marks[0].number, start)
+        return name, start, bool(marks) and self.kind(marks[0]) == "all", NOT in describers, describers
+
+    def someone(self, node):
+        """(name, start, (kind, number)) if a node is one certain thing and nothing more, like me or the 1 dog."""
+        describers, head = unroll(node) if node is not NOT else ([], None)
+        if head is None or len(describers) > 1 or not (about := self.about(node)) or about[2] or about[3]:
+            return None
+        return about[0], about[1], (self.name(head), describers[0].number if describers else None)
 
     def comparison(self, d):
         """((me than) more big) as (who, what quality, which way, denied)."""
@@ -524,6 +577,8 @@ class World:
         self.grammar, self.lang = grammar, grammar.lang
         self.facts, self.wrong, self.odd = list(statements), [], []
         self.known, self.general, self.denied, self.not_all, self.above, self.not_above = {}, {}, {}, [], set(), []
+        self.same, self.apart = {}, []
+        self.identify(statements)
         for statement in statements:
             self.hear(statement)
             if Joined(NOT, statement) in self.facts:
@@ -532,17 +587,60 @@ class World:
         self.compare()
         self.conclude()
 
+    def identify(self, statements):
+        """"Marie me" says that Marie and me are one person, so what is said of either holds for both."""
+        labels, starts = {}, {}
+        for statement in statements:
+            describers, head = unroll(statement)
+            for i, d in enumerate(describers):
+                whole = self.grammar.someone(self.grammar.rebuilt([x for x in describers if self.grammar.kind(x) == "the"], head))
+                other = self.grammar.someone(d)
+                if not whole or not other or not self.grammar.about(statement):
+                    continue
+                for name, start, label in (whole, other):
+                    labels.setdefault(name, label)
+                    starts.setdefault(name, start)
+                if NOT in describers:
+                    self.apart.append((other[0], whole[0]))
+                elif self.root(other[0]) != self.root(whole[0]):
+                    self.same[self.root(whole[0])] = self.root(other[0])
+        numbers = {}
+        for name, (kind, number) in labels.items():
+            first = numbers.setdefault((self.root(name), kind), (name, number))
+            if first[1] != number:
+                self.wrong.append(f"{first[0]} and {name} have different numbers, so they can't be the same")
+        for name, start in starts.items():  # what is known of one is known of the other
+            self.meet(name, start)
+
+    def meet(self, name, start):
+        """Someone comes up in the text: start from what is already known about them."""
+        root = self.root(name)
+        if clash := self.lang.clash(self.known.get(root, start) | start):
+            problem = f"{name} and {root} can't be the same, because of {', '.join(clash)}"
+            if problem not in self.wrong:
+                self.wrong.append(problem)
+        else:
+            self.known[root] = self.known.get(root, start) | start
+        self.denied.setdefault(root, [])
+
+    def root(self, name):
+        while name in self.same:
+            name = self.same[name]
+        return name
+
     def claims(self, statement):
         """(name, start, every, says, denies, not all, comparisons) of a statement about someone certain."""
         about = self.grammar.about(statement)
         if not about:
             return None
         name, start, every, whole, describers = about
+        name = self.root(name)
         says, denies, not_all, compared = [], [], [], []
         for d in describers:
             inner, word = unroll(d)
             if found := self.grammar.comparison(d):
                 other, quality, way, denied = found
+                other = self.root(other)
                 compared.append((*((name, other) if way > 0 else (other, name)), quality, denied != whole))
             if d is NOT or word is NOT or word.number is not None or self.grammar.kind(d) in AMOUNTS:
                 continue
@@ -550,14 +648,15 @@ class World:
                 (says if not whole else not_all if every else denies).append(word)
             elif inner == [NOT]:
                 (says if whole and not every else [] if whole else denies).append(word)
+            elif inner[0] is NOT and (other := self.grammar.someone(d.head)) and not whole:
+                self.apart.append((other[0], about[0]))
         return name, start, every, says, denies, not_all, compared
 
     def hear(self, statement):
         if not (found := self.claims(statement)):
             return
         name, start, every, says, denies, not_all, compared = found
-        self.known.setdefault(name, start)
-        self.denied.setdefault(name, [])
+        self.meet(self.grammar.about(statement)[0], start)
         if every:
             self.general[name] = start
         for word in says:
@@ -604,6 +703,9 @@ class World:
         return any((a, b, q) == (more, fewer, quality.key()) for a, b, q, _ in self.above)
 
     def conclude(self):
+        for one, other in dict.fromkeys(self.apart):
+            if self.root(one) == self.root(other):
+                self.wrong.append(f"the text says that {other} is {one}, and that it isn't")
         for name, words in self.denied.items():
             for word, kind in words:
                 if not self.lang.missing(self.known[name], word.meaning):
@@ -622,6 +724,16 @@ class World:
             if unusual := self.lang.surprises(meaning | Meaning(Counter(), frozenset(single - set(meaning.has)))):
                 self.odd.append(f"{name} is usually {', '.join(unusual)}, but not here")
 
+    def identity(self, statement):
+        """Whether "Marie me" is settled. None if it isn't, or if a statement is about something else."""
+        whole, other = self.grammar.someone(statement.head), self.grammar.someone(statement.describer)
+        if not whole or not other:
+            return None
+        if self.root(whole[0]) == self.root(other[0]):
+            return True
+        pairs = {frozenset(map(self.root, pair)) for pair in self.apart}
+        return False if frozenset((self.root(whole[0]), self.root(other[0]))) in pairs else None
+
     def holds(self, statement):
         """True or False if the text settles it, None if it doesn't."""
         parts = self.grammar.split(statement)
@@ -637,6 +749,8 @@ class World:
         if parts or not (found := self.claims(statement)):
             return None
         name, start, every, says, denies, not_all, compared = found
+        if (other := self.identity(statement)) is not None:
+            return other
         known, denied = self.known.get(name, start), [w for w, _ in self.denied.get(name, [])]
         for kind, first in self.general.items():  # someone not mentioned yet is still one of their kind
             if name not in self.known and not self.lang.missing(start, first):

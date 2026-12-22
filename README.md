@@ -32,6 +32,7 @@ In an array, a negative number says what the word before it isn't, and a second 
 - Brackets make a group: `(big mountain) dog` is a dog of a big mountain.
 - `*` multiplies into one word. `man*doer` is the one acting, and `fish*receiver` is the one acted on.
 - `dog` is any dog, `the 1 dog` is one certain dog, `count 3 dog` is three dogs and `all dog` is every dog.
+- `Marie` is a name. It's short for `the 1 something`, and `names.txt` says who number 1 is. `Marie me` is "I'm Marie".
 - `((me than) more big) you` is you, bigger than me.
 - `((tired me) if) ...` is "if I'm tired, ...", and `((hungry or) tired) me` is me, hungry or tired.
 - `.` starts a new statement.
@@ -72,6 +73,7 @@ If a text says "I'm tired" and later "I'm not tired", `compile` tells you. It al
 | `atoms.txt` | ideas built from the eight atoms |
 | `particles.txt` | the 30 particles and their primes |
 | `words.txt` | 119 words |
+| `names.txt` | who each number is |
 | `sentences.txt` | test sentences, with English |
 | `hard.txt` | sentences meant to break it |
 | `lang.py`, `atoms.py` | the tools |
@@ -86,6 +88,6 @@ To add a word, put a line in `words.txt`, such as `night = time -energy`, then r
 - **It checks a text against itself, not against the world.** It believes whatever the definitions say.
 - **Describing is looser than being.** `fish me` could mean I'm fishy or I'm a fish, and the checker assumes the second.
 - **Some claims are still wrong.** It thinks seeing is a kind of light.
-- **It has no names, and no word for what's allowed.** `hard.txt` shows how far it gets without them.
+- **It has no word for what's allowed.** `hard.txt` shows how far it gets without one.
 - **It can't compare amounts.** "I have three dogs" and "I have two dogs" don't clash.
 - **It has no sound or script yet.**
