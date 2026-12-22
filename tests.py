@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""Checks that the language still works after a change.
+
+  tests.py           run everything, in a few seconds
+
+Each case is a short text and the verdict it should get: "clash" if it can't be
+true, "odd" if it's only surprising, "fine" otherwise. To add one, put a line
+in the list it belongs to.
+"""
+import random
+import re
+import subprocess
+import sys
+
+import atoms
+import lang
+
+CASES = {
+    "descriptions": [
+        ("clash", "man me", "woman me"),
+        ("clash", "big the 1 dog", "small the 1 dog"),
+        ("clash", "hot me", "cold me"),
+        ("clash", "happy me", "sad me"),
+        ("clash", "old Rex", "new Rex"),
+        ("clash", "day the 1 night"),
+        ("clash", "hard the 1 water"),
+        ("clash", "-alive the 1 tree"),
+        ("fine", "big the 1 dog", "small the 2 dog"),
+    ],
+    "descriptions don't leak into each other": [
+        ("fine", "old the 1 dog", "small the 1 dog"),
+        ("fine", "hot the 1 dog", "slow the 1 dog"),
+        ("fine", "sad the 1 dog", "good the 1 dog"),
+        ("fine", "hungry the 1 dog", "fast the 1 dog"),
+        ("fine", "hungry me", "(not tired) me"),
+    ],
+    "usually": [
+        ("odd", "bad the 1 dog"),
+        ("odd", "small the 1 mountain"),
+        ("odd", "-alive the 1 dog"),
+        ("odd", "usually up all bird", "(not up) the 1 bird"),
+        ("fine", "star the 1 sun"),
+    ],
+    "all, none and not all": [
+        ("clash", "(not big) all bird", "big the 1 bird"),
+        ("clash", "big all bird", "not big all bird"),
+        ("clash", "(not old) all dog", "old the 1 dog"),
+        ("clash", "old all animal", "new the 1 dog"),
+        ("clash", "up all bird", "(not up) the 1 bird"),
+        ("fine", "not big all bird", "big the 1 bird"),
+    ],
+    "names": [
+        ("clash", "man Marie"),
+        ("clash", "Marie me", "man me"),
+        ("clash", "tired me", "Marie me", "(not tired) Marie"),
+        ("clash", "Marie Rex"),
+        ("clash", "good all person", "bad Marie"),
+        ("clash", "Marie me", "(not Marie) me"),
+        ("clash", "(not dog) Rex"),
+        ("fine", "(not dog) Marie"),
+    ],
+    "more than, if, or and maybe": [
+        ("clash", "((me than) more big) you", "((you than) more big) me"),
+        ("fine", "((you than) more big) me", "((you than) less good) me"),
+        ("clash", "((tired me) if) hungry me", "tired me", "(not hungry) me"),
+        ("fine", "((tired me) if) hungry me", "(not hungry) me"),
+        ("clash", "((tired me) if) bad me", "good me", "tired me"),
+        ("clash", "((hungry or) tired) the 1 dog", "(not hungry) the 1 dog", "(not tired) the 1 dog"),
+        ("clash", "((hungry or) old) me", "(not hungry) me", "((old me) if) bad me", "good me"),
+        ("clash", "((hot me) or) old me", "cold me", "new me"),
+        ("fine", "maybe tired me", "(not tired) me"),
+    ],
+    "time and events": [
+        ("clash", "past small Rex", "past big Rex"),
+        ("fine", "past small Rex", "past then big Rex"),
+        ("clash", "past small Rex", "past then big Rex", "still small Rex"),
+        ("clash", "past (not hungry) me", "no-longer hungry me"),
+        ("fine", "past hungry me", "no-longer hungry me"),
+        ("clash", "((me*doer sleep) before) me*doer eat", "((me*doer eat) before) me*doer sleep"),
+        ("clash", "(the 1 dog*doer) sleep", "not (the 1 dog*doer) sleep"),
+        ("clash", "past ((the 1 house) inside) Rex", "past not ((the 1 house) inside) Rex"),
+    ],
+}
+
+# texts with a mistake in them, which have to be refused
+MISTAKES = [
+    "()", "(big dog", "big dog)", "the dog", "big 3 dog", "big not", "the 1", "dog*doer", "me*doer*receiver eat",
+    "man*woman", "wolf", "Nobody", "tired me if", "past rain if me", "(me than) big you", "(me than) more big you",
+    "past future tired me",
+]
+BROKEN_ARRAYS = [[0, 3], [-5], [0, 0, 3, 5], [1, -1], [3, -1]]
+
+
+class Failures(list):
+    def expect(self, right, message):
+        if not right:
+            self.append(message)
+
+
+def make_grammar(language):
+    """A grammar with people of its own, so names.txt can change freely."""
+    grammar = lang.Grammar(language)
+    grammar.names = {"Marie": 1, "Rex": 2}
+    grammar.facts = {1: language.read("woman"), 2: language.read("dog")}
+    grammar.called = {1: "Marie", 2: "Rex"}
+    return grammar
+
+
+def test_cases(grammar, failures):
+    for title, cases in CASES.items():
+        for want, *text in cases:
+            wrong, odd = grammar.judge([s for line in text for s in grammar.from_words(line)])
+            got = "clash" if wrong else "odd" if odd else "fine"
+            failures.expect(got == want, f"{title}: {' . '.join(text)}\n    should be {want}, but is {got} {wrong or odd or ''}")
+    return sum(map(len, CASES.values()))
+
+
+def test_mistakes(grammar, failures):
+    for read, tries in ((grammar.from_words, MISTAKES), (grammar.from_array, BROKEN_ARRAYS)):
+        for text in tries:
+            try:
+                read(text)
+                failures.append(f"a mistake went unnoticed: {text}")
+            except lang.Problem:
+                pass
+    return len(MISTAKES) + len(BROKEN_ARRAYS)
+
+
+def test_words(language, failures):
+    """Every word has a number of its own, and the number says what the word means."""
+    seen = {}
+    for word, meaning in language.words.items():
+        failures.expect(language.read(language.number(meaning)) == meaning, f"{word} doesn't survive being a number")
+        failures.expect(not language.clash(meaning), f"{word} contradicts itself")
+        other = seen.setdefault(meaning, word)
+        failures.expect(other == word, f"{word} and {other} have the same number")
+    return len(language.words)
+
+
+def random_text(grammar, words, depth=0):
+    def item():
+        r = random.random()
+        if depth < 4 and r < 0.35:
+            return f"({random_text(grammar, words, depth + 1)})"
+        if r < 0.45:
+            return f"{random.choice(lang.NUMBERED)} {random.choice([0, 1, 2, 97, 10**25])}"
+        return "not" if r < 0.5 else random.choice(words) + random.choice(["", "", "*doer", "*receiver", "*big", "*-firm", "*~good"])
+
+    last = random.choice(words + ["Marie", "Rex"] * 20) + random.choice(["", "*receiver" if depth else ""])
+    return " ".join([*(item() for _ in range(random.randint(0, 3))), last])
+
+
+def test_reading_back(grammar, failures, tries=4000):
+    """Random texts come back unchanged from an array, and from being written out again."""
+    words, count = [w for w in grammar.lang.words if w not in lang.NUMBERED], 0
+    for _ in range(tries):
+        text = random_text(grammar, words)
+        try:
+            statements = grammar.from_words(text)
+        except lang.Problem:
+            continue
+        count += 1
+        failures.expect(grammar.from_array(grammar.to_array(statements)) == statements, f"doesn't survive being an array: {text}")
+        failures.expect(grammar.from_words(" . ".join(map(grammar.to_words, statements))) == statements, f"doesn't survive being read back: {text}")
+    return count
+
+
+def test_order(grammar, failures, tries=250):
+    """Without words about time, the order of the sentences never changes the verdict."""
+    who, what = ["me", "you", "Marie", "Rex", "the 1 dog", "all dog", "all animal"], ["big", "small", "good", "bad", "hungry", "tired", "old"]
+
+    def simple():
+        r = random.random()
+        if r < 0.2:
+            return f"((({random.choice(who[:5])}) than) {random.choice(lang.AMOUNTS)} {random.choice(what[:3])}) {random.choice(who)}"
+        if r > 0.92:
+            return f"{random.choice(['Marie', 'Rex', 'me'])} {random.choice(['me', 'you', 'the 1 dog'])}"
+        return (f"(not {random.choice(what)})" if r < 0.4 else random.choice(what)) + f" {random.choice(who)}"
+
+    for _ in range(tries):
+        text = [f"(({simple()}) {random.choice(['if', 'or'])}) {simple()}" if random.random() < 0.3 else simple() for _ in range(random.randint(2, 6))]
+        verdicts = set()
+        for _ in range(3):
+            random.shuffle(text)
+            verdicts.add(bool(grammar.judge([s for line in text for s in grammar.from_words(line)])[0]))
+        failures.expect(len(verdicts) == 1, f"the verdict depends on the order of: {' . '.join(text)}")
+    return tries
+
+
+def test_texts(grammar, failures):
+    """The texts in the project have no mistakes in them, and no contradictions."""
+    project, count = lang.Grammar(grammar.lang), 0
+    for name, number in grammar.names.items():  # these texts are about Marie and Rex, whoever names.txt lists
+        if name not in project.names:
+            project.names[name], project.facts[10**6 + number] = 10**6 + number, grammar.facts[number]
+    for name in ("sentences.txt", "story.txt", "hard.txt"):
+        statements, mistakes, lines = lang.compile_text(project, lang.HERE / name)
+        failures.extend(f"{name}: {mistake}" for mistake in mistakes)
+        failures.extend(f"{name}: {wrong}" for wrong in project.judge(statements)[0])
+        count += lines
+    return count
+
+
+def test_atoms(language, failures):
+    ideas = atoms.Ideas()
+    seen = {}
+    for name, tree in ideas.full.items():
+        other = seen.setdefault(tree, name)
+        failures.expect(other == name, f"atoms.txt: {name} and {other} come out the same")
+    for particle in language.primes:
+        failures.expect(particle in ideas.ideas or particle in ideas.refused, f"atoms.txt says nothing about the particle {particle}")
+    return len(ideas.full)
+
+
+def test_readme(failures):
+    """What the README shows is what you get."""
+    readme = (lang.HERE / "README.md").read_text()
+    run = lambda *args: subprocess.run([sys.executable, *args], cwd=lang.HERE, capture_output=True, text=True)
+    examples = re.findall(r"\| `([^`]+)` \| `(\[[^`]+\])`", readme)
+    for words, array in examples:
+        failures.expect(run("lang.py", "write", words).stdout.splitlines()[:1] == [array], f"README.md: the array for '{words}' is out of date")
+    return len(examples)
+
+
+def main():
+    random.seed(1)
+    language, failures = lang.Language(), Failures()
+    grammar = make_grammar(language)
+    for title, count in (
+        ("texts with a known verdict", test_cases(grammar, failures)),
+        ("mistakes that have to be noticed", test_mistakes(grammar, failures)),
+        ("words", test_words(language, failures)),
+        ("ideas built from atoms", test_atoms(language, failures)),
+        ("sentences in the project's own texts", test_texts(grammar, failures)),
+        ("random texts read back", test_reading_back(grammar, failures)),
+        ("random texts in different orders", test_order(grammar, failures)),
+        ("README examples", test_readme(failures)),
+    ):
+        print(f"{count:6,} {title}")
+    for failure in failures[:20]:
+        print(f"FAILED {failure}")
+    print(f"{len(failures)} failed" + (", only the first 20 are shown" if len(failures) > 20 else "") if failures else "Everything works.")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except lang.Problem as problem:
+        print(f"FAILED {problem}")
+        sys.exit(1)

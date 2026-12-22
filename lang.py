@@ -166,6 +166,20 @@ class Language:
         usual = prod(self.primes[p] for p in meaning.usual)
         return str(has) + (f"/{lacks}" if lacks > 1 else "") + (f"~{usual}" if usual > 1 else "")
 
+    def disagree(self, a, b):
+        """What two descriptions disagree about, if they describe the same thing.
+
+        Hot and cold are alike except for energy. Old and small only happen to
+        hold opposites: old is about time.
+        """
+        ruled_a, ruled_b = self.lacks(a), self.lacks(b)
+        against = (ruled_a & set(b.has)) | (ruled_b & set(a.has))
+        if not against:
+            return []
+        rest_a, rest_b = ({(p, side) for side, part in (("has", m.has), ("lacks", m.lacks)) for p in part if p not in against} for m in (a, b))
+        same = rest_a == rest_b or (rest_a and rest_a <= rest_b) or (rest_b and rest_b <= rest_a)
+        return sorted(against, key=self.primes.get) if same else []
+
     def factor(self, number):
         parts = Counter()
         for name, prime in self.primes.items():
@@ -742,12 +756,13 @@ class World:
     def meet(self, name, start):
         """Someone comes up in the text: start from what is already known about them."""
         root = self.root(name)
-        if clash := self.lang.clash(self.known.get(root, start) | start):
+        known = self.known.setdefault(root, Known(self.lang))
+        if clash := known.clash(start, True):
             problem = f"{name} and {root} can't be the same, because of {', '.join(clash)}"
             if problem not in self.wrong:
                 self.wrong.append(problem)
         else:
-            self.known[root] = self.known.get(root, start) | start
+            known.add(start, True)
         self.denied.setdefault(root, [])
 
     def root(self, name):
@@ -792,10 +807,10 @@ class World:
         if every:
             self.general[name] = start
         for word in says:
-            if clash := self.lang.clash(self.known[name] | word.meaning):
+            if clash := self.known[name].clash(word.meaning):
                 self.wrong.append(f"{name} can't be {self.grammar.name(word)}, because of {', '.join(clash)}")
             else:
-                self.known[name] |= word.meaning
+                self.known[name].add(word.meaning)
         self.denied[name] += [(word, None) for word in denies]
         self.not_all += [(name, word) for word in not_all]
         for phrase, denied in phrases:
@@ -813,21 +828,23 @@ class World:
             settled = True
             for name in self.known:
                 for kind, start in self.general.items():
-                    if kind == name or self.lang.missing(self.known[name], start):
+                    if kind == name or self.lang.missing(self.known[name].plain(), start):
                         continue
                     new = [(word, kind) for word, _ in self.denied[kind] if all(word != w for w, _ in self.denied[name])]
                     self.denied[name] += new
                     if new:
                         settled = False
-                    if not self.lang.missing(self.known[name], self.known[kind]):
-                        continue
-                    if clash := self.lang.clash(self.known[name] | self.known[kind]):
-                        problem = f"{name} can't be what the text says of {kind}, because of {', '.join(clash)}"
-                        if problem not in self.wrong:
-                            self.wrong.append(problem)
-                        continue
-                    self.known[name] |= self.known[kind]
-                    settled = False
+                    known, all_of_them = self.known[name], self.known[kind]
+                    for meaning, is_a in [(all_of_them.is_a, True), *((trait, False) for trait in all_of_them.traits)]:
+                        if (is_a and not self.lang.missing(known.is_a, meaning)) or (not is_a and meaning in known.traits):
+                            continue
+                        if clash := known.clash(meaning, is_a):
+                            problem = f"{name} can't be what the text says of {kind}, because of {', '.join(clash)}"
+                            if problem not in self.wrong:
+                                self.wrong.append(problem)
+                            continue
+                        known.add(meaning, is_a)
+                        settled = False
 
     def compare(self):
         """Bigger than something bigger than me is bigger than me."""
@@ -843,10 +860,10 @@ class World:
                 self.wrong.append(f"the text says that {other} is {one}, and that it isn't")
         for name, words in self.denied.items():
             for word, kind in words:
-                if not self.lang.missing(self.known[name], word.meaning):
+                if self.known[name].says(word.meaning):
                     self.wrong.append(f"{name} is {self.grammar.name(word)}, but the text says " + (f"no {kind.removeprefix('all ')} is" if kind else "it isn't"))
         for name, word in self.not_all:
-            if not self.lang.missing(self.known[name], word.meaning):
+            if self.known[name].says(word.meaning):
                 self.wrong.append(f"the text says {name} are {self.grammar.name(word)}, and that not all of them are")
         for quality in sorted({n for a, b, _, n in self.above if a == b}):
             loop = sorted({a for a, b, _, n in self.above if a == b and n == quality})
@@ -854,7 +871,8 @@ class World:
         for more, fewer, quality in self.not_above:
             if self.is_above(more, fewer, quality):
                 self.wrong.append(f"{more} is more {self.grammar.name(Word(quality))} than {fewer}, but the text says it isn't")
-        for name, meaning in self.known.items():
+        for name, known in self.known.items():
+            meaning = known.plain()
             single = {p for word, _ in self.denied[name] if word.meaning.size() == 1 for p in word.meaning.has}
             if unusual := self.lang.surprises(meaning | Meaning(Counter(), frozenset(single - set(meaning.has)))):
                 self.odd.append(f"{name} is usually {', '.join(unusual)}, but not here")
@@ -886,12 +904,19 @@ class World:
         name, start, every, says, denies, not_all, compared, phrases = found
         if (other := self.identity(statement)) is not None:
             return other
-        known, denied = self.known.get(name, start), [w for w, _ in self.denied.get(name, [])]
+        known, denied = self.known[name].copy() if name in self.known else Known(self.lang, start), [w for w, _ in self.denied.get(name, [])]
         for kind, first in self.general.items():  # someone not mentioned yet is still one of their kind
             if name not in self.known and not self.lang.missing(start, first):
-                known, denied = known | self.known[kind], denied + [w for w, _ in self.denied[kind]]
-        yes = lambda word: not self.lang.missing(known, word.meaning)
-        no = lambda word: bool(self.lang.clash(known | word.meaning)) or any(not self.lang.missing(word.meaning, w.meaning) for w in denied)
+                known.add(self.known[kind].is_a, True)
+                known.traits += self.known[kind].traits
+                denied = denied + [w for w, _ in self.denied[kind]]
+        yes = lambda word: known.says(word.meaning)
+
+        def no(word):
+            supposed = Known(self.lang)
+            supposed.add(word.meaning)
+            return bool(known.clash(word.meaning)) or any(supposed.says(w.meaning) for w in denied)
+
         answers = [True if yes(w) else False if no(w) else None for w in says]
         answers += [False if yes(w) else True if no(w) else None for w in denies]
         answers += [False if yes(w) else None for w in not_all]
@@ -916,6 +941,58 @@ def compile_text(grammar, path):
         except Problem as problem:
             mistakes.append(f"{where}: {problem}")
     return statements, mistakes, count
+
+
+class Known:
+    """What is known of one thing.
+
+    What it is, such as a dog or a person, is one meaning: something can be
+    several things at once, and they have to fit together. How it is described,
+    such as old or hot, is kept apart: an old dog isn't a big one, though old is
+    made of time and big.
+    """
+
+    def __init__(self, lang, is_a=None):
+        self.lang, self.is_a, self.traits = lang, is_a or Meaning(Counter()), []
+
+    def copy(self):
+        new = Known(self.lang, self.is_a)
+        new.traits = list(self.traits)
+        return new
+
+    def plain(self):
+        """What it is, with the traits of a single particle, which leave no doubt what they describe."""
+        out = self.is_a
+        for trait in self.traits:
+            if trait.size() == 1:
+                out |= trait
+        return out
+
+    def clash(self, meaning, is_a=False):
+        """What keeps it from also being this."""
+        if is_a or meaning.has["matter"]:
+            singles = [t for t in self.traits if t.size() == 1 or t.has["matter"]]
+            found = [self.lang.clash(self.is_a | meaning), *(self.lang.clash(t | meaning) for t in singles)]
+            others = [t for t in self.traits if t not in singles]
+        else:
+            found = [self.lang.clash(self.is_a | meaning)] if meaning.size() == 1 else [self.lang.disagree(self.is_a, meaning)]
+            others = self.traits
+        found += [self.lang.disagree(t, meaning) for t in others]
+        return next(filter(None, found), [])
+
+    def add(self, meaning, is_a=False):
+        if is_a or meaning.has["matter"]:
+            self.is_a |= meaning
+        elif meaning not in self.traits:
+            self.traits.append(meaning)
+
+    def says(self, meaning):
+        """Whether it follows that it's this."""
+        if meaning in self.traits:
+            return True
+        if meaning.size() == 1 or meaning.has["matter"] or not self.is_a.has["matter"]:
+            return not self.lang.missing(self.plain(), meaning)
+        return any(t.size() > 1 and not self.lang.missing(t, meaning) for t in self.traits)
 
 
 def likeness(a, b):
@@ -984,7 +1061,9 @@ def show(lang, text):
 
 def is_kind(lang, a, b):
     x, y = lang.read(a), lang.read(b)
-    if clash := lang.clash(x | y):
+    known = Known(lang)
+    known.add(x)
+    if clash := known.clash(y):
         print(f"never: they disagree about {', '.join(clash)}")
         return 1
     if missing := lang.missing(x, y):

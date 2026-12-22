@@ -5,7 +5,7 @@
 #
 # Names start with a capital letter. What comes after the colon is optional,
 # and uses words from words.txt. Someone with two names has two lines with the
-# same number.
+# same number. The sample sentences and the story use Marie and Rex.
 
 1 Marie : woman
 2 Rex : dog

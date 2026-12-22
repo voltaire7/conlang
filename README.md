@@ -64,6 +64,7 @@ You need Python 3.10 or newer, and nothing else.
 ./lang.py compile sentences.txt           # look for mistakes and contradictions
 ./atoms.py circle                         # take an idea down to its atoms
 ./atoms.py pairs                          # find opposites
+./tests.py                                # check that nothing broke
 ```
 
 If a text says "I'm tired" and later "I'm not tired", `compile` tells you. It also points out surprises, like a bad dog. It can follow a chain: if A is bigger than B and B is bigger than C, then C can't be bigger than A. If a text says "if I'm tired, I'm hungry" and "I'm tired", it knows I'm hungry.
@@ -82,11 +83,12 @@ It follows a story moment by moment. What's said in one moment has to fit togeth
 | `hard.txt` | sentences meant to break it |
 | `story.txt` | a short story, the first real text |
 | `lang.py`, `atoms.py` | the tools |
+| `tests.py` | texts with the verdict they should get, and random checks |
 | `compare.md` | this grammar next to an earlier one |
 | `ideas.md` | loose notes |
 | `old/` | the first version, based on bytes |
 
-To add a word, put a line in `words.txt`, such as `night = time -energy`, then run `./lang.py`.
+To add a word, put a line in `words.txt`, such as `night = time -energy`, then run `./lang.py`. After changing words or rules, run `./tests.py`.
 
 ## What it can't do yet
 
