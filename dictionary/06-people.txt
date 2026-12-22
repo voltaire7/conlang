@@ -388,3 +388,4 @@ psychology = science mind
 logic = science true
 technology = science tool
 education = teach society
+patient = someone sick(x)

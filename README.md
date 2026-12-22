@@ -51,6 +51,34 @@ A sentence is a few words side by side, all about the same *x* and *y*. `old slo
 - **A number says who** *x* or *y* is, until a new number comes.
 - **Each sentence comes after the one before.** `find(predecessor x, predecessor y)` goes back in time.
 
+How that compares with other languages, and with Sanskrit most of all, is in [`grammar.md`](grammar.md).
+
+## The dictionary
+
+The story needs 76 words. [`dictionary/`](dictionary) adds about 2,900 more, and 1,200 other names for them. They're made from each other, but never in a circle, so every one of them unfolds into atoms:
+
+| Word | Made of | So it says |
+|---|---|---|
+| plant | absorb(x, light) | light is what will be inside it |
+| seed | successor(plant) | it will be a plant |
+| fruit | seed(interior x) | what's inside it is a seed |
+| money | sign trade | it stands for something, and changes hands |
+| gene | equal x interior interior alive | it is the core of something alive |
+
+No two words mean the same, none contradicts itself, and none has more than 60 atoms.
+
+## The translator
+
+[`translate.py`](translate.py) turns simple English into Latis:
+
+![A few sentences, translated](translation.svg)
+
+It works by rules, so it never makes anything up. Words that it doesn't know are left out, and it says so. On 30 sentences that it had never seen, 22 came out right.
+
+## Are the atoms the real building blocks?
+
+They're *a* set, not *the* set. The word vectors of a neural network partly agree with the dictionary about which words belong together, but hardly because of the atoms. The measurements are in [`vectors/`](vectors/README.md).
+
 ## Contradictions
 
 A program can check whether a text contradicts itself. No list of opposites is needed, because they're built into the atoms. Each sentence is one moment, so things can change from one to the next:
@@ -123,14 +151,23 @@ You need Python 3.9 or newer, and nothing else.
 ./proofs.py draw                # draw the foundations
 ```
 
-To add a word, put a line in `grids.txt`, such as `old = excess predecessor x : a lot came before it`. To write a text, change `grids-story.txt`. Then run `./grids.py`.
+```bash
+./dictionary.py                 # check the whole dictionary
+./dictionary.py show teacher    # take a word apart
+./dictionary.py uses light      # find the words that are made from it
+./translate.py "She heard the dog."   # translate
+./translate.py draw text.txt    # translate a file and draw it
+```
+
+To add a word, put a line in one of the files in `dictionary/`, such as `seed = successor plant`, and run `./dictionary.py`. To change the core, put a line in `grids.txt`, such as `old = excess predecessor x : a lot came before it`. To write a text, change `grids-story.txt`. Then run `./grids.py`.
 
 ## What it can't do yet
 
 - **Many words fit a little too much.** *Hear* also fits seeing, and *pain* fits an alarm that says something is broken. [`grids-check.md`](grids-check.md) goes through all of them.
 - **It only finds some contradictions.** It knows what's the opposite of what, but it doesn't know that a cat isn't a stone.
 - **It can't say what is being counted.** *Dog* is 39 kinds of something in the core of its cells, but a chicken has 39 too.
-- **It has no word for light, night, a house or "me".** *You* is number 0, because you aren't in the story.
+- **The big dictionary is coarse.** Many of its words say enough to be told apart, but not enough to be guessed. *Tiger* is something with 19 kinds of chromosome and lines on it.
+- **The translator gets lost** in long sentences, in three people at once, and in words with two meanings.
 - **There's no room for more atoms.** The script holds eight and their opposites.
 - **It has no sound.**
 
@@ -142,6 +179,10 @@ To add a word, put a line in `grids.txt`, such as `old = excess predecessor x : 
 | `grids-story.txt` | the story, with English |
 | `grids-clashes.txt` | short texts and proofs, with the verdict they should get |
 | `grids.py` | the tool |
+| `dictionary/`, `dictionary.py` | the big dictionary, and the tool for it |
+| `translate.py`, `translate-tests.txt` | the translator, and sentences it has to get right |
+| `grammar.md` | the grammar, next to other languages |
+| `vectors/` | the comparison with a neural network's word vectors |
 | `foundations/` | axioms and theorems, one file for each foundation |
 | `duels/` | theorems to prove yourself |
 | `proofs.py` | the proof checker, and the judge in a duel |

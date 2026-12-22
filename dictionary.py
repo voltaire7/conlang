@@ -101,7 +101,10 @@ class Dictionary(grids.Latis):
         if not match:
             raise Problem(f"can't read '{text}'")
         name, inside = match.groups()
-        given = [self.together(some) for some in split(inside, ",")] if inside else []
+        texts = split(inside, ",") if inside else []
+        given = [self.together(some) for some in texts if some != "_"]
+        if texts[1:] == ["_"]:  # nobody said who, so it's something around it: child(x, _)
+            given.append(["exterior", *given[0]])
         if name == "not" and len(given) == 1:
             return self.turn(self.parse(given[0]))
         if name in self.takes:
