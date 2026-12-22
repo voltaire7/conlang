@@ -18,7 +18,7 @@ a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; padding: 0; text-align: inherit; }
 :focus-visible { outline: 2px solid var(--bright); outline-offset: 4px; }
-svg { display: block; fill: none; stroke: var(--line); stroke-linejoin: miter; stroke-miterlimit: 4; }
+svg { display: block; fill: var(--line); }
 h1, h2, h3, p, dl, dd, figure, ol, ul, fieldset { margin: 0; padding: 0; border: 0; }
 ol, ul { list-style: none; }
 h1, h2 { font-weight: 400; letter-spacing: -.045em; line-height: 1; text-wrap: balance; }
@@ -43,9 +43,9 @@ nav a:hover, .link:hover, footer a:hover { color: var(--line); }
 .link { padding-bottom: 3px; border-bottom: 1px solid var(--soft); }
 .field { position: relative; overflow: hidden; border-left: 1px solid var(--rule); min-height: 420px; }
 .field svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.field circle { fill: var(--rule); stroke: none; }
-.field path { stroke: var(--dim); transition: stroke .8s; }
-.field path.lit { stroke: var(--line); filter: drop-shadow(0 0 7px #5dff6288); transition: none; }
+.field circle { fill: var(--rule); }
+.field path { fill: var(--dim); transition: fill .8s; }
+.field path.lit { fill: var(--line); filter: drop-shadow(0 0 7px #5dff6288); transition: none; }
 figcaption { position: absolute; inset: auto 0 0; padding: 70px 32px 28px; background: linear-gradient(transparent, #000 62%); }
 #lit { display: block; min-height: 3.4em; font-size: 16px; line-height: 1.5; color: var(--soft); max-width: 34em; }
 #lit b { display: block; font-weight: 400; font-size: 24px; letter-spacing: -.02em; color: var(--line); }
@@ -67,11 +67,11 @@ main > section:not(.hero) { padding: clamp(70px, 9vw, 130px) var(--side); border
 textarea { flex: 1; width: 100%; min-height: 260px; padding: 22px; resize: vertical; border: 0; background: none; font-size: 23px; line-height: 1.45; outline-offset: -2px; }
 .page { min-height: 260px; max-height: 620px; overflow: auto; padding: 24px 22px; }
 .page svg, .tale svg { overflow: visible; }
-.page path, .tale path { transition: stroke .15s; }
+.page path, .tale path { transition: fill .15s; }
 .page g, .tale g { cursor: pointer; }
-.page rect, .tale rect { fill: transparent; stroke: none; }
-g.on path { stroke: var(--bright); filter: drop-shadow(0 0 5px #5dff62aa); }
-g.wrong path { stroke: #ffb35d; }
+.page rect, .tale rect { fill: transparent; }
+g.on path { fill: var(--bright); filter: drop-shadow(0 0 5px #5dff62aa); }
+g.wrong path { fill: #ffb35d; }
 .foot { display: flex; justify-content: space-between; gap: 16px; padding: 14px 22px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--soft); min-height: 53px; }
 .foot button:hover, .more button:hover, .controls button:hover { color: var(--line); }
 .foot button { color: var(--text); white-space: nowrap; }
@@ -97,8 +97,7 @@ fieldset { min-width: 0; }
 #second .pair button[aria-pressed=true] { background: #0b6b12; color: #eaffea; }
 .glass { text-align: center; }
 .glass svg { width: 100%; aspect-ratio: 1; }
-.glass circle { fill: var(--dim); stroke: none; }
-.glass path { stroke: none; }
+.glass circle { fill: var(--rule); }
 .glass .level { fill: var(--line); }
 .glass .up { fill: #16a81f; }
 .glass .slant { fill: var(--dim); }

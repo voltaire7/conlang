@@ -53,6 +53,11 @@ def shape(some):
     return "".join(chr(97 + grids.LINES.index(line)) for line in sorted(lines))
 
 
+def edge(some):
+    """The outline of a glyph, as x and y in turn."""
+    return [round(k, 3) for point in grids.outline(grids.fill(some)) for k in point]
+
+
 def data():
     it = translate.Translator()
     latis = it.latis
@@ -67,6 +72,8 @@ def data():
         "atoms": [[*pair, latis.takes[pair[0]]] for pair in latis.atoms],
         "shapes": [shape((a, b)) for a in range(16) for b in range(16)],
         "single": [shape((a,)) for a in range(16)],
+        "edges": [edge((a, b)) for a in range(16) for b in range(16)],
+        "singleEdges": [edge((a,)) for a in range(16)],
         "words": words,
         "story": [[english, names, [code(latis, row) for row in rows], says] for english, names, rows, says in grids.story(latis)],
         "samples": [[text, translated(it, text)] for text in SAMPLES],

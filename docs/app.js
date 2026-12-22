@@ -4,9 +4,10 @@ const el = (tag, told = {}, ...inside) => {
   node.append(...inside);
   return node;
 };
-const svg = (tag, told = {}) => {
+const svg = (tag, told = {}, ...inside) => {
   const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
   for (const [name, value] of Object.entries(told)) node.setAttribute(name, value);
+  node.append(...inside);
   return node;
 };
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -23,31 +24,17 @@ words.forEach((w) => entry.set(w.name, w));
 
 const linesOf = (some) => [...(some.length === 2 ? data.shapes[parseInt(some, 16)] : data.single[parseInt(some, 16)])].map((c) => data.lines[c.charCodeAt(0) - 97]);
 const cellsOf = (code) => code.match(/..?/g) ?? [];
-const kept = {};
-/** The lines of a glyph, and its corners as paths of their own, so that they come out pointed. Where three lines meet, that's the outer corner. */
-function strokesOf(some) {
-  if (kept[some]) return kept[some];
-  const lines = linesOf(some), out = lines.map(([a, b, c, d]) => [[a, b], [c, d]]), points = {};
-  for (const [a, b, c, d] of lines) {
-    (points[[a, b]] ??= []).push([c, d, Math.atan2(d - b, c - a)]);
-    (points[[c, d]] ??= []).push([a, b, Math.atan2(b - d, a - c)]);
-  }
-  for (const [point, ways] of Object.entries(points)) {
-    if (ways.length < 2) continue;
-    ways.sort((a, b) => a[2] - b[2]);
-    const gap = ways.map((way, i) => (ways[(i + 1) % ways.length][2] - way[2] + 2 * Math.PI) % (2 * Math.PI));
-    const k = gap.indexOf(Math.max(...gap));
-    out.push([ways[k].slice(0, 2), point.split(",").map(Number), ways[(k + 1) % ways.length].slice(0, 2)]);
-  }
-  return (kept[some] = out);
+/** The outline of a glyph. Its outer lines lie flat against the sides of the square it fills. */
+function pathOf(some, x, y, step) {
+  const edge = (some.length === 2 ? data.edges : data.singleEdges)[parseInt(some, 16)], points = [];
+  for (let i = 0; i < edge.length; i += 2) points.push(`${(x + edge[i] * step).toFixed(2)} ${(y + edge[i + 1] * step).toFixed(2)}`);
+  return `M${points.join("L")}Z`;
 }
-const pathOf = (some, x, y, step) => strokesOf(some).map((stroke) => "M" + stroke.map(([a, b]) => `${x + a * step} ${y + b * step}`).join("L")).join("");
 
 function drawWord(node, code, step, wide = Infinity) {
   const cells = cellsOf(code), row = Math.max(1, Math.min(cells.length, wide));
   const w = (row * 3 - 1) * step, h = (Math.ceil(cells.length / row) * 3 - 1) * step;
   node.setAttribute("viewBox", `${-step / 4} ${-step / 4} ${w + step / 2} ${h + step / 2}`);
-  node.setAttribute("stroke-width", step * 0.18);
   node.replaceChildren(svg("path", { d: cells.map((c, i) => pathOf(c, (i % row) * 3 * step, Math.floor(i / row) * 3 * step, step)).join("") }));
   return [w + step / 2, h + step / 2];
 }
@@ -76,7 +63,7 @@ function drawText(box, sentences, best, over = () => {}, press = () => {}, least
   const wide = Math.max(longest, Math.floor(width / (3 * best)));
   const step = Math.min(best, width / (3 * wide));
   const [cells, rows] = setOut(sentences, wide);
-  const page = svg("svg", { width, height: Math.max(1, rows * 3 * step), "stroke-width": step * 0.18 });
+  const page = svg("svg", { width, height: Math.max(1, rows * 3 * step) });
   for (const { s, w, code, row, at, long } of cells) {
     const group = svg("g", { "data-at": `${s} ${w}` });
     group.append(svg("rect", { x: at * 3 * step - step / 2, y: row * 3 * step - step / 2, width: long * 3 * step, height: 3 * step }));
@@ -163,16 +150,16 @@ function drawField() {
   const points = [];
   for (let y = step; y < height; y += step) for (let x = step; x < width; x += step) points.push(`M${x} ${y}h0`);
   const lattice = svg("path", { d: points.join(""), "stroke-width": 1.4 });
+  lattice.style.fill = "none";
   lattice.style.stroke = "#1b3a1f";
   lattice.style.strokeLinecap = "round";
-  box.setAttribute("stroke-width", step * 0.18);
   box.replaceChildren(lattice, ...dots);
   let turn = 0;
   const light = () => {
     shown.forEach((s) => s.path.classList.remove("lit"));
     const { path, w } = shown[turn];
     path.classList.add("lit");
-    if (!still) path.animate([{ strokeDasharray: `0 ${3 * step}` }, { strokeDasharray: `${3 * step} 0` }], { duration: 900, easing: "ease-out" });
+    if (!still) path.animate([{ clipPath: "inset(-10px 100% -10px -10px)" }, { clipPath: "inset(-10px)" }], { duration: 900, easing: "ease-out" });
     $("#lit b").textContent = w.name;
     $("#lit span").textContent = w.made;
     $("#lit").onclick = () => show(w);
@@ -258,7 +245,7 @@ $("#sample").addEventListener("click", () => { $("#source").value = data.samples
 $("#save").addEventListener("click", () => {
   const page = $("#page svg").cloneNode(true), pad = 24, w = +page.getAttribute("width") + 2 * pad, h = +page.getAttribute("height") + 2 * pad;
   page.querySelectorAll("rect").forEach((r) => r.remove());
-  for (const [name, value] of Object.entries({ xmlns: "http://www.w3.org/2000/svg", viewBox: `${-pad} ${-pad} ${w} ${h}`, width: w, height: h, fill: "none", stroke: "#5dff62", "stroke-linejoin": "miter", "stroke-miterlimit": 4, style: "background:#000" })) page.setAttribute(name, value);
+  for (const [name, value] of Object.entries({ xmlns: "http://www.w3.org/2000/svg", viewBox: `${-pad} ${-pad} ${w} ${h}`, width: w, height: h, fill: "#5dff62", style: "background:#000" })) page.setAttribute(name, value);
   const link = el("a", { href: URL.createObjectURL(new Blob([page.outerHTML], { type: "image/svg+xml" })), download: "latis.svg" });
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
@@ -276,24 +263,22 @@ for (const side of ["first", "second"]) {
     return button;
   }))));
 }
-/** One line of a glyph as a shape with a width, cut where it meets the next line at a corner. */
-function barOf(line, some, half) {
+/** One line of a glyph, cut halfway to the next line where two meet. The outline cuts off the rest. */
+function barOf(line, lines, half) {
   const ends = [[line[0], line[1]], [line[2], line[3]]], sides = [[], []];
-  const long = Math.hypot(line[2] - line[0], line[3] - line[1]), n = [-(line[3] - line[1]) / long, (line[2] - line[0]) / long];
+  const way = (p, q) => { const long = Math.hypot(q[0] - p[0], q[1] - p[1]); return [(q[0] - p[0]) / long, (q[1] - p[1]) / long]; };
+  const [dx, dy] = way(...ends), n = [-dy, dx];
   ends.forEach((p, i) => {
-    const other = ends[1 - i], same = (a, b) => a[0] === b[0] && a[1] === b[1];
-    const corner = strokesOf(some).find((s) => s.length === 3 && same(s[1], p) && (same(s[0], other) || same(s[2], other)));
-    let cut = [n[0] * half, n[1] * half];
-    if (corner) {
-      const way = (q) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [(q[0] - p[0]) / l, (q[1] - p[1]) / l]; };
-      const d = way(other), e = way(same(corner[0], other) ? corner[2] : corner[0]), sum = [d[0] + e[0], d[1] + e[1]], size = Math.hypot(...sum);
-      if (size > 1e-6) {
-        const u = [sum[0] / size, sum[1] / size], k = half / Math.abs(d[0] * u[1] - d[1] * u[0]), turn = u[0] * n[0] + u[1] * n[1] > 0 ? k : -k;
-        cut = [u[0] * turn, u[1] * turn];
-      }
+    const d = way(p, ends[1 - i]);
+    const near = lines.filter((l) => l !== line).flatMap(([a, b, c, e]) => (a === p[0] && b === p[1] ? [way(p, [c, e])] : c === p[0] && e === p[1] ? [way(p, [a, b])] : []));
+    let cut = [n[0] * half, n[1] * half], out = near.length ? 0 : 0.4;
+    const next = near.length === 1 ? near[0] : near.find((e) => d[0] * e[0] + d[1] * e[1] < -0.99);
+    if (next && d[0] * next[0] + d[1] * next[1] > -0.99) {
+      const u = way([0, 0], [d[0] + next[0], d[1] + next[1]]), k = (half / Math.abs(d[0] * u[1] - d[1] * u[0])) * (u[0] * n[0] + u[1] * n[1] > 0 ? 1 : -1);
+      cut = [u[0] * k, u[1] * k];
     }
-    sides[0].push([p[0] + cut[0], p[1] + cut[1]]);
-    sides[1].unshift([p[0] - cut[0], p[1] - cut[1]]);
+    sides[0].push([p[0] + cut[0] - d[0] * out, p[1] + cut[1] - d[1] * out]);
+    sides[1].unshift([p[0] - cut[0] - d[0] * out, p[1] - cut[1] - d[1] * out]);
   });
   return `M${[...sides[0], ...sides[1]].map((q) => q.join(" ")).join("L")}Z`;
 }
@@ -305,7 +290,9 @@ function drawGlyph() {
   const lines = linesOf(some).sort((a, b) => ["slant", "up", "level"].indexOf(kind(a)) - ["slant", "up", "level"].indexOf(kind(b)));
   node.replaceChildren(
     ...[0, 1, 2].flatMap((x) => [0, 1, 2].map((y) => svg("circle", { cx: x, cy: y, r: 0.07 }))),
-    ...lines.map((l) => svg("path", { class: kind(l), d: barOf(l, some, 0.065) })));
+    svg("clipPath", { id: "outline" }, svg("path", { d: pathOf(some, 0, 0, 1) })),
+    svg("path", { class: "slant", d: pathOf(some, 0, 0, 1) }),
+    svg("g", { "clip-path": "url(#outline)" }, ...lines.map((l) => svg("path", { class: kind(l), d: barOf(l, lines, 0.09) }))));
   node.setAttribute("aria-label", `The glyph for ${names[first]} ${names[second]}`);
   $("#reading").replaceChildren(el("b", { textContent: names[first] }), `, ${GIST[names[first]]}`, el("br"), el("b", { textContent: names[second] }), `, ${GIST[names[second]]}`);
   for (const side of ["first", "second"]) document.querySelectorAll(`#${side} button`).forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.n === picked[side])));

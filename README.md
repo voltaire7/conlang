@@ -140,6 +140,8 @@ No glyph is drawn by hand. A program finds every shape that follows these rules,
 - no lines cross, and there are no closed loops
 - at most three lines meet at a point, and at most two corners are sharp
 
+Every glyph is drawn to fill a square. Its outer lines lie flat along the sides, and slanted lines are cut off flat where they reach one.
+
 The rules come from [accelerando-8192](https://github.com/gillverd/accelerando-8192), an alien alphabet for ordinary text. 12,098 shapes follow them. Accelerando has the simplest 8,192, and Latis only uses shapes that it doesn't have.
 
 A text is one big grid. A space is an empty 3 by 3 cell, and an empty row ends a sentence.

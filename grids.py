@@ -16,7 +16,7 @@ from collections import Counter, defaultdict
 from fractions import Fraction
 from functools import cache
 from itertools import combinations, count, product
-from math import atan2, tau
+from math import atan2, hypot
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -434,31 +434,57 @@ def story(latis):
     return out
 
 
-def strokes(shape):
-    """The lines of a shape, and its corners as paths of their own, so that they come out pointed. Where three lines meet, that's the outer corner."""
-    out = [[a, b] for a, b in sorted(shape)]
-    for p, ways in sorted(meeting(shape).items()):
-        ways = sorted(ways, key=lambda way: atan2(way[1], way[0]))
-        if len(ways) > 1:
-            gap = [(atan2(b[1], b[0]) - atan2(a[1], a[0])) % tau for a, b in zip(ways, ways[1:] + ways[:1])]
-            k = gap.index(max(gap))
-            out.append([(p[0] + way[0], p[1] + way[1]) for way in (ways[k], (0, 0), ways[(k + 1) % len(ways)])])
-    return out
+def outline(shape, half=0.09):
+    """The edge of a shape whose lines have a width, as one row of points. It fits a square: what reaches the side lies flat against it."""
+    ways = {p: sorted(some, key=lambda way: atan2(way[1], way[0])) for p, some in meeting(shape).items()}
+    p = min(ways)
+    start = here = p, ways[p][0]
+    out = []
+    while True:  # walk around the shape, with the line always on the same side
+        p, way = here
+        q = p[0] + way[0], p[1] + way[1]
+        size = hypot(*way)
+        d = way[0] / size, way[1] / size
+        back = -way[0], -way[1]
+        after = ways[q][ways[q].index(back) - 1]
+        if after == back:  # a loose end
+            far = 4 * half if size > 1 and q != (1, 1) else half if size == 1 else 0
+            out += [(q[0] + d[0] * far - side * d[1] * half, q[1] + d[1] * far + side * d[0] * half) for side in (1, -1)]
+        else:
+            e = after[0] / hypot(*after), after[1] / hypot(*after)
+            turn = d[0] * e[1] - d[1] * e[0]
+            slip = 0 if not turn else (d[0] * e[0] + d[1] * e[1] - 1) / turn * half
+            out.append((q[0] - d[1] * half + d[0] * slip, q[1] + d[0] * half + d[1] * slip))
+        here = q, after
+        if here == start:
+            break
+    for axis, side, edge in ((0, -1, -half), (0, 1, 2 + half), (1, -1, -half), (1, 1, 2 + half)):  # cut off what is outside the square
+        new = []
+        for a, b in zip(out[-1:] + out[:-1], out):
+            inside = [side * (point[axis] - edge) <= 1e-9 for point in (a, b)]
+            if inside[0] != inside[1]:
+                part = (edge - a[axis]) / (b[axis] - a[axis])
+                new.append(tuple(a[k] + part * (b[k] - a[k]) for k in (0, 1)))
+            if inside[1]:
+                new.append(b)
+        out = new
+    return [point for a, point in zip(out[-1:] + out[:-1], out) if hypot(a[0] - point[0], a[1] - point[1]) > 1e-6]
 
 
 def pen(out):
-    def put(x, y, step, shape, colour=INK, width=0.18):
-        path = "".join("M" + "L".join(f"{x + a * step:.1f} {y + b * step:.1f}" for a, b in stroke) for stroke in strokes(shape))
-        out.append(f'<path d="{path}" stroke="{colour}" stroke-width="{step * width:.1f}"/>')
+    def put(x, y, step, shape, colour=INK, width=None):
+        parts = [outline(shape)] if width is None else [outline([line], width / 2) for line in shape]  # a glyph, or lines that aren't one
+        path = "".join("M" + "L".join(f"{x + a * step:.2f} {y + b * step:.2f}" for a, b in part) + "Z" for part in parts)
+        out.append(f'<path d="{path}" fill="{colour}"/>')
 
     def text(x, y, words, size=15, colour=SOFT, anchor="start"):
-        out.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" text-anchor="{anchor}" fill="{colour}" stroke="none">{words}</text>')
+        out.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" text-anchor="{anchor}" fill="{colour}">{words}</text>')
 
     return put, text
 
 
 def page(name, out, width, height):
-    (HERE / name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" fill="none" stroke-linejoin="miter" stroke-miterlimit="4" font-family="system-ui, sans-serif"><rect width="100%" height="100%" fill="{PAPER}"/>{"".join(out)}</svg>\n')
+    (HERE / name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" font-family="system-ui, sans-serif"><rect width="100%" height="100%" fill="{PAPER}"/>{"".join(out)}</svg>\n')
     print(f"wrote {name}")
 
 
@@ -782,6 +808,10 @@ def check(latis):
         wrong += [f"the shape for {key} {rule}" for rule in broken(found[key])]
         if numbers(found[key]) != key:
             wrong.append(f"the shape for {key} reads as {numbers(found[key])}")
+        edge = outline(found[key])
+        for axis, side in product((0, 1), (-0.09, 2.09)):  # its square's four sides: something must lie flat along each
+            if not any(abs(a[axis] - side) + abs(b[axis] - side) < 1e-6 for a, b in zip(edge, edge[1:] + edge[:1])):
+                wrong.append(f"the shape for {key} doesn't lie flat against its square")
     grids_used = 0
     for name, row in latis.words.items():
         same[latis.meaning(row)].append(name)
