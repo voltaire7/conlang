@@ -12,6 +12,8 @@ Night is time that isn't light, so it is 37/47.
   lang.py write "big mountain"  turn words into an array
   lang.py read "[...]"       turn an array back into words
   lang.py compile FILE       check a text for mistakes and contradictions
+  lang.py draw "big mountain" [FILE.svg]   write words, or a whole text file, in the script
+  lang.py lines              give new particles a line, and draw them all (lines.svg)
   lang.py renumber           give the most used particles the smallest primes
 """
 import re
@@ -20,6 +22,8 @@ from collections import Counter, defaultdict
 from math import prod
 from pathlib import Path
 from typing import NamedTuple
+
+import script
 
 HERE = Path(__file__).resolve().parent
 PARTICLES = HERE / "particles.txt"
@@ -1128,6 +1132,85 @@ def read(lang, *numbers):
     print_judgement(grammar, statements)
 
 
+def load_pen_lines(lang):
+    try:
+        found = script.load_lines()
+    except (OSError, ValueError) as problem:
+        raise Problem(str(problem)) from None
+    if missing := [p for p in lang.primes if p not in found]:
+        raise Problem(f"no line yet for {', '.join(missing)}: run lang.py lines")
+    return found
+
+
+def laid_out(grammar, statement):
+    """A statement as cells to draw in a row, and the groups that hold them together."""
+    cells, groups = [], []
+
+    def cell(word):
+        return ("not",) if word is NOT else ("word", word.meaning.has, word.meaning.lacks, word.meaning.usual, word.number)
+
+    def visit(node, grouped):
+        first, inside = len(cells), 0
+        describers, head = unroll(node)
+        named = len(describers) > 0 and grammar.kind(describers[-1]) == "the" and isinstance(head, Word) and head.number is None and not set(head.meaning.has) - set(ROLES) and not head.meaning.lacks and not head.meaning.usual
+        for d in describers[:-1] if named else describers:
+            if isinstance(d, Joined):
+                inside = max(inside, visit(d, True))
+            else:
+                cells.append(cell(d))
+        if named:  # a name: only its number, and its role if it has one
+            cells.append(("name", describers[-1].number))
+        if not named or head.meaning:
+            cells.append(cell(head))
+        if not grouped or len(cells) - first < 2:
+            return inside
+        groups.append((first, len(cells) - 1, inside))
+        return inside + 1
+
+    visit(statement, False)
+    return cells, groups
+
+
+def draw(lang, words, path=None):
+    grammar, found = Grammar(lang), load_pen_lines(lang)
+    if words.endswith(".txt"):
+        passages, title = [], ""
+        source = Path(words)
+        if not source.exists():
+            raise Problem(f"can't read {words}")
+        first = source.read_text().splitlines()[:1]
+        title = first[0].lstrip("# ") if first and first[0].startswith("#") else ""
+        for where, line in lines(source):
+            english, equals, text = line.partition("=")
+            try:
+                passages.append((english.strip() if equals else "", [laid_out(grammar, s) for s in grammar.from_words(text if equals else english)]))
+            except Problem as problem:
+                raise Problem(f"{where}: {problem}") from None
+        path = path or str(source.with_suffix(".svg"))
+    else:
+        title, path = "", path or "words.svg"
+        passages = [("", [laid_out(grammar, s) for s in grammar.from_words(words)])]
+    Path(path).write_text(script.page(found, title, passages))
+    print(f"wrote {path}")
+
+
+def draw_lines(lang):
+    try:
+        found = script.load_lines()
+    except (OSError, ValueError) as problem:
+        raise Problem(str(problem)) from None
+    for particle in lang.primes:
+        if particle not in found:
+            if not (line := script.free_line(list(found.values()))):
+                raise Problem(f"there is no line left for {particle}")
+            found[particle] = line
+            with script.TABLE.open("a") as table:
+                table.write(f"{particle} {line[0][0]}{line[0][1]} {line[1][0]}{line[1][1]}\n")
+            print(f"gave {particle} a line")
+    (HERE / "lines.svg").write_text(script.chart(found, sorted(lang.primes.items(), key=lambda p: p[1])))
+    print("wrote lines.svg")
+
+
 def compile_file(lang, path):
     grammar = Grammar(lang)
     try:
@@ -1155,7 +1238,7 @@ def renumber(lang):
     print(f"changed {sum(new[p] != lang.primes[p] for p in order)} of {len(order)} numbers")
 
 
-COMMANDS = {"show": (show, 1, 1), "is": (is_kind, 2, 2), "kinds": (kinds, 0, 0), "share": (share, 2, 2), "mix": (mix, 2, None), "write": (write, 1, None), "read": (read, 1, None), "compile": (compile_file, 1, 1), "renumber": (renumber, 0, 0)}
+COMMANDS = {"show": (show, 1, 1), "is": (is_kind, 2, 2), "kinds": (kinds, 0, 0), "share": (share, 2, 2), "mix": (mix, 2, None), "write": (write, 1, None), "read": (read, 1, None), "compile": (compile_file, 1, 1), "draw": (draw, 1, 2), "lines": (draw_lines, 0, 0), "renumber": (renumber, 0, 0)}
 
 
 def main(args):

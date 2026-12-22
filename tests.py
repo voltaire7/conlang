@@ -11,9 +11,11 @@ import random
 import re
 import subprocess
 import sys
+from xml.dom.minidom import parseString
 
 import atoms
 import lang
+import script
 
 CASES = {
     "descriptions": [
@@ -212,6 +214,23 @@ def test_atoms(language, failures):
     return len(ideas.full)
 
 
+def test_script(grammar, failures):
+    """Every word has a shape of its own, opposites cross, and the story can be drawn."""
+    language, lines = grammar.lang, script.load_lines()
+    for particle in language.primes:
+        failures.expect(particle in lines, f"lines.txt has no line for {particle}")
+    for one, other in language.clashes:
+        failures.expect(script.cross(lines[one], lines[other]), f"lines.txt: {one} and {other} clash, so their lines should cross")
+    shapes = {}
+    for word, meaning in language.words.items():
+        shape = frozenset((lines[p], look) for p, look in script.strokes(meaning.has, meaning.lacks, meaning.usual))
+        failures.expect(shapes.setdefault(shape, word) == word, f"{word} looks the same as {shapes[shape]}")
+    for text in ("((tired me) if) hungry me", "(not big) Rex", "Marie*doer (count 12 fish*receiver) past give", "something"):
+        cells = [lang.laid_out(grammar, s) for s in grammar.from_words(text)]
+        parseString(script.page(lines, "a < b", [(text, cells)]))
+    return len(shapes)
+
+
 def test_readme(failures):
     """What the README shows is what you get."""
     readme = (lang.HERE / "README.md").read_text()
@@ -231,6 +250,7 @@ def main():
         ("mistakes that have to be noticed", test_mistakes(grammar, failures)),
         ("words", test_words(language, failures)),
         ("ideas built from atoms", test_atoms(language, failures)),
+        ("words with a shape of their own", test_script(grammar, failures)),
         ("sentences in the project's own texts", test_texts(grammar, failures)),
         ("random texts read back", test_reading_back(grammar, failures)),
         ("random texts in different orders", test_order(grammar, failures)),

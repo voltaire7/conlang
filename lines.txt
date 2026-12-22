@@ -1,0 +1,36 @@
+# The line of each particle, on a grid of 4 by 4 points:  particle  from  to
+#
+# A point is two digits: how far across, then how far down, from 0 to 3.
+# Opposites that clash cross each other: big and small make an X.
+# up and down mirror each other, and so do begin and end, and doer and receiver.
+
+matter 11 21
+alive 12 21
+change 21 22
+feel 20 30
+place 12 22
+cause 21 31
+good 11 20
+own 10 20
+energy 21 30
+up 01 11
+part 10 11
+time 13 22
+mind 21 32
+begin 12 13
+more 13 23
+flow 00 11
+inside 11 12
+down 11 22
+want 30 31
+near 20 21
+end 22 23
+big 01 12
+know 22 31
+sign 20 31
+firm 01 10
+small 02 11
+bad 10 21
+many 22 32
+doer 01 02
+receiver 31 32

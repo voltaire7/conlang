@@ -1,6 +1,6 @@
-# conlang
+# Latis
 
-A constructed language where every word contains its own definition, and a text can be checked for contradictions like a program.
+Latis is a constructed language where every word contains its own definition, and a text can be checked for contradictions like a program.
 
 It's written as an array of integers. There are no nouns or verbs, and only one grammar rule. It's an experiment, and everything here can still change.
 
@@ -51,6 +51,21 @@ The particles aren't the bottom layer. Each one is built by joining eight atoms:
 
 Opposites come from swapping *from* and *to* (give, receive) or from flipping a minus (firm, flow).
 
+## The script
+
+This is the whole of [`story.txt`](story.txt):
+
+![Rex and the snow, written in the script](story.svg)
+
+Every particle is one line on a grid of 4 by 4 points. A word is all its lines on top of each other, so **its shape is its definition**. A dog visibly has an animal in it.
+
+- A solid line says what it is, a dotted one what it isn't, and a thin one what it usually is.
+- A line underneath holds a group together, like brackets.
+- A name is a number in a red frame. Numbers are beads, counted 1, 2, 4, 8 from the bottom up.
+- Opposites that clash would make an X, so a contradiction shows.
+
+![Every particle and its line](lines.svg)
+
 ## Try it
 
 You need Python 3.10 or newer, and nothing else.
@@ -64,6 +79,8 @@ You need Python 3.10 or newer, and nothing else.
 ./lang.py compile sentences.txt           # look for mistakes and contradictions
 ./atoms.py circle                         # take an idea down to its atoms
 ./atoms.py pairs                          # find opposites
+./lang.py draw "big mountain"             # write it in the script (words.svg)
+./lang.py draw story.txt                  # or a whole text (story.svg)
 ./tests.py                                # check that nothing broke
 ```
 
@@ -82,7 +99,8 @@ It follows a story moment by moment. What's said in one moment has to fit togeth
 | `sentences.txt` | test sentences, with English |
 | `hard.txt` | sentences meant to break it |
 | `story.txt` | a short story, the first real text |
-| `lang.py`, `atoms.py` | the tools |
+| `lines.txt` | the line of each particle |
+| `lang.py`, `atoms.py`, `script.py` | the tools |
 | `tests.py` | texts with the verdict they should get, and random checks |
 | `compare.md` | this grammar next to an earlier one |
 | `ideas.md` | loose notes |
@@ -97,4 +115,4 @@ To add a word, put a line in `words.txt`, such as `night = time -energy`, then r
 - **Some claims are still wrong.** It thinks seeing is a kind of light.
 - **It has no word for what's allowed.** `hard.txt` shows how far it gets without one.
 - **It can't compare amounts.** "I have three dogs" and "I have two dogs" don't clash.
-- **It has no sound or script yet.**
+- **It has no sound yet.**
