@@ -8,6 +8,8 @@ and reported.
 """
 import re
 
+from grids import Problem
+
 from grids import HERE
 
 KEEP = 3  # readings kept for every rule, place and end
@@ -176,14 +178,56 @@ class English:
             verb, past, *part = entry.split(":")
             self.irregular.setdefault(past, []).append((verb, "past"))
             self.irregular.setdefault(part[0] if part else past, []).append((verb, "part"))
-        self.names, self.cache, self.numbers = set(), {}, NUMBERS
+        self.names, self.cache, self.numbers, self.derived = set(), {}, NUMBERS, {}
+        self.families, self.no_family = [], set()
+        for line in (HERE / "families.txt").read_text().splitlines():
+            if line.startswith("not family:"):
+                self.no_family |= set(line.partition(":")[2].split())
+            elif line and not line.startswith("#"):
+                name, ends, root, says = [part.strip() for part in line.split("|")]
+                self.families += [(name, *end.split("-"), root, says) for end in ends.split()]
 
     # ---- Words ----
 
     def word(self, base):
         """The Latis word for an English one, or None."""
         base = SAME.get(base, base)
-        return base if base in self.known else None
+        return base if base in self.known or self.derive(base) else None
+
+    def derive(self, word):
+        """A word that the dictionary doesn't have, made by the rules in families.txt: washable, unafraid, rewrite."""
+        if word in self.derived or word in self.no_family or not re.fullmatch(r"[a-z]{5,}", word):
+            return self.derived.get(word)
+        self.derived[word] = None  # so that it can't go in a circle
+        for name, front, back, kind, says in self.families:
+            stem = word[len(front):len(word) - len(back)]
+            if not (word.startswith(front) and word.endswith(back) and len(stem) > 2):
+                continue
+            roots = [stem]
+            if back:  # washable, usable, runner, carrier
+                roots += [stem + "e"] + [stem[:-1]] * (stem[-1] == stem[-2]) + [stem[:-1] + "y"] * stem.endswith("i")
+            if kind == "participle":
+                roots = [verb for verb, form in self.forms(stem) if form == "part"]
+            for root in roots:
+                made = self.word(root)
+                if not made or kind in ("verb", "participle") and not self.is_verb(root) or kind == "adjective" and not self.is_adjective(root) or kind == "noun" and not self.is_noun(root):
+                    continue
+                two = "y" in self.latis.words[self.latis.find(made)]
+                says = says.replace("W(y, x)", "W(y, x)" if two else "W").replace("W(y)", "W(y)")
+                self.latis.made[word], self.latis.topic[word] = says.replace("W", made), "families"
+                try:
+                    self.latis.find(word)
+                except Problem:
+                    self.latis.made.pop(word)
+                    continue
+                self.known[word], self.derived[word] = word, (name, says.replace("W", made))
+                if name in ("again", "too much", "making so"):
+                    self.verbs.add(word)
+                    self.only_verbs.add(word)
+                elif name != "who does it":
+                    self.adjectives.add(word)
+                return self.derived[word]
+        return None
 
     def is_verb(self, base):
         return base in self.verbs or f"{base}-it" in self.known
@@ -199,6 +243,10 @@ class English:
                 out.append((base, form))
         for base, form in self.irregular.get(w, []):
             add(base, form)
+        for front in ("re", "over"):  # rewrote, overslept
+            if w.startswith(front) and w[len(front):] in self.irregular and w not in self.known:
+                for base, form in self.irregular[w[len(front):]]:
+                    add(front + base, form)
         if w == "looked-after":
             out += [("look-after", "past"), ("look-after", "part")]
         if w in ODD:
@@ -214,6 +262,8 @@ class English:
             if w.endswith(end) and len(w) > len(end) + 1 and not (end == "s" and w.endswith("ss")):
                 stem = w[: -len(end)]
                 for base in [stem + put for put in puts] + ([stem[:-1]] if len(stem) > 2 and stem[-1] == stem[-2] and end not in ("s", "es") else []):
+                    if base not in self.known:
+                        self.derive(base)
                     if end in ("ed", "ied", "ing") and not self.is_verb(base) or end in ("er", "ier", "est", "iest", "ly", "ily", "ness", "iness") and not self.is_adjective(base):
                         continue
                     for form in some:

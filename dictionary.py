@@ -30,6 +30,11 @@ class Dictionary(grids.Latis):
                         self.read(line, path.stem)
                     except Problem as problem:
                         raise Problem(f"{path.name} line {number}: {problem}") from None
+        for name in self.same:  # another name for another name
+            seen = {name}
+            while (other := self.same.get(self.same[name], self.same[name])) != self.same[name] and other not in seen:
+                seen.add(other)
+                self.same[name] = other
 
     def read(self, line, topic):
         names, _, made = line.partition(" = ")

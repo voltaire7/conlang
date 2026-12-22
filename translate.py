@@ -1230,6 +1230,8 @@ def report(it, lines):
         if english:
             print(english)
         print(f"  {' '.join(words)}\n    {'  '.join(' '.join(row) for row in rows)}")
+    if made := [f"{word} = {it.english.derived[word][1]}" for word in it.english.derived if it.english.derived[word] and any(re.search(rf"\b{word}\b", w) for _, words, _ in lines for w in words)]:
+        print(f"Made by rule: {', '.join(made)}")
     if it.unknown:
         print(f"Words it doesn't know, left out: {', '.join(dict.fromkeys(it.unknown))}")
     it.loose = [some for some in it.loose if some]

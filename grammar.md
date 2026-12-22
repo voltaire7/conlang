@@ -75,6 +75,20 @@ Sanskrit is the closest relative that Latis has, for four reasons.
 
 What Latis doesn't take over: endings that must agree, three genders, eight cases, and words that melt together at the edges.
 
+## Word families
+
+Sanskrit makes the doer, the tool and what can be done from a root in a fixed way. Latis does so too. The rules are in [`families.txt`](families.txt), and the dictionary follows them. The translator also uses them for words that the dictionary doesn't have, which gives it nearly 6,000 more:
+
+| Family | It says | For example |
+|---|---|---|
+| who does it | `someone potential(W)` | *singer* can sing |
+| what for | `tool(x, W)`, `place(x, W)` | *kitchen* is a room for cooking |
+| can be done | `potential(W(y, x))` | *washable* |
+| undone | `not(W(y, x))` | *unpainted* |
+| not, without | `not(W)`, `without(x, W)` | *unafraid*, *fearless* |
+| making so | `make(x, W(y))` | *harden* |
+| again, too much | `W again`, `excess(W) bad` | *rewrite*, *oversleep* |
+
 ## The order of atoms
 
 People prefer words that belong together to [stand close together](https://doi.org/10.1073/pnas.1502134112). For *equal*, *union* and the like, order says nothing, so the shorter part could always come first. This is how far apart an atom and what it takes are, on average, in the whole dictionary:
@@ -94,4 +108,3 @@ The words are already close to the best order. Changing it would win 8%, but the
 - **What a sentence is.** One English claim becomes one sentence.
 - **Two pointers.** They're subject and object in most sentences, although either one can be the doer.
 - **Because, although and if.** They join two claims like in English. Many languages just put the claims side by side.
-- **Word families aren't regular yet.** Sanskrit makes the doer, the tool and the place from a root in a fixed way. Latis has `someone potential(…)`, `tool(x, …)` and `place(x, …)`, but not every word follows them.

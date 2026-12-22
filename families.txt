@@ -1,0 +1,32 @@
+# Word families: how one word makes others. english.py uses these rules for words
+# that the dictionary doesn't have, and dictionary/ follows the same ones.
+#
+#   family | in English | root is | what it says, with W for the root
+#
+# W(y, x) turns the root around: it isn't the one who does it. If the root is only
+# about one thing, it stays W. Rules are tried from the top.
+
+can't be done  | un-able un-ible in-able in-ible   | verb       | impossible(W(y, x))
+can be done    | -able -ible                       | verb       | potential(W(y, x))
+undone         | un-                               | participle | not(W(y, x))
+not            | un- in- im- ir- il- dis- non-     | adjective  | not(W)
+without        | -less                             | any        | without(x, W)
+full of        | -ful                              | any        | excess(W)
+too much       | over-                             | verb       | excess(W) bad
+again          | re-                               | verb       | W again
+making so      | -en                               | adjective  | make(x, W(y))
+a little       | -ish                              | adjective  | deficit(W)
+who does it    | -er -or                           | verb       | someone potential(W)
+
+# These have no ending in English, so only the dictionary uses them.
+
+tool           |                                   | verb       | tool(x, W)
+place          |                                   | any        | place(x, W)
+wanting to     |                                   | verb       | want(x, W)
+
+# Look like family, but aren't.
+
+not family: resign reserve restore resort relay resent relate refund reform recount recess remark retire repose reclaim remove repeat undergo understand undertake overcome overlook overtake overthrow overhear invest intend indent invent inform impress impose impact dispose dislocate cooker counter toaster meter matter better number under corner finger over ever never other proper paper supper tower power redress repress reprove resolve represent
+not family: disclose disclosed infirm infancy incurrent insole impale impassive intender intense imbitter inclose immute imprint inborn inburnt inpatient invaluable infamous indifferent informal informer incorporate indue inform influent insure inflat intoxic inalien ingross indurable inshining infalling insightful indevoted dispatchful distender discriminal discutable discute discordful disvulnerability
+not family: handful mouthful spoonful cupful armful bagful bottleful boxful bowlful plateful roomful houseful earful eyeful glassful jarful manful panful potful pocketful fistful pitiful
+not family: comer countor countor waster rubber saver solder ringer hanger closer cutter lighter printer stapler setter copper pepper bitter batter fatter
