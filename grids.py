@@ -578,6 +578,12 @@ def facts(tree, who, now):
                     if second[0] == "actual":
                         return link + facts(cause, who, now) + facts(effect, who, now)
                     return link + ([("if", facts(cause, who, now), facts(effect, who, now))] if head == "equal" else [])
+    if head in ("equal", "distinct") and value(tree[1]) == 0 and value(tree[2]) is None and tree[2][0] in ("excess", "deficit"):
+        if head == "distinct":
+            return facts(tree[2], who, now)
+        return [(f"not {tree[2][0]}", term(tree[2][1], who, now))]  # that there is more of it than usual, is nothing
+    if head == "potential":
+        return [("distinct", ("number", 0), term(tree, who, now))]
     if head in ("equal", "distinct", "union", "disjoint"):
         return [(head, term(tree[1], who, now), term(tree[2], who, now))]
     return [term(tree, who, now)] if head in ("excess", "deficit") else []
@@ -709,6 +715,10 @@ def fits_ways(known, ways):
     return any(fits_ways(known + way, ways[1:]) for way in ways[0]) if fits(known) else False
 
 
+def as_tuple(tree):
+    return (tree[0], *(as_tuple(t) for t in tree[1:]))
+
+
 def clash(latis, sentences):
     """The first words that can't be true together, as (sentence, word) numbers, or None. Sentences are lists of rows."""
     who, said = {"x": "x", "y": "y"}, []
@@ -719,6 +729,11 @@ def clash(latis, sentences):
             if tree[0] == "equal" and tree[1][0] in who and (n := value(tree[2])) is not None:
                 if named.setdefault(tree[1][0], (n, i))[0] != n:
                     return [(now, named[tree[1][0]][1]), (now, i)]
+        for i, tree in enumerate(trees):  # without a number, who says or hears this is enough
+            for p in who:
+                for n, side in (("I", ("exterior", (p,))), ("you", ("successor", ("interior", (p,))))):
+                    if tree[0] == "equal" and as_tuple(tree[1]) == side and value(tree[2]) == -1:
+                        named.setdefault(p, (n, i))
         who |= {pointer: n for pointer, (n, _) in named.items()}
         names = {i for _, i in named.values()}
         for i, tree in enumerate(trees):

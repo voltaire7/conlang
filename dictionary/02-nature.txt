@@ -197,3 +197,4 @@ sour = mouth(y) acid(interior x)
 salty = mouth(y) crystal(interior x)
 spicy = mouth(y) hot(y)
 perfume, fragrance = smell good liquid
+abyss, chasm = hole excess(deep)

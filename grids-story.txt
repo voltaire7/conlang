@@ -10,17 +10,17 @@
 # A number says who x or y is, until there is a new number. One sentence
 # comes after the other.
 
-Marie lives near the sea. = Marie person water(exterior x) : 1 is someone with 23 kinds in the core, and around her there is water
-Rex is her friend. = Rex(y) dog(y) love : 2 is someone with 39 kinds in the core, and in her is that the same thing is inside both
+Marie lives near the sea. = Marie person water(exterior x) : -2 is someone with 23 kinds in the core, and around her there is water
+Rex is her friend. = Rex(y) dog(y) love : -3 is someone with 39 kinds in the core, and in her is that the same thing is inside both
 He is old and slow. = old(y) slow(y) : a lot came before him, and little changes
 One night, snow fell. = water(exterior x) cold(exterior x) : around her there is water, and it is cold there
 Then Rex was gone. = leave : they were one, and now they are not
 Marie was afraid, because he was gone. = because(leave(predecessor x, predecessor y), fear) : after they had come apart, all that could come is that she has in her how she could come apart
 So she went into the night. = because(fear, go) : after that fear, all that could come is that she is in another place
 Then she heard Rex. = hear : what is in her is what he gives off
-Rex had found a child, small and cold. = Rex third(y) find(predecessor x, predecessor y) young(y) cold(y) : before this, 2 and 3 became one; little came before 3, and it is cold in there
-He lay against the child, and his warmth warmed it. = near because(hot, hot(y)) : what is around them is one; after it is hot in 2, all that could come is that it is hot in 3
-Marie made a fire, and gave the child food. = Marie hot(exterior y) alive(y) : 1 is here; it is hot around 3, and in the core of 3 is that more comes after it, and more does
-In the morning, the child's mother came. = fourth mother find : in the core of 3 is that it was once inside 4; they were not one, and now they are
-Rex is still old and slow. = Rex old slow : a lot came before 2, and little changes
-But if you're cold, he's near you. = you Rex(y) if(cold, near) : you are nothing, he is 2; after it is cold in you, all that could come is that you are near
+Rex had found a child, small and cold. = Rex third(y) find(predecessor x, predecessor y) young(y) cold(y) : before this, -3 and -4 became one; little came before -4, and it is cold in there
+He lay against the child, and his warmth warmed it. = near because(hot, hot(y)) : what is around them is one; after it is hot in -3, all that could come is that it is hot in -4
+Marie made a fire, and gave the child food. = Marie hot(exterior y) alive(y) : -2 is here; it is hot around -4, and in the core of -4 is that more comes after it, and more does
+In the morning, the child's mother came. = fourth mother find : in the core of -4 is that it was once inside -5; they were not one, and now they are
+Rex is still old and slow. = Rex old slow : a lot came before -3, and little changes
+But if you're cold, he's near you. = you Rex(y) if(cold, near) : you are where this will be, he is -3; after it is cold in you, all that could come is that you are near

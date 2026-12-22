@@ -7,1031 +7,1222 @@
   translate.py test                   try the sentences in translate-tests.txt
 
 It works by rules, so it never makes anything up: what it doesn't know, it leaves
-out and says so. The rules, and why they are like this, are in grammar.md.
+out and says so. First english.py reads a sentence, as a tree of who does what.
+Then this turns the tree into Latis. The rules, and why they are like this, are
+in grammar.md.
 """
-import copy
 import re
 import sys
 from pathlib import Path
 
 import grids
 from dictionary import Dictionary
+from english import GIVE, Clause, English, Group, Join, Np
 from grids import HERE, Problem
 
 TESTS = HERE / "translate-tests.txt"
 
-DETS = set("a an the this that these those some any another".split())
-OWNERS = {"my": "i", "your": "you", "his": "he", "her": "she", "its": "it", "our": "we", "their": "they"}
-PRONOUNS = {"i": "i", "me": "i", "myself": "i", "you": "you", "yourself": "you", "he": "he", "him": "he", "himself": "he",
-            "she": "she", "her": "she", "herself": "she", "it": "it", "itself": "it", "we": "we", "us": "we", "they": "they", "them": "they",
-            "someone": "someone", "somebody": "someone", "something": "thing", "everyone": "everyone", "everybody": "everyone",
-            "everything": "everything", "nobody": "nobody", "nothing": "nobody", "who": "who", "what": "who"}
-SELF = set("myself yourself himself herself itself themselves ourselves".split())
-BE = set("be am is are was were been being".split())
-MODALS = {"can": "potential", "could": "potential", "may": "potential", "might": "potential", "must": "must", "should": "must",
-          "will": "successor", "shall": "successor", "would": "potential"}
-HAVE, DO = set("have has had having".split()), set("do does did".split())
-NOT = {"not", "never", "n't"}
-MORE = {"very": "excess", "really": "excess", "extremely": "excess", "so": "excess", "often": "excess", "always": "excess", "a-lot": "excess",
-        "hardly": "deficit", "barely": "deficit", "seldom": "deficit", "rarely": "deficit", "slightly": "deficit"}
-PLACE = {"in": "", "at": "", "on": "", "inside": "", "by": "", "near": "", "beside": "", "under": "", "over": "", "behind": "", "around": "",
-         "through": "", "across": "", "along": "", "above": "", "below": "", "between": "", "among": "", "against": "", "with": "", "of": "",
-         "to": "successor ", "into": "successor ", "onto": "successor ", "toward": "successor ", "towards": "successor ",
-         "from": "predecessor ", "off": "predecessor ", "out-of": "predecessor "}
-OTHERS = {"about", "for", "without", "like", "during", "after", "before", "since", "until", "than", "as"}
-JOINS = {"because": "because", "although": "although", "though": "although", "if": "if", "since": "because", "when": "when", "while": "when",
-         "after": "after", "before": "before", "until": "before"}
-HOLD = {"think": "have", "believe": "have", "know": "true", "hope": "want", "wish": "want", "want": "want", "try": "goal", "decide": "goal",
-        "fear": "fear", "imagine": "may", "dream": "may", "expect": "will", "remember": "was", "forget": "forget", "feel": "have",
-        "say": "declare", "tell": "declare", "promise": "declare", "claim": "declare", "see": "true", "hear": "true", "learn": "true",
-        "like": "good", "love": "good", "hate": "bad"}
-GIVE = set("give send bring show sell lend pay teach offer tell ask hand-over".split())
-TAKE = set("take steal buy borrow receive get absorb".split())
-IRREGULAR = {past: verb for verb, pasts in {
-    "go": "went gone", "find": "found", "fall": "fell fallen", "lie": "lay lain", "make": "made", "give": "gave given", "come": "came",
-    "see": "saw seen", "hear": "heard", "know": "knew known", "say": "said", "tell": "told", "think": "thought", "feel": "felt",
-    "leave": "left", "take": "took taken", "eat": "ate eaten", "drink": "drank drunk", "run": "ran", "sit": "sat", "stand": "stood",
-    "sleep": "slept", "write": "wrote written", "read": "read", "speak": "spoke spoken", "sing": "sang sung", "swim": "swam swum",
-    "fly": "flew flown", "break": "broke broken", "buy": "bought", "sell": "sold", "bring": "brought", "catch": "caught", "teach": "taught",
-    "fight": "fought", "win": "won", "lose": "lost", "keep": "kept", "hold": "held", "meet": "met", "pay": "paid", "send": "sent",
-    "build": "built", "grow": "grew grown", "throw": "threw thrown", "draw": "drew drawn", "forget": "forgot forgotten", "begin": "began begun",
-    "die": "died dying", "become": "became", "hide": "hid hidden", "steal": "stole stolen", "wake": "woke woken", "wear": "wore worn",
-    "ride": "rode ridden", "drive": "drove driven", "shine": "shone", "blow": "blew blown", "feed": "fed", "sweep": "swept", "weep": "wept", "bend": "bent", "seek": "sought", "slide": "slid",
-    "spin": "spun", "stick": "stuck", "strike": "struck", "tear-up": "tore torn", "weave": "wove woven", "ring": "rang rung", "flee": "fled", "creep": "crept",
-    "dream": "dreamt", "forgive": "forgave forgiven", "forbid": "forbade forbidden", "shake": "shook shaken", "breed": "bred", "kneel": "knelt", "sink": "sank sunk", "burn": "burnt", "choose": "chose chosen",
-    "bite": "bit bitten", "hit": "hit", "cut": "cut", "put": "put", "get": "got gotten", "lead": "led", "bear": "bore", "born": "born",
-    "freeze": "froze frozen", "dig": "dug", "shoot": "shot", "hang": "hung", "swear": "swore sworn", "lend": "lent", "spend": "spent",
-    "understand": "understood", "rise": "rose risen", "stay": "stayed", "do": "done", "tie": "tied tying", "obey": "obeyed"}.items() for past in pasts.split()}
-PLURAL = {"men": "man", "women": "woman", "children": "child", "people": "people", "feet": "foot", "teeth": "tooth", "mice": "mouse", "geese": "goose",
-          "wolves": "wolf", "knives": "knife", "wives": "wife", "sheep": "sheep", "fish": "fish", "deer": "deer",
-          "news": "news", "clothes": "clothes", "glasses": "glasses", "physics": "physics", "mathematics": "mathematics", "politics": "politics"}
-COMPARE = {"better": "good", "best": "good", "worse": "bad", "worst": "bad", "more": "many", "most": "many", "less": "few", "least": "few",
-           "farther": "far", "further": "far", "elder": "old"}
-COUNTS = {w: n for n, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}
-ALWAYS_VERBS = set("change stay go leave find hear know learn forget remember expect imagine want love sleep feel lie flow die live say have give take make "
-                   "keep lose like hate see think believe exist begin end hold get absorb emit use come fall rise climb drop sink approach depart "
-                   "disappear appear hope trust need seem fear repeat escape remain cure reside dwell rain snow storm thunder "
-                   "belong betray blink bounce cancel carve cheat communicate consider contribute convince cooperate dare decorate demand depend destroy dissolve "
-                   "distribute disturb drift drip emerge enable encourage endure enjoy erase establish evacuate expand explore export faint fetch flirt forgive "
-                   "freeze melt boil burn explode grow repeat become adapt adjust adopt advise announce annoy appeal approve assign avoid behave bleed "
-                   "blush boast collapse complicate confess confirm confront consume cope crave criticize debate deserve differ digest discourage dismiss "
-                   "distort donate download upload edit elaborate engage enrol erupt escalate estimate exaggerate expire extinguish fulfil hibernate inherit "
-                   "migrate multiply persuade predict recommend reproduce seduce suggest translate vanish vomit invade conquer invest advertise vote "
-                   "arrest punish sacrifice bless curse meditate recognize realize suppose worry respect doubt regret".split())
+GETS = {"give", "send", "lend", "sell", "pay", "offer", "hand-over", "bring", "tell", "teach", "show", "bring-along", "ask"}
+TAKE = {"take", "steal", "buy", "borrow", "receive", "get", "absorb", "earn", "seize"}
+HOLDS = set("cup glass bottle bowl group system herd crowd bag box drop pile slice basket bucket plate handful heap pair bunch jar barrel pot army list forest mountain sea flock row series".split())
+ABOUT = set("picture story song book map photo portrait tale poem history image sign symbol painting film idea thought dream memory fear news".split())
 KIN = set("child baby mother father parent son daughter sibling brother sister twin grandparent grandfather grandmother grandchild uncle aunt cousin nephew niece "
           "ancestor descendant spouse husband wife bride groom friend lover enemy rival companion leader follower part piece half opposite".split())
+MOTION = {"go", "come", "return", "travel", "walk", "run", "drive", "fly", "swim", "come-back", "ride", "sail", "hurry", "bring-along", "bring", "carry", "send"}
+INTO = {"to": "successor ", "into": "successor ", "onto": "successor ", "toward": "successor ", "towards": "successor ", "from": "predecessor ", "off": "predecessor ",
+        "out-of": "predecessor ", "after": "predecessor ", "since": "predecessor ", "before": "successor ", "until": "successor "}
+BETWEEN_TWO = {"with": "connections", "to": "approach", "toward": "approach", "towards": "approach", "from": "depart", "for": "good", "above": "above", "over": "above",
+               "under": "below", "below": "below", "behind": "behind", "into": "enter", "after": "after-that", "before": "before-that"}
+FACT = set("know see hear learn understand notice discover realize recognize remember prove show find explain".split())
+SAYING = set("say tell claim explain announce agree swear answer reply argue shout scream whisper write read admit teach complain declare warn suggest show prove cry call-out promise".split())
+SPOKE = {"say", "ask", "cry", "answer", "reply", "shout", "whisper", "call", "think", "tell"}
 WEATHER = {"rain", "snow", "storm", "thunder", "hail"}
-FOLK = {"child", "dog", "cat", "person", "someone", "chimp"}
-SAME = {"live": "alive", "die": "death", "remain": "stay", "need": "want", "seem": "appearance", "appear": "emerge", "die-out": "extinct", "warm-up": "heat",
-        "woods": "forest", "lie-on": "lie-down", "bear-child": "birth", "lay": "lie-down", "heal": "cure"}
 
 
-class Np:
-    """Someone or something in the text."""
+THINGS = set("smoke handle heap pile knot load pin plug shelter slice spell stain strip whip whistle wreck".split())  # as verbs, these are always the word with -it
+ATOMIC = {"people", "possible", "impossible", "true", "false", "certain", "necessary", "same"}  # said with atoms, and not always with a word
 
-    def __init__(self, words=(), kind="", number=None, tail=(), name="", owner=None, sure=False, no=False):
-        self.words, self.kind, self.number, self.tail, self.name, self.owner = list(words), kind, number, list(tail), name, owner
-        self.sure, self.no, self.every, self.both = sure, no, False, None
+
+class NoRoom(Exception):
+    """More people in one sentence than there are pointers."""
 
 
 class Translator:
     def __init__(self):
         self.latis = Dictionary()
-        self.known = {**{n: n for n in [*self.latis.words, *self.latis.made]}, **self.latis.same}
-        self.verbs = ALWAYS_VERBS | {n for n in self.known if self.latis.topic.get(self.latis.same.get(n, n)) == "04-doing"}
-        self.verbs |= {n for n, main in self.latis.same.items() if main in ("say", "take", "give", "make", "keep", "absorb", "think")}
+        self.english = English(self.latis)
         self.start()
 
     def start(self):
         self.people, self.seats, self.unknown, self.loose = {}, {"x": None, "y": None}, [], []
-        self.count, self.kinds, self.last, self.story, self.told, self.asking = 0, {}, [], False, {}, False
-        self.every, self.extra, self.pair = None, [], None
-        self.holder, self.subject, self.busy, self.taken, self.named = None, None, set(), set(), set()
+        self.count, self.kinds, self.last, self.story, self.told = 0, {}, [], False, {}
+        self.order, self.used = {}, set()
+        self.unsaid, self.joined = None, False
+        self.tight, self.each, self.speaker = False, False, None
+        self.refs, self.keep, self.gaps, self.pair, self.voice, self.holder, self.subject = {}, [], [], None, None, None, None
+        self.english.names = set()
+        self.open()
 
-    # ---- Words ----
-
-    def lemma(self, word):
-        """The dictionary form of a word, and what its ending said."""
-        if word in SAME and SAME[word] in self.known:
-            return SAME[word], ""
-        for table, mark in ((IRREGULAR, "past"), (PLURAL, "many"), (COMPARE, "more")):
-            if word in table and table[word] in self.known | SAME:
-                return SAME.get(table[word], table[word]), "" if table is PLURAL and table[word] == word else mark
-        if word in self.known:
-            return word, ""
-        for end, mark, puts in (("'s", "own", [""]), ("ies", "many", ["y"]), ("es", "many", ["", "e"]), ("s", "many", [""]), ("ied", "past", ["y"]),
-                                ("ed", "past", ["", "e"]), ("ing", "now", ["", "e"]), ("iest", "more", ["y"]), ("est", "more", ["", "e"]),
-                                ("ier", "more", ["y"]), ("er", "more", ["", "e"]), ("ily", "", ["y"]), ("ly", "", ["", "e", "le"]), ("iness", "", ["y"]), ("ness", "", [""])):
-            if word.endswith(end) and len(word) > len(end) + 1:
-                stem = word[: -len(end)]
-                if end == "es" and not stem.endswith(("s", "x", "z", "ch", "sh", "o")):
-                    puts = ["e"]  # bees aren't many "be"
-                for base in [stem + put for put in puts] + ([stem[:-1]] if len(stem) > 2 and stem[-1] == stem[-2] else []):
-                    if base in self.known or base in SAME:
-                        return SAME.get(base, base), mark
-        for near in (f"{word}-it", f"{word}-down", f"{word}-at"):
-            if near in self.known:
-                return near, ""
-        return None, ""
-
-    def done(self, word):
-        """The verb in opened or closed, which are also words for how something is."""
-        if word in self.known and word.endswith("ed"):
-            for base in (word[:-2], word[:-1]):
-                if base in self.verbs or f"{base}-it" in self.known:
-                    return base if base in self.verbs else f"{base}-it"
-        return None
-
-    def is_verb(self, word):
-        if self.done(word):
-            return True
-        base, mark = self.lemma(word)
-        return base is not None and (base in self.verbs or mark in ("past", "now") or base in ("alive", "death", "stay") and word not in ("alive", "death")
-                                     or f"{base}-it" in self.known or word in IRREGULAR)
-
-    def is_thing(self, word):
-        return self.lemma(word)[0] is not None or word in COUNTS or word.isdigit()
-
-    # ---- Reading English ----
-
-    def tokens(self, sentence):
-        text = re.sub(r"\b(can)not\b", r"\1 not", sentence.replace("’", "'"))
-        text = re.sub(r"\bcan't\b", "can not", re.sub(r"\bwon't\b", "will not", text, flags=re.I), flags=re.I)
-        text = re.sub(r"(\w)n't\b", r"\1 not", text)
-        for short, full in (("'re", " are"), ("'ll", " will"), ("'ve", " have"), ("'m", " am"), ("'d", " would")):
-            text = text.replace(short, full)
-        text = re.sub(r"\b(he|she|it|that|there|who|what|where)'s\b", r"\1 is", text, flags=re.I)
-        text = re.sub(r"\bout of\b", "out-of", re.sub(r"\ba lot\b(?! of)", "a-lot", re.sub(r"\ba lot of\b|\blots of\b", "many", text)))
-        text = re.sub(r"\bno one\b", "nobody", text, flags=re.I)
-        found = re.findall(r"[A-Za-z][A-Za-z'-]*|\d+|,", text)
-        out = []
-        while found:  # words of the dictionary that English writes as two
-            for size in (3, 2):
-                joined = "-".join(found[:size]).lower()
-                if len(found) >= size and "," not in found[:size] and joined in self.known:
-                    out.append(joined)
-                    found = found[size:]
-                    break
-            else:
-                out.append(found.pop(0))
-        for i, word in enumerate(out):
-            low = word.lower()
-            is_name = word[0].isupper() and low != "i" and (i > 0 or not (self.lemma(low)[0] or self.closed(low))) or word.removesuffix("'s") in self.people
-            out[i] = word if is_name else low
-        return out
-
-    @staticmethod
-    def closed(w):
-        return w in DETS or w in OWNERS or w in PRONOUNS or w in BE or w in MODALS or w in HAVE or w in DO or w in NOT or w in MORE or w in PLACE or w in OTHERS \
-            or w in JOINS or w in ("and", "or", "but", "then", "there", "no", "every", "each", "all", "to", ",", "where", "which", "whose", "how", "why", "let", "both", "too", "also", "just", "only", "ago")
-
-    def np(self, t, i, giving=False):
-        """Reads who or what a sentence is about, from word i on."""
-        if i >= len(t):
-            return None, i
-        w = t[i]
-        if w in PRONOUNS and not (w == "her" and i + 1 < len(t) and self.is_thing(t[i + 1]) and not self.closed(t[i + 1])):
-            return self.tail(Np(kind=PRONOUNS[w], name="self" if w in SELF else ""), t, i + 1)
-        if w[0].isupper() and not w.endswith("'s"):
-            return self.tail(Np(kind="name", name=w), t, i + 1)
-        out, start = Np(), i
-        if w in OWNERS:
-            out.owner, out.sure, i = Np(kind=OWNERS[w]), True, i + 1
-        elif w in ("every", "each", "all"):
-            out.every, out.number, i = True, None, i + 1 + (i + 1 < len(t) and t[i + 1] == "the")
-        elif w == "no":
-            out.no, i = True, i + 1
-        elif w in DETS:
-            out.sure, i = w in ("the", "this", "that", "these", "those"), i + 1
-        elif w[0].isupper():
-            out.owner, i = Np(kind="name", name=w[:-2]), i + 1
-        degree = ""
-        while i < len(t) and t[i] != ",":
-            w = t[i]
-            if w in ("and",) and i + 1 < len(t) and out.words and i > start and self.is_thing(t[i + 1]) and not self.closed(t[i + 1]) and i + 2 < len(t) \
-                    and self.is_thing(t[i + 2]) and not self.closed(t[i + 2]) and not self.is_verb(t[i + 2]):
-                i += 1
-                continue
-            if w in MORE:
-                degree, i = MORE[w], i + 1
-                continue
-            if w in COUNTS or w.isdigit():
-                out.number, i = COUNTS.get(w) or int(w) if w != "zero" else 0, i + 1
-                continue
-            if self.closed(w) and w != "like" or w[0].isupper():
-                break
-            if w.endswith("'s") and out.words == [] or w.endswith("'s") and self.lemma(w[:-2])[0]:
-                out = Np(owner=Np(words=[*out.words, self.lemma(w[:-2])[0] or ""], sure=out.sure), sure=True)
-                i += 1
-                continue
-            base, mark = self.lemma(w)
-            if out.words and self.is_verb(w) and not (i + 1 < len(t) and self.is_thing(t[i + 1]) and not self.closed(t[i + 1]) and mark == "now"):
-                break  # the verb
-            if base is None:
-                if not re.fullmatch(r"[a-z'-]+", w):
-                    break
-                self.unknown.append(w)
-                i += 1
-                continue
-            out.words.append(f"{degree}({base})" if degree else base)
-            if mark == "many" and out.number is None and not out.every and "many" not in out.words and "few" not in out.words:
-                out.number = "many"
-            degree, i = "", i + 1
-            if giving and self.folk(base):
-                break
-        if not out.words and out.owner is None and out.number is None:
-            return None, start
-        return self.tail(out, t, i)
-
-    def tail(self, out, t, i):
-        """What comes after: "and the cat", "of the king", "that slept"."""
-        if i + 1 < len(t) and t[i] == "and":
-            other, j = self.np(t, i + 1)
-            if other and (j >= len(t) or not (t[j] in BE or t[j] in MODALS or t[j] in HAVE or t[j] in DO or self.is_verb(t[j])) or i and not self.has_verb(t[:i])):
-                out.both, i = other, j
-        if i + 1 < len(t) and t[i] == "of":
-            other, j = self.np(t, i + 1)
-            if other:
-                out.owner, i = other, j
-        if i + 1 < len(t) and t[i] in ("that", "who", "which") and (out.words or out.name) and (t[i + 1] in BE or t[i + 1] in HAVE or t[i + 1] in MODALS or t[i + 1] in DO or self.is_verb(t[i + 1])):
-            end = i + 2
-            while end < len(t) and t[end] != "," and not (end > i + 2 and (t[end] in BE or t[end] in MODALS or self.is_verb(t[end]) and t[end - 1] not in MODALS | {"to": 0} and t[end - 1] not in DETS and t[end - 1] not in NOT | HAVE | DO | BE)):
-                end += 1
-            out.tail, i = t[i + 1:end], end
-        elif i + 2 < len(t) and t[i] in ("that", "who", "which", "whom") and (out.words or out.name):  # the house that he built
-            who, j = self.np(t, i + 1)
-            if who and j < len(t) and self.is_verb(t[j]) and (j + 1 == len(t) or self.closed(t[j + 1]) or self.is_verb(t[j + 1])):
-                mark = self.done(t[j]) or self.lemma(t[j])[1] == "past"
-                out.tail, i = ["was" if mark else "is", "DONE", t[j], "by", *t[i + 1:j]], j + 1
-        return out, i
-
-    def has_verb(self, t):
-        return any(w in BE or w in MODALS or w in HAVE or w in DO or self.is_verb(w) for w in t)
+    def open(self):
+        """A new sentence of Latis."""
+        self.names, self.said, self.before, self.busy, self.around, self.deep = {}, [], [], set(), set(), 0
+        self.causes = []
+        self.taken = set()
 
     # ---- Who is who ----
 
-    def number_for(self, np):
+    def new(self, kind=""):
+        self.count += 1
+        self.kinds[self.count] = kind
+        return self.count
+
+    def number(self, np):
         """The number of someone: the same one for the same person."""
-        if np.kind == "you":
-            return 0
-        if np.kind == "name":
+        if np.ref is not None:
+            return np.ref
+        if id(np) not in self.refs:
+            self.refs[id(np)] = self.find(np)
+        return self.refs[id(np)]
+
+    def head(self, np):
+        return np.words[-1][0] if np.words else "thing"
+
+    def find(self, np):
+        pron = np.pron
+        if self.voice and pron in ("i", "you"):
+            return self.voice[pron]
+        if np.name:
             if np.name not in self.people:
-                self.people[np.name] = self.new()
+                self.people[np.name] = self.new("name")
             return self.people[np.name]
-        if np.kind in ("he", "she", "it", "they", "we", "i"):
-            if np.kind in ("i", "we"):
-                return self.people.setdefault(np.kind, None) or self.people.__setitem__(np.kind, self.new()) or self.people[np.kind]
-            wants = {"he": "man", "she": "woman"}.get(np.kind)
-            order = [n for n in reversed(self.last)]
-            if self.holder is not None and self.kinds.get(self.holder) in (wants, "", "name", "someone", None if np.kind != "it" else "thing"):
-                if wants:
-                    self.kinds[self.holder] = wants  # "he said that he": most likely the same one
+        if pron in ("i", "you", "we"):
+            if pron not in self.people:
+                self.people[pron] = self.new("someone")
+            return self.people[pron]
+        if pron in ("he", "she", "it", "they"):
+            wants = {"he": "man", "she": "woman"}.get(pron)
+            if self.holder is not None and pron != "it" and self.kinds.get(self.holder) in (wants, "", "name", "someone") and self.holder not in self.taken:
+                self.kinds[self.holder] = wants or self.kinds[self.holder]  # "he said that he": most likely the same one
                 return self.holder
+            if self.joined and pron in ("it", "they") and self.subject is not None and self.subject not in self.taken and self.kinds.get(self.subject) in ("", "thing"):
+                return self.subject  # the city burned because it was dry
             for sure in (True, False):
-                for n in order:
+                for n in reversed(self.last):
                     kind = self.kinds.get(n)
-                    if n in self.taken or n == 0 or np.kind in ("he", "she") and kind == "thing" or np.kind == "it" and kind in ("man", "woman", "name", "someone"):
+                    if n in self.taken or n in (self.people.get("i"), self.people.get("you")) or pron in ("he", "she") and kind == "thing" or pron == "it" and kind in ("man", "woman", "name", "someone"):
                         continue
                     if wants and kind in ("man", "woman") and kind != wants:
                         continue
-                    if not sure or kind == wants or np.kind == "it" and kind == "thing":
-                        if wants and kind in ("name", "someone", "", None):
+                    if not sure or kind == wants or pron == "it" and kind == "thing":
+                        if wants and kind != "thing":
                             self.kinds[n] = wants
                         return n
-            n = self.new()
-            if wants:
-                self.kinds[n] = wants
-            return n
-        if np.kind == "someone" or np.kind in ("thing", "who"):
-            return self.new()
+            return self.new(wants or ("thing" if pron == "it" else ""))
+        if pron or np.items or not np.words:
+            return self.new("someone" if pron in ("someone", "who", "everyone", "nobody") else "")
         head = self.head(np)
-        owner = np.owner and self.number_for(np.owner) if np.owner else None
-        key = (head, owner)
-        if np.sure:
-            for name, n in self.people.items():
-                if isinstance(name, tuple) and name[0] == head and not (n in self.taken and set(np.words) - self.told.get(n, set())) and (owner is None or name[1] in (None, owner)):
+        owner = np.owner and not np.owner.gap and not np.of and self.owner(np.owner) or None
+        if np.det == "the" or np.owner:
+            for (name, whose), n in reversed([(k, n) for k, n in self.people.items() if isinstance(k, tuple)]):
+                fresh = {w for w, _ in np.words} - {w for w in self.told.get(n, ()) if isinstance(w, str)}
+                if name == head and n not in self.taken and not fresh - {"other", "same"} and (owner is None or whose in (None, owner)):
                     return n
-        n = self.people[key] = self.new()
-        self.kinds[n] = "man" if head in ("man", "boy", "father", "son", "brother", "king", "husband") else "woman" if head in ("woman", "girl", "mother", "daughter", "sister", "queen", "wife") else \
-            "woman" if "female(" in self.latis.made.get(head, "") else "man" if re.search(r"\bmale\(", self.latis.made.get(head, "")) else \
-            "someone" if self.latis.topic.get(self.known.get(head)) == "06-people" and self.folk(head) else "" if self.folk(head) else "thing"
+        made = self.latis.made.get(self.english.word(head), "")
+        kind = "man" if head in ("man", "boy", "father", "son", "brother", "king", "husband", "god") or re.search(r"\bmale\(", made) else \
+            "woman" if head in ("woman", "girl", "mother", "daughter", "sister", "queen", "wife") or "female(" in made else \
+            "thing" if not self.english.is_folk(head) else "someone" if self.latis.topic.get(self.english.known.get(head)) == "06-people" else ""
+        if head in ("government", "country", "city", "village", "army", "family", "crowd", "crew", "court", "company", "party"):
+            kind = ""  # it, or they
+        n = self.new(kind)
+        self.people.pop((head, owner), None)
+        self.people[head, owner] = n
         return n
 
-    @staticmethod
-    def head(np):
-        return re.sub(r"^\w+\((.+)\)$", r"\1", np.words[-1]) if np.words else "thing"
+    def owner(self, np, mine=None):
+        """The number of whoever something belongs to: "his" is most likely about the one who does it."""
+        if np.ref is None and id(np) not in self.refs:
+            subject, wants = self.subject, {"he": "man", "she": "woman"}.get(np.pron)
+            if np.pron in ("he", "she", "it", "they") and subject is not None and subject != mine \
+                    and (self.kinds.get(subject) in (wants, "", "name", "someone") or not wants and (np.pron == "they" or self.kinds.get(subject) in ("thing", ""))):
+                self.refs[id(np)] = subject
+                if wants:
+                    self.kinds[subject] = wants
+            else:
+                taken, self.taken = self.taken, {mine}
+                self.number(np)
+                self.taken = taken
+        return self.number(np)
 
-    def new(self):
-        self.count += 1
-        return self.count
+    def place(self, np, doer=None):
+        """The pointer for someone in this sentence. They keep the one they had, so whoever does something need not be x.
 
-    def seat(self, np, keep=()):
-        """Which pointer someone has in this sentence. They keep the one they had, so whoever does something need not be x."""
-        n = self.number_for(np)
+        When both are taken, they become something around whoever does it."""
+        if np.gap:
+            if isinstance(self.gaps[-1], str):
+                return self.gaps[-1]
+            np = self.gaps[-1]
+        n = self.number(np)
         self.taken.add(n)
         self.last = [m for m in self.last if m != n] + [n]
         for p, who in self.seats.items():
-            if who == n:
+            if who == n and (p in self.names or not self.deep or p in self.busy or True):
                 self.busy.add(p)
-                return p, []
-        free = [p for p in "xy" if p not in self.busy and p not in keep]
+                return p
+        free = [p for p in "xy" if p not in self.busy]
         if not free:
-            return None, []
+            if doer is None and self.tight and "x" in self.busy and "exterior x" not in self.around:
+                doer = "x"  # because his beak was short: the beak is something around him
+            if doer is None:
+                raise NoRoom
+            at = f"exterior {doer}"
+            if at in self.around:
+                self.leave_out(np)
+                return None
+            self.around.add(at)
+            if np.name or np.pron in ("i", "you", "he", "she", "it", "we", "they") or self.told.get(n):
+                self.said.append(f"equal({at}, {self.shown(n)})")
+            return at
         # the one that was spoken of longest ago makes room
-        free.sort(key=lambda p: (self.seats[p] is not None, self.last.index(self.seats[p]) if self.seats[p] in self.last else -1))
-        p = free[0]
+        p = min(free, key=lambda p: (self.seats[p] is not None, self.last.index(self.seats[p]) if self.seats[p] in self.last else -1))
+        self.seat(p, n)
+        return p
+
+    def seat(self, p, n):
         self.seats[p] = n
         self.busy.add(p)
-        return p, ["you" if n == 0 and p == "x" else f"equal({p}, {n})"]
+        self.names.pop(p, None)
+        me = next((word for word in ("i", "you") if self.people.get(word) == n), None)
+        self.names[p] = self.put({"i": "I", "you": "you"}[me], p) if me and not self.voice else f"equal({p}, {self.shown(n)})"
 
-    def describe(self, np, at):
-        """Says what someone or something is, wherever that is."""
-        if np.both:  # only the one who does it can be two so far
-            self.loose.append("and " + (" ".join(np.both.words) or np.both.name or np.both.kind))
-        n = self.seats.get(at)
-        said = self.told.setdefault(n, set()) if n is not None else set()
-        out = [self.put(w, at) for w in np.words if w not in said]
-        said.update(np.words)
-        if np.kind == "i" and "I" in said:
-            return []
-        if np.kind == "i":
-            said.add("I")
-            out.append(self.put("I", at))
-        if np.kind == "we":
-            out.append(self.put("I", at) + f" many({at})")
-        if np.kind == "someone":
-            out.append(self.put("someone", at))
-        if np.kind == "who":
-            out.append(self.put("unknown", at, at))
-        if np.kind == "everything":
-            out.append(self.put("everything", at))
-        if np.kind == "name" and at and np.name not in self.named:
-            self.named.add(np.name)
-            if self.kinds.setdefault(self.people.get(np.name), "name"):
-                pass
-        if np.number is not None:
-            out.append(self.put("many", at) if np.number == "many" else f"equal(interior {at}, {np.number})" if np.number != 1 else "")
-        return [w for w in out if w]
+    def shown(self, n):
+        """The number in the text: below nothing, so that it can't be how many there are. -1 is the text itself."""
+        return self.order.setdefault(n, -2 - len(self.order))
+
+    def leave_out(self, np):
+        self.loose.append(np if isinstance(np, str) else np.name or " ".join(w for w, _ in np.words or []) or np.pron or "something")
+
+    # ---- Words ----
 
     def put(self, word, x="x", y=None):
         """A word about someone: hear(y, x). Only what differs from x and y is written."""
-        if match := re.fullmatch(r"(excess|deficit)\((.+)\)", word):
-            return f"{match[1]}({self.put(match[2], x, y)})"
-        if y is None:
-            y = "_"  # nobody said who
-        name = self.latis.find(word)
+        self.used.add(word)
+        name = self.latis.find(self.english.word(word) or word)
+        shown = self.english.word(word) or word
         row = self.latis.words[name]
         has_x, has_y = "x" in row, "y" in row
+        if has_y and y is None:
+            y = f"exterior {x}" if re.search(r"[(]", x) else "_"  # nobody said who
         if has_x and has_y:
-            return word if (x, y) == ("x", "y") else f"{word}({x}, {y})"
+            return shown if (x, y) == ("x", "y") else f"{shown}({x}, {y})"
         if has_y:
-            return word if y == "y" else f"{word}(x, {f'exterior {x}' if y == '_' else y})"
-        return word if x == "x" else f"{word}({x})"
+            return shown if y == "y" else f"{shown}(x, {f'exterior {x}' if y == '_' else y})"
+        return shown if x == "x" else f"{shown}({x})"
 
-    # ---- Clauses ----
+    def takes_other(self, word):
+        return "y" in self.latis.words[self.latis.find(self.english.word(word) or word)]
 
-    def clause(self, t, subject=None, mood=""):
-        """One claim, as (who the pointers are, what else is said, the claim itself)."""
-        outer, self.every, self.mood = self.every, None, mood
-        try:
-            return self.claim(t, subject, mood)
-        finally:
-            self.every = outer
-
-    def claim(self, t, subject, mood):
-        first, said, i = [], [], 0
-        negative, tense, degree = False, "", ""
-        lead = []
-        while i < len(t) and (t[i] in ("then", "so", ",", "and", "but", "also", "just", "only", "too") or t[i] in MORE and i == 0):
-            i += 1
-        question = i < len(t) and (t[i] in BE or t[i] in DO or t[i] in MODALS) and subject is None and t[i + 1:i + 2] != ["not"] and self.asking
-        if question:  # Is he old? Did she find him?
-            helper, i = t[i], i + 1
-            who, j = self.np(t, i)
-            if who is None:
-                return first, said, []
-            rest = t[j:]
-            t = [*t[i:j], *(["did"] if helper == "did" else [] if helper in DO else [helper]), *rest]
-            i = 0
-        while i < len(t) and (t[i] in PLACE or t[i] in ("during", "after", "before")) and subject is None:  # In the morning, ...
-            np, j = self.np(t, i + 1)
-            if np is None:
-                break
-            lead.append((t[i], np))
-            i = j + (j < len(t) and t[j] == ",")
-        there = i + 1 < len(t) and t[i] == "there" and t[i + 1] in BE
-        order = False
-        if there:
-            tense = "past" if t[i + 1] in ("was", "were") else ""
-            i += 2
-            if i < len(t) and t[i] in NOT:
-                negative, i = True, i + 1
-            who, i = self.np(t, i)
-            if who is None:
-                return first, said, []
-            if who.no:
-                negative, who.no = True, False
-            place, new = self.seat(who)
-            first += new
-            claim = self.describe(who, place) + [self.put("exist", place)]
-            return self.finish(first, said, claim, t, i, place, None, negative, tense, "", "", lead, question or self.asking)
-        if subject is not None:
-            sx = subject
-            if mood != "tail":
-                self.subject = self.seats[sx]
-        else:
-            if "," in t[i:i + 4] and i < len(t) and (t[i] in DETS or t[i] in COUNTS):  # One night, ...
-                np, j = self.np(t, i)
-                if np and np.words and j < len(t) and t[j] == "," and self.is_time(np):
-                    np.number = None
-                    lead.append(("at", np))
-                    i = j + 1
-            elif t[i:i + 1] == ["one"] and i + 2 < len(t) and self.is_time(Np([self.lemma(t[i + 1])[0] or ""])) and self.new_clause(t[i + 2:]):
-                lead.append(("at", Np([self.lemma(t[i + 1])[0]])))
-                i += 2
-            time = i < len(t) and self.lemma(t[i])[0]
-            if time and self.latis.topic.get(self.latis.same.get(time, time)) == "08-time-number" and i + 1 < len(t) and (t[i + 1] == "," or self.closed(t[i + 1])) and t[i + 1] not in BE:
-                lead.append(("at", Np([time])))
-                i += 1 + (t[i + 1] == ",")
-            if i < len(t) and self.is_verb(t[i]) and not (i + 1 < len(t) and (t[i + 1] in BE or t[i + 1] in MODALS or self.is_verb(t[i + 1]))) and self.lemma(t[i])[1] == "" or t[i:i + 2] == ["do", "not"]:
-                who, order = Np(kind="you"), True  # Come here!
-                if t[i:i + 2] == ["do", "not"]:
-                    negative, i = True, i + 2
-            else:
-                who, i = self.np(t, i)
-            if who is None:
-                return first, said, []
-            sky = [self.lemma(w)[0] for w in t[i:]]
-            if who.kind == "it" and (weather := next((w for w in sky if w in WEATHER), None)):  # it rains
-                who, i = Np([weather]), len(t)
-                p = "x"
-                claim = [self.put(weather, "exterior x")]
-                return self.finish(first, said, claim, t, i, p, None, "not" in t, "past" if any(self.lemma(w)[1] == "past" or w == "was" for w in t) else "", "successor" if "will" in t else "potential" if "may" in t or "might" in t else "", "", lead, question)
-            if who.kind == "nobody":
-                who = Np(kind="thing" if t[i - 1] == "nothing" else "someone")
-                who.every, negative = True, True
-            if who.kind == "everyone":
-                who.every, who.kind = True, "someone"
-            if who.no:
-                negative = True
-            self.subject = self.pair = None
-            sx, new = self.seat(who)
-            if sx is None:
-                self.loose.append(" ".join(who.words) or who.name or who.kind)
-                return first, said, []
-            first += new
-            pair, who.both = who.both, None
-            if mood != "inner":
-                self.subject = self.seats.get(sx)
-            if who.owner:
-                said += self.owned(who, sx, first)
-            else:
-                (lead_said := self.describe(who, sx))
-                said += lead_said
-            if who.every:
-                self.every, said = (sx, said or [self.put("exist", sx)], negative), []
-                negative = False
-            if pair:
-                other, new = self.seat(pair)
-                if other:
-                    first += new
-                    said += self.describe(pair, other) + ["connections"]
-                    self.pair = other
-                else:
-                    self.loose.append(" ".join(pair.words) or pair.name)
-            if who.tail:
-                _, more, claim = self.clause(who.tail, sx, "tail")
-                said += more + claim
-                self.mood = mood
-        modal, be, done = "", False, False
-        while i < len(t):
-            w = t[i]
-            if w in MODALS:
-                modal = MODALS[w]
-            elif w == "DONE":
-                done = True
-            elif w in NOT:
-                negative = True
-            elif w in MORE and not (i + 1 < len(t) and t[i + 1] in DETS) and w != "a-lot":
-                degree = MORE[w]
-            elif w in BE:
-                be, tense = True, "past" if w in ("was", "were") else tense
-            elif w in DO and i + 1 < len(t) and (t[i + 1] in NOT or self.is_verb(t[i + 1])):
-                tense = "past" if w == "did" else tense
-            elif w in HAVE and i + 1 < len(t) and (self.lemma(t[i + 1])[1] == "past" or t[i + 1] in BE or t[i + 1] in NOT):
-                tense = "before" if w == "had" else "past"
-            elif w in ("going",) and i + 2 < len(t) and t[i + 1] == "to" and self.is_verb(t[i + 2]):
-                modal, i, be = "successor", i + 1, False
-            elif w == "to" or w in ("also", "just", "only", "still", "too", "then", "now", "already"):
-                pass
-            else:
-                break
-            i += 1
-        claim, sy, theme = [], None, None
-        verb, mark = self.lemma(t[i]) if i < len(t) else (None, "")
-        if i < len(t) and not be and self.done(t[i]):
-            verb, mark = self.done(t[i]), "past"
-        if i < len(t) and t[i] in HAVE:
-            verb, mark = "have", "past" if t[i] == "had" else ""
-        if be and not done and i < len(t) and t[i] in self.known and t[i] not in self.verbs and mark == "past":
-            verb, mark = t[i], ""  # is gone, is broken
-            a_verb = False
-        else:
-            a_verb = verb and (verb == "have" and t[i] in HAVE or self.is_verb(t[i])) and not (be and not done and mark not in ("now", "past"))
-        if a_verb and verb in ("become", "turn-into") and i + 1 < len(t):
-            i, claim, sy = self.what_it_is(t, i + 1, sx, first, degree)
-            claim, a_verb = [f"successor({' '.join(claim)})"] if claim else [self.put("change", sx)], False
-        elif be and not a_verb or i < len(t) and be and self.closed(t[i]) and t[i] not in HAVE:
-            i, claim, sy = self.what_it_is(t, i, sx, first, degree)
-            degree = ""
-        elif a_verb:
-            i += 1
-            if verb == "lie" and i < len(t) and t[i] in PLACE:
-                verb = "lie-down"
-            if mark == "past" and not be and not tense:
-                tense = "past"
-            passive = be and mark == "past" or done
-            verb = f"{verb}-it" if verb not in self.verbs and verb != "have" and f"{verb}-it" in self.known else verb
-            if verb in HOLD and i < len(t) and self.holds(t, i, verb):
-                return self.wrapped(verb, t, i, sx, first, said, negative, tense, modal, degree, lead, question)
-            while i < len(t) and (t[i] in MORE or t[i] == "a-lot"):
-                degree, i = MORE[t[i]], i + 1
-            if passive and i < len(t) and t[i] == "by":
-                np, i = self.np(t, i + 1)
-                if np:
-                    sy, new = self.seat(np)
-                    first += new
-                    if sy:
-                        said += self.describe(np, sy)
-                    claim = [self.put(verb, sy or "y", sx)]
-            elif passive and verb == "make" and i + 1 < len(t) and t[i] in ("of", "from", "out-of"):  # made of
-                np, i = self.np(t, i + 1)
-                claim = self.describe(np, f"interior {sx}") if np else []
-            elif passive:
-                claim = [self.put(verb, f"exterior {sx}", sx)]
-            else:
-                np, j = self.np(t, i, verb in GIVE) if i < len(t) and t[i] not in PLACE | dict.fromkeys(OTHERS) else (None, i)
-                adjective = np and not np.sure and np.owner is None and np.number is None and np.kind == "" and i < len(t) and t[i] not in DETS and j - i == 1 and t[j:j + 1] != ["than"] and verb not in ("eat", "drink", "have")
-                if np and verb in ("go", "come", "return", "travel", "walk", "run", "drive", "fly", "swim") and np.words and np.kind == "" and self.thing(np) and self.latis.topic.get(self.known.get(self.head(np), "")) not in ("01-base", "10-abstract"):
-                    claim, i = [self.put(verb, sx), *self.describe(np, f"successor exterior {sx}")], j
-                elif np and t[j:j + 1] == ["than"]:
-                    claim = [self.put(verb, sx)]
-                elif np and adjective and self.latis.topic.get(self.known.get(np.words[-1], "")) in (None, "01-base", "10-abstract", "05-mind", "12-more", "08-time-number"):
-                    claim, i = [self.put(verb, sx), *self.describe(np, sx)], j  # come home, feel happy, run fast
-                elif np:
-                    second, k = self.np(t, j) if j < len(t) and verb in GIVE else (None, j)
-                    to = None
-                    if verb in GIVE and second is None and j < len(t) and t[j] == "to":
-                        to, k = self.np(t, j + 1)
-                    elif verb in TAKE and j < len(t) and t[j] == "from":
-                        to, k = self.np(t, j + 1)
-                    if second or to:
-                        np, theme, i = (np, second, k) if second else (to, np, k)
-                    else:
-                        i = j
-                        if verb in GIVE | TAKE and not np.name and np.kind == "" and self.thing(np):
-                            theme, np = np, None
-                    if np and np.kind == "nobody":
-                        negative, np.kind = not negative, "someone"
-                    if np and np.no:
-                        negative = True
-                    if np and np.name == "self":
-                        sy = sx
-                    elif np:
-                        sy, new = self.seat(np)
-                        if sy is None and self.holder is not None:  # he believes that god made the world
-                            claim = [self.put(verb, sx), *self.describe(np, f"exterior {sx}")]
-                            return self.finish(first, said, claim, t, i, sx, None, negative, tense, modal, degree, lead, question)
-                        if sy is None:
-                            self.extra.append([*first, *said])
-                            first, said = [], []
-                            self.busy = {sx}
-                            sy, new = self.seat(np)
-                        first += new
-                        if sy is None:
-                            self.loose.append(" ".join(np.words) or np.name)
-                        else:
-                            said += self.owned(np, sy, first) if np.owner else self.describe(np, sy)
-                            if np.tail:
-                                _, more, tail = self.clause(np.tail, sy, "tail")
-                                said += more + tail
-                                self.mood = mood
-                    claim = [self.put(verb, sx, sy)]
-                    if sy and sy != sx and "y" not in self.latis.words[self.latis.find(verb)]:
-                        claim.append(self.put("without" if verb == "forget" else "have", sx, sy))  # she knows him: he is in her mind
-                    if theme:  # what is given is what will be in the other
-                        holder = (sy or ("y" if sx == "x" else "x")) if verb in GIVE else sx
-                        claim += self.describe(theme, f"interior {holder}")
-                else:
-                    claim = [self.put(verb, sx)]
-        elif i < len(t) and not self.closed(t[i]):
-            if verb:
-                claim, i = [self.put(verb, sx)], i + 1
-            else:
-                self.unknown.append(t[i])
-                i += 1
-        if order:
-            modal = modal or "successor"
-        if not claim and be and i >= len(t):
-            claim = [self.put("exist", sx)]
-        return self.finish(first, said, claim, t, i, sx, sy, negative, tense, modal, degree, lead, question)
-
-    def folk(self, word):
-        """Whether a word is for someone who does things: people and animals."""
-        word = self.known.get(word, word)
-        made = self.latis.made.get(word, "")
-        return word in FOLK or bool(re.search(r"\b(someone|person|man|woman|child|animal|bird|insect|mammal|fish|reptile|hierarchy|father|mother|sibling|spouse)\b|interior interior x \d", made)) \
-            and self.latis.topic.get(word) in ("06-people", "03-life") and not re.search(r"\b(food|tool|place|plant|part|tree|fruit|seed|flower|grass|root|leaf|berry|liquid|cloth|solid|gas|sign)\b", made)
-
-    def thing(self, np):
-        return not self.folk(self.head(np))
-
-    def is_time(self, np):
-        word = self.known.get(self.head(np), "")
-        return self.latis.topic.get(word) == "08-time-number" or word in ("day", "yesterday", "season", "spring", "summer", "winter", "autumn")
-
-    def holds(self, t, i, verb):
-        """Whether what comes next is a claim, as in "thinks that he left" and "wants to go"."""
-        if t[i] in ("that", "to") and i + 1 < len(t):
-            return t[i] == "that" or self.is_verb(t[i + 1]) or t[i + 1] in BE or t[i + 1] in HAVE
-        if t[i] in DETS or t[i] in OWNERS or t[i] in PRONOUNS or t[i][0].isupper():
-            _, j = self.np(t, i)
-            return j < len(t) and (t[j] in BE or t[j] in MODALS or t[j] in HAVE or t[j] in DO or t[j] == "to" or self.is_verb(t[j]) and t[j] not in PLACE)
-        return False
-
-    def wrapped(self, verb, t, i, sx, first, said, negative, tense, modal, degree, lead, question):
-        inner = t[i + 1:] if t[i] in ("that", "to") else t[i:]
-        if t[i] == "to":
-            new, more, claim = self.clause(inner, sx)
-        else:
-            if self.has_verb(inner) and "to" in inner and HOLD[verb] == "goal":
-                pass
-            self.holder = self.seats.get(sx)
-            new, more, claim = self.clause(inner, None, "inner")
-            self.holder = None
-        first += new
-        body = " ".join(more + claim) or "exist"
-        way = HOLD[verb]
-        out = {"have": f"have({sx}, {body})", "true": f"have({sx}, {body}) true(x, {body})" if False else f"have({sx}, {body})", "goal": f"goal({sx}, {body})", "want": f"want({sx}, {body})",
-               "fear": f"have({sx}, potential({body})) have({sx}, bad(y, {sx}))" if False else f"have({sx}, potential({body}))", "may": f"have({sx}, potential({body}))", "will": f"have({sx}, successor({body}))",
-               "was": f"have({sx}, predecessor({body}))", "forget": f"not(have({sx}, {body}))", "declare": f"declare({sx}, {body})",
-               "good": f"goal({sx}, {body})", "bad": f"have({sx}, not({body}))"}[way]
-        claim = [out]
-        if way == "true":
-            said += more + [w for w in self.last_claim]  # what one knows or sees is so
-        if verb == "fear":
-            claim.append(self.put("fear", sx))
-        return self.finish(first, said, claim, t, len(t), sx, None, negative, tense, modal, degree, lead, question)
-
-    def owned(self, np, at, first):
-        """Her friend, the king's horse."""
-        if np.both:  # only the one who does it can be two so far
-            self.loose.append("and " + (" ".join(np.both.words) or np.both.name or np.both.kind))
-        mine, subject = self.seats[at], self.subject
-        if np.owner.kind in ("he", "she", "it", "they") and subject is not None and subject != mine and self.kinds.get(subject) != {"he": "woman", "she": "man"}.get(np.owner.kind, "-"):
-            owner, new = next((p for p, n in self.seats.items() if n == subject), None), []  # its own
-        else:
-            owner, new = self.seat(np.owner)
-        words = [self.put(w, at, owner) if self.related(w) and owner else self.put(w, at) for w in np.words if w not in self.told.setdefault(mine, set())]
-        self.told[mine].update(np.words)
-        if owner is None or owner == at:  # no pointer left: it's what is around it
-            return words + self.describe(np.owner, f"exterior {at}")
-        first += new
-        out = self.describe(np.owner, owner)
-        if not self.related(self.head(np)):
-            out.append(self.put("have", owner, at))
-        return words + out
+    def much(self, text, degree):
+        return f"{degree}({text})" if degree in ("excess", "deficit") else text
 
     def related(self, word):
         """Whether a word is about two: a friend of someone, a part of something."""
-        word = self.known.get(word, word)
+        word = self.english.known.get(word, word)
         return word in KIN or self.latis.made.get(word, "").startswith("part ")
 
-    def what_it_is(self, t, i, sx, first, degree):
-        """After "is": old, a dog, near the sea, older than him."""
-        claim, sy = [], None
-        while i < len(t):
-            w = t[i]
-            if w in ("a", "an", "the", "this", "that", "and", ",", "too", "also", "still", "just", "so") and w not in MORE:
-                if w in ("and", ",") and i + 1 < len(t) and (self.closed(t[i + 1]) and t[i + 1] not in DETS and t[i + 1] not in MORE or self.has_verb(t[i + 1:]) and not self.has_verb(t[i + 1:i + 2]) and any(x in BE or x in MODALS for x in t[i + 1:])):
-                    break
-                i += 1
-                continue
-            if w in MORE:
-                degree, i = MORE[w], i + 1
-                continue
-            if w in OWNERS or w[0].isupper() or w in PRONOUNS:
-                np, i = self.np(t, i)
-                if np.owner:
-                    owner, new = self.seat(np.owner)
-                    first += new
-                    claim += [self.put(word, sx, owner) if self.related(word) else self.put(word, sx) for word in np.words]
-                    self.told.setdefault(self.seats.get(sx), set()).update(np.words)
-                    claim += self.describe(np.owner, owner)
-                    if not self.related(self.head(np)):
-                        claim.append(self.put("have", owner, sx))
-                    sy = owner
-                elif np.kind == "who":
-                    claim.append(self.put("unknown", sx, sx))
-                else:
-                    sy, new = self.seat(np)
-                    first += new
-                    claim.append(self.put("same", sx, sy))
-                continue
-            base, mark = (w, "") if w in self.known and not self.closed(w) else self.lemma(w)
-            if self.closed(w) and w not in COUNTS or base is None and w not in COUNTS:
-                if not self.closed(w):
-                    self.unknown.append(w)
-                    i += 1
-                    continue
-                break
-            if mark == "more" and i + 1 < len(t) and t[i + 1] == "than" or w in ("more", "less") and i + 2 < len(t) and t[i + 2] == "than":
-                if w in ("more", "less"):
-                    i, base = i + 1, self.lemma(t[i + 1])[0] or "many"
-                np, i = self.np(t, i + 2)
-                if np:
-                    sy, new = self.seat(np)
-                    first += new
-                    if sy:  # "this one is much of it, that one little": many languages compare like that
-                        much, little = ("deficit", "excess") if w == "less" else ("excess", "deficit")
-                        claim += [f"{much}({self.put(base, sx)})", f"{little}({self.put(base, sy)})", *(self.owned(np, sy, first) if np.owner else self.describe(np, sy))]
-                continue
-            if t[i + 1:i + 2] == ["of"]:
-                np, i = self.np(t, i + 2)
-                if np:
-                    sy, new = self.seat(np)
-                    first += new
-                    if sy:
-                        claim += [self.put(base, sx, sy), *self.describe(np, sy)]
-                continue
-            word = self.put(base, sx, self.pair if base in KIN else None)
-            claim.append(f"{degree}({word})" if degree else f"excess({word})" if mark == "more" else word)
-            degree, i = "", i + 1
-        return i, claim, sy
+    # ---- What they are ----
 
-    def finish(self, first, said, claim, t, i, sx, sy, negative, tense, modal, degree, lead, question):
-        """Everything after the verb, and then how sure, when and whether."""
-        around, comma = [], False
-        for way, np in lead:
-            around += self.where(way, np, sx, sy, first)
-        while i < len(t):
-            w = t[i]
-            if (w in PLACE or w in OTHERS) and i + 1 < len(t):
-                np, j = self.np(t, i + 1)
-                if np:
-                    around += self.where(w, np, sx, sy, first)
-                    i = j
-                    continue
-            if w == "to" and i + 1 < len(t) and self.is_verb(t[i + 1]):
-                new, more, inner = self.clause(t[i + 1:], sx)
-                first += new
-                around.append(f"goal({sx}, {' '.join(more + inner)})")
-                break
-            if w in MORE:
-                degree, i = MORE[w], i + 1
-                continue
-            base, mark = self.lemma(w)
-            if mark == "more" and t[i + 1:i + 2] == ["than"]:
-                np, j = self.np(t, i + 2)
-                p, new = self.seat(np) if np else (None, [])
-                if p:
-                    first += new
-                    around += [f"excess({self.put(base, sx)})", f"deficit({self.put(base, p)})", *self.describe(np, p)]
-                    i = j
-                    continue
-            comma = comma or w == ","
-            if base and not self.closed(w):
-                around.append(self.put(base, sy if comma and sy else sx))
-            elif not self.closed(w):
-                self.unknown.append(w)
-            i += 1
-        if claim:
-            text = " ".join(claim)
-            if self.mood == "tail" and tense == "past":
-                tense = "before"
-            if degree:
-                text = f"{degree}({text})"
-            if around and (negative or self.every):  # "not in the forest" is about the forest too
-                text, around = " ".join([text, *around]), []
-            if modal == "must":
-                text, negative = f"goal({sx}, {f'not({text})' if negative else text})", False
-            elif modal == "potential":
-                text = f"potential({text})"
-            if negative:
-                text = f"not({text})"
-            if modal == "successor":
-                text = f"successor({text})"
-            elif tense == "before" or tense == "past" and self.story is False:
-                text = f"predecessor({text})"
-            if self.every and self.every[0] == sx:
-                text = f"if({' '.join(self.every[1])}, {f'not({text})' if self.every[2] else text})"
-            if question and not any(w.startswith("unknown") for w in said):
-                text = f"or({text}, not({text}))"  # a question is all of its answers
-            claim = [text]
-        self.last_claim = claim
-        return first, said, claim + around
-
-    def where(self, way, np, sx, sy, first):
-        """Around, into, from: a place is what's around someone, and an atom says when."""
-        topic = self.latis.topic.get(self.known.get(self.head(np), "")) if np.words else ""
-        if way == "with" and not (np.words and self.thing(np)) or np.words and way in PLACE and way != "of" and self.folk(self.head(np)) or way in ("near", "beside", "behind", "against", "like", "around", "to", "from", "toward", "towards", "of", "for", "at", "over", "above", "under", "below", "by", "on", "after", "before") and (not np.words):
-            if np.kind or np.name or np.words:
-                p, new = self.seat(np)
-                if p and p != sx:
-                    first += new
-                    word = {"with": "connections", "like": "same", "to": "approach", "toward": "approach", "towards": "approach", "from": "depart", "for": "good", "above": "above", "over": "above",
-                            "under": "below", "below": "below", "behind": "back", "into": "enter", "after": "after-that", "before": "before-that"}.get(way, "near")
-                    return [self.put(word, sx, p), *self.describe(np, p)]
-            self.loose.append(np.name or " ".join(np.words) or np.kind)
+    def describe(self, np, at):
+        """Everything that is said of someone, wherever they are."""
+        if at is None:
             return []
-        if self.is_time(np):
-            return self.describe(np, sx)
+        if np.gap:
+            if isinstance(self.gaps[-1], str):
+                return []
+            np = self.gaps[-1]
+        if np.items:
+            some = [" ".join(self.describe_one(one, at) or [f"equal({at}, {self.shown(self.number(one))})"]) for one in np.items]
+            if np.conj == "and":
+                return some
+            text = some[-1]
+            for one in some[-2::-1]:
+                text = f"or({one}, {text})"
+            return [text]
+        return self.describe_one(np, at)
+
+    def describe_one(self, np, at):
+        n = self.number(np)
+        told = self.told.setdefault(n, set())
+        if np.det in ("every", "no") or np.pron in ("everyone", "nobody", "everything", "nothing"):
+            told = set()  # that's not anyone in particular
+        if at not in ("x", "y"):
+            told = set()
+        out, whole = [], ("all", id(np))
+        if whole in told:
+            return []
+        for word, degree in np.words or []:
+            if word == "people" and np.number not in (None, "many"):
+                word = "someone"
+            if (word, degree) in told and (word in KIN or not np.owner) or word in told and not degree:
+                self.used.add(word)  # that's known by now
+                continue
+            told |= {word, (word, degree)}
+            if np.owner and self.related(word):
+                continue
+            if degree == "past":  # the stolen money
+                out.append(self.put(word, f"exterior {at}", at) if self.takes_other(word) else self.put(word, at))
+            else:
+                out.append(self.much(self.put(word, at), degree))
+        told.add(whole)
+        if np.pron == "we" and "I" not in told:
+            told.add("I")
+            out.append(self.put("we", at))
+        elif np.pron in ("i", "you") and at not in ("x", "y") and not self.voice:
+            out.append(self.put({"i": "I", "you": "you"}[np.pron], at))
+        if np.pron in ("someone", "nobody", "everyone"):
+            out.append(self.put("someone", at))
+        if np.pron == "something":
+            out.append(self.put("exist", at))
+        if np.pron == "who" or np.asks and np.number != "?":
+            out.append(self.put("unknown", at, at))
+        if np.pron == "everything" and not np.rels:
+            out.append(self.put("everything", at))
+        if np.number == "?":
+            out.append(f"unknown(interior {at}, interior {at})")
+        elif np.number in ("many", "few"):
+            out.append(self.put(np.number, at))
+        elif np.number not in (None, 1):
+            out.append(f"equal(interior {at}, {np.number})")
+        more = []
+        if np.owner:
+            more.append(([np.owner], lambda: self.owned(np, at)))
+        for way, where in np.pps or []:
+            more.append(([], lambda way=way, where=where: self.where(way, where, at, None)))
+        for rel in np.rels or []:
+            more.append((self.others(rel), lambda rel=rel: self.relative(rel, at)))
+        for who, say in more:
+            if at in ("x", "y") and not self.deep and not self.room(who):
+                self.aside(at, out, say)
+                out = []
+            else:
+                out += say()
+        return out
+
+    def at_new(self, at):
+        return at in self.names
+
+    def others(self, c):
+        """Who else has a part in a clause."""
+        if isinstance(c, Group):
+            return [who for one in c.items for who in self.others(one)]
+        if not isinstance(c, Clause):
+            return []
+        some = [c.subj, c.obj, c.to, c.fill] + [np for way, np in c.pps or [] if way == "by" and c.passive or np.pron and np.pron not in ("this", "something") or np.name] + [i[4] for i in c.comp or [] if isinstance(i, tuple) and i[0] in ("more", "less", "as")]
+        return [who for who in some if who is not None and not who.gap and not who.own and not who.deed]
+
+    def room(self, some):
+        seats = {self.number(np) for np in some if not np.gap} - set(self.seats[p] for p in self.busy)
+        return len(seats) <= 2 - len(self.busy)
+
+    def aside(self, at, words, say):
+        """What needs the other pointer goes into a sentence of its own, before this one."""
+        other = "y" if at == "x" else "x"
+        names, said, busy, around, seated = self.names, self.said, self.busy, self.around, self.seats[other]
+        self.names, self.said, self.busy, self.around = {}, [], {at}, set()
+        if at in names:
+            self.names[at] = names.pop(at)
+        more = say()
+        self.before.append([*self.names.values(), *words, *self.said, *more])
+        self.names, self.said, self.busy, self.around = names, said, busy, around
+        if self.seats[other] != seated and seated is not None:
+            self.seat(other, seated)
+        self.seats[other] = seated
+
+    def owned(self, np, at):
+        """Her friend, the king's horse."""
+        words = [w for w, _ in np.words or [] if self.related(w)]
+        if np.of and not words and self.head(np) in ABOUT and not self.english.folk(np.owner):
+            return self.describe(np.owner, f"exterior {at}")
+        if np.of and not words and (np.owner.many or self.head(np) in HOLDS) and not np.owner.det and not np.owner.owner:
+            return self.describe(np.owner, f"interior {at}")  # a cup of tea, a system of signs
+        owner = self.gaps[-1] if np.owner.gap else self.whose(np.owner, at)
+        if owner is None:
+            return [self.put(w, at) for w in words]
+        out = [self.put(w, at, owner) for w in words]
+        out += [] if np.owner.gap or owner == at else self.describe(np.owner, owner)
+        if at.endswith(f"exterior {owner}") and np.owner.pron:
+            return out  # with her teeth, in his garden: it's around them already
+        if not self.related(self.head(np)) and owner != at:
+            out.append(self.put("have", owner, at))
+        return out
+
+    def whose(self, owner, at):
+        """The pointer for whoever something belongs to."""
+        self.owner(owner, self.seats.get(at))
+        taken, self.taken = self.taken, {self.seats.get(at)}
+        p = self.place(owner, at)
+        self.taken = taken
+        return p
+
+    def relative(self, rel, at):
+        out = []
+        self.gaps.append(at)
+        said, self.said, subject = self.said, [], self.subject
+        self.subject = self.seats.get(at, subject)
+        for one in self.spread(rel):
+            out += self.claim(one, None, tail=True)
+        out = self.said + out
+        self.said, self.subject = said, subject
+        self.gaps.pop()
+        return out
+
+    # ---- One at a time ----
+
+    def spread(self, c):
+        """She saw a dog and a cat: she saw a dog, she saw a cat."""
+        if isinstance(c, Group):
+            if c.conj == "and":
+                return [one for item in c.items for one in self.spread(item)]
+            return [c]
+        if not isinstance(c, Clause):
+            return [c]
+        s = c.subj
+        if s is not None and s.items and (s.conj == "and" and not (len(s.items) == 2 and self.together(c)) or s.neg or c.neg and s.conj == "or"):
+            return [one for item in s.items for one in self.spread(c.but(subj=item, neg=bool(c.neg) != bool(s.neg)))]
+        for part in ("obj", "to", "fill"):
+            np = getattr(c, part)
+            if np is not None and np.items and (np.conj == "and" or np.neg):
+                return [one for item in np.items for one in self.spread(c.but(**{part: item}, **({"neg": True} if np.neg else {})))]
+        for k, (way, np) in enumerate(c.pps or []):
+            if np.items and np.conj == "and" and way != "between":
+                return [one for item in np.items for one in self.spread(c.but(pps=[*c.pps[:k], (way, item), *c.pps[k + 1:]]))]
+        if c.inner and c.inner[0] in ("that", "to", "does") and not c.passive:
+            some = self.spread(c.inner[1])
+            if len(some) > 1:
+                return [c.but(inner=(c.inner[0], one)) for one in some]
+        return [c]
+
+    def together(self, c):
+        """Whether two people can do it side by side, with a pointer for each."""
+        return not (c.obj and c.obj.pron != "each-other" or c.to or c.fill or c.than or c.inner or c.aim or any(np.pron or np.name or np.owner for _, np in c.pps or [])
+                    or any(i[0] in ("more", "less", "as") or i[0] == "who" and (i[4].owner or i[4].name or i[4].pron) for i in c.comp or [] if isinstance(i, tuple)))
+
+    # ---- Claims ----
+
+    def body(self, c, doer=None):
+        """A claim inside another, as one text."""
+        said, self.said = self.said, []
+        subject, self.deep = self.subject, self.deep + 1
+        if isinstance(c, Join):
+            words = self.join(c)
+        else:
+            words = [w for one in self.spread(c) for w in self.claim(one, doer)]
+        out = list(dict.fromkeys([*self.said, *words]))
+        self.said, self.subject, self.deep = said, subject, self.deep - 1
+        return " ".join(out) or "exist"
+
+    def claim(self, c, doer=None, tail=False):
+        """What a clause says, as words. Who the pointers are goes to self.names, what they are to self.said."""
+        if isinstance(c, Join):
+            return self.join(c)
+        if isinstance(c, Group):
+            texts = [" ".join(self.claim(one, doer, tail)) for one in c.items]
+            if c.conj == "and":
+                return texts
+            text = texts[-1]
+            for one in texts[-2::-1]:
+                text = f"or({one}, {text})"
+            return [text]
+        for word in c.lost or []:
+            self.leave_out(word)
+        if c.fill is not None:
+            self.gaps.append(c.fill)
+        try:
+            return self.one_claim(c, doer, tail)
+        finally:
+            if c.fill is not None:
+                self.gaps.pop()
+
+    def one_claim(self, c, doer, tail):
+        self.taken = {self.seats[doer]} if c.subj is None and doer in self.seats else set()
+        s, negative, given, pair = c.subj, bool(c.neg), None, None
+        if c.verb in WEATHER and (s is None or s.pron == "it"):
+            around = [w for adverb in c.advs or [] for w in self.how(adverb, "exterior x", c.verb)] + [w for np in c.times or [] for w in self.when(np, "exterior x")]
+            return self.wrap([self.put(c.verb, "exterior x")], around, c, "x", negative, None, tail)
+        if s is not None and s.deed:
+            return self.judged(c, s.deed, negative, tail)
+        if s is not None and s.pron == "it" and c.verb == "be" and c.comp and not (self.gaps and False) and not any(self.kinds.get(n) == "thing" or self.kinds.get(n) == "" for n in self.last if n):
+            sx = "exterior x"  # it was dark
+        elif s is None:
+            sx = doer or self.place(Np(pron="someone"))
+        else:
+            if s.pron == "they" and self.pair and self.together(c) and s.ref is None and id(s) not in self.refs:
+                s = Np(items=[Np(ref=n) for n in self.pair], conj="and")
+            if s.items and s.conj == "and":
+                sx, pair = self.place(s.items[0]), self.place(s.items[1])
+                self.pair = tuple(self.number(one) for one in s.items)
+            else:
+                sx = self.place(s)
+                if not tail and not (s.gap):
+                    self.pair = None
+            if not tail and sx in self.seats:
+                self.subject = self.seats[sx]
+        quantified = s is not None and not s.gap and not s.items and (s.det in ("every", "no") or s.pron in ("everyone", "nobody", "nothing") or s.pron == "everything" and s.rels)
+        if quantified:
+            negative = negative != (s.det == "no" or s.pron in ("nobody", "nothing"))
+        if s is not None and s.none:
+            negative = not negative
+        self.each = quantified and not negative
+        was = bool(c.neg)
+        c, sy, theme, by = self.sort(c, sx)
+        if bool(c.neg) != was:  # seen by nobody
+            negative = not negative
+        self.each = False
+        if c.verb == "have" and c.obj is not None and sy and c.obj.words and self.related(self.head(c.obj)) and not c.obj.owner and sx in self.seats:
+            mine = c.obj.but(owner=Np(ref=self.seats[sx]))  # she has a brother: he is her brother
+            self.keep.append(mine)
+            self.refs[id(mine)] = self.number(c.obj)
+            c = c.but(obj=mine, verb="own-kin")
+        some = []
+        # who does it
+        if s is not None and s.items and s.conj == "and":
+            some += self.describe_one(s.items[0], sx) + self.describe_one(s.items[1], pair)
+            self.said += some
+            if not any(i[0] == "who" and self.related(self.head(i[4])) for i in c.comp or [] if isinstance(i, tuple)) or c.verb == "be":
+                self.said.append(self.put("connections", *sorted((sx, pair))))
+        elif s is not None and quantified:
+            held, self.said = self.said, []
+            given = self.describe(s, sx) or [self.put("exist", sx)]
+            given, self.said = self.said + given, held
+        elif s is not None and not s.gap and not (c.there and (negative or c.asks == "whether")):
+            self.said += self.describe(s, sx)
+        inside = []
+        if c.there and (negative or c.asks == "whether") and not quantified:
+            inside += self.describe(s, sx)
+        if s is not None and s.det == "no" and c.there:
+            inside, given, quantified = given, None, False
+        each = c.obj is not None and sy == f"exterior {sx}"
+        if each:  # every dog sees a cat: each has one of its own
+            inside += self.describe(c.obj, sy)
+        # the other one
+        self.taken = {self.seats.get(sx)}
+        other = c.obj
+        if other is not None and not each and not other.own and other.pron != "each-other" and sy:
+            if other.pron in ("nobody", "nothing") or other.det == "no" or other.none:
+                negative = not negative
+            elif other.det == "every" or other.pron == "everyone":
+                given = [*(given or []), *self.describe(other, sy)]
+                quantified = True
+                other = None
+            if other is not None and other.pron == "nothing":
+                inside.append(self.put("exist", sy))
+            elif other is not None and negative and other.det in ("a", "no", "") and not other.name and not other.pron and (not other.owner or c.verb == "own-kin"):
+                inside += self.describe(other, sy)
+            elif other is not None and (not self.deep or True):
+                self.said += self.describe(other, sy)
+        core, around = self.core(c, sx, sy, pair, theme, by)
+        if c.neg and any(w.startswith("reject(") for w in core):
+            negative = not negative
+        return self.wrap([*inside, *core], around, c, sx, negative, given if quantified else None, tail, sy)
+
+    def sort(self, c, sx):
+        """Who gets the other pointer: whoever it is done to, or who gets it or loses it."""
+        obj, to, theme, by, pps = c.obj, c.to, None, None, list(c.pps or [])
+        if c.passive:
+            for k, (way, np) in enumerate(pps):
+                if way == "by":
+                    if np.pron in ("nobody", "nothing") or np.det == "no":
+                        c = c.but(neg=not c.neg)
+                        np = np.but(pron={"nobody": "someone", "nothing": "something"}.get(np.pron), det="a" if np.det == "no" else np.det)
+                        self.keep.append(np)
+                    by = self.place(np, sx)
+                    self.said += self.describe(np, by)
+                    pps.pop(k)
+                    break
+            if c.verb in GIVE:
+                theme, obj = obj, None
+            return c.but(obj=None, pps=pps), by, theme, by
+        if obj is not None and c.verb in GIVE | TAKE and not c.inner:
+            ways = ("to",) if c.verb in GIVE else ("from",)
+            for k, (way, np) in enumerate(pps):
+                if to is None and way in ways:
+                    to = np
+                    pps.pop(k)
+                    break
+            if to is None and obj.pron in ("it", "this") and c.verb in ("sell", "send", "bring", "throw", "lend", "hand-over", "offer", "give"):
+                theme, obj = obj, None
+            elif to is None and c.verb in GIVE and (self.english.folk(obj) or obj.gap) and c.verb not in ("sell", "send", "show", "bring", "throw"):
+                pass
+            elif to is not None or not (c.verb in GIVE - GETS or obj.pron or obj.name or obj.gap or obj.items or (obj.owner or obj.rels) and c.verb in TAKE or self.english.folk(obj) and c.verb not in ("sell",)):
+                theme, obj = obj, to
+        if obj is None:
+            return c.but(obj=None, pps=pps), None, theme, None
+        if obj.pron == "each-other":
+            return c.but(obj=obj, pps=pps), None, theme, None
+        if obj.own:
+            return c.but(obj=obj, pps=pps), sx, theme, None
+        if theme is None and self.seats.get(sx) is not None and obj.gap and not isinstance(self.gaps[-1], str):
+            obj = self.gaps[-1]
+        if self.each and not (obj.name or obj.pron or obj.items or obj.gap) and (obj.det in ("a", "") and not obj.owner or obj.owner and obj.owner.pron in ("he", "she", "it", "they")):
+            return c.but(obj=obj, pps=pps), f"exterior {sx}", theme, None
+        return c.but(obj=obj, pps=pps), self.place(obj, sx), theme, None
+
+    def verb(self, name, other):
+        """Change-it for "change something", change for "it changes"."""
+        if (other or name in THINGS) and f"{name}-it" in self.english.known or self.english.word(name) is None or self.english.is_adjective(name) and f"{name}-it" in self.english.known:
+            return f"{name}-it"
+        return name
+
+    def core(self, c, sx, sy, pair, theme, by):
+        """The verb, and all that is around it."""
+        verb, out, around = c.verb, [], []
+        obj = c.obj
+        about = [p for p in c.pps or [] if p[0] in ("of", "about")]
+        if verb is None:
+            pass
+        elif verb == "be" and about and len(c.comp or []) == 1 and isinstance(c.comp[0], tuple) and c.comp[0][0] == "is":  # afraid of death
+            p = self.place(about[0][1], sx)
+            if p:
+                self.said += self.describe(about[0][1], p) if not c.neg or about[0][1].det == "the" else []
+                inside = self.describe(about[0][1], p)
+                word, degree = c.comp[0][1:3]
+                out = [self.much(self.put(word, sx, p), degree), *([] if self.takes_other(word) else [self.put("have", sx, p)]), *inside]
+            c = c.but(pps=[q for q in c.pps if q is not about[0]])
+        elif verb == "be":
+            out = self.is_what(c, sx, pair)
+        elif verb == "own-kin":
+            self.used.add("have")
+        elif verb == "exist" and c.there:
+            out = [self.put("exist", sx)]
+        elif c.passive and verb == "make" and not by and any(way in ("of", "from", "out-of") for way, _ in c.pps or []):
+            way, np = next((way, np) for way, np in c.pps if way in ("of", "from", "out-of"))
+            out = self.describe(np, f"interior {sx}")
+            c = c.but(pps=[p for p in c.pps if p[1] is not np])
+        elif c.passive and c.inner:
+            out = [f"have({sx}, {self.body(c.inner[1])})"]
+        elif c.passive:
+            out = [self.put(self.verb(verb, True), by or f"exterior {sx}", sx)]
+            if theme is not None:
+                out += self.describe(theme, f"interior {sx}")
+        elif c.inner:
+            out = self.holding(c, sx, sy)
+        elif c.comp and sy is None:
+            out = self.turns(c, verb, self.is_what(c, sx, pair), sx)
+        elif c.comp:  # it made him happy, they called her a fool
+            what = " ".join(self.is_what(c.but(obj=None), sy, None))
+            out = [f"declare({sx}, {what})"] if verb in ("call", "name-it") else [f"have({sx}, {what})"] if verb in ("find", "think", "consider") else [self.put(verb, sx, sy), f"successor({what})"] if verb in ("elect", "appoint", "choose") else [f"{what if verb in ('leave', 'keep') else f'make({sx}, {what})'}"]
+        elif obj is not None and obj.pron == "each-other":
+            other = pair or f"exterior {sx}"
+            out = [self.put(self.verb(verb, True), sx, other), self.put(self.verb(verb, True), other, sx)]
+        else:
+            name = self.verb(verb, obj is not None)
+            if verb in ("lie", "lay") and obj is None and any(way in ("on", "in", "under", "by", "near", "between", "against", "at") for way, _ in c.pps or []):
+                name = "lie-down"
+                self.used.add(verb)
+            if verb == "come" and c.there:
+                name = "come"
+            if verb == "have" and obj is not None and obj.words and self.related(self.head(obj)) and sy:
+                out = [self.put("have", sx, sy)]
+            else:
+                out = [self.put(name, sx, sy or pair)]
+            if sy and sy != sx and not self.takes_other(name) and theme is None:
+                out.append(self.put("without" if verb == "forget" else "have", sx, sy))  # she knows him: he is in her mind
+            if theme is not None:  # what is given is what will be in the other
+                holder = sx if verb in TAKE else sy or f"exterior {sx}"
+                out += self.held(theme, f"interior {holder}")
+        if c.aim is not None:
+            around.append(f"goal({sx}, {self.body(c.aim, sx)})")
+        for way, np in c.pps or []:
+            around += self.where(way, np, sx, sy, verb)
+        for np in c.times or []:
+            around += self.when(np, sx)
+        for adverb in c.advs or []:
+            around += self.how(adverb, sx, verb)
+        for deed in (c.also, c.first):
+            if deed is not None:
+                around += [w for one in self.spread(deed) for w in self.claim(one, sx if not deed.passive else None) if not deed.passive] if isinstance(deed, Clause) and not deed.passive else \
+                    self.claim(deed.but(subj=Np(ref=self.seats[sx])), sx) if isinstance(deed, Clause) and sx in self.seats else [self.body(deed, sx)]
+        self.causes = []
+        for way, deed in c.deeds or []:
+            text = self.body(deed, sx)
+            if way in ("by", "for", "from"):
+                self.causes.append(text)
+            else:
+                around.append({"without": f"not({text})", "after": f"predecessor({text})", "before": f"successor({text})"}.get(way, text))
+        if c.where is not None:
+            around.append(self.put("place", self.place(c.where), sx))
+        return out, around
+
+    def held(self, np, at):
+        """What is in someone's hands."""
+        if np.gap and isinstance(self.gaps[-1], str):  # the key that I gave you
+            return [f"equal({at}, {self.gaps[-1]})"]
+        if np.gap:
+            np = self.gaps[-1]
+        if np.pron or np.name or np.gap:
+            return [f"equal({at}, {self.shown(self.number(np))})"] if np.pron not in ("something", "nothing", "everything", "who", "this") and not np.gap else [self.put("unknown", at, at)] if np.pron == "who" else [self.put("exist", at)]
+        if np.owner and np.owner.pron and not np.of and self.owner(np.owner) == self.subject:  # his cow: that's clear from the giving
+            np = np.but(owner=None, ref=self.number(np))
+            self.keep.append(np)
+        return self.describe(np, at)
+
+    def is_what(self, c, sx, pair):
+        """Old, a dog, near the sea, older than him."""
+        out = []
+        if c.verb == "be" and not c.comp and not c.inner and not c.pps and not c.advs and not c.times and not c.where:  # you are cold, I am not
+            if c.asks or c.there:
+                return [self.put("exist", sx)]
+            if self.unsaid is None:
+                self.leave_out("is")
+                return []
+            c = c.but(comp=self.unsaid[0], conj=self.unsaid[1])
+        elif c.comp and not any(not isinstance(i, tuple) for i in c.comp):
+            self.unsaid = c.comp, c.conj
+        for item in c.comp or []:
+            if not isinstance(item, tuple):  # what is it
+                np = self.gaps[-1]
+                out += self.describe(np, sx) if not isinstance(np, str) else [self.put("same", *sorted((sx, np)))]
+                continue
+            kind, word, degree, _, np = (*item, None)[:5]
+            if kind == "is" and np is True:
+                out.append(self.much(self.put(self.verb(word, True), f"exterior {sx}", sx), degree))
+            elif kind == "is":
+                text = self.put(word, sx, pair if word in KIN or word in ("same", "different", "equal") else None)
+                out.append(f"or(excess({text}), deficit({text}))" if degree == "?" else self.much(text, degree))
+            elif kind in ("more", "less", "as"):
+                p = self.place(np, sx)
+                self.said += self.describe(np, p)
+                if p is None:
+                    out.append(self.put(word, sx))
+                elif kind == "as":  # one is as much so as the other
+                    out.append(f"equal({self.put(word, sx)}, {self.put(word, p)})")
+                else:  # "this one is much of it, that one little": many languages compare like that
+                    much, little = ("deficit", "excess") if kind == "less" else ("excess", "deficit")
+                    out += [f"{much}({self.put(word, sx)})", f"{little}({self.put(word, p)})"]
+            elif kind == "at":
+                out += self.where(word, np, sx, None)
+            elif kind == "count":
+                out.append(f"equal(interior {sx}, {word})")
+            elif kind == "aged":
+                out += [self.put("year", f"predecessor {sx}"), f"equal(interior predecessor {sx}, {word})"]
+            elif np.pron == "those" and not np.words and np.number is not None:  # we are many
+                out.append(self.put(np.number, sx) if np.number in ("many", "few") else f"equal(interior {sx}, {np.number})")
+            elif np.name or np.pron and np.pron not in ("who", "something", "someone"):
+                p = self.place(np, sx)
+                self.said += self.describe(np, p) if p else []
+                if p:
+                    out.append(self.put("same", sx, p))
+            elif np.pron == "who":
+                out.append(self.put("unknown", sx, sx))
+            elif not np.words and np.number in ("many", "few"):
+                out.append(self.put(np.number, sx))
+            else:
+                if pair and self.related(self.head(np)) and not np.owner:
+                    out += [self.much(self.put(w, sx, pair if self.related(w) else None), d) for w, d in np.words]
+                    continue
+                if sx in self.seats:
+                    self.refs[id(np)] = self.seats[sx]
+                    if np.det == "the" or np.owner:  # this is the house: from now on, that's the house
+                        self.people[self.head(np), None] = self.seats[sx]
+                    if self.kinds.get(self.seats[sx]) in ("", None):
+                        self.kinds[self.seats[sx]] = "thing" if not self.english.folk(np) else self.kinds.get(self.seats[sx]) or "someone"
+                    self.told.setdefault(self.seats[sx], set()).difference_update({w for w, _ in np.words} | set(np.words))
+                if np.number == "many":  # stars are suns
+                    np = np.but(number=None, ref=self.seats.get(sx))
+                    self.keep.append(np)
+                out += self.describe_one(np, sx)
+        if c.conj == "or" and len(out) > 1:
+            text = out[-1]
+            for one in out[-2::-1]:
+                text = f"or({one}, {text})"
+            out = [text]
+        if c.inner:
+            way, deed = c.inner
+            if way == "so":  # so cold that the river froze
+                out = [f"because({' '.join(out)}, {self.body(deed)})"]
+            elif way == "too" and self.kinds.get(self.seats.get(sx)) == "thing" and isinstance(deed, Clause) and deed.obj is None and self.takes_other(deed.verb):  # too hot to eat
+                out = [f"because({' '.join(out)}, not(potential({self.put(deed.verb, f'exterior {sx}', sx)})))"]
+            elif way == "too":  # too cold to swim
+                out = [f"because({' '.join(out)}, not(potential({self.body(deed, sx)})))"]
+            elif c.hole:  # easy to forget
+                self.gaps.append(sx)
+                out = [self.much(self.put(item[1], self.body(deed, f"exterior {sx}"), f"exterior {sx}"), item[2]) for item in c.comp]
+                self.gaps.pop()
+            elif not c.comp:  # my plan is to sleep
+                out = [f"equal({sx}, {self.body(deed, sx)})"]
+            elif way == "to":
+                out.append(f"goal({sx}, {self.body(deed, sx)})")
+            else:
+                out.append(f"have({sx}, {self.body(deed)})")
+        return out or [self.put("exist", sx)]
+
+    def turns(self, c, verb, what, sx):
+        """She became a queen, he grew old, it seems good."""
+        text = " ".join(what)
+        if verb in ("become", "turn-into", "grow", "turn", "get", "go", "fall"):
+            return [f"successor({text})"]
+        if verb in ("seem", "look", "appear", "appearance", "emerge"):
+            return [f"potential({text})"]
+        if verb in ("stay", "remain", "keep"):
+            return [f"stay({text})"]
+        if verb == "feel":
+            return [self.put({"good": "joy", "bad": "pain"}.get(c.comp[0][1], ""), sx)] if len(c.comp) == 1 and c.comp[0][1] in ("good", "bad") else [f"have({sx}, {text})"]
+        return [self.put(self.verb(verb, True), sx), text]
+
+    def judged(self, c, deed, negative, tail):
+        """To sleep is good, it's possible that he left."""
+        who = deed.subj if isinstance(deed, Clause) and deed.subj is not None else None
+        if who is None and c.obj is not None and self.english.folk(c.obj) and not c.obj.items and isinstance(deed, Clause):
+            who = c.obj  # reading makes you wise: it's you who reads
+        sx = self.place(who or Np(pron="someone"))
+        if who is None:
+            self.last.pop()  # nobody in particular
+        if who is not None:
+            self.said += self.describe(who, sx)
+        text = self.body(deed, sx)
+        out = []
+        if c.doing and c.verb not in (None, "be"):  # seeing is believing
+            return self.wrap([f"if({text}, {self.body(c.but(subj=None, doing=None, tense=None), sx)})"], [], c.but(tense=None), sx, negative, None, tail)
+        if c.verb == "be":
+            for item in c.comp or []:
+                if not isinstance(item, tuple) or item[0] not in ("is", "who", "more", "less"):
+                    self.leave_out("is")
+                    continue
+                words = [(item[1], item[2])] if item[0] != "who" else item[4].words or []
+                for word, degree in words:
+                    known = {"possible": f"potential({text})", "impossible": f"not(potential({text}))", "true": text, "false": f"not({text})", "necessary": f"goal({sx}, {text})", "certain": text}
+                    out.append(known.get(word) or self.much(self.put(word, text, sx), degree))
+            if c.inner:
+                out.append(f"if({text}, {self.body(c.inner[1], sx)})")
+        else:
+            c, sy, theme, by = self.sort(c, sx)
+            if c.obj is not None and sy:
+                self.said += self.describe(c.obj, sy)
+            if c.comp and sy:
+                out = [f"because({text}, {' '.join(self.is_what(c, sy, None))})"]
+            elif c.inner:
+                out = [f"because({text}, {self.body(c.inner[1], sy or sx)})"]
+            else:
+                out = [self.put(self.verb(c.verb, bool(sy)), text, sy or f"exterior {sx}")] if c.verb else []
+        return self.wrap(out, [], c, sx, negative, None, tail)
+
+    def holding(self, c, sx, sy):
+        """What someone thinks, says, wants, sees or makes someone do."""
+        verb, (way, deed) = c.verb, c.inner
+        old, self.holder = self.holder, self.seats.get(sx) if way == "that" else None
+        hears = [self.put("hear", sy, sx)] if sy and sy != sx else []
+        try:
+            if verb in ("argue", "fight", "complain", "talk", "speak", "shout", "scream", "whisper", "swear", "warn", "agree", "brag") and not c.passive:
+                asked = deed.but(asks=way) if isinstance(deed, Clause) and way in ("whether", "why", "where", "when", "how") else deed
+                return [self.put(verb, sx, sy), f"declare({sx}, {self.body(asked)})", *hears]
+            if way in ("whether", "why", "where", "when", "how", "who"):
+                asked = deed.but(asks=None if way == "who" else way) if isinstance(deed, Clause) else deed
+                if way == "whether" and verb not in ("ask", "wonder", "say", "tell"):
+                    text = self.body(deed)
+                    return [f"or(have({sx}, {text}), have({sx}, not({text})))"]
+                text = self.body(asked, sx if isinstance(deed, Clause) and deed.subj is None else None)
+                if verb == "wonder":
+                    return [f"want({sx}, have({sx}, {text}))"]
+                return [f"declare({sx}, {text})", *hears] if verb in ("ask", "tell", "say", "explain", "show") else [f"not(have({sx}, {text}))" if verb == "forget" else f"have({sx}, {text})"]
+            if c.neg and verb in ("want", "wish", "like", "love") and way in ("to", "does"):  # she doesn't want to: she wants not to
+                return [f"reject({sx}, {self.body(deed, sy if way == 'does' and sy else sx)})"]
+            if way == "quote":
+                return [f"declare({sx}, {self.body(deed)})", *hears]
+            if way == "that":
+                if verb in FACT and not c.neg and not self.deep and verb not in SAYING:  # what one knows or sees is so
+                    text = self.body(deed)
+                    self.said.append(text)
+                    return [f"have({sx}, {text})"]
+                text = self.body(deed)
+                if verb in SAYING:
+                    text = f"successor({text})" if verb == "promise" and not text.startswith("successor") else text
+                    return [f"declare({sx}, {text})", *hears]
+                return {"hope": [f"want({sx}, {text})"], "wish": [f"want({sx}, {text})"], "want": [f"want({sx}, {text})"], "forget": [f"not(have({sx}, {text}))"], "doubt": [f"not(have({sx}, {text}))"],
+                        "fear": [f"have({sx}, potential({text}))", self.put("fear", sx)], "worry": [f"have({sx}, potential({text}))", self.put("fear", sx)], "regret": [f"have({sx}, {text})", self.put("regret", sx)],
+                        "imagine": [f"have({sx}, potential({text}))"], "dream": [f"have({sx}, potential({text}))"], "guess": [f"have({sx}, potential({text}))"], "suppose": [f"have({sx}, potential({text}))"],
+                        "expect": [f"have({sx}, successor({text}))"], "predict": [f"declare({sx}, successor({text}))"], "seem": [f"potential({text})"], "pretend": [f"declare({sx}, {text})", f"not({text})"],
+                        }.get(verb, [f"have({sx}, {text})"])
+            text = self.body(deed, sy if way == "does" and sy else sx)
+            if way == "does":
+                y = sy or f"exterior {sx}"
+                if verb in ("see", "hear", "watch", "feel", "find", "notice"):
+                    return [self.put(self.verb(verb, True), sx, y), text]
+                if verb in ("let", "allow", "teach"):
+                    return [f"make({sx}, potential({text}))"]
+                if verb in ("want", "need"):
+                    return [f"want({sx}, {text})"]
+                if verb == "expect":
+                    return [f"have({sx}, successor({text}))"]
+                if verb == "help":
+                    return [self.put("help", sx, y), f"goal({y}, {text})"]
+                if verb in ("ask", "beg", "invite"):
+                    return [f"declare({sx}, want({sx}, {text}))", *hears]
+                if verb in ("tell", "order", "order-it", "command", "warn", "forbid"):
+                    return [f"declare({sx}, goal({y}, {f'not({text})' if verb == 'forbid' else text}))", *hears]
+                return [f"make({sx}, {text})"]
+            return {"want": [f"want({sx}, {text})"], "wish": [f"want({sx}, {text})"], "hope": [f"want({sx}, {text})"], "need": [f"goal({sx}, {text})"],
+                    "like": [f"because({text}, {self.put('joy', sx)})"], "love": [f"because({text}, {self.put('joy', sx)})"], "enjoy": [f"because({text}, {self.put('joy', sx)})"], "prefer": [f"want({sx}, {text})"],
+                    "hate": [f"because({text}, {self.put('pain', sx)})"], "fear": [f"have({sx}, potential({text}))", self.put("fear", sx)], "begin": [f"begin({text})"], "start": [f"begin({text})"], "begin-it": [f"begin({text})"],
+                    "stop": [f"end({text})"], "stop-it": [f"end({text})"], "finish": [f"end({text})"], "continue": [f"stay({text})"], "keep": [f"stay({text})"], "refuse": [f"not(want({sx}, {text}))"],
+                    "avoid": [f"goal({sx}, not({text}))"], "seem": [f"potential({text})"], "appear": [f"potential({text})"], "learn": [f"successor(potential({text}))"], "forget": [f"goal({sx}, {text})", f"not({text})"], "fail": [f"goal({sx}, {text})", f"not({text})"],
+                    "manage": [f"goal({sx}, {text})", text], "dare": [text], "remember": [f"have({sx}, {text})"], "remember-to": [text], "imagine": [f"have({sx}, potential({text}))"], "miss": [f"want({sx}, {text})"], "regret": [text, self.put("regret", sx)],
+                    "promise": [f"declare({sx}, successor({text}))"], "agree": [f"declare({sx}, successor({text}))"], "offer": [f"declare({sx}, potential({text}))"], "go": [self.put("go", sx), f"goal({sx}, {text})"], "afford": [f"potential({text})"],
+                    "expect": [f"have({sx}, successor({text}))"]}.get(verb, [f"goal({sx}, {text})"])
+        finally:
+            self.holder = old
+
+    # ---- Around it ----
+
+    def where(self, way, np, sx, sy, verb=None):
+        """Around, into, from: a place is what's around someone, and an atom says when."""
+        if np.items and np.conj == "or" or np.gap and isinstance(self.gaps[-1], str):
+            p = self.place(np, sx)
+            return [self.put(BETWEEN_TWO.get(way, "near") if way in ("with", "to", "from", "for") else "place" if False else BETWEEN_TWO.get(way, "near"), sx, p), *self.describe(np, p)] if p else []
+        if np.gap:
+            np = self.gaps[-1]
+        if way == "same-as":
+            p = self.place(np, sx)
+            return [*self.describe(np, p), self.put("same", sx, p)] if p else []
+        if way == "like":
+            if np.pron or np.name:
+                p = self.place(np, sx)
+                return [*self.describe(np, p), f"potential({self.put('same', sx, p)})"] if p else []
+            return [f"potential({' '.join(self.describe_one(np.but(ref=self.new()), sx))})"]
+        if way == "as":
+            return self.describe_one(np.but(ref=self.new()), sx)
+        if self.english.is_time(np) and way in ("in", "at", "on", "for", "during", "by", "since", "until", "within", "after", "before"):
+            return self.when(np, sx, way)
+        person = np.pron and np.pron not in ("this", "something", "nothing", "everything") or np.name or self.english.folk(np)
         if way == "without":
-            return [f"without({sx}, {w})" for w in self.describe(np, sx)]
-        if way == "for":
-            return [f"goal({sx}, {' '.join(self.describe(np, 'y' if sx == 'x' else 'x'))})"]
+            if person:
+                p = self.place(np, sx)
+                return [*self.describe(np, p), self.put("without", sx, p)] if p else []
+            return [f"without({sx}, {w})" for w in self.describe_one(np.but(ref=self.new()), sx)]
         if way == "about":
-            return self.describe(np, f"interior {sy or sx}")
+            if not person:
+                return self.describe(np, f"interior {sy or sx}")
+            return [*self.describe(np, p), self.put("have", sx, p)] if (p := self.place(np, sx)) else []
+        if way == "because-of":
+            p = self.place(np, sx)
+            return [*self.describe(np, p), self.put("because", p, sx)] if p else []
+        if way == "for" and not person:
+            return [f"goal({sx}, {' '.join(self.describe_one(np.but(ref=self.new()), 'y' if sx == 'x' else 'x'))})"] if np.words else []
+        if person:
+            p = self.place(np, sx)
+            if p is None or p == sx:
+                return []
+            text = self.describe(np, p)
+            if way == "to" and verb in SAYING | {"say", "speak", "talk", "listen"}:
+                return [*text, self.put("hear", p, sx)]
+            return [*text, self.put(BETWEEN_TWO.get(way, "near"), sx, p)]
         if way in ("under", "below", "above", "over", "behind"):
-            word = {"under": "below", "below": "below", "behind": "back"}.get(way, "above")
-            return [self.put(word, sx, f"exterior {sx}"), *self.describe(np, f"exterior {sx}")]
-        at = f"{PLACE.get(way, '')}exterior {sx}"
-        return self.describe(np, at) + (self.describe(np.owner, f"exterior {at}") if np.owner else [])
+            if way == "over" and verb in ("fight", "argue", "talk", "worry", "quarrel"):  # over the land: because of it
+                return [self.put("because", f"exterior {sx}", sx), *self.describe(np, f"exterior {sx}")]
+            return [self.put(BETWEEN_TWO[way], sx, f"exterior {sx}"), *self.describe(np, f"exterior {sx}")]
+        at = f"{INTO.get(way, '')}exterior {sx}"
+        n = self.number(np)
+        if np.pron or n in self.seats.values() and self.seats.get(sx) != n:  # a place that was spoken of before
+            p = self.place(np, sx)
+            if p and p != sx and not p.startswith("ext"):
+                return [*self.describe(np, p), f"{INTO.get(way, '')}place({p}, {sx})" if not INTO.get(way) else f"{INTO[way].strip()}({self.put('place', p, sx)})"]
+        deep, self.deep = self.deep, self.deep + 1
+        out = self.describe(np, at)
+        self.deep = deep
+        return out
+
+    def when(self, np, sx, way=""):
+        """This morning, for three days, two years ago."""
+        if np.ago and not np.words:
+            return [self.put("time", f"predecessor {sx}"), self.put("long", f"predecessor {sx}")]
+        words = [self.much(self.put(w, sx), d) for w, d in np.words or []]
+        if np.det == "every" and not np.whole:
+            words.append(self.put("again", sx))
+        if np.number in ("many", "few"):
+            words.append(self.put(np.number, f"exterior {sx}"))
+        elif np.number not in (None, 1):
+            words.append(f"equal(interior exterior {sx}, {np.number})")
+        if np.ago or way in ("after", "since"):
+            return [f"predecessor({' '.join(words)})"]
+        return [f"successor({' '.join(words)})"] if way in ("before", "until") else words
+
+    def how(self, adverb, sx, verb):
+        word, degree, *who = adverb
+        if who:
+            p = self.place(who[0], sx)
+            if p is None:
+                return [self.put(word, sx)]
+            self.said += self.describe(who[0], p)
+            if degree == "as":
+                return [f"equal({self.put(word, sx)}, {self.put(word, p)})"]
+            much, little = ("deficit", "excess") if degree == "less" else ("excess", "deficit")
+            return [f"{much}({self.put(word, sx)})", f"{little}({self.put(word, p)})"]
+        if word in ("home", "outside", "inside") and verb in MOTION:
+            return [self.put(word, f"successor exterior {sx}")]
+        word = {"now": "now", "once": "predecessor", "twice": "again", "finally": "end", "sudden": "sudden"}.get(word, word)
+        if word == "predecessor":
+            return []
+        return [self.much(self.put(word, sx), degree)]
+
+    def wrap(self, core, around, c, sx, negative, given, tail, sy=None):
+        """How sure, when and whether."""
+        text = " ".join(core)
+        for cause in getattr(self, "causes", []):
+            text = f"because({cause}, {text})"
+        self.causes = []
+        if c.than is not None and sx in self.seats:  # she has more money than him
+            p = self.place(c.than, sx)
+            if p:
+                self.said += self.describe(c.than, p)
+                again = " ".join(core)
+                verb = self.verb(c.verb, bool(sy)) if c.verb not in ("be", None) else None
+                around = [*around, self.much(self.put(verb, p), "deficit")] if verb else around
+                text = f"excess({again})"
+        if text and c.degree and not (self.story is None):
+            text = self.much(text, c.degree)
+        tense = "before" if tail and c.tense == "past" else c.tense
+        if around and text and (negative or given is not None or c.modal == "will" or c.order):  # "not in the forest" is about the forest too
+            text, around = " ".join([text, *around]), []
+        elif not text:
+            text, around = " ".join(around), []
+        if not text:
+            return []
+        for modal in (c.modal2, c.modal):
+            if modal == "must":  # it's others who want it, or there's no other way it could be
+                person = c.subj is not None and not given and (self.english.folk(c.subj) or c.subj.pron == "they")
+                text = f"not({text})" if negative else text
+                text, negative = f"want(exterior {sx}, {text})" if person or c.order else f"not(potential(not({text})))", False
+            elif modal in ("can", "would"):
+                text = f"potential({text})"
+        if c.ended:
+            text = f"end({text})"
+        if negative:
+            text = f"not({text})"
+        if c.meant is not None:
+            text = f"goal({sx}, {text}) {text}" if c.meant else f"not(goal({sx}, {text})) {text}"
+        if c.order and not c.modal:  # a command says what someone wants: whoever says it, or all of us
+            text = f"want({sx if c.subj and c.subj.pron == 'we' else f'exterior {sx}'}, {text})"
+        elif c.modal == "will":
+            text = f"successor({text})"
+        elif tense == "before" or tense == "past" and not self.story:
+            text = f"predecessor({text})"
+        if given is not None:
+            text = f"if({' '.join(given)}, {text})"
+        E = f"exterior {sx}"
+        if c.asks == "whether":
+            text = f"or({text}, not({text}))"  # a question is all of its answers
+        elif c.asks == "why":
+            text = f"because(unknown({E}, {E}), {text})"
+        elif c.asks == "where":
+            at = f"{INTO.get(c.end, '')}{E}"
+            around = [*around, f"unknown({at}, {at})"]
+        elif c.asks == "how-long":
+            around = [*around, "or(excess(duration), deficit(duration))" if sx == "x" else f"or(excess(duration({sx})), deficit(duration({sx})))"]
+        elif c.asks == "when":
+            around = [*around, self.put("time", E), f"unknown({E}, {E})"]
+        elif c.asks == "how":
+            around = [*around, self.put("tool", E, sx), f"unknown({E}, {E})"]
+        return [text, *around]
+
+    def join(self, j):
+        """Because, although, if, when: two claims in one."""
+        def words(c):
+            self.joined = c is not (j.sub if j.front else j.main)
+            return [w for one in (self.spread(c) if not isinstance(c, Join) else [c]) for w in self.claim(one)]
+        if j.front:
+            a, b = words(j.sub), words(j.main)
+        else:
+            b, a = words(j.main), words(j.sub)
+        self.joined = False
+        a, b = " ".join(a), " ".join(b)
+        if j.kind in ("because", "although", "if"):
+            return [f"{j.kind}({a}, {b})"]
+        if j.kind == "unless":
+            return [f"if(not({a}), {b})"]
+        if j.kind == "so-that":
+            sx = next((p for p, n in self.seats.items() if n == self.subject), "x")
+            return [f"goal({sx}, {a})", b] if j.front else [b, f"goal({sx}, {a})"]
+        if j.kind in ("after", "before"):
+            return [f"{'predecessor' if j.kind == 'after' else 'successor'}({a})", b]
+        return [a, b]
 
     # ---- Sentences ----
+
+    def say(self, tree):
+        """A tree as sentences of Latis, each a list of words."""
+        if isinstance(tree, Group) and tree.conj == "and":
+            return [line for one in tree.items for line in self.say(one)]
+        some = self.spread(tree) if isinstance(tree, Clause) else [tree]
+        out = []
+        for one in some:
+            saved = self.state()
+            self.open()
+            try:
+                try:
+                    words = self.claim(one)
+                except NoRoom:
+                    self.restore(saved)
+                    saved, self.tight = self.state(), True
+                    self.open()
+                    words = self.claim(one)
+            except NoRoom:
+                self.restore(saved)
+                if isinstance(one, Join):  # not enough pointers for everyone, so each half becomes its own sentence
+                    first, then = (one.sub, one.main) if one.front or one.kind == "after" else (one.main, one.sub)
+                    if one.kind not in ("when", "after", "before"):
+                        self.leave_out(one.kind)
+                    out += [line for part in (first, then) for line in self.say(part)]
+                else:
+                    self.leave_out("a sentence with too many people")
+                continue
+            finally:
+                self.tight = False
+            if self.subject is not None:  # who it was about comes to mind first
+                self.last = [m for m in self.last if m != self.subject] + [self.subject]
+            out += [*self.before, [*self.names.values(), *self.said, *words]]
+        return out
+
+    def state(self):
+        return {k: v.copy() if hasattr(v, "copy") else v for k, v in vars(self).items() if k in ("seats", "loose", "count", "kinds", "last", "refs", "people", "pair", "subject", "gaps", "order")} | {"told": {n: set(s) for n, s in self.told.items()}}
+
+    def restore(self, state):
+        vars(self).update(state)
 
     def sentence(self, text):
         """English to a list of sentences, each a list of words."""
         sums = re.fullmatch(r"(\w+) (?:plus|and) (\w+) (?:is|are|equals|makes) (\w+)\.?", text.strip().lower())
-        if sums and all(w in COUNTS or w.isdigit() for w in sums.groups()):
-            a, b, c = (COUNTS[w] if w in COUNTS else int(w) for w in sums.groups())
+        if sums and all(w in self.english.numbers or w.isdigit() for w in sums.groups()):
+            a, b, c = (self.english.numbers[w] if w in self.english.numbers else int(w) for w in sums.groups())
             return [[f"equal(union({a}, {b}), {c})"]]
-        question = self.asking = text.rstrip().endswith("?")
-        t, self.subject = self.tokens(text), None
-        if t[1:2] == ["there"] and t[0] in BE:  # is there ...?
-            t[0], t[1] = t[1], t[0]
-        ask = t.pop(0) if question and t[0] in ("why", "where") else ""
-        t = self.who_is_what(t)
-        while t and t[0] in ("but", "and", "then", "so", "also"):
-            t.pop(0)
-        parts, now, out = [], [], []
-        i = 0
-        while i < len(t):  # where one claim ends and the next begins
-            w = t[i]
-            rest = t[i + 1:]
-            starts = bool(rest) and self.new_clause(rest)
-            if w in JOINS and starts and not (w in ("after", "before", "since", "until") and not self.has_verb(rest)):
-                parts.append(now)
-                parts.append(JOINS[w])
-                now = []
-            elif w == "so" and starts and rest and rest[0] != "," and (not now or now[-1] == ","):
-                parts.append(now)
-                parts.append("so")
-                now = []
-            elif w == "," and now and self.has_verb(now) and (starts or parts and parts[-1] in JOINS.values() and rest and self.is_verb(rest[0])):
-                parts.append(now)
-                now = []
-            elif w in ("and", "but", "then") and now and self.has_verb(now) and (starts or rest and self.is_verb(rest[0]) and not self.is_verb(now[-1]) or rest and (rest[0] in BE or rest[0] in MODALS or rest[0] in HAVE)):
-                if now and now[-1] == ",":
-                    now.pop()
-                parts.append(now)
-                now = []
-                if not starts:
-                    parts.append("same")
-            else:
-                now.append(w)
-            i += 1
-        parts.append(now)
-        parts = [p for p in parts if p]
-        # A because B, because B A
-        claims, apart, link, k = [], [], None, 0
-        self.busy, self.taken, self.named = set(), set(), getattr(self, "named", set())
-        subject = None
-        while k < len(parts):
-            part = parts[k]
-            if isinstance(part, str):
-                link = part
+        trees, skipped, strange = self.english.read(text)
+        if trees is None:
+            self.loose.append(text)
+            return []
+        self.keep.append(trees)
+        self.loose += skipped
+        self.unknown += strange
+        self.used = set()
+        out = self.tell(trees)
+        self.loose += [w for w in content(trees) if w not in self.used and f"{w}-it" not in self.used and w not in self.loose]
+        return out
+
+    def tell(self, trees):
+        out, k = [], 0
+        while k < len(trees):
+            tree = trees[k][1]
+            while k + 1 < len(trees) and trees[k + 1][0] == "so":
                 k += 1
-                continue
-            if link in (None, "same") and claims and not (len(claims) == 1 and claims[0][0] not in (None, "same")):
-                self.busy, self.taken = ({subject}, {self.seats[subject]}) if link == "same" and subject else (set(), set())
-            self.taken = {self.seats[subject]} if link == "same" and subject else set()
-            before, loose = copy.deepcopy(self.state()), len(self.loose)
-            first, said, claim = self.clause(part, subject if link == "same" else None)
-            if len(self.loose) > loose and link in ("because", "although", "if", "when", "after", "before", "so") and claims:
-                self.restore(before)  # no room for everyone in one sentence, so this one becomes its own
-                self.busy, self.taken = set(), set()
-                first, said, claim = self.clause(part)
-                apart.append(len(claims))
-            if question and not claim[:1]:
-                claim = []
-            subject = next((p for p, n in self.seats.items() if n == self.subject and n is not None), subject)
-            if self.subject is not None:
-                self.last = [m for m in self.last if m != self.subject] + [self.subject]  # who it was about comes to mind first
-            claims.append([link, first, said, claim])
-            out += self.extra
-            self.extra = []
-            link = None
+                tree = Join(kind="because", main=trees[k][1], sub=tree, front=True)
+                self.keep.append(tree)
+            out += self.say(tree)
             k += 1
-        k = 0
-        while k < len(claims):
-            link, first, said, claim = claims[k]
-            if link in ("because", "although", "if", "when", "after", "before", "so") and claims:
-                if link == "so" and k == 0 or link != "so" and k == 0 and len(claims) == 1:
-                    out.append([*first, *said, *claim])
-                    k += 1
-                    continue
-                if k == 0:  # because B, A
-                    cause, effect = claims[0], claims[1]
-                    k += 1
-                else:
-                    effect = [None, *out.pop_parts] if False else claims[k - 1]
-                    out.pop()
-                    cause = claims[k]
-                    if link == "so":
-                        cause, effect = effect, cause
-                names = [w for w in [*cause[1], *effect[1]]]
-                a, b = " ".join(cause[2][:0] + cause[3]), " ".join(effect[2][:0] + effect[3])
-                both = [*names, *cause[2], *effect[2]]
-                if not a or not b:
-                    out.append([*both, *cause[3], *effect[3]])
-                elif k in apart:
-                    pair = [[*cause[1], *cause[2], *cause[3]], [*effect[1], *effect[2], *effect[3]]]
-                    if link in ("because", "although", "so", "if"):
-                        self.loose.append(link)
-                    out += pair if claims[k] is cause and link not in ("if",) or link == "so" else pair[::-1]
-                elif link == "when":
-                    out.append([*both, a, b])
-                elif link in ("after", "before"):
-                    first_, then = (a, b) if link == "after" else (b, a)
-                    out += [[*both, first_], [then]]
-                else:
-                    word = {"so": "because"}.get(link, link)
-                    out.append([*both, f"{word}({a}, {b})"])
-            else:
-                out.append([*first, *said, *claim])
-            k += 1
-        if ask and out:  # not whether, but why or where
-            *names, last = out[-1] or ["exist"]
-            if match := re.fullmatch(r"or\((.+), not\(\1\)\)", last):
-                last = match[1]
-            sx = next((p for p, n in self.seats.items() if n == self.subject and n is not None), "x")
-            what = f"unknown(exterior {sx}, exterior {sx})"
-            out[-1] = [*names, f"because({what}, {last})"] if ask == "why" else [*names, last, what]
         return [list(dict.fromkeys(w for w in words if w)) for words in out if words]
-
-    def who_is_what(self, t):
-        """who is she -> she is who, what did he see -> he did see what."""
-        for i, w in enumerate(t):
-            if w in ("who", "what", "whom") and i + 1 < len(t) and (i == 0 or self.is_verb(t[i - 1])):
-                if t[i + 1] in BE | DO | set(MODALS) and i == 0:
-                    np, j = self.np(t, i + 2)
-                    if np and not (t[i + 1] in BE and j < len(t) and self.is_verb(t[j]) and self.lemma(t[j])[1] != "now"):
-                        return [*t[i + 2:j], t[i + 1], *t[j:], "who"]
-                else:
-                    np, j = self.np(t, i + 1)
-                    if np and j < len(t) and (t[j] in BE | set(MODALS) or self.is_verb(t[j])):
-                        return [*t[:i], "that" if i else "", *t[i + 1:], "who"][0 if i else 1:]
-        return t
-
-    def state(self):
-        return self.people, self.seats, self.unknown, self.loose, self.count, self.kinds, self.last, self.told, self.subject
-
-    def restore(self, state):
-        self.people, self.seats, self.unknown, self.loose, self.count, self.kinds, self.last, self.told, self.subject = state
-
-    def new_clause(self, t):
-        """Whether a new subject and its verb come next."""
-        if t and t[0] == "there" and len(t) > 1 and t[1] in BE:
-            return True
-        unknown = list(self.unknown)
-        np, j = self.np(t, 0)
-        self.unknown = unknown
-        while np and j < len(t) and (t[j] in MORE or t[j] in ("then", "also", "just", "still")):
-            j += 1
-        return bool(np) and j < len(t) and (t[j] in BE or t[j] in MODALS or t[j] in HAVE or t[j] in DO or t[j] in NOT or self.is_verb(t[j]))
 
     def text(self, english):
         """A whole text: (English, words, rows) for each sentence of Latis."""
         self.start()
-        self.named = set()
-        out, words = [], re.findall(r"[a-z]+", english.lower())
-        past = sum(w in ("was", "were", "had", "did") or w not in self.known and self.lemma(w)[1] == "past" or w in IRREGULAR and w not in self.verbs for w in words)
-        here = sum(w in ("is", "are", "am", "has", "does", "do", "will", "can", "must") or w.endswith("s") and self.lemma(w)[0] in self.verbs for w in words)
+        english = " ".join(english.replace("“", '"').replace("”", '"').split())
+        out, words = [], re.findall(r"[a-z]+", re.sub(r'"[^"]*"', "", english).lower())
+        verbs = [form for w in words for base, form in self.english.forms(w)[:1] if self.english.is_verb(base)]
+        past = sum(w in ("was", "were", "had", "did") for w in words) + verbs.count("past")
+        here = sum(w in ("is", "are", "am", "has", "does", "do", "will", "can", "must") for w in words) + verbs.count("s")
         self.story = past > here  # in a story, the past goes without saying
-        for sentence in re.findall(r"[^.!?]+[.!?]*", " ".join(english.split())):
-            if re.search(r"\w", sentence):
-                made = self.sentence(sentence.strip())
-                for k, words in enumerate(made):
-                    rows = [self.latis.together(w) for w in words]
-                    for row in rows:  # the rules in AGENTS.md
-                        drawn = grids.write(self.latis, row)
-                        if any(rule for shape in drawn for rule in grids.broken(shape)) or grids.from_grids(self.latis, drawn) != row:
-                            raise Problem(f"a glyph of '{sentence.strip()}' breaks the rules")
-                    out.append((sentence.strip() if k == 0 else "", words, rows))
-                if not made:
-                    self.loose.append(sentence.strip())
+        for sentence, quotes in sentences(english):
+            made = self.sentence(sentence) if not quotes else self.speech(sentence, quotes)
+            shown = sentence if not quotes else quotes[1]
+            for k, words in enumerate(made):
+                rows = [self.latis.together(w) for w in words]
+                for row in rows:  # the rules in AGENTS.md
+                    drawn = grids.write(self.latis, row)
+                    if any(rule for shape in drawn for rule in grids.broken(shape)) or grids.from_grids(self.latis, drawn) != row:
+                        raise Problem(f"a glyph of '{shown}' breaks the rules")
+                out.append((shown if k == 0 else "", words, rows))
+            if not made and shown not in self.loose:
+                self.loose.append(shown)
         return out
+
+    def speech(self, frame, quotes):
+        """"I am cold," said the king: in it, I is the king."""
+        said, shown = quotes
+        trees, skipped, strange = self.english.read(frame) if frame else ([("", Clause(verb="say", subj=Np(ref=self.speaker)))], [], [])
+        if trees is None:
+            self.loose.append(shown)
+            return []
+        self.used, kept = set(), len(self.keep)
+        self.keep.append(trees)
+        self.loose += skipped
+        self.unknown += strange
+        first = trees[0][1]
+        while isinstance(first, (Group, Join)):
+            first = first.items[0] if isinstance(first, Group) else first.main
+        self.taken = set()
+        speaker = self.number(first.subj) if first.subj is not None and not first.subj.items else self.new("someone")
+        hearer = next((np for np in (first.obj, *(np for way, np in first.pps or [] if way == "to")) if np is not None and self.english.folk(np)), None)
+        self.speaker, out = speaker, []
+        other = self.number(hearer) if hearer else next((n for n in reversed(self.last) if n != speaker and self.kinds.get(n) != "thing"), None) or self.new("someone")
+        for k, quote in enumerate(s for q in said for s in re.findall(r"[^.!?]+[.!?]*", q) if re.search(r"\w", s)):
+            inner, skipped, strange = self.english.read(quote.strip())
+            if inner is None:
+                self.loose.append(quote.strip())
+                inner = []
+            self.keep.append(inner)
+            self.loose += skipped
+            self.unknown += strange
+            for link, tree in inner:
+                self.voice = {"i": speaker, "you": other}
+                out += self.say(Clause(verb="say", subj=Np(ref=speaker) if out else first.subj, inner=("quote", tree), tense=first.tense if not self.story else None))
+                self.voice = None
+        if hearer is not None and hearer.words and other != speaker:
+            out = [[f"equal(y, {self.shown(other)})", *self.describe(hearer, "y")], *out] if not set(self.told.get(other, ())) & {self.head(hearer)} else out
+        rest = trees[1:] if first is trees[0][1] else [("", Group(items=trees[0][1].items[1:], conj="and"))] + trees[1:] if isinstance(trees[0][1], Group) else trees[1:]
+        out += self.tell(rest)
+        self.loose += [w for k in range(kept, len(self.keep)) for w in content(self.keep[k]) if w not in self.used and f"{w}-it" not in self.used and w not in SPOKE and w not in self.loose]
+        return [list(dict.fromkeys(w for w in words if w)) for words in out if words]
+
+
+def content(tree):
+    """The words in a tree that have to be said in Latis too. What the rules above turn into atoms isn't among them."""
+    if isinstance(tree, (list, tuple)):
+        if len(tree) > 1 and tree[0] in ("is", "more", "less", "as") and isinstance(tree[1], str) and tree[1] not in ATOMIC:
+            yield tree[1]
+        for one in tree:
+            yield from content(one) if not isinstance(one, str) else ()
+        return
+    if isinstance(tree, Np):
+        yield from (w for w, _ in tree.words or [] if w not in ATOMIC)
+    if isinstance(tree, Clause):
+        plain = not (tree.inner or tree.comp or tree.verb in ("be", "exist", "have", None) or tree.obj is not None and tree.obj.pron == "each-other")
+        if plain and not (tree.verb == "make" and tree.passive):
+            yield tree.verb
+        yield from (w for w, *_ in tree.advs or [] if w not in ("once", "finally", "now"))
+    if isinstance(tree, (Np, Clause, Group, Join)):
+        for name, one in vars(tree).items():
+            if isinstance(one, (Np, Clause, Group, Join, list)) and name not in ("words", "lost") or name == "inner" and one:
+                yield from content(one)
+
+
+def sentences(text):
+    """The sentences of a text, and what is said in them: ("said the king", (["I am cold"], all of it))."""
+    held = []
+
+    def hold(match):
+        held.append(match[1])
+        last = match[1].rstrip()[-1:]
+        return f" <{len(held) - 1}>" + ("" if last in ",;:" or last not in ".!?" else "")
+    marked = re.sub(r'"([^"]*)"', hold, text)
+    ends = {i for i, q in enumerate(held) if q.rstrip()[-1:] in (".", "!", "?")}
+    # a quote that ends a sentence ends it outside too, unless "said the king" comes next
+    marked = re.sub(r"<(\d+)>(?=\s*(?:[A-Z<]|$))", lambda m: f"<{m[1]}>." if int(m[1]) in ends else m[0], marked)
+    verbs = "said|asked|cried|answered|replied|shouted|whispered|called|thought|says|asks"
+    for sentence in re.findall(r"[^.!?]+[.!?]*", marked):
+        if not re.search(r"\w", sentence):
+            continue
+        some = [held[int(k)] for k in re.findall(r"<(\d+)>", sentence)]
+        if not some:
+            yield sentence.strip(), None
+            continue
+        shown = re.sub(r"\s*<(\d+)>", lambda m: f' "{held[int(m[1])]}"', sentence).strip()
+        frame = re.sub(r"<\d+>[,.]?", " ", sentence).strip(" ,.:")
+        frame = re.sub(rf"^({verbs}) ((?:the|a|an|his|her|my|their) (?:(?!and |to |with |in |at |from )[a-z-]+ )*(?!and\b|to\b|with\b)[a-z-]+|[A-Z]\w+|he|she|they|i)\b(?= |,|$)", r"\2 \1", frame)
+        yield re.sub(r"\s+", " ", re.sub(r"[,:]\s*$", "", frame)), (some, shown.removesuffix('".') + '"' if shown.endswith('".') else shown)
 
 
 def report(it, lines):

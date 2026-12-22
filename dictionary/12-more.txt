@@ -210,7 +210,7 @@ conspiracy = secret plan bad
 constitution = law begin country
 consult = ask know(y)
 consume = eat use
-contact = near touch
+
 contaminated = in(bad, x)
 contempt-look = despise see
 context = around word
@@ -307,7 +307,7 @@ dilemma = choose bad pair
 dim-light = light small
 dine = eat evening
 dip = down short wet
-diplomat, diplomacy = talk country peace
+diplomat, diplomacy = people talk peace
 disability, disabled = without(x, ability)
 disagreeable, unpleasant = near pain
 disappear, vanish = without(successor x, see(y, x))

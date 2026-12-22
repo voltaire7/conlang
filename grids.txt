@@ -87,7 +87,7 @@ if = equal potential successor x potential y : everything that could come after 
 # Love is that and sharing, without having to say that they are two.
 merging = and disjoint x y union successor x successor y : they are apart, and after this they are one
 isolation = disjoint x exterior x : it is apart from everything around it
-goal = and equal interior x y equal potential successor x y : the other is in here, and all the ways it could go lead there
+goal = equal interior x equal potential successor x y : what is in here is that all that could come after it is the other: it will bring it about
 part = equal y union x y : adding it to the other changes nothing
 structure = deficit equal potential x actual x : few of the ways it could be are like this
 contradictory = disjoint potential x potential y : there is no way that both could be
@@ -124,9 +124,11 @@ chimp = equal interior interior x 24 : there are 24 kinds in the core of its ins
 dog = equal interior interior x 39 : there are 39 kinds in the core of its insides
 cat = equal interior interior x 19 : there are 19 kinds in the core of its insides
 
-# Who is who: someone is a number
-you = equal x 0 : number nothing, because you aren't in the story
-Marie = equal x 1 : number 1
-Rex = equal x 2 : number 2
-third = equal x 3 : number 3
-fourth = equal x 4 : number 4
+# Who is who: someone is a number below nothing. Those can't count anything, so
+# they can't be mistaken for how many there are. -1 is what is being said now, and
+# whoever says it and hears it are who they are because of that.
+you = equal successor interior x -1 : what is being said will be in it
+Marie = equal x -2 : number -2
+Rex = equal x -3 : number -3
+third = equal x -4 : number -4
+fourth = equal x -5 : number -5

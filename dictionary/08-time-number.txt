@@ -1,7 +1,7 @@
 # Time, numbers and amounts.
 
 time = again change
-moment, instant = deficit(time)
+moment, instant = deficit(duration)
 year = equal successor excess potential exterior exterior x exterior exterior x
 month = equal successor potential moon moon
 week = again equal(day, 7)
@@ -45,7 +45,7 @@ birthday = day birth again
 anniversary = remember again year(y)
 schedule, timetable = plan time(y)
 delay = make(x, late(y))
-duration = in(x, long(time))
+duration = disjoint x predecessor x
 temporary = exist short(time)
 permanent = exist always
 eternity = without(x, end) time

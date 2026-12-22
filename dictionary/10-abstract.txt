@@ -1,10 +1,10 @@
 # Ideas, and the small words that hold sentences together.
 
-I, me = say someone
-we, us = union x y say
+I, me = equal exterior x -1
+we, us = many I
 he, she, they, it, him, her, them = y
-this = near(x, say(y))
-that = far(x, say(y))
+this = union x -1
+that = disjoint x -1
 who-ask, what, which = goal(x, know) someone(y)
 where = goal(x, know) place(y)
 when = goal(x, know) time(y)
@@ -38,7 +38,7 @@ in-front-of = near front
 behind = near back
 far-from = far
 against = near(x, y) disjoint(successor x, y)
-for, for-sake = goal(x, y) make
+for, for-sake = goal(x, joy(y))
 by, by-means = tool(y, x) near
 from = equal(place(x), predecessor y)
 to = near(successor x, y) goal
@@ -122,7 +122,7 @@ chaos-of = in(x, chaos)
 order-of = in(x, order)
 cause-first = make without(x, predecessor x)
 accidental = happen without(x, goal)
-deliberate, intentional = do goal
+deliberate, intentional = goal excess(goal)
 automatic = do without(x, think)
 active = excess do
 passive = deficit(do) near

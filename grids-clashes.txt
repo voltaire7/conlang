@@ -31,7 +31,8 @@ clash: merging / disjoint(x, y)       # after merging they are one
 clash: overlapping equal(x, y)
 clash: sharing equal(x, y)            # it takes two to share
 clash: sharing distinct(interior x, interior y)
-clash: goal distinct(interior x, y)   # a goal is something you have in mind
+fine:  goal distinct(interior x, y)   # what you are after is not in you yet
+clash: goal distinct(interior x, equal(potential successor x, y))   # a goal is something you have in mind
 fine:  goal disjoint(x, y)            # and you aren't there yet
 clash: hierarchy deficit(y)
 fine:  hot cold(y)                 # it is hot, and the other is cold
@@ -44,7 +45,7 @@ fine:  leave / find
 clash: leave / leave                  # they were not one any more
 clash: Rex Marie                      # nobody is two people
 fine:  Rex Marie(y)
-clash: Rex distinct(x, 2)            # this is Rex, and isn't Rex
+clash: Rex distinct(x, -3)            # this is Rex, and isn't Rex
 fine:  Rex distinct(x, 3)
 clash: person dog                     # 23 kinds in the core, or 39
 fine:  Rex cold / Marie hot / Rex cold       # each has their own moments

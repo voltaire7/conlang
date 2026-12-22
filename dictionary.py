@@ -84,7 +84,10 @@ class Dictionary(grids.Latis):
         return out
 
     def turn(self, tree):
-        """What is true when a claim isn't: its opposite. When not both are true, one of them isn't."""
+        """What is true when a claim isn't. When not both are true, one of them isn't.
+
+        Things are equal or distinct, so there the opposite will do. But what isn't
+        more than usual need not be less: there, what was claimed is nothing."""
         head = tree[0]
         if grids.value(tree) is not None or len(tree) == 1:
             return ["exterior", *grids.flat(tree)]  # everything that it is not
@@ -93,7 +96,11 @@ class Dictionary(grids.Latis):
         if head in ("predecessor", "successor"):
             return [head, *self.turn(tree[1])]
         if head in ("potential", "actual", "interior", "exterior"):
-            return ["distinct", *grids.flat(tree), *grids.flat(tree[1])] if head == "actual" else ["deficit", *grids.flat(tree)]
+            return ["distinct", *grids.flat(tree), *grids.flat(tree[1])] if head == "actual" else ["equal", *NOTHING, *grids.flat(tree)]
+        if head in ("excess", "deficit"):
+            return ["equal", *NOTHING, *grids.flat(tree)]
+        if head in ("equal", "distinct") and grids.flat(tree[1]) == NOTHING and tree[2][0] in ("excess", "deficit", "potential", "interior", "exterior"):
+            return grids.flat(tree[2]) if head == "equal" else ["equal", *grids.flat(tree)[1:]]  # not not old
         return [self.turned[head], *grids.flat(tree)[1:]]
 
     def about(self, text):
@@ -122,6 +129,9 @@ class Dictionary(grids.Latis):
     def parts(self, name):
         """The words that a word is made from."""
         return [self.same.get(w, w) for w in re.findall(r"[A-Za-z][a-z'-]*", self.made.get(name, "")) if w not in self.takes]
+
+
+NOTHING = ["distinct", "x", "x"]
 
 
 def check(latis):
