@@ -22,7 +22,7 @@ A word has up to three parts: what it is, `/` what it isn't, and `~` what it usu
 |---|---|---|
 | `big mountain` | `[0, 79, 5626, -1, -79]` | a big mountain |
 | `mountain big` | `[0, 5626, -1, -79, 79]` | big like a mountain |
-| `maybe tired me` | `[0, 89, -83, 0, 19, -23, 110618, -1, -3]` | maybe I'm tired |
+| `maybe tired me` | `[0, 89, -83, 0, 73, -23, 110618, -1, -3]` | maybe I'm tired |
 
 In an array, a negative number says what the word before it isn't, and a second one says what it usually is. A `-1` between them fills an empty spot. Right after a `0`, `-1` means "not".
 
@@ -35,6 +35,8 @@ In an array, a negative number says what the word before it isn't, and a second 
 - `Marie` is a name. It's short for `the 1 something`, and `names.txt` says who number 1 is. `Marie me` is "I'm Marie".
 - `((me than) more big) you` is you, bigger than me.
 - `((tired me) if) ...` is "if I'm tired, ...", and `((hungry or) tired) me` is me, hungry or tired.
+- `past`, `future`, `still` and `no-longer` say when: `no-longer hungry me`.
+- `then` goes on to the next moment, and `((X) before) Y` or `((X) after) Y` puts two things in order.
 - `.` starts a new statement.
 
 So "the man eats the fish" is `(the 1 man*doer) (the 1 fish*receiver) eat`.
@@ -66,16 +68,19 @@ You need Python 3.10 or newer, and nothing else.
 
 If a text says "I'm tired" and later "I'm not tired", `compile` tells you. It also points out surprises, like a bad dog. It can follow a chain: if A is bigger than B and B is bigger than C, then C can't be bigger than A. If a text says "if I'm tired, I'm hungry" and "I'm tired", it knows I'm hungry.
 
+It follows a story moment by moment. What's said in one moment has to fit together, and `then` lets things change. So "Rex was small, then Rex was big" is fine, but "the child was no longer cold" and later "the child is still cold" isn't.
+
 ## Files
 
 | File | What's in it |
 |---|---|
 | `atoms.txt` | ideas built from the eight atoms |
 | `particles.txt` | the 30 particles and their primes |
-| `words.txt` | 119 words |
+| `words.txt` | 124 words |
 | `names.txt` | who each number is |
 | `sentences.txt` | test sentences, with English |
 | `hard.txt` | sentences meant to break it |
+| `story.txt` | a short story, the first real text |
 | `lang.py`, `atoms.py` | the tools |
 | `compare.md` | this grammar next to an earlier one |
 | `ideas.md` | loose notes |

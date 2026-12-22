@@ -62,6 +62,9 @@ class Meaning(NamedTuple):
     def key(self):
         return frozenset(self.has.items()), self.lacks, self.usual
 
+    def __hash__(self):
+        return hash(self.key())
+
 
 MARKS = ("-", "~")  # not, and usually
 
@@ -218,8 +221,9 @@ class Language:
 
 NUMBERED = ("the", "count")  # the next integer after these is a plain number, and part of the word
 ROLES = ("doer", "receiver")  # particles that say how a thing takes part in what it describes
+TIMES = ("past", "future", "then", "still", "no-longer")
 NOT_NOW = ("past", "future", "maybe", "usually")  # what these describe isn't claimed to be so right now
-LINKS = ("if", "or", "than")  # each takes one thing before it, in brackets: (tired me) if
+LINKS = ("if", "or", "than", "before", "after")  # each takes one thing before it, in brackets: (tired me) if
 AMOUNTS = ("more", "less")
 UNIQUE = ("me", "you")  # there is only one of each, so what is said of them adds up
 
@@ -277,7 +281,7 @@ class Grammar:
         self.lang = lang
         self.names, self.facts = load_names(lang)
         self.called = {n: name for name, n in reversed(self.names.items())}  # the first name listed is the one shown
-        self.special = {lang.read(w).key(): w for w in (*NUMBERED, *NOT_NOW, *LINKS, *AMOUNTS, *UNIQUE, "all")}
+        self.special = {lang.read(w).key(): w for w in ("cause", *NUMBERED, *NOT_NOW, *TIMES, *LINKS, *AMOUNTS, *UNIQUE, "all")}
 
     def kind(self, node):
         """The name of a word the grammar treats specially."""
@@ -412,6 +416,8 @@ class Grammar:
                 raise Problem(f"'{self.name(head)}' is a {roles[0]}, but of what?")
             if (link := self.kind(head)) in LINKS and (outermost or len(describers) != 1):
                 raise Problem(f"'{link}' has to describe something" if outermost else f"'{link}' needs one thing before it, in brackets if it's more than a word")
+            if {"past", "future"} <= {self.kind(d) for d in describers}:
+                raise Problem("something can't be past and future at once")
             for i, d in enumerate(describers):
                 if self.kind(unroll(d)[1]) == "than" and (self.kind(describers[i + 1]) if i + 1 < len(describers) else None) not in AMOUNTS:
                     raise Problem("'than' goes right before 'more' or 'less'")
@@ -462,7 +468,7 @@ class Grammar:
     # -- what a text claims --
 
     def link(self, node):
-        """'if', 'or' or 'than', and the thing before it."""
+        """'if', 'before' and so on, and the thing in brackets before it."""
         describers, head = unroll(node)
         return (self.kind(head), describers[0]) if self.kind(head) in LINKS and describers else (None, None)
 
@@ -486,8 +492,15 @@ class Grammar:
                 out.append(d)
         return self.rebuilt(out, head)
 
+    def timed(self, statement):
+        """(past, now or future), the other words about time, and what is left of a statement without them."""
+        describers, head = unroll(statement)
+        words = [self.kind(d) for d in describers if self.kind(d) in TIMES]
+        tense = next((w for w in words if w in ("past", "future")), "now")
+        return tense, set(words) - {tense}, self.same_order(self.rebuilt([d for d in describers if self.kind(d) not in TIMES], head))
+
     def split(self, statement):
-        """Take the outermost 'if' or 'or' apart: ("if", [condition], [result]) or ("or", choices)."""
+        """Take the outermost link apart: ("if", [condition, result]), ("or", choices) or ("before", [other, main])."""
         describers, head = unroll(statement)
         for i, d in enumerate(describers):
             if d is NOT or self.kind(d) in NOT_NOW:
@@ -496,8 +509,8 @@ class Grammar:
             rest = describers[:i] + describers[i + 1 :]
             if kind == "if":
                 return "if", [before, self.rebuilt(rest, head)]
-            if kind == "or":
-                return "or", [before, self.rebuilt(rest, head)]
+            if kind in ("or", "before", "after"):
+                return kind, [before, self.rebuilt(rest, head)]
             inner, word = unroll(d)
             if inner and self.link(inner[0])[0] == "or":  # ((big or) small) the 1 dog
                 choices = self.link(inner[0])[1], self.rebuilt(inner[1:], word)
@@ -507,7 +520,7 @@ class Grammar:
     def about(self, statement):
         """Who a statement is about, or None if it isn't about anyone certain. Then what it says of them and what it denies."""
         describers, head = unroll(statement)
-        if any(self.kind(d) in NOT_NOW or self.link(d)[0] in ("if", "or") for d in describers) or not isinstance(head, Word):
+        if any(self.kind(d) in NOT_NOW or self.link(d)[0] in ("if", "or", "before", "after") for d in describers) or not isinstance(head, Word):
             return None
         marks = [d for d in describers if self.kind(d) in ("the", "all")]
         if len(marks) != 1 and not (self.kind(head) in UNIQUE and not marks):
@@ -539,36 +552,149 @@ class Grammar:
 
     def judge(self, statements):
         """What can't be true in a text, and what is only surprising."""
-        plain, open_ends, wrong = [], [], []
+        story = Story(self, statements)
+        return story.wrong, story.odd
 
-        def sort_out(statement):
-            parts = self.split(statement)
-            (open_ends if parts else plain).append(parts or self.same_order(statement))
 
+class Story:
+    """A text as a row of moments.
+
+    What is said in one moment has to fit together. "then" goes on to the next
+    one, so things can change. Past, now and future each have their own moments.
+    """
+
+    TENSES = ("past", "now", "future")
+
+    def __init__(self, grammar, statements):
+        self.grammar = grammar
+        self.moments, self.always, self.links, self.notes, self.orders = {}, [], [], [], []
+        self.at = dict.fromkeys(self.TENSES, 0)
+        self.wrong, self.odd, self.asides = [], [], 0
         for statement in statements:
-            sort_out(statement)
+            self.place(statement)
+        self.follow()
+        self.look_back()
+        self.check_order()
+        self.wrong, self.odd = list(dict.fromkeys(self.wrong)), list(dict.fromkeys(self.odd))
+
+    def place(self, statement):
+        tense, words, core = self.grammar.timed(statement)
+        if "then" in words:
+            self.at[tense] += 1
+        moment = tense, self.at[tense]
+        if "no-longer" in words:
+            describers, head = unroll(core)  # a reason isn't part of what stopped
+            reasons = [d for d in describers if self.grammar.kind(unroll(d)[1]) == "cause"]
+            core = self.grammar.rebuilt([d for d in describers if d not in reasons], head)
+            self.notes.append(("no-longer", moment, core))
+            core = self.grammar.rebuilt([*reasons, NOT], core)
+        elif "still" in words:
+            self.notes.append(("still", moment, core))
+        self.put(moment, core)
+
+    def put(self, moment, core):
+        parts = self.grammar.split(core)
+        if not parts:
+            core = self.grammar.same_order(core)
+            self.moments.setdefault(moment, []).append(core)
+            about = self.grammar.about(core)
+            if moment[0] == "now" and about and (about[2] or any(self.grammar.someone(d) for d in unroll(core)[0])):
+                self.always.append(core)  # what is true of a whole kind, and who is who, don't change
+            return
+        kind, pieces = parts
+        if kind in ("before", "after"):  # both happen, each at a moment of its own
+            tense, _, other = self.grammar.timed(pieces[0])
+            for when, piece in ((tense, other), (moment[0], pieces[1])):
+                self.asides += 1
+                self.put((when, f"aside {self.asides}"), piece)
+            self.orders.append((other, pieces[1]) if kind == "after" else (pieces[1], other))
+            return
+        placed = []
+        for i, piece in enumerate(pieces):
+            tense, _, piece_core = self.grammar.timed(piece)
+            own = i == 0 and (kind == "if" or tense != "now")
+            placed.append(((tense, None) if own else moment, piece_core))
+        self.links.append((kind, placed))
+
+    def worlds(self):
+        found = {moment: World(self.grammar, [*dict.fromkeys(self.always + said)]) for moment, said in self.moments.items()}
+        found.setdefault(("now", 0), World(self.grammar, self.always))
+        return found
+
+    def holds(self, worlds, moment, core):
+        """A condition without a moment of its own only has to hold once in its tense."""
+        if moment[1] is not None:
+            return worlds[moment].holds(core) if moment in worlds else None
+        answers = [world.holds(core) for (tense, _), world in worlds.items() if tense == moment[0]]
+        return True if True in answers else False if answers and set(answers) == {False} else None
+
+    def follow(self):
+        """Claim what follows from every 'if' and 'or' until nothing new does."""
         while True:
-            world = World(self, plain)
-            for parts in open_ends:
-                kind, pieces = parts
+            worlds = self.worlds()
+            for link in self.links:
+                kind, pieces = link
+                answers = [self.holds(worlds, *p) for p in pieces]
                 if kind == "if":
-                    if not world.holds(pieces[0]):
+                    if not answers[0]:
                         continue
                     new = pieces[1]
                 else:
-                    left = [p for p in pieces if world.holds(p) is not False]
-                    if any(world.holds(p) for p in left) or len(left) > 1:
+                    left = [p for p, a in zip(pieces, answers) if a is not False]
+                    if True in answers or len(left) > 1:
                         continue
                     if not left:
-                        wrong.append(f"neither can be: {', or '.join(map(self.to_words, pieces))}")
-                        open_ends.remove(parts)
-                        break
-                    new = left[0]
-                open_ends.remove(parts)
-                sort_out(new)
+                        self.wrong.append(f"neither can be: {', or '.join(self.grammar.to_words(c) for _, c in pieces)}")
+                    new = left[0] if left else None
+                self.links.remove(link)
+                if new:
+                    tense, number = new[0]
+                    self.put((tense, self.at[tense] if number is None else number), new[1])
                 break
             else:
-                return world.wrong + wrong, world.odd
+                break
+        self.seen = worlds
+        for (tense, number), world in worlds.items():
+            when = "" if tense == "now" and not self.at["now"] else f" ({tense}, moment {number + 1})" if isinstance(number, int) and self.at[tense] else f" ({tense})" if tense != "now" else ""
+            whole = {p for p in worlds.get(("now", 0)).wrong} if tense != "now" else set()
+            self.wrong += [p + when for p in world.wrong if p not in whole]
+            self.odd += [p + when for p in world.odd]
+
+    def numbered(self):
+        """The moments a text goes through, in order, without the asides."""
+        return sorted((m for m in self.seen if isinstance(m[1], int)), key=lambda m: (self.TENSES.index(m[0]), m[1]))
+
+    def look_back(self):
+        for word, moment, core in self.notes:
+            before = [m for m in self.numbered() if (self.TENSES.index(m[0]), m[1]) < (self.TENSES.index(moment[0]), moment[1]) and self.moments.get(m)]
+            answers = [a for m in before if (a := self.seen[m].holds(core)) is not None]
+            if word == "still" and answers and not answers[-1]:
+                self.wrong.append(f"still {self.grammar.to_words(core)}, but the last we heard, it wasn't so")
+            if word == "no-longer" and answers and True not in answers:
+                self.wrong.append(f"no-longer {self.grammar.to_words(core)}, but it never was so")
+
+    def check_order(self):
+        """Nothing can come before itself, going by 'then', 'before', 'after' and the tenses."""
+        places = {}
+        for moment in self.moments:
+            for core in self.moments[moment]:
+                places.setdefault(core, set()).add(moment)
+        rank = {}
+        for core, found in places.items():
+            numbered = {m for m in found if isinstance(m[1], int)}
+            if len(numbered) == 1:
+                tense, number = numbered.pop()
+                rank[core] = self.TENSES.index(tense), number
+        earlier = set(self.orders)
+        cores = {c for pair in self.orders for c in pair}
+        if not cores:
+            return
+        earlier |= {(a, b) for a in rank for b in rank if rank[a] < rank[b]}
+        while new := {(a, d) for a, b in earlier for c, d in earlier if b == c} - earlier:
+            earlier |= new
+        loop = [c for c in cores if (c, c) in earlier]
+        if loop:
+            self.wrong.append(f"the order can't be right: {' and '.join(sorted(map(self.grammar.to_words, loop)))} would each come before themselves")
 
 
 class World:
@@ -578,7 +704,7 @@ class World:
         self.grammar, self.lang = grammar, grammar.lang
         self.facts, self.wrong, self.odd = list(statements), [], []
         self.known, self.general, self.denied, self.not_all, self.above, self.not_above = {}, {}, {}, [], set(), []
-        self.same, self.apart = {}, []
+        self.same, self.apart, self.phrases = {}, [], {}
         self.identify(statements)
         for statement in statements:
             self.hear(statement)
@@ -636,8 +762,10 @@ class World:
             return None
         name, start, every, whole, describers = about
         name = self.root(name)
-        says, denies, not_all, compared = [], [], [], []
-        for d in describers:
+        says, denies, not_all, compared, phrases = [], [], [], [], []
+        describers = [d for d in describers if self.grammar.kind(unroll(d)[1]) != "cause"]  # why, not what
+        said = [d for d in describers if d is not NOT and self.grammar.kind(d) not in ("the", "all")]
+        for d in describers if len(said) < 2 or not whole else []:  # "not both" doesn't say which
             inner, word = unroll(d)
             if found := self.grammar.comparison(d):
                 other, quality, way, denied = found
@@ -651,12 +779,15 @@ class World:
                 (says if whole and not every else [] if whole else denies).append(word)
             elif inner[0] is NOT and (other := self.grammar.someone(d.head)) and not whole:
                 self.apart.append((other[0], about[0]))
-        return name, start, every, says, denies, not_all, compared
+            elif not self.grammar.someone(d) and not found and not every:  # such as (the 1 house) inside
+                negated = inner[0] is NOT
+                phrases.append((d.head if negated else d, negated != whole))
+        return name, start, every, says, denies, not_all, compared, phrases
 
     def hear(self, statement):
         if not (found := self.claims(statement)):
             return
-        name, start, every, says, denies, not_all, compared = found
+        name, start, every, says, denies, not_all, compared, phrases = found
         self.meet(self.grammar.about(statement)[0], start)
         if every:
             self.general[name] = start
@@ -667,6 +798,9 @@ class World:
                 self.known[name] |= word.meaning
         self.denied[name] += [(word, None) for word in denies]
         self.not_all += [(name, word) for word in not_all]
+        for phrase, denied in phrases:
+            if self.phrases.setdefault((name, phrase), denied) != denied:
+                self.wrong.append(f"{name} is said to be {self.grammar.to_words(phrase)}, and not to be")
         for more, fewer, quality, denied in compared:
             if denied:
                 self.not_above.append((more, fewer, quality))
@@ -749,7 +883,7 @@ class World:
             return False
         if parts or not (found := self.claims(statement)):
             return None
-        name, start, every, says, denies, not_all, compared = found
+        name, start, every, says, denies, not_all, compared, phrases = found
         if (other := self.identity(statement)) is not None:
             return other
         known, denied = self.known.get(name, start), [w for w, _ in self.denied.get(name, [])]
@@ -761,6 +895,7 @@ class World:
         answers = [True if yes(w) else False if no(w) else None for w in says]
         answers += [False if yes(w) else True if no(w) else None for w in denies]
         answers += [False if yes(w) else None for w in not_all]
+        answers += [None if (name, p) not in self.phrases else self.phrases[name, p] == denial for p, denial in phrases]
         for more, fewer, quality, denial in compared:
             answer = True if self.is_above(more, fewer, quality) else False if self.is_above(fewer, more, quality) or (more, fewer, quality) in self.not_above else None
             answers.append(answer if not denial or answer is None else not answer)
