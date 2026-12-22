@@ -1,0 +1,16 @@
+# Rex and the snow
+#
+# The first text in the language that isn't a test.
+
+Marie lives near the sea. = Marie*doer ((the 1 sea) near) live
+Rex is her friend. He is old and slow. = ((Marie own) friend) Rex . old slow Rex
+One night, snow fell. = (count 1 night) snow*doer past fall
+Rex wasn't in the house. = past not (((Marie own) house) inside) Rex
+Marie was afraid. She took a light and went into the night. = Marie*doer past fear . Marie*doer (count 1 light*receiver) past take . Marie*doer (night goal) past go
+She heard Rex near the sea. = Marie*doer (((the 1 sea) near) Rex*receiver) past hear
+Rex had found a child, small and cold. = Rex*doer (small cold the 1 child*receiver) past find
+His body was hot, so the child wasn't cold any more. = ((past hot (Rex own) body) cause) past (not cold) the 1 child
+Marie made a fire, and gave the child food. = Marie*doer fire*receiver past make . Marie*doer food*receiver ((the 1 child) goal) past give
+When the day was new, the child's parent came. = (new day) (((the 1 child) own) parent*doer) past come
+Rex is still old and slow. = old slow Rex
+But if you're cold, he's near you. = ((cold you) if) (you near) Rex

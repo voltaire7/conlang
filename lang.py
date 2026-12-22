@@ -338,7 +338,8 @@ class Grammar:
         last = self.name(last)
         if person := self.person(node):
             describers, last = describers[:-1], person
-        out = [self.person(d) or f"({self.to_words(d)})" if isinstance(d, Joined) else self.name(d) for d in describers]
+        alone = lambda d: len(unroll(d)[0]) == 1 and self.person(d)  # a name with nothing else said needs no brackets
+        out = [alone(d) or f"({self.to_words(d)})" if isinstance(d, Joined) else self.name(d) for d in describers]
         return " ".join([*out, last])
 
     def person(self, node):
