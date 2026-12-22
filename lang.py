@@ -4,8 +4,8 @@
 Night is time that isn't light, so it is 37/47.
 
   lang.py                    check every word for problems
-  lang.py show WORD|NUMBER   take a word or number apart (30 or 37/47)
-  lang.py is WORD WORD       is the first a kind of the second? yes, never, or not always
+  lang.py show WORD|NUMBER   take a word or number apart (30, 37/23 or 330~1207)
+  lang.py is WORD WORD       is the first a kind of the second? yes, usually, never, or not always
   lang.py kinds              list every 'is a kind of' the numbers claim, to judge by eye
   lang.py share WORD WORD    what do two words have in common?
   lang.py mix WORD WORD...   put words together
@@ -33,28 +33,36 @@ class Problem(Exception):
 
 
 class Meaning(NamedTuple):
-    """The particles a thing has, and the particles it can't have."""
+    """The particles a thing must have, the ones it can't have, and the ones it usually has.
+
+    What is usual is part of the word, but anything certain overrules it: a bad
+    dog is still a dog.
+    """
 
     has: Counter
     lacks: frozenset = frozenset()
+    usual: frozenset = frozenset()
 
     def __or__(self, other):
-        return Meaning(self.has | other.has, self.lacks | other.lacks)
+        return Meaning(self.has | other.has, self.lacks | other.lacks, self.usual | other.usual)
 
     def __and__(self, other):
-        return Meaning(self.has & other.has, self.lacks & other.lacks)
+        return Meaning(self.has & other.has, self.lacks & other.lacks, self.usual & other.usual)
 
     def __sub__(self, other):
-        return Meaning(self.has - other.has, self.lacks - other.lacks)
+        return Meaning(self.has - other.has, self.lacks - other.lacks, self.usual - other.usual)
 
     def __bool__(self):
-        return bool(self.has or self.lacks)
+        return bool(self.has or self.lacks or self.usual)
 
     def size(self):
-        return self.has.total() + len(self.lacks)
+        return self.has.total() + len(self.lacks) + len(self.usual)
 
     def key(self):
-        return frozenset(self.has.items()), self.lacks
+        return frozenset(self.has.items()), self.lacks, self.usual
+
+
+MARKS = ("-", "~")  # not, and usually
 
 
 def is_prime(n):
@@ -91,9 +99,10 @@ def load_particles():
 
 def combine(parts, primes, look_up):
     """Particles add up, so repeating one makes it stronger. Words merge."""
-    total = Meaning(Counter(p for p in parts if p in primes), frozenset(p[1:] for p in parts if p[0] == "-"))
+    marked = {mark: frozenset(p[1:] for p in parts if p[0] == mark) for mark in MARKS}
+    total = Meaning(Counter(p for p in parts if p in primes), marked["-"], marked["~"])
     for part in parts:
-        if part not in primes and part[0] != "-":
+        if part not in primes and part[0] not in MARKS:
             total |= look_up(part)
     return total
 
@@ -111,8 +120,8 @@ def load_words(primes):
         if word in primes and parts != [word]:
             raise Problem(f"{where}: '{word}' is a particle, so it can't mean anything else")
         for part in parts:
-            if part.startswith("-") and part[1:] not in primes:
-                raise Problem(f"{where}: only a particle can be negated, not '{part[1:]}'")
+            if part[0] in MARKS and part[1:] not in primes:
+                raise Problem(f"{where}: only a particle can follow '{part[0]}', not '{part[1:]}'")
         raw[word] = (where, parts)
 
     def resolve(word, path=()):
@@ -150,7 +159,8 @@ class Language:
             return "0"
         has = prod(self.primes[p] ** n for p, n in meaning.has.items())
         lacks = prod(self.primes[p] for p in meaning.lacks)
-        return f"{has}/{lacks}" if lacks > 1 else str(has)
+        usual = prod(self.primes[p] for p in meaning.usual)
+        return str(has) + (f"/{lacks}" if lacks > 1 else "") + (f"~{usual}" if usual > 1 else "")
 
     def factor(self, number):
         parts = Counter()
@@ -164,11 +174,11 @@ class Language:
 
     def read(self, text):
         """Accept a word, a particle or a number."""
-        if match := re.fullmatch(r"(\d+)(?:/(\d+))?", text):
-            has, lacks = int(match[1]), int(match[2] or 1)
-            if not has or not lacks:
+        if match := re.fullmatch(r"(\d+)(?:/(\d+))?(?:~(\d+))?", text):
+            has, lacks, usual = int(match[1]), int(match[2] or 1), int(match[3] or 1)
+            if not has or not lacks or not usual:
                 raise Problem("0 is the impossible: it has every particle and lacks it too")
-            return Meaning(self.factor(has), frozenset(self.factor(lacks)))
+            return Meaning(self.factor(has), frozenset(self.factor(lacks)), frozenset(self.factor(usual)))
         if text in self.words:
             return self.words[text]
         if text in self.primes:
@@ -181,7 +191,8 @@ class Language:
     def spell(self, meaning):
         has = [p + (f"^{meaning.has[p]}" if meaning.has[p] > 1 else "") for p in sorted(meaning.has, key=self.primes.get)]
         lacks = [f"not {p}" for p in sorted(meaning.lacks, key=self.primes.get)]
-        return " × ".join(has + lacks) or "something"
+        usual = [f"usually {p}" for p in sorted(meaning.usual, key=self.primes.get)]
+        return " × ".join(has + lacks + usual) or "something"
 
     def describe(self, meaning):
         if clash := self.clash(meaning):
@@ -190,8 +201,12 @@ class Language:
         return f"{self.number(meaning)} = {self.spell(meaning)}" + (f"  ({', '.join(names)})" if names else "")
 
     def missing(self, a, b):
-        """What a would still need to be a kind of b."""
-        return Meaning(b.has - a.has, b.lacks - self.lacks(a))
+        """What a would still need to be a kind of b. What b usually is, a has to be too, at least usually."""
+        return Meaning(b.has - a.has, b.lacks - self.lacks(a), b.usual - a.usual - set(a.has))
+
+    def surprises(self, meaning):
+        """What a thing usually has, but this one can't have."""
+        return sorted(meaning.usual & self.lacks(meaning), key=self.primes.get)
 
 
 # ---- Grammar ----
@@ -202,7 +217,7 @@ class Language:
 
 NUMBERED = ("the", "count")  # the next integer after these is a plain number, and part of the word
 ROLES = ("doer", "receiver")  # particles that say how a thing takes part in what it describes
-NOT_NOW = ("past", "future", "maybe")  # what these describe isn't claimed to be so right now
+NOT_NOW = ("past", "future", "maybe", "usually")  # what these describe isn't claimed to be so right now
 UNIQUE = ("me", "you")  # there is only one of each, so what is said of them adds up
 
 
@@ -249,8 +264,8 @@ class Grammar:
             return NOT
         parts = text.split("*")
         for part in parts:
-            if part.startswith("-") and part[1:] not in self.lang.primes:
-                raise Problem(f"only a particle can be negated, not '{part[1:]}'")
+            if part[:1] in MARKS and part[1:] not in self.lang.primes:
+                raise Problem(f"only a particle can follow '{part[0]}', not '{part[1:]}'")
             if part.isdecimal():
                 raise Problem(f"the number {part} has to follow {' or '.join(NUMBERED)}")
         meaning = Meaning(Counter()) if text == "something" else combine(parts, self.lang.primes, self.lang.read)
@@ -300,8 +315,9 @@ class Grammar:
                 return [-1]
             if isinstance(node, Joined):
                 return [0, *flat(node.describer), *flat(node.head)]
-            has, _, lacks = self.lang.number(node.meaning).partition("/")
-            return [int(has)] + ([-int(lacks)] if lacks else []) + ([] if node.number is None else [node.number])
+            has, lacks, usual = re.fullmatch(r"(\d+)(?:/(\d+))?(?:~(\d+))?", self.lang.number(node.meaning)).groups()
+            out = [int(has)] + ([-int(lacks or 1)] if lacks or usual else []) + ([-int(usual)] if usual else [])
+            return out + ([] if node.number is None else [node.number])
 
         return [n for statement in statements for n in flat(statement)]
 
@@ -311,6 +327,7 @@ class Grammar:
         def take():
             if not rest:
                 raise Problem("the array ends too early: every 0 joins two things")
+            before = list(rest)
             n = rest.pop(0)
             if n == 0:
                 return Joined(take(), take())
@@ -318,8 +335,11 @@ class Grammar:
                 return NOT
             if n < 0:
                 raise Problem(f"{n} says what a word isn't, but there's no word before it")
-            lacks = -rest.pop(0) if rest and rest[0] < -1 else 1
-            word = Word(Meaning(self.lang.factor(n), frozenset(self.lang.factor(lacks))))
+            lacks = -rest.pop(0) if rest and rest[0] < 0 else 1
+            usual = -rest.pop(0) if rest and rest[0] < 0 else 1
+            if lacks == usual == 1 and len(rest) < len(before) - 1:
+                raise Problem(f"the -1 after {n} says nothing: 'not' goes right after a 0")
+            word = Word(Meaning(self.lang.factor(n), frozenset(self.lang.factor(lacks)), frozenset(self.lang.factor(usual))))
             if clash := self.lang.clash(word.meaning):
                 raise Problem(f"{n}/{lacks} is impossible: it both has and lacks {', '.join(clash)}")
             if self.kind(word) in NUMBERED:
@@ -364,7 +384,7 @@ class Grammar:
             return f"{self.kind(node)} {number}"
         if not meaning:
             return "something"
-        inside = [(w, m) for w, m in self.lang.words.items() if m.has <= meaning.has and m.lacks <= meaning.lacks]
+        inside = [(w, m) for w, m in self.lang.words.items() if m.has <= meaning.has and m.lacks <= meaning.lacks and m.usual <= meaning.usual]
         extra, parts = meaning, []
         while inside:
             word, best = max(inside, key=lambda pair: ((pair[1] & extra).size(), -pair[1].size()))
@@ -373,9 +393,10 @@ class Grammar:
             parts.append(word)
             extra = extra - best
         order = self.lang.primes.get
-        parts += sorted(extra.has.elements(), key=order) + [f"-{p}" for p in sorted(extra.lacks, key=order)]
+        spare = lambda m: [*sorted(m.has.elements(), key=order), *(f"-{p}" for p in sorted(m.lacks, key=order)), *(f"~{p}" for p in sorted(m.usual, key=order))]
+        parts += spare(extra)
         if combine(parts, self.lang.primes, self.lang.read) != meaning:
-            parts = sorted(meaning.has.elements(), key=order) + [f"-{p}" for p in sorted(meaning.lacks, key=order)]
+            parts = spare(meaning)
         return "*".join(parts)
 
     def tree(self, node, depth=0):
@@ -397,48 +418,66 @@ class Grammar:
         if len(marks) != 1 and not (self.kind(head) in UNIQUE and not marks):
             return None
         name = " ".join([*map(self.name, marks), self.name(head)])
-        whole, says, denies = NOT in describers, [], []
+        every = bool(marks) and self.kind(marks[0]) == "all"
+        whole, says, denies, not_all = NOT in describers, [], [], []
         for d in describers:
             inner, word = unroll(d)
             if d is NOT or d in marks or word is NOT or word.number is not None:
                 continue
-            if not inner:
-                (denies if whole else says).append(word)
+            if not inner:  # "not big all bird" only says that some bird isn't, "(not big) all bird" that none is
+                (says if not whole else not_all if every else denies).append(word)
             elif inner == [NOT]:
-                (says if whole else denies).append(word)
-        return name, head.meaning, bool(marks) and self.kind(marks[0]) == "all", says, denies
+                (says if whole and not every else [] if whole else denies).append(word)
+        return name, head.meaning, every, says, denies, not_all
 
-    def contradictions(self, statements):
-        """What a text says of certain things. What holds for all of a kind holds for each of them."""
-        known, general, denials, found = {}, {}, [], []
-        for name, start, every, says, denies in filter(None, map(self.about, statements)):
+    def judge(self, statements):
+        """What can't be true in a text, and what is only surprising. What holds for all of a kind holds for each of them."""
+        known, general, denied, not_all, wrong = {}, {}, {}, [], []
+        for name, start, every, says, denies, some in filter(None, map(self.about, statements)):
             known.setdefault(name, start)
+            denied.setdefault(name, [])
             if every:
                 general[name] = start
             for word in says:
                 if clash := self.lang.clash(known[name] | word.meaning):
-                    found.append(f"{name} can't be {self.name(word)}, because of {', '.join(clash)}")
+                    wrong.append(f"{name} can't be {self.name(word)}, because of {', '.join(clash)}")
                 else:
                     known[name] |= word.meaning
-            denials += [(name, word) for word in denies]
+            denied[name] += [(word, None) for word in denies]
+            not_all += [(name, word) for word in some]
         settled = False
         while not settled:  # pass what is said of all down until nothing new is learned
             settled = True
             for name in known:
                 for kind, start in general.items():
-                    if kind == name or self.lang.missing(known[name], start) or not self.lang.missing(known[name], known[kind]):
+                    if kind == name or self.lang.missing(known[name], start):
+                        continue
+                    new = [(word, kind) for word, _ in denied[kind] if all(word != w for w, _ in denied[name])]
+                    denied[name] += new
+                    if new:
+                        settled = False
+                    if not self.lang.missing(known[name], known[kind]):
                         continue
                     if clash := self.lang.clash(known[name] | known[kind]):
                         problem = f"{name} can't be what the text says of {kind}, because of {', '.join(clash)}"
-                        if problem not in found:
-                            found.append(problem)
+                        if problem not in wrong:
+                            wrong.append(problem)
                         continue
                     known[name] |= known[kind]
                     settled = False
-        for name, word in denials:
+        for name, words in denied.items():
+            for word, kind in words:
+                if not self.lang.missing(known[name], word.meaning):
+                    wrong.append(f"{name} is {self.name(word)}, but the text says " + (f"no {kind.removeprefix('all ')} is" if kind else "it isn't"))
+        for name, word in not_all:
             if not self.lang.missing(known[name], word.meaning):
-                found.append(f"{name} is said not to be {self.name(word)}, but it is")
-        return found
+                wrong.append(f"the text says {name} are {self.name(word)}, and that not all of them are")
+        odd = []
+        for name, meaning in known.items():
+            single = {p for word, _ in denied[name] if word.meaning.size() == 1 for p in word.meaning.has}
+            if unusual := self.lang.surprises(meaning | Meaning(Counter(), frozenset(single - set(meaning.has)))):
+                odd.append(f"{name} is usually {', '.join(unusual)}, but not here")
+        return wrong, odd
 
 
 def compile_text(grammar, path):
@@ -463,7 +502,7 @@ def likeness(a, b):
 
 
 def count_uses(lang):
-    return Counter(p for m in lang.words.values() for p in [*m.has, *m.lacks])
+    return Counter(p for m in lang.words.values() for p in [*m.has, *m.lacks, *m.usual])
 
 
 def check(lang):
@@ -477,7 +516,7 @@ def check(lang):
     impossible = [w for w, m in lang.words.items() if lang.clash(m)]
     unused = [p for p in lang.primes if not uses[p] and p not in ROLES]
     rare = [p for p in lang.primes if 0 < uses[p] < 3]
-    size = {w: max(int(n) for n in lang.number(m).split("/")) for w, m in lang.words.items()}
+    size = {w: max(int(n) for n in re.split("[/~]", lang.number(m))) for w, m in lang.words.items()}
     long = [w for w in size if size[w] >= GLYPHS]
 
     def report(title, items, fine):
@@ -488,16 +527,19 @@ def check(lang):
     report("Collisions, different words with the same number", [" = ".join(w) + f"  ({lang.describe(lang.words[w[0]]).split('  (')[0]})" for w in collisions], "none")
     report("Impossible words, that contradict themselves", [f"{w}: {lang.describe(lang.words[w])}" for w in impossible], "none")
     report("Particles nothing uses", unused, "none")
-    report("Particles used only once or twice", [f"{p} ({', '.join(w for w, m in lang.words.items() if p in m.has or p in m.lacks)})" for p in rare], "none")
+    report("Particles used only once or twice", [f"{p} ({', '.join(w for w, m in lang.words.items() if p in m.has or p in m.lacks or p in m.usual)})" for p in rare], "none")
 
     grammar = Grammar(lang)
     statements, mistakes, count = compile_text(grammar, SENTENCES)
     report(f"Mistakes in the {count} test sentences", mistakes, "none")
-    report("Contradictions between them", grammar.contradictions(statements), "none")
+    wrong, odd = grammar.judge(statements)
+    report("Contradictions between them", wrong, "none")
+    report("Surprises in them", odd, "none")
 
     print("\nMost used: " + ", ".join(f"{p} {n}" for p, n in uses.most_common(8)))
     print(f"Words that say what they aren't: {sum(bool(m.lacks) for m in lang.words.values())}")
-    print(f"Both halves fit in one glyph: {len(lang.words) - len(long)} of {len(lang.words)}")
+    print(f"Words that say what they usually are: {sum(bool(m.usual) for m in lang.words.values())}")
+    print(f"Every part fits in one glyph: {len(lang.words) - len(long)} of {len(lang.words)}")
     biggest = max(size, key=size.get)
     print(f"Biggest: {biggest}, {lang.number(lang.words[biggest])}")
     return 1 if collisions or impossible or unused or mistakes else 0
@@ -506,9 +548,9 @@ def check(lang):
 def show(lang, text):
     meaning = lang.read(text)
     print(lang.describe(meaning))
-    for mark, side in (("  ", meaning.has), ("not", meaning.lacks)):
+    for mark, side in (("", meaning.has), ("not", meaning.lacks), ("usually", meaning.usual)):
         for p in sorted(side, key=lang.primes.get):
-            print(f"  {mark:3} {lang.primes[p]:>3} {p}: {lang.meanings[p]}")
+            print(f"  {mark:7} {lang.primes[p]:>3} {p}: {lang.meanings[p]}")
     others = {w: m for w, m in lang.words.items() if m != meaning}
     kinds = [w for w, m in others.items() if not lang.missing(meaning, m)]
     below = [w for w, m in others.items() if meaning and not lang.missing(m, meaning)]
@@ -524,7 +566,10 @@ def is_kind(lang, a, b):
         print(f"never: they disagree about {', '.join(clash)}")
         return 1
     if missing := lang.missing(x, y):
-        print(f"not always: {a} doesn't say {lang.spell(missing)}")
+        if set(missing.has) <= x.usual and not missing.lacks and not missing.usual:
+            print(f"usually: {a} is usually {', '.join(sorted(missing.has, key=lang.primes.get))}, but doesn't have to be")
+        else:
+            print(f"not always: {a} doesn't say {lang.spell(missing)}")
         return 1
     print(f"yes: {a} has everything {b} needs")
     return 0
@@ -554,12 +599,20 @@ def mix(lang, *texts):
     print(lang.describe(total))
 
 
+def print_judgement(grammar, statements):
+    wrong, odd = grammar.judge(statements)
+    for problem in wrong:
+        print(f"Contradiction: {problem}")
+    for problem in odd:
+        print(f"Surprising: {problem}")
+    return wrong, odd
+
+
 def write(lang, *words):
     grammar = Grammar(lang)
     statements = grammar.from_words(" ".join(words))
     print(grammar.to_array(statements))
-    for problem in grammar.contradictions(statements):
-        print(f"Warning: {problem}")
+    print_judgement(grammar, statements)
 
 
 def read(lang, *numbers):
@@ -571,8 +624,7 @@ def read(lang, *numbers):
     for statement in statements:
         print(grammar.to_words(statement))
         print("\n".join(grammar.tree(statement, 1)))
-    for problem in grammar.contradictions(statements):
-        print(f"Warning: {problem}")
+    print_judgement(grammar, statements)
 
 
 def compile_file(lang, path):
@@ -581,13 +633,11 @@ def compile_file(lang, path):
         statements, mistakes, count = compile_text(grammar, Path(path))
     except OSError as problem:
         raise Problem(f"can't read {path}: {problem.strerror}") from None
-    warnings = grammar.contradictions(statements)
     for mistake in mistakes:
         print(f"Mistake: {mistake}")
-    for warning in warnings:
-        print(f"Contradiction: {warning}")
-    print(f"{count} sentences, {len(mistakes)} mistakes, {len(warnings)} contradictions")
-    return 1 if mistakes or warnings else 0
+    wrong, odd = print_judgement(grammar, statements)
+    print(f"{count} sentences, {len(mistakes)} mistakes, {len(wrong)} contradictions, {len(odd)} surprises")
+    return 1 if mistakes or wrong else 0
 
 
 def renumber(lang):

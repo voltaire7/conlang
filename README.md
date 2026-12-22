@@ -10,21 +10,21 @@ It's written as an array of integers. There are no nouns or verbs, and only one 
 
 | Word | Number | Made of |
 |---|---|---|
-| person | 246 | matter × alive × mind |
-| dog | 398310 | matter × alive × change × place × good × near |
+| person | 82~3 | matter × mind × usually alive |
+| dog | 110~3621 | matter × change × place × usually alive × usually good × usually near |
 | night | 37/23 | time × not energy |
 
-Night is a pair: what it is, over what it isn't.
+A word has up to three parts: what it is, `/` what it isn't, and `~` what it usually is. A bad dog is surprising, not impossible.
 
 **One symbol joins them.** `0` joins the next two things, and the first describes the second. So order matters:
 
 | You write | Array | It means |
 |---|---|---|
-| `big mountain` | `[0, 79, 444454]` | a big mountain |
-| `mountain big` | `[0, 444454, 79]` | big like a mountain |
-| `maybe tired me` | `[0, 89, -83, 0, 19, -23, 331854]` | maybe I'm tired |
+| `big mountain` | `[0, 79, 5626, -1, -79]` | a big mountain |
+| `mountain big` | `[0, 5626, -1, -79, 79]` | big like a mountain |
+| `maybe tired me` | `[0, 89, -83, 0, 19, -23, 110618, -1, -3]` | maybe I'm tired |
 
-In an array, a negative number says what the word before it isn't, and `-1` means "not".
+In an array, a negative number says what the word before it isn't, and a second one says what it usually is. A `-1` between them fills an empty spot. Right after a `0`, `-1` means "not".
 
 **When you write**
 
@@ -53,15 +53,15 @@ You need Python 3.10 or newer, and nothing else.
 ```bash
 ./lang.py                                 # check every word and test sentence
 ./lang.py show dog                        # take a word apart
-./lang.py is night day                    # yes, never, or not always
+./lang.py is night day                    # yes, usually, never, or not always
 ./lang.py write "big mountain"            # words to an array
-./lang.py read "[0, 79, 444454]"          # and back
+./lang.py read "[0, 79, 5626, -1, -79]"  # and back
 ./lang.py compile sentences.txt           # look for mistakes and contradictions
 ./atoms.py circle                         # take an idea down to its atoms
 ./atoms.py pairs                          # find opposites
 ```
 
-If a text says "I'm tired" and later "I'm not tired", `compile` tells you.
+If a text says "I'm tired" and later "I'm not tired", `compile` tells you. It also points out surprises, like a bad dog.
 
 ## Files
 
@@ -69,8 +69,9 @@ If a text says "I'm tired" and later "I'm not tired", `compile` tells you.
 |---|---|
 | `atoms.txt` | ideas built from the eight atoms |
 | `particles.txt` | the 29 particles and their primes |
-| `words.txt` | 113 words |
+| `words.txt` | 114 words |
 | `sentences.txt` | test sentences, with English |
+| `hard.txt` | sentences meant to break it |
 | `lang.py`, `atoms.py` | the tools |
 | `compare.md` | this grammar next to an earlier one |
 | `ideas.md` | loose notes |
@@ -83,4 +84,5 @@ To add a word, put a line in `words.txt`, such as `night = time -energy`, then r
 - **It checks a text against itself, not against the world.** It believes whatever the definitions say.
 - **Describing is looser than being.** `fish me` could mean I'm fishy or I'm a fish, and the checker assumes the second.
 - **Some claims are still wrong.** It thinks seeing is a kind of light.
+- **It has no "more than", "if", "or" or names.** `hard.txt` shows how far it gets without them.
 - **It has no sound or script yet.**
