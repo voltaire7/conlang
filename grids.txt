@@ -81,22 +81,21 @@ although = distinct potential successor x actual y : what could come after it is
 if = equal potential successor x potential y : everything that could come after it is what that could be
 
 # Shapes of things, alone and together. Some are feelings without anyone to feel
-# them: joy is "in here is that" and whole, fear is that and vulnerability, and
-# love is that and sharing.
+# them: joy is "in here is that" and whole, and fear is that and vulnerability.
 merging = and disjoint x y union successor x successor y : they are apart, and after this they are one
 isolation = disjoint x exterior x : it is apart from everything around it
-goal = equal interior x potential successor x : in here is what could come after it
+goal = and equal interior x y equal potential successor x y : the other is in here, and all the ways it could go lead there
 part = equal y union x y : adding it to the other changes nothing
 structure = deficit equal potential x actual x : few of the ways it could be are like this
 contradictory = disjoint potential x potential y : there is no way that both could be
 cooperative = equal successor union x y excess union x y : what comes of both together is more than both
 directions = potential disjoint x successor x : all the ways it could go from here
 influence = equal interior successor y exterior x : what it gives off will be inside the other
-hierarchy = excess interior interior x : inside what is inside it, there is even more
+hierarchy = and equal potential successor y exterior x excess y : what it gives off is all that the others can do next, and there are many of them
 overlapping = and distinct x y union x y : they are not the same, but not apart either
-half = equal x deficit y : it is the other, halved
+half = equal x disjoint x y : what keeps it apart from the other is the same as it again
 connections = union x y : the two hang together
-sharing = union interior x interior y : what is inside both is one
+sharing = and distinct x y equal interior x interior y : they are two, but the same thing is inside both
 vulnerability = potential disjoint interior x interior x : its insides could come apart
 expansion = equal successor x excess x : what comes after it is more of it
 aiming = equal interior x union successor x y : in here is that it will meet the other

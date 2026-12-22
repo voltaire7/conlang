@@ -2,11 +2,11 @@
 
 For each word I covered the name, read only its atoms as strictly as possible, and looked for something else that fits. I wrote the definitions myself, so this isn't a blind test: someone who has never seen the words would find more.
 
-## Exact: nothing else fits (20)
+## Exact: nothing else fits (21)
 
-nothing, change, stay, entropy, because, although, if, hydrogen, oxygen, part, structure, contradictory, directions, whole, chaos, and the names, which are only numbers: you, Marie, Rex, third, fourth
+nothing, change, stay, entropy, because, although, if, hydrogen, oxygen, part, structure, contradictory, directions, whole, chaos, half, and the names, which are only numbers: you, Marie, Rex, third, fourth
 
-## Close: something related fits too (56)
+## Close: something related fits too (55)
 
 | Word | Also fits |
 |---|---|
@@ -49,14 +49,13 @@ nothing, change, stay, entropy, because, although, if, hydrogen, oxygen, part, s
 | go | being carried, a rolling stone |
 | merging | two people about to meet |
 | isolation | anything with an edge |
-| goal | a guess about the future |
+| goal | a seed that becomes a tree |
 | cooperative | two chemicals that react |
 | influence | a smell, talking |
-| hierarchy | a Russian doll: it says there are levels, but not who is on top |
+| hierarchy | a magnet and iron filings |
 | overlapping | a part and its whole |
-| half | anything smaller, unless it is a number |
 | connections | being one thing |
-| sharing | two rooms with a door between them |
+| sharing | two copies of a book |
 | vulnerability | a box that can be opened |
 | expansion | growing up |
 | aiming | longing for someone |
@@ -68,6 +67,8 @@ nothing, change, stay, entropy, because, although, if, hydrogen, oxygen, part, s
 | spreading | a flood |
 
 Alive, dead, child, mother and day were the weakest of these. They used to fit a fire, a candle burning down, a drop that split in two and one turn on a merry-go-round. A fire has nothing written in its core, and a merry-go-round doesn't move the sky.
+
+Half, sharing, hierarchy and goal were loose too. They used to fit anything smaller, two rooms with a door between them, a Russian doll and a guess about the future.
 
 ## Too wide: something unrelated fits (0)
 
@@ -105,7 +106,7 @@ The first round had 5 wrong words. Four of them were wrong because "excess" and 
 - An animal is what *can* feel, so it still is one when it sleeps.
 - Mother and child are the same word, with x and y swapped.
 - sleep = deficit(feel)
-- Some feelings are a shape with "in here is that" in front: joy is that and whole, fear is that and vulnerability, love is that and sharing.
+- Some feelings are a shape with "in here is that" in front: joy is that and whole, and fear is that and vulnerability.
 - Chaos is a lot of entropy, and structure is little of it.
 
 The atoms of person are the atoms of chimp with one *predecessor* added, because 23 comes before 24.
