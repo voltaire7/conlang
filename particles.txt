@@ -31,6 +31,8 @@
 107 many : more than one
 109 male : male
 113 female : female
+127 doer : the one acting in what it describes
+131 receiver : the one acted on in what it describes
 
 # Pairs that can't both be true of one thing. A word holding both becomes 0.
 clash big small

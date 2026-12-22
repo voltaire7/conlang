@@ -9,7 +9,7 @@ Night is time that isn't light, so it is 37/47.
   lang.py kinds              list every 'is a kind of' the numbers claim, to judge by eye
   lang.py share WORD WORD    what do two words have in common?
   lang.py mix WORD WORD...   put words together
-  lang.py write "eat me fish"   turn words into an array
+  lang.py write "big mountain"  turn words into an array
   lang.py read "[...]"       turn an array back into words
   lang.py compile FILE       check a text for mistakes and contradictions
   lang.py renumber           give the most used particles the smallest primes
@@ -24,7 +24,6 @@ from typing import NamedTuple
 HERE = Path(__file__).resolve().parent
 PARTICLES = HERE / "particles.txt"
 WORDS = HERE / "words.txt"
-RELATIONS = HERE / "relations.txt"
 SENTENCES = HERE / "sentences.txt"
 GLYPHS = 8192  # accelerando-8192 can show 0 to 8191 with a single glyph
 
@@ -196,136 +195,173 @@ class Language:
 
 
 # ---- Grammar ----
+#
+# There is one rule. 0 joins the next two things, and the first describes the
+# second:  0 big mountain  is a big mountain,  0 mountain big  is big like a
+# mountain. No word is a verb or a noun, only what is said last or before it.
+
+NUMBERED = ("the", "count")  # the next integer after these is a plain number, and part of the word
+ROLES = ("doer", "receiver")  # particles that say how a thing takes part in what it describes
+TIMES = ("past", "future")
+UNIQUE = ("me", "you")  # there is only one of each, so what is said of them adds up
 
 
-class Relation(NamedTuple):
-    name: str
-    roles: list  # (name, "thing" or "statement" or "either" or "number")
-    makes: str = "statement"
+class Word(NamedTuple):
+    meaning: Meaning
+    number: int | None = None
 
 
-class Phrase(NamedTuple):
-    relation: Relation
-    args: list
+class Joined(NamedTuple):
+    describer: object
+    head: object
 
 
-NOT = Relation("not", [("statement", "statement")])
+class Mark:
+    def __init__(self, name):
+        self.name = name
 
 
-def load_relations(lang):
-    """Relations by the meaning of their word, so an array can be read without names."""
-    found = {}
-    for where, line in lines(RELATIONS):
-        match = re.fullmatch(r"(\S+)\s*(?:>\s*(thing))?\s*:\s*(.+)", line)
-        if not match:
-            raise Problem(f"{where}: expected 'name : role, role'")
-        name, makes = match[1], match[2] or "statement"
-        roles = [r.strip() for r in match[3].split(",")]
-        kinds = {"!": "statement", "?": "either", "*": "number"}
-        if any(r.endswith("*") for r in roles[1:]):
-            raise Problem(f"{where}: a plain number has to be the first role")
-        try:
-            key = lang.read(name).key()
-        except Problem as problem:
-            raise Problem(f"{where}: {problem}") from None
-        if key in found:
-            raise Problem(f"{where}: '{name}' is listed twice")
-        found[key] = Relation(name, [(r.rstrip("!?*"), kinds.get(r[-1], "thing")) for r in roles], makes)
-    return found
+NOT, JOIN = Mark("not"), Mark("join")
+
+
+def unroll(node):
+    """Everything that describes a node, outermost first, and the word they all describe."""
+    describers = []
+    while isinstance(node, Joined):
+        describers.append(node.describer)
+        node = node.head
+    return describers, node
 
 
 class Grammar:
-    """Sentences as flat arrays. Tokens are NOT, the Meaning of one word, or a plain number."""
-
     def __init__(self, lang):
         self.lang = lang
-        self.relations = load_relations(lang)
+        self.special = {lang.read(w).key(): w for w in (*NUMBERED, *TIMES, *UNIQUE, "all")}
 
-    def wants_number(self, tokens):
-        """After a word like 'count', the next integer is just a number."""
-        relation = self.relations.get(tokens[-1].key()) if tokens and isinstance(tokens[-1], Meaning) else None
-        return bool(relation) and relation.roles[0][1] == "number"
+    def kind(self, node):
+        """The name of a word the grammar treats specially."""
+        return self.special.get(node.meaning.key()) if isinstance(node, Word) else None
 
-    def tokens_from_words(self, text):
-        tokens = []
-        for word in text.split():
-            if word == "not":
-                tokens.append(NOT)
-                continue
-            if word.isdecimal():
-                tokens.append(int(word))
-                continue
-            parts = word.split("*")
-            for part in parts:
-                if part.startswith("-") and part[1:] not in self.lang.primes:
-                    raise Problem(f"only a particle can be negated, not '{part[1:]}'")
-            meaning = Meaning(Counter()) if word == "something" else combine(parts, self.lang.primes, self.lang.read)
-            if clash := self.lang.clash(meaning):
-                raise Problem(f"'{word}' is impossible: it both has and lacks {', '.join(clash)}")
-            tokens.append(meaning)
-        return tokens
+    # -- words and brackets --
 
-    def tokens_from_array(self, numbers):
-        tokens, open_word = [], False  # open_word: the last token can still take a negative
-        for n in numbers:
-            if n >= 0 and self.wants_number(tokens):
-                tokens.append(n)
-                open_word = False
-                continue
-            if n == 0:
-                raise Problem("0 is the impossible, so it can only be said as a plain number")
-            if n == -1:
-                tokens.append(NOT)
-                open_word = False
-            elif n > 0:
-                tokens.append(Meaning(self.lang.factor(n)))
-                open_word = True
-            elif not open_word:
-                raise Problem(f"{n} says what a word isn't, but there's no word before it")
-            else:
-                tokens[-1] = Meaning(tokens[-1].has, frozenset(self.lang.factor(-n)))
-                open_word = False
-                if clash := self.lang.clash(tokens[-1]):
-                    raise Problem(f"{n} contradicts the word before it about {', '.join(clash)}")
-        return tokens
+    def word(self, text):
+        if text == "not":
+            return NOT
+        parts = text.split("*")
+        for part in parts:
+            if part.startswith("-") and part[1:] not in self.lang.primes:
+                raise Problem(f"only a particle can be negated, not '{part[1:]}'")
+            if part.isdecimal():
+                raise Problem(f"the number {part} has to follow {' or '.join(NUMBERED)}")
+        meaning = Meaning(Counter()) if text == "something" else combine(parts, self.lang.primes, self.lang.read)
+        if clash := self.lang.clash(meaning):
+            raise Problem(f"'{text}' is impossible: it both has and lacks {', '.join(clash)}")
+        return Word(meaning)
 
-    def array(self, tokens):
-        numbers = []
-        for token in tokens:
-            if token is NOT:
-                numbers.append(-1)
-                continue
-            if isinstance(token, int):
-                numbers.append(token)
-                continue
-            has, _, lacks = self.lang.number(token).partition("/")
-            numbers += [int(has)] + ([-int(lacks)] if lacks else [])
-        return numbers
+    def from_words(self, text):
+        rest = re.findall(r"[().]|[^\s().]+", text)
 
-    def parse(self, tokens):
-        """Split a flat run of tokens into statements. There is only ever one way to do it."""
-        rest, statements = list(tokens), []
+        def group(closing):
+            items = []
+            while rest and rest[0] not in (")", "."):
+                token = rest.pop(0)
+                item = group(True) if token == "(" else self.word(token)
+                if self.kind(item) in NUMBERED:
+                    if not rest or not rest[0].isdecimal():
+                        raise Problem(f"'{token}' needs a number after it")
+                    item = Word(item.meaning, int(rest.pop(0)))
+                items.append(item)
+            if closing and (not rest or rest.pop(0) != ")"):
+                raise Problem("a bracket is never closed")
+            if not items:
+                raise Problem("there is nothing " + ("in the brackets" if closing else "to say"))
+            node = items.pop()
+            while items:
+                node = Joined(items.pop(), node)
+            return node
 
-        def take(wanted, asker):
-            if not rest:
-                raise Problem(f"{asker}, but the sentence ends there")
-            token = rest.pop(0)
-            relation = token if token is NOT else self.relations.get(token.key()) if isinstance(token, Meaning) else None
-            kind = "number" if isinstance(token, int) else relation.makes if relation else "thing"
-            if wanted != kind and not (wanted == "either" and kind != "number"):
-                raise Problem(f"{asker}, but '{relation.name if relation else self.name(token)}' is a {kind}")
-            if not relation:
-                return token
-            return Phrase(relation, [take(k, f"'{relation.name}' needs a {k if k != 'either' else 'thing or statement'} for '{role}'") for role, k in relation.roles])
-
+        statements = []
         while rest:
-            statements.append(take("statement", "a sentence starts with a statement"))
+            statements.append(self.checked(group(False)))
+            if rest and rest.pop(0) == ")":
+                raise Problem("a bracket is closed but never opened")
         return statements
 
-    def name(self, meaning):
-        """A short way to write a thing: the closest words, times whatever they leave out."""
-        if isinstance(meaning, int):
-            return str(meaning)
+    def to_words(self, node):
+        describers, head = unroll(node)
+        out = [f"({self.to_words(d)})" if isinstance(d, Joined) else self.name(d) for d in describers]
+        return " ".join([*out, self.name(head)])
+
+    # -- arrays --
+
+    def to_array(self, statements):
+        def flat(node):
+            if node is NOT:
+                return [-1]
+            if isinstance(node, Joined):
+                return [0, *flat(node.describer), *flat(node.head)]
+            has, _, lacks = self.lang.number(node.meaning).partition("/")
+            return [int(has)] + ([-int(lacks)] if lacks else []) + ([] if node.number is None else [node.number])
+
+        return [n for statement in statements for n in flat(statement)]
+
+    def from_array(self, numbers):
+        rest = list(numbers)
+
+        def take():
+            if not rest:
+                raise Problem("the array ends too early: every 0 joins two things")
+            n = rest.pop(0)
+            if n == 0:
+                return Joined(take(), take())
+            if n == -1:
+                return NOT
+            if n < 0:
+                raise Problem(f"{n} says what a word isn't, but there's no word before it")
+            lacks = -rest.pop(0) if rest and rest[0] < -1 else 1
+            word = Word(Meaning(self.lang.factor(n), frozenset(self.lang.factor(lacks))))
+            if clash := self.lang.clash(word.meaning):
+                raise Problem(f"{n}/{lacks} is impossible: it both has and lacks {', '.join(clash)}")
+            if self.kind(word) in NUMBERED:
+                if not rest or rest[0] < 0:
+                    raise Problem(f"'{self.kind(word)}' needs a number after it")
+                word = Word(word.meaning, rest.pop(0))
+            return word
+
+        statements = []
+        while rest:
+            statements.append(self.checked(take()))
+        return statements
+
+    def checked(self, statement):
+        """Mistakes in how things are joined. There are few: most joins mean something."""
+        def visit(node, outermost):
+            describers, head = unroll(node)
+            if head is NOT:
+                raise Problem("'not' has to describe something")
+            if self.kind(head) in NUMBERED:
+                raise Problem(f"'{self.name(head)}' has to describe something")
+            roles = [r for r in ROLES if head.meaning.has[r]]
+            if len(roles) > 1:
+                raise Problem(f"'{self.name(head)}' can't be doer and receiver at once")
+            if roles and outermost and set(head.meaning.has) != set(roles):
+                raise Problem(f"'{self.name(head)}' is a {roles[0]}, but of what?")
+            for d in describers:
+                if isinstance(d, Joined) or (isinstance(d, Word) and d.number is None):
+                    visit(d, False)
+
+        visit(statement, True)
+        return statement
+
+    # -- showing --
+
+    def name(self, node):
+        """A short way to write a word: the closest words, times whatever they leave out."""
+        if node is NOT:
+            return "not"
+        meaning, number = node
+        if number is not None:
+            return f"{self.kind(node)} {number}"
         if not meaning:
             return "something"
         inside = [(w, m) for w, m in self.lang.words.items() if m.has <= meaning.has and m.lacks <= meaning.lacks]
@@ -342,83 +378,66 @@ class Grammar:
             parts = sorted(meaning.has.elements(), key=order) + [f"-{p}" for p in sorted(meaning.lacks, key=order)]
         return "*".join(parts)
 
-    def line(self, node):
-        if isinstance(node, Phrase):
-            return f"{node.relation.name}({', '.join(map(self.line, node.args))})"
-        return self.name(node)
-
-    def tree(self, node, role="", depth=0):
-        label = f"{role}: " if role else ""
-        if not isinstance(node, Phrase):
-            return [f"{'  ' * depth}{label}{self.name(node)}"]
-        out = [f"{'  ' * depth}{label}{node.relation.name}"]
-        for (name, _), arg in zip(node.relation.roles, node.args):
-            out += self.tree(arg, name, depth + 1)
+    def tree(self, node, depth=0):
+        """The word it's about, with what describes it underneath."""
+        describers, head = unroll(node)
+        out = [f"{'  ' * depth}{self.name(head)}"]
+        for d in describers:
+            out += self.tree(d, depth + 1)
         return out
 
-    def thing(self, node):
-        """Who or what a node is about, and the meaning it starts with. Statements are about nothing."""
-        if isinstance(node, Meaning):
-            return self.name(node), node
-        if isinstance(node, Phrase) and node.relation.makes == "thing":
-            _, meaning = self.thing(next(a for a, (_, kind) in zip(node.args, node.relation.roles) if kind == "thing"))
-            return self.line(node), meaning
-        return None
+    # -- contradictions --
+
+    def about(self, statement):
+        """Who a statement is about, what it says of them, and what it denies. None if it isn't about anyone certain."""
+        describers, head = unroll(statement)
+        if any(self.kind(d) in TIMES for d in describers):
+            return None
+        marks = [d for d in describers if self.kind(d) in ("the", "all")]
+        if len(marks) != 1 and not (self.kind(head) in UNIQUE and not marks):
+            return None
+        name = " ".join([*map(self.name, marks), self.name(head)])
+        whole, says, denies = NOT in describers, [], []
+        for d in describers:
+            inner, word = unroll(d)
+            if d is NOT or d in marks or word is NOT or word.number is not None:
+                continue
+            if not inner:
+                (denies if whole else says).append(word)
+            elif inner == [NOT]:
+                (says if whole else denies).append(word)
+        return name, head.meaning, bool(marks) and self.kind(marks[0]) == "all", says, denies
 
     def contradictions(self, statements):
-        """What a text claims about things, as far as 'is' goes. What holds for a kind holds for each of its things."""
-        claims, denials, general, found = [], [], {}, []
-
-        def visit(node):
-            if node.relation.name == "and":
-                for arg in node.args:
-                    visit(arg)
-            elif node.relation.name == "is":
-                claims.append(node)
-            elif node.relation is NOT and node.args[0].relation.name == "is":
-                denials.append(node)
-
-        for statement in statements:
-            visit(statement)
-
-        known = {}  # name: everything the text says about it so far
-
-        def learn(node):
-            subject, kind = map(self.thing, node.args)
-            if not subject or not kind:
-                return None
-            name, start = subject
-            before = known.setdefault(name, start)
-            if clash := self.lang.clash(before | kind[1]):
-                return f"{self.line(node)}: that can't be, because of {', '.join(clash)}"
-            known[name] = before | kind[1]
-            if isinstance(node.args[0], Meaning):
+        """What a text says of certain things. What holds for all of a kind holds for each of them."""
+        known, general, denials, found = {}, {}, [], []
+        for name, start, every, says, denies in filter(None, map(self.about, statements)):
+            known.setdefault(name, start)
+            if every:
                 general[name] = start
-            return None
-
-        found += filter(None, map(learn, claims))
-        for node in denials:
-            subject = self.thing(node.args[0].args[0])
-            if subject:
-                known.setdefault(*subject)
+            for word in says:
+                if clash := self.lang.clash(known[name] | word.meaning):
+                    found.append(f"{name} can't be {self.name(word)}, because of {', '.join(clash)}")
+                else:
+                    known[name] |= word.meaning
+            denials += [(name, word) for word in denies]
         settled = False
-        while not settled:  # pass general claims down until nothing new is learned
+        while not settled:  # pass what is said of all down until nothing new is learned
             settled = True
-            for name, meaning in list(known.items()):
+            for name in known:
                 for kind, start in general.items():
-                    if kind == name or self.lang.missing(meaning, start) or not self.lang.missing(meaning, known[kind]):
+                    if kind == name or self.lang.missing(known[name], start) or not self.lang.missing(known[name], known[kind]):
                         continue
-                    if clash := self.lang.clash(meaning | known[kind]):
-                        problem = f"{name} can't be what the text says of every {kind}, because of {', '.join(clash)}"
+                    if clash := self.lang.clash(known[name] | known[kind]):
+                        problem = f"{name} can't be what the text says of {kind}, because of {', '.join(clash)}"
                         if problem not in found:
                             found.append(problem)
                         continue
-                    meaning = known[name] = meaning | known[kind]
+                    known[name] |= known[kind]
                     settled = False
-        for node in denials:
-            subject, kind = map(self.thing, node.args[0].args)
-            if subject and kind and not self.lang.missing(known[subject[0]], kind[1]):
-                found.append(f"{self.line(node)}: but it is")
+        for name, word in denials:
+            if not self.lang.missing(known[name], word.meaning):
+                found.append(f"{name} is said not to be {self.name(word)}, but it is")
         return found
 
 
@@ -429,9 +448,8 @@ def compile_text(grammar, path):
         count += 1
         english, equals, text = line.partition("=")
         try:
-            tokens = grammar.tokens_from_words(text if equals else english)
-            parsed = grammar.parse(tokens)
-            if grammar.parse(grammar.tokens_from_array(grammar.array(tokens))) != parsed:
+            parsed = grammar.from_words(text if equals else english)
+            if grammar.from_array(grammar.to_array(parsed)) != parsed:
                 raise Problem("the array doesn't read back the same")
             statements += parsed
         except Problem as problem:
@@ -457,7 +475,7 @@ def check(lang):
         same[meaning.key()].append(word)
     collisions = [words for words in same.values() if len(words) > 1]
     impossible = [w for w, m in lang.words.items() if lang.clash(m)]
-    unused = [p for p in lang.primes if not uses[p]]
+    unused = [p for p in lang.primes if not uses[p] and p not in ROLES]
     rare = [p for p in lang.primes if 0 < uses[p] < 3]
     size = {w: max(int(n) for n in lang.number(m).split("/")) for w, m in lang.words.items()}
     long = [w for w in size if size[w] >= GLYPHS]
@@ -538,11 +556,8 @@ def mix(lang, *texts):
 
 def write(lang, *words):
     grammar = Grammar(lang)
-    tokens = grammar.tokens_from_words(" ".join(words))
-    statements = grammar.parse(tokens)
-    print(grammar.array(tokens))
-    for statement in statements:
-        print(grammar.line(statement))
+    statements = grammar.from_words(" ".join(words))
+    print(grammar.to_array(statements))
     for problem in grammar.contradictions(statements):
         print(f"Warning: {problem}")
 
@@ -550,11 +565,12 @@ def write(lang, *words):
 def read(lang, *numbers):
     text = " ".join(numbers)
     if not re.fullmatch(r"[\[\](),\s\d-]+", text):
-        raise Problem("an array holds only whole numbers, like [2, 3, -5]")
+        raise Problem("an array holds only whole numbers, like [0, 2, 3, -5]")
     grammar = Grammar(lang)
-    statements = grammar.parse(grammar.tokens_from_array([int(n) for n in re.findall(r"-?\d+", text)]))
+    statements = grammar.from_array([int(n) for n in re.findall(r"-?\d+", text)])
     for statement in statements:
-        print("\n".join(grammar.tree(statement)))
+        print(grammar.to_words(statement))
+        print("\n".join(grammar.tree(statement, 1)))
     for problem in grammar.contradictions(statements):
         print(f"Warning: {problem}")
 

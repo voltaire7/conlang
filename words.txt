@@ -115,9 +115,9 @@ false = sign bad
 # grammar: words the sentences need
 me = person near own
 you = person near -own
-is = inside sign
-and = many near
-such = sign know
+all = many -part
+what = want know
+goal = place end
 the = sign many
 count = many know
 past = time end
