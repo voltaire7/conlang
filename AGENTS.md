@@ -24,6 +24,6 @@ Anything that draws glyphs must check these rules for every glyph it makes.
 
 Every glyph sits in its own 3×3 cell, and all cells lie on one big grid. A space between words is an empty 3×3 cell, and nothing else. There is an empty row between sentences.
 
-## Commit and push yourself
+## Commit and push yourself, as you see fit
 
-When a piece of work is done and the checks pass (`./grids.py` and `./tests.py`), commit it and push it. Don't ask first.
+Commit and push when you think it makes sense, without asking first. Run `./grids.py` and `./tests.py` before that.

@@ -4,6 +4,7 @@
   grids.py                 check every word in grids.txt, and the story in grids-story.txt
   grids.py show WORD       a word, its number and its opposite
   grids.py read NUMBER     a number back into atoms
+  grids.py clash TEXT      whether a text contradicts itself: "young / stay old"
   grids.py count N         a number as a row of atoms
   grids.py read ATOMS...   whether a row of atoms can be read, and how
   grids.py draw            draw the atoms and all words (grids.svg),
@@ -20,6 +21,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 TABLE = HERE / "grids.txt"
 STORY = HERE / "grids-story.txt"
+CLASHES = HERE / "grids-clashes.txt"
 LONGEST = 10
 SWAPS = {"same", "different", "joined", "apart", "both", "either"}  # the order of what these take says nothing
 
@@ -485,6 +487,153 @@ def draw(latis):
     page("grids.svg", out, 1640, height)
 
 
+# ---- Contradictions ----
+#
+# A sentence is one moment, and the next sentence is the next moment. "Before it"
+# is the same someone, one moment earlier. So things can change from sentence to
+# sentence, unless a text says that they stayed the same.
+#
+# Everything a text says is taken as a fact: two things are the same or different,
+# one or apart, or there is more or less of something than usual. What is the
+# same can stand in for each other everywhere. A text contradicts itself if two
+# facts then turn out to be opposites, or if two different numbers are the same.
+
+STATES = {"same", "different", "joined", "apart", "both", "either", "more", "less"}  # what these begin can be true
+
+
+def shift(term, moments):
+    """The same thing, some moments later or earlier."""
+    if term[0] == "who":
+        return ("who", term[1], term[2] + moments)
+    return term if term[0] == "number" else (term[0], *(shift(t, moments) for t in term[1:]))
+
+
+def term(tree, who, now):
+    """What a tree points at, at a moment."""
+    if (n := value(tree)) is not None:
+        return ("number", n)
+    if tree[0] in ("it", "that"):
+        return ("who", who[tree[0]], now)
+    if tree[0] in ("before", "after"):
+        return shift(term(tree[1], who, now), 1 if tree[0] == "after" else -1)
+    if tree[0] in ("more", "less") and tree[1][0] in ("before", "after") and value(tree[1]) is None:
+        return (tree[0], (tree[1][0], term(tree[1][1], who, now)))  # how much came before it, not what
+    inside = [term(t, who, now) for t in tree[1:]]
+    return (tree[0], *(sorted(inside, key=str) if tree[0] in SWAPS else inside))
+
+
+def facts(tree, who, now):
+    """What a tree says is true."""
+    head = tree[0]
+    if value(tree) is not None:
+        return [("different", *[term(tree[1], who, now)] * 2)] if head == "different" else []
+    if head == "both":
+        return facts(tree[1], who, now) + facts(tree[2], who, now)
+    if head == "either":
+        return [("either", facts(tree[1], who, now), facts(tree[2], who, now))]
+    if head in ("same", "different"):
+        for first, second in (tree[1:], tree[:0:-1]):
+            # because and although say that both happened, and if says that one brings the other
+            if first[0] == "possible" and first[1][0] == "after" and second[0] in ("actual", "possible"):
+                cause, effect = first[1][1], second[1]
+                if cause[0] in STATES and effect[0] in STATES and value(cause) is None and value(effect) is None:
+                    link = [(head, term(first, who, now), term(second, who, now))]
+                    if second[0] == "actual":
+                        return link + facts(cause, who, now) + facts(effect, who, now)
+                    return link + ([("if", facts(cause, who, now), facts(effect, who, now))] if head == "same" else [])
+    if head in ("same", "different", "joined", "apart"):
+        return [(head, term(tree[1], who, now), term(tree[2], who, now))]
+    return [term(tree, who, now)] if head in ("more", "less") else []
+
+
+def fits(known):
+    """Whether some facts can all be true together."""
+    for i, fact in enumerate(known):
+        rest = known[:i] + known[i + 1 :]
+        if fact[0] == "either":
+            return fits(rest + fact[1]) or fits(rest + fact[2])
+        if fact[0] == "if":
+            swapped = {"same": "different", "different": "same", "joined": "apart", "apart": "joined", "more": "not more", "less": "not less"}
+            return fits(rest + fact[2]) or any(f[0] not in swapped or fits(rest + [(swapped[f[0]], *f[1:])]) for f in fact[1])
+
+    leader = {}
+
+    def add(t):
+        if t not in leader:
+            leader[t] = t
+            if t[0] not in ("who", "number"):
+                for part in t[1:]:
+                    add(part)
+
+    def find(t):
+        while leader[t] != t:
+            t = leader[t]
+        return t
+
+    def join(a, b):
+        a, b = find(a), find(b)
+        if a != b:
+            leader[a if b[0] == "number" else b] = b if b[0] == "number" else a
+
+    for fact in known:
+        for part in fact[1:]:
+            add(part)
+    for fact in known:
+        if fact[0] == "same":
+            if find(fact[1])[0] == find(fact[2])[0] == "number" and find(fact[1]) != find(fact[2]):
+                return False
+            join(*fact[1:])
+    while True:  # things made in the same way from the same things are the same
+        seen, before = {}, sum(leader[t] == t for t in leader)
+        for t in list(leader):
+            if t[0] in ("who", "number"):
+                continue
+            parts = [find(p) for p in t[1:]]
+            key = (t[0], *(sorted(parts, key=str) if t[0] in SWAPS else parts))
+            if key in seen:
+                if find(t)[0] == find(seen[key])[0] == "number" and find(t) != find(seen[key]):
+                    return False
+                join(t, seen[key])
+            seen[key] = t
+        if sum(leader[t] == t for t in leader) == before:
+            break
+    held = {(f[0], *sorted((find(p) for p in f[1:]), key=str)) for f in known}
+    opposites = (("joined", "apart"), ("more", "less"), ("more", "not more"), ("less", "not less"))
+    return not any(f[0] == "different" and f[1] == f[2] or any(f[0] == a and (b, *f[1:]) in held for a, b in opposites) for f in held)
+
+
+def clash(latis, sentences):
+    """The first words that can't be true together, as (sentence, word) numbers, or None. Sentences are lists of rows."""
+    who, said = {"it": "it", "that": "that"}, []
+    for now, rows in enumerate(sentences):
+        trees, named = [latis.parse(row) for row in rows], {}
+        for i, tree in enumerate(trees):
+            # "same it 2" says who it is, from now on
+            if tree[0] == "same" and tree[1][0] in who and (n := value(tree[2])) is not None:
+                if named.setdefault(tree[1][0], (n, i))[0] != n:
+                    return [(now, named[tree[1][0]][1]), (now, i)]
+        who |= {pointer: n for pointer, (n, _) in named.items()}
+        names = {i for _, i in named.values()}
+        for i, tree in enumerate(trees):
+            if tree[0] == "different" and tree[1][0] in who and value(tree) is None and value(tree[2]) == who[tree[1][0]] is not None:
+                return [(now, j) for j in sorted({i, *(j for n, j in named.values() if n == who[tree[1][0]])})]
+        said += [((now, i), facts(tree, who, now)) for i, tree in enumerate(trees) if i not in names and not (tree[0] == "same" and tree[1][0] in who and value(tree[2]) is not None)]
+        if not fits([f for _, some in said for f in some]):
+            guilty = said
+            for one in said:  # leave out everything that isn't needed
+                fewer = [other for other in guilty if other is not one]
+                if not fits([f for _, some in fewer for f in some]):
+                    guilty = fewer
+            return [place for place, _ in guilty]
+    return None
+
+
+def text_of(latis, text):
+    """Sentences from one line: young / stay old"""
+    words = [split(sentence, " ") for sentence in text.split("/")]
+    return words, [[latis.about(word) for word in some] for some in words]
+
+
 # ---- Checking ----
 
 
@@ -515,6 +664,17 @@ def check(latis):
     text = [rows for _, _, rows, _ in lines]
     if read_page(latis, set_out(latis, text, WIDTH)) != text:
         wrong.append("the story can't be read back from its page")
+    if places := clash(latis, text):
+        wrong.append("the story contradicts itself: " + ", ".join(f"{lines[s][1][w]} (sentence {s + 1})" for s, w in places))
+    tried = 0
+    for line in CLASHES.read_text().splitlines():
+        if line := line.split("#")[0].strip():
+            verdict, _, example = line.partition(": ")
+            if verdict not in ("clash", "fine"):
+                raise Problem(f"{CLASHES.name}: expected 'clash: ...' or 'fine: ...', not '{line}'")
+            tried += 1
+            if (clash(latis, text_of(latis, example)[1]) is not None) != (verdict == "clash"):
+                wrong.append(f"'{example}' should be {verdict}")
     for n in range(-1000, 1001):
         if value(latis.parse(counted(n))) != n:
             wrong.append(f"{n} doesn't read back as a number")
@@ -525,6 +685,7 @@ def check(latis):
     print(f"{len(latis.words)} words from {len(latis.atoms)} atoms and their opposites, {grids_used / len(latis.words):.1f} grids long on average")
     print(f"More than {LONGEST} atoms: {', '.join(n for n, row in latis.words.items() if len(row) > LONGEST) or 'none'}")
     print(f"{len(lines)} sentences, {sum(len(write(latis, row)) for _, _, rows, _ in lines for row in rows) / len(lines):.1f} grids long on average")
+    print(f"The story doesn't contradict itself, and {tried} short texts get the right verdict" if not wrong else "Something is wrong, see below")
     used = {atom for rows in [latis.words.values(), *text] for row in rows for atom in row}
     print(f"Atoms that nothing uses: {', '.join(a for pair in latis.atoms for a in pair if a not in used) or 'none'}")
     for problem in wrong[:20]:
@@ -568,6 +729,13 @@ def main(args):
     if len(args) == 2 and args[0] == "count" and re.fullmatch(r"-?\d+", args[1]):
         row = counted(int(args[1]))
         return print(f"{args[1]}: {' '.join(row)}  ({len(row)} atoms, {len(write(latis, row))} grids)")
+    if len(args) == 2 and args[0] == "clash":
+        words, sentences = text_of(latis, args[1])
+        places = clash(latis, sentences)
+        if places is None:
+            return print("no contradiction")
+        print("these can't all be true: " + ", ".join(f"{words[s][w]} (sentence {s + 1})" for s, w in places))
+        return 1
     if len(args) == 2 and args[0] == "show":
         return show(latis, args[1])
     if len(args) > 1 and args[0] == "read":

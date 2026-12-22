@@ -49,6 +49,18 @@ A sentence is a few words side by side, all about the same *it* and *that*. `old
 - **A number says who** *it* or *that* is, until a new number comes.
 - **Each sentence comes after the one before.** `find(before it, before that)` goes back in time.
 
+## Contradictions
+
+A program can check whether a text contradicts itself. No list of opposites is needed, because they're built into the atoms. Each sentence is one moment, so things can change from one to the next:
+
+| Text | Verdict |
+|---|---|
+| young, then old | fine |
+| young, then still the same and old | contradiction |
+| because he left, she was cold, and she was hot | contradiction |
+
+That also makes it a small proof checker: say the opposite of what you want to prove, and if that contradicts the rest, it's proved. It can already show that there is only one empty set. More examples are in [`grids-clashes.txt`](grids-clashes.txt).
+
 ## The script
 
 ![Every word and atom](grids.svg)
@@ -76,6 +88,7 @@ You need Python 3.9 or newer, and nothing else.
 ./grids.py show fear            # take a word apart
 ./grids.py read more before it  # find out what a row of atoms says
 ./grids.py count 2026           # a number as atoms
+./grids.py clash "young / stay old"   # look for a contradiction, "/" ends a sentence
 ./grids.py draw                 # draw the words and the story again
 ```
 
@@ -84,7 +97,7 @@ To add a word, put a line in `grids.txt`, such as `old = more before it : a lot 
 ## What it can't do yet
 
 - **A third of the words fit too much.** *Alive* also fits a crystal, and *love* fits two rooms with a door between them. [`grids-check.md`](grids-check.md) goes through all of them.
-- **It doesn't look for contradictions.** The first version did.
+- **It only finds some contradictions.** It knows what's the opposite of what, but it doesn't know that a cat isn't a stone.
 - **It can't say what is being counted.** Eight of something inside is oxygen, but also a box of eight eggs.
 - **It has no word for light, night, a house or "me".** *You* is number 0, because you aren't in the story.
 - **There's no room for more atoms.** The script holds eight and their opposites.
@@ -96,6 +109,7 @@ To add a word, put a line in `grids.txt`, such as `old = more before it : a lot 
 |---|---|
 | `grids.txt` | the atoms and all the words |
 | `grids-story.txt` | the story, with English |
+| `grids-clashes.txt` | short texts and proofs, with the verdict they should get |
 | `grids.py` | the tool |
 | `grids.svg`, `grids-story.svg` | the drawings |
 | `grids-check.md` | what else each word could mean |

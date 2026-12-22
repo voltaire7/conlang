@@ -1,0 +1,44 @@
+# Short texts, and whether they should contradict themselves.
+#
+# A slash ends a sentence, and so a moment.
+
+clash: old young                      # opposites, at the same moment
+fine:  young / old                    # time has passed
+clash: young / stay old               # but not if it is still what it was
+fine:  change / stay                  # it changed, and then it didn't
+clash: change stay
+clash: joy pain
+clash: hot cold
+fine:  hot cold(that)                 # it is hot, and the other is cold
+clash: know want                      # what you want isn't there yet
+fine:  love / leave                   # what is inside them can be one when they are not
+clash: find / leave(before it, before that)  # they can't come together and apart at the same moment
+clash: leave / find(before it, before that)
+fine:  leave / find
+clash: leave / leave                  # they were not one any more
+clash: Rex Marie                      # nobody is two people
+fine:  Rex Marie(that)
+clash: Rex different(it, 2)            # this is Rex, and isn't Rex
+fine:  Rex different(it, 3)
+clash: person dog                     # 23 kinds in the core, or 39
+fine:  Rex cold / Marie hot / Rex cold       # each has their own moments
+clash: Rex cold / Marie hot / Rex hot(before before it)
+fine:  Rex cold / Rex hot
+clash: Rex cold / Rex stay hot
+clash: because(leave, cold) hot       # because says that both happened
+clash: although(leave, cold) hot
+fine:  if(cold, near) hot
+clash: if(cold, hot(that)) cold cold(that)   # it is cold, so the other would be hot
+fine:  if(cold, hot(that)) cold hot(that)
+fine:  either(old, cold) young
+clash: either(old, cold) young hot
+clash: nothing                        # nothing is what isn't even itself
+clash: because(cold, slow) although(cold, slow)
+
+# Sets. The first word says: if the same is inside them, they are the same.
+# The last word is the opposite of what is to be proved. If it clashes, that's the proof.
+clash: if(same(inside it, inside that), same(it, that)) same(inside it, 0) same(inside that, 0) different(it, that)   # there is only one empty set
+fine:  same(inside it, 0) same(inside that, 0) different(it, that)                                                    # which needs the first word
+clash: if(same(inside it, inside that), same(it, that)) same(inside that, joined inside it inside that) same(inside it, joined inside that inside it) different(it, that)   # if each holds all of the other, they are the same
+fine:  if(same(inside it, inside that), same(it, that)) same(inside that, joined inside it inside that) different(it, that)
+clash: if(same(inside it, joined it inside it), different(inside it, joined it inside it)) if(different(inside it, joined it inside it), same(inside it, joined it inside it))   # Russell: it is inside itself exactly when it isn't
