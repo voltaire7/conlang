@@ -211,4 +211,4 @@ Before this, Latis was an array of integers. A word was a product of primes, one
 | `atoms.txt`, `lines.txt` | what its ideas are made of, and how they're drawn |
 | `lang.py`, `atoms.py`, `script.py`, `tests.py` | its tools |
 | `lines.svg`, `story.svg` | its drawings |
-| `compare.md`, `ideas.md`, `old/` | notes, and an even older version |
+| `compare.md`, `old/` | notes, and an even older version |
