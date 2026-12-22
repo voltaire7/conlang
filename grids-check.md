@@ -82,7 +82,7 @@ There were 17. This is what fitted, and what keeps it out now:
 | feel, sleep | a kettle, a stone | in here is *that* its insides changed, or less of that |
 | lie | an egg | in here is *that* it isn't what shows |
 | remember | a photo, a jar of jam | in here is how it once saw what was out there |
-| love | two rooms with a door | in here is *that* they are one |
+| love | two rooms with a door | in here is *that* the same thing is in both |
 | child, mother | a letter and its envelope | in the core of the child is *that* it was inside the other |
 | animal | a stove | it can feel |
 | day, yesterday | a year | the round is a short one, and the sky goes round |
@@ -106,7 +106,7 @@ The first round had 5 wrong words. Four of them were wrong because "excess" and 
 - An animal is what *can* feel, so it still is one when it sleeps.
 - Mother and child are the same word, with x and y swapped.
 - sleep = deficit(feel)
-- Some feelings are a shape with "in here is that" in front: joy is that and whole, and fear is that and vulnerability.
+- Some feelings are a shape with "in here is that" in front: joy is that and whole, fear is that and vulnerability, and love is that and sharing, without having to say that they are two.
 - Chaos is a lot of entropy, and structure is little of it.
 
 The atoms of person are the atoms of chimp with one *predecessor* added, because 23 comes before 24.

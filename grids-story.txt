@@ -11,7 +11,7 @@
 # comes after the other.
 
 Marie lives near the sea. = Marie person water(exterior x) : 1 is someone with 23 kinds in the core, and around her there is water
-Rex is her friend. = Rex(y) dog(y) love : 2 is someone with 39 kinds in the core, and in her is that their insides are one
+Rex is her friend. = Rex(y) dog(y) love : 2 is someone with 39 kinds in the core, and in her is that the same thing is inside both
 He is old and slow. = old(y) slow(y) : a lot came before him, and little changes
 One night, snow fell. = water(exterior x) cold(exterior x) : around her there is water, and it is cold there
 Then Rex was gone. = leave : they were one, and now they are not

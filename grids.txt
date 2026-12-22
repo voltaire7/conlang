@@ -53,7 +53,7 @@ expect = equal interior x successor exterior x : what is in here is what comes n
 imagine = equal interior x potential exterior x : what is in here is what could be out there
 want = distinct potential interior x actual exterior x : what could be, in here, isn't what is, out there
 
-love = equal interior x union interior x interior y : what is in here is that what is inside it and inside the other are one
+love = equal interior x equal interior x interior y : what is in here is that the same thing is inside both
 child = equal interior interior x equal predecessor x predecessor interior y : in the core of its insides is that what it was, was inside the other
 mother = equal interior interior y equal predecessor y predecessor interior x : in the core of the other is that what it was, was inside this one
 animal = equal potential interior x distinct interior x predecessor interior x : what can be in here is that its insides aren't what they were: it can feel
@@ -82,6 +82,7 @@ if = equal potential successor x potential y : everything that could come after 
 
 # Shapes of things, alone and together. Some are feelings without anyone to feel
 # them: joy is "in here is that" and whole, and fear is that and vulnerability.
+# Love is that and sharing, without having to say that they are two.
 merging = and disjoint x y union successor x successor y : they are apart, and after this they are one
 isolation = disjoint x exterior x : it is apart from everything around it
 goal = and equal interior x y equal potential successor x y : the other is in here, and all the ways it could go lead there

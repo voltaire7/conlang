@@ -16,7 +16,9 @@ fine:  person person(y) alive dead(y)         # two people, and one of them is d
 fine:  person child person(y) alive dead(y)   # a child can outlive its mother
 fine:  pain union(interior x, interior x)       # it hurts, but nothing is broken
 fine:  disjoint(interior x, interior x) distinct(interior x, disjoint(interior x, interior x))   # a broken cup: not one, and it doesn't hold that
-fine:  love distinct(interior y, union(interior x, interior y))   # it loves the other, who doesn't love it back
+fine:  love distinct(interior x, interior y)   # it loves the other, but they share nothing
+fine:  love distinct(interior y, equal(interior x, interior y))   # it loves the other, who doesn't love it back
+clash: love distinct(interior x, equal(interior x, interior y))
 clash: go union(exterior x, predecessor exterior x)   # a tree when the weather changes: still the same place
 clash: hydrogen oxygen
 clash: hydrogen equal(exterior interior x, 1)     # a purse with a coin has nothing below zero
