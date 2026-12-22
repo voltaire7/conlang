@@ -80,6 +80,35 @@ because = equal potential successor x actual y : everything that could come afte
 although = distinct potential successor x actual y : what could come after it isn't that, and still that is so
 if = equal potential successor x potential y : everything that could come after it is what that could be
 
+# Shapes of things, alone and together. Some are feelings without anyone to feel
+# them: joy is "in here is that" and whole, fear is that and vulnerability, and
+# love is that and sharing.
+merging = and disjoint x y union successor x successor y : they are apart, and after this they are one
+isolation = disjoint x exterior x : it is apart from everything around it
+goal = equal interior x potential successor x : in here is what could come after it
+part = equal y union x y : adding it to the other changes nothing
+structure = deficit equal potential x actual x : few of the ways it could be are like this
+contradictory = disjoint potential x potential y : there is no way that both could be
+cooperative = equal successor union x y excess union x y : what comes of both together is more than both
+directions = potential disjoint x successor x : all the ways it could go from here
+influence = equal interior successor y exterior x : what it gives off will be inside the other
+hierarchy = excess interior interior x : inside what is inside it, there is even more
+overlapping = and distinct x y union x y : they are not the same, but not apart either
+half = equal x deficit y : it is the other, halved
+connections = union x y : the two hang together
+sharing = union interior x interior y : what is inside both is one
+vulnerability = potential disjoint interior x interior x : its insides could come apart
+expansion = equal successor x excess x : what comes after it is more of it
+aiming = equal interior x union successor x y : in here is that it will meet the other
+opposite = equal y exterior x : the other is everything that it is not
+movement = disjoint x successor x : the way from it to where it is next
+concentration = equal successor interior x exterior x : what is around it will be inside it
+attraction = union x successor y : the other will come to it
+circle = equal x successor potential x : after all the ways it could be, it is itself again
+whole = union interior x interior x : its insides are one
+chaos = excess equal potential x actual x : many of the ways it could be are like this
+spreading = equal successor exterior x x : what is around it will be it too
+
 # Numbers: what is inside something can be counted. What is around the core of an
 # atom is its opposite, so together they are nothing.
 hydrogen = and equal interior x 1 equal exterior interior x -1 : 1 in its core, and -1 around that

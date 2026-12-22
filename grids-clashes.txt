@@ -21,6 +21,12 @@ clash: go union(exterior x, predecessor exterior x)   # a tree when the weather 
 clash: hydrogen oxygen
 clash: hydrogen equal(exterior interior x, 1)     # a purse with a coin has nothing below zero
 clash: hot cold
+clash: structure chaos
+clash: whole disjoint(interior x, interior x)
+fine:  whole pain                     # it hurts, but nothing is broken
+fine:  merging / connections
+clash: merging / disjoint(x, y)       # after merging they are one
+clash: overlapping equal(x, y)
 fine:  hot cold(y)                 # it is hot, and the other is cold
 clash: know want                      # what you want isn't there yet
 fine:  love / leave                   # what is inside them can be one when they are not

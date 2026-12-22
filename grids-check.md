@@ -2,11 +2,11 @@
 
 For each word I covered the name, read only its atoms as strictly as possible, and looked for something else that fits. I wrote the definitions myself, so this isn't a blind test: someone who has never seen the words would find more.
 
-## Exact: nothing else fits (14)
+## Exact: nothing else fits (20)
 
-nothing, change, stay, entropy, because, although, if, hydrogen, oxygen, and the names, which are only numbers: you, Marie, Rex, third, fourth
+nothing, change, stay, entropy, because, although, if, hydrogen, oxygen, part, structure, contradictory, directions, whole, chaos, and the names, which are only numbers: you, Marie, Rex, third, fourth
 
-## Close: something related fits too (37)
+## Close: something related fits too (56)
 
 | Word | Also fits |
 |---|---|
@@ -47,6 +47,25 @@ nothing, change, stay, entropy, because, although, if, hydrogen, oxygen, and the
 | day | a month, if you only watch the moon |
 | yesterday | last month, in the same way |
 | go | being carried, a rolling stone |
+| merging | two people about to meet |
+| isolation | anything with an edge |
+| goal | a guess about the future |
+| cooperative | two chemicals that react |
+| influence | a smell, talking |
+| hierarchy | a Russian doll: it says there are levels, but not who is on top |
+| overlapping | a part and its whole |
+| half | anything smaller, unless it is a number |
+| connections | being one thing |
+| sharing | two rooms with a door between them |
+| vulnerability | a box that can be opened |
+| expansion | growing up |
+| aiming | longing for someone |
+| opposite | a hole and what is around it |
+| movement | any kind of change |
+| concentration | eating, breathing in |
+| attraction | a guest on the way |
+| circle | a day |
+| spreading | a flood |
 
 Alive, dead, child, mother and day were the weakest of these. They used to fit a fire, a candle burning down, a drop that split in two and one turn on a merry-go-round. A fire has nothing written in its core, and a merry-go-round doesn't move the sky.
 
@@ -85,6 +104,8 @@ The first round had 5 wrong words. Four of them were wrong because "excess" and 
 - Alive and dead are one atom apart, and so are old and young. Old and young are about what came before, alive and dead about what comes after.
 - An animal is what *can* feel, so it still is one when it sleeps.
 - Mother and child are the same word, with x and y swapped.
-- sleep = less(feel)
+- sleep = deficit(feel)
+- Some feelings are a shape with "in here is that" in front: joy is that and whole, fear is that and vulnerability, love is that and sharing.
+- Chaos is a lot of entropy, and structure is little of it.
 
 The atoms of person are the atoms of chimp with one *predecessor* added, because 23 comes before 24.
