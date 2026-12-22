@@ -467,18 +467,8 @@ def draw_story(latis):
     page("grids-story.svg", out, 1300, 90 + len(page_) * 3 * step + 30)
 
 
-def draw(latis):
-    out = []
-    put, text = pen(out)
-    text(48, 56, "Words", 24, INK)
-    half = (len(latis.words) + 1) // 2
-    for i, (name, row) in enumerate(latis.words.items()):
-        x, y = 48 + i // half * 780, 88 + i % half * 60
-        for j, shape in enumerate(write(latis, row)):
-            put(x + j * 36, y, 12, shape)
-        text(x + 376, y + 11, name, 17, INK)
-        text(x + 376, y + 29, latis.says[name], 12)
-    y = 88 + half * 60 + 40
+def legend(latis, put, text, y):
+    """All atoms, and how to see them in a grid."""
     text(48, y, "Atoms: the 1st in a grid is in its level lines, the 2nd in its upright lines. In each half, look for the odd one out", 20, INK)
     level_at = {0: [], 1: [2], 2: [0], 3: [1]}
     for i, (name, n) in enumerate(atom_numbers(latis).items()):
@@ -491,6 +481,21 @@ def draw(latis):
             put(x + j * 44, top, 14, LINES, "#123216", 0.05)
             put(x + j * 44, top, 14, part, INK, 0.22)
         text(x + 36, top + 52, name, 14, anchor="middle")
+
+
+def draw(latis):
+    out = []
+    put, text = pen(out)
+    text(48, 56, "Words", 24, INK)
+    half = (len(latis.words) + 1) // 2
+    for i, (name, row) in enumerate(latis.words.items()):
+        x, y = 48 + i // half * 780, 88 + i % half * 60
+        for j, shape in enumerate(write(latis, row)):
+            put(x + j * 36, y, 12, shape)
+        text(x + 376, y + 11, name, 17, INK)
+        text(x + 376, y + 29, latis.says[name], 12)
+    y = 88 + half * 60 + 40
+    legend(latis, put, text, y)
     height = y + 34 + 224
     page("grids.svg", out, 1640, height)
 

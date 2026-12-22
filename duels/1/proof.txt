@@ -1,0 +1,19 @@
+# Duel 1. Write your proofs here, then run:  ./proofs.py duel 1
+#
+# The theorems are in glyphs.svg, in the same folder. All axioms and theorems
+# you can use are in foundations/geometry.txt. After "by", name the ones you
+# need, and say what they are about:
+#
+#   by path(it, that, -1) swap(apart(it, that), 0)
+#
+# The order doesn't matter, and you can use as many lines of "by" as you like.
+# Once you have won a round, you can use it too, as round-1(it, that, -1).
+
+round 1
+  by
+
+round 2
+  by
+
+round 3
+  by

@@ -4,7 +4,9 @@
   proofs.py                  check every proof in every foundation
   proofs.py sets             only one
   proofs.py sets no-loop     show one axiom, word or theorem
-  proofs.py draw             draw every foundation (foundations/*.svg)
+  proofs.py duel 1           judge your proofs in duels/1/proof.txt
+  proofs.py duel 1 help 2    the atoms of round 2, if you can't read the glyphs
+  proofs.py draw             draw every foundation and duel
 
 A proof adds the opposite of what is to be proved. If that contradicts the
 axioms it names, it is proved. The checker doesn't look for proofs, it only
@@ -17,6 +19,7 @@ import grids
 from grids import HERE, INK, SOFT, Problem, facts, fits, split
 
 FOLDER = HERE / "foundations"
+DUELS = HERE / "duels"
 SLOTS = ("it", "that", *(str(-n) for n in range(1, 10)))
 MEANS = {  # what "joined", "both" and "apart" do in each kind of foundation
     "sets": {},
@@ -27,18 +30,23 @@ KINDS = {"sets": {"many"}, "numbers": set(), "ways": {"way", "any"}}  # what a p
 
 
 class Foundation:
-    def __init__(self, path):
+    def __init__(self, path, *more):
         self.name, self.latis = path.stem, grids.Latis()
         self.latis.words = {"if": self.latis.words["if"]}  # a foundation only has the atoms, "if" and its own words
         self.about, self.known, self.says, self.other = "sets", {}, {}, {}
         self.kind, self.proofs, self.last = {}, {}, None
-        for number, line in enumerate(path.read_text().splitlines(), 1):
-            line = line.split("#")[0].strip()
-            try:
-                if line:
-                    self.read(line)
-            except Problem as problem:
-                raise Problem(f"{path.name} line {number}: {problem}") from None
+        self.written, self.steps = [], {}
+        for file in (path, *more):
+            self.last, self.written = None, []
+            for number, line in enumerate(file.read_text().splitlines(), 1):
+                line = line.split("#")[0].strip()
+                try:
+                    if line and file.name == "proof.txt" and line.split()[0] not in ("round", "by", "start", "step", "theorem", "word"):
+                        raise Problem("in a duel you can write rounds, and theorems and words of your own, but no axioms")
+                    if line:
+                        self.read(line)
+                except Problem as problem:
+                    raise Problem(f"{file.name} line {number}: {problem}") from None
         self.who = {"it": "it", "that": "that", "free": MEANS[self.about]}
 
     def read(self, line):
@@ -47,6 +55,13 @@ class Foundation:
             if rest not in MEANS:
                 raise Problem(f"a foundation can be about {', '.join(MEANS)}")
             self.about = rest
+        elif first == "round":
+            self.last = f"round-{rest}"
+            if self.last not in self.proofs:
+                raise Problem(f"there is no round '{rest}'")
+            self.written.append(self.last)
+        elif first == "steps" and self.last:
+            self.steps[self.last] = int(rest)
         elif first in ("by", "start", "step") and self.last:
             self.proofs[self.last].setdefault(first, []).extend(split(rest, " "))
         elif match := re.fullmatch(r"(word|axiom|theorem) (\S+)((?: (?:many|way|any|it|that|-\d))*) = (.+) : (.+)", line):
@@ -55,6 +70,7 @@ class Foundation:
                 raise Problem(f"'{name}' is already taken")
             self.kind[name], self.says[name], self.other[name] = kind, says, self.pointers(pointers.split())
             self.last = name if kind == "theorem" else None
+            self.written += [name] if kind == "theorem" else []
             if kind == "word":
                 self.latis.words[name] = self.latis.piece(text) if len(split(text, " ")) == 1 else [a for p in split(text, " ") for a in self.latis.piece(p)]
                 self.latis.parse(self.latis.words[name])
@@ -178,6 +194,75 @@ class Foundation:
         return told + goal
 
 
+def open_duel(number):
+    folder = DUELS / number
+    if not (folder / "theorems.txt").exists():
+        raise Problem(f"there is no duel '{number}'")
+    name = (folder / "theorems.txt").read_text().split("foundation: ")[1].split()[0]
+    return Foundation(FOLDER / f"{name}.txt", folder / "theorems.txt", folder / "proof.txt")
+
+
+def judge(number):
+    """Read the proofs in a duel, and say what is proved."""
+    duel, won = open_duel(number), 0
+    rounds = [name for name in duel.kind if name.startswith("round-")]
+    mine = [name for name in duel.kind if name in duel.written and name not in rounds]
+    sofar = {name for name in duel.kind if name not in rounds and name not in mine}
+    if any(duel.prove(name, sofar - {name}) for name in duel.proofs if name in sofar):
+        raise Problem("something in the foundation isn't proved any more")
+    said = {}
+    for name in dict.fromkeys(duel.written):
+        used = [text for some in duel.proofs[name].values() for text in some]
+        if not used:
+            continue
+        try:
+            problem = duel.prove(name, sofar)
+        except Problem as why:
+            problem = str(why)
+        if problem:
+            said[name] = f"not proved yet: {problem}"
+            continue
+        extra = []
+        for how, some in list(duel.proofs[name].items()):
+            for text in some:  # leave out one after the other, as long as it's still proved
+                kept = duel.proofs[name][how]
+                duel.proofs[name][how] = [other for other in kept if other is not text]
+                if duel.prove(name, sofar) is None:
+                    extra.append(text)
+                else:
+                    duel.proofs[name][how] = kept
+        sofar.add(name)
+        said[name] = f"PROVED in {len(used)} steps" + (f". It works without these: {' '.join(extra)}" if extra else "")
+    for name in mine:
+        print(f"{name}: {said.get(name, 'no proof yet')}")
+    for name in rounds:
+        print(f"{name.replace('-', ' ')}: {said.get(name, 'no proof yet')}")
+        if name in sofar:
+            won += 1
+            print(f"  It says: {duel.says[name]}. Claude needed {duel.steps[name]} steps.")
+    print(f"{won} of {len(rounds)} won")
+    return 0
+
+
+def draw_duel(number):
+    duel, out, step = open_duel(number), [], 14
+    put, text = grids.pen(out)
+    text(48, 56, f"Duel {number}", 26, INK)
+    text(48, 82, "The first sentence is what is given, the second is what you have to prove.", 14)
+    y = 124
+    for name in (n for n in duel.kind if n.startswith("round-")):
+        text(48, y, name.replace("-", " ").capitalize(), 18, INK)
+        y += 24
+        page = grids.set_out(duel.latis, duel.known[name], 20)
+        for i, line in enumerate(page):
+            for j, shape in enumerate(line):
+                if shape:
+                    put(48 + j * 3 * step, y + i * 3 * step, step, shape)
+        y += len(page) * 3 * step + 50
+    grids.legend(grids.Latis(), put, text, y)
+    grids.page(f"duels/{number}/glyphs.svg", out, 1090, y + 258)
+
+
 def draw(foundation):
     out, step = [], 9
     width = max(len(grids.write(foundation.latis, row)) for name in foundation.known for row in foundation.rows(name))  # no word is ever split
@@ -205,6 +290,18 @@ def main(args):
     if args == ["draw"]:
         for foundation in found:
             draw(foundation)
+        for folder in sorted(DUELS.glob("*/theorems.txt")):
+            draw_duel(folder.parent.name)
+        return 0
+    if args[:1] == ["duel"] and len(args) == 2:
+        return judge(args[1])
+    if args[:1] == ["duel"] and len(args) == 4 and args[2] == "help":
+        duel, name = open_duel(args[1]), f"round-{args[3]}"
+        if name not in duel.known:
+            raise Problem(f"there is no round '{args[3]}'")
+        for title, rows in zip(("given:   ", "to prove:"), duel.known[name]):
+            for row in rows:
+                print(title, " ".join(row))
         return 0
     if args:
         found = [f for f in found if f.name == args[0]]

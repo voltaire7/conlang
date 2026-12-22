@@ -80,6 +80,14 @@ In set theory, *inside* is what a set holds, and *outside* is the one thing arou
 What's missing is the axiom of replacement, Peano's induction proved from sets, and a geometry with lines that go on forever, areas and angles other than right ones. The program only checks proofs. Finding them is up to you. In a drawn theorem, the last word is what's proved, and the words before it are what's given.
 
 
+### Duels
+
+In the 16th century, mathematicians fought duels with problems, and wrote their methods as sentences and even poems. You can do that here. Read the theorems in [`duels/1/glyphs.svg`](duels/1/glyphs.svg), write your proofs in [`duels/1/proof.txt`](duels/1/proof.txt), and let the program judge:
+
+```bash
+./proofs.py duel 1
+```
+
 ## The script
 
 ![Every word and atom](grids.svg)
@@ -134,7 +142,8 @@ To add a word, put a line in `grids.txt`, such as `old = more before it : a lot 
 | `grids-clashes.txt` | short texts and proofs, with the verdict they should get |
 | `grids.py` | the tool |
 | `foundations/` | axioms and theorems, one file for each foundation |
-| `proofs.py` | the proof checker |
+| `duels/` | theorems to prove yourself |
+| `proofs.py` | the proof checker, and the judge in a duel |
 | `grids.svg`, `grids-story.svg` | the drawings |
 | `grids-check.md` | what else each word could mean |
 | `AGENTS.md`, `CLAUDE.md` | the rules that anything working on Latis has to follow |
