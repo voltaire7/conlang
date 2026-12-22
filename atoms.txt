@@ -16,10 +16,11 @@
 
 atoms from to change same many more edge feel
 
-# ---- the 29 particles ----
+# ---- the 30 particles ----
 
 change = change : an atom
 many = many : an atom
+more = more : an atom
 feel = feel : an atom
 
 begin = change from : where a change comes from

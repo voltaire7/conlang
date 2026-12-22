@@ -218,6 +218,8 @@ class Language:
 NUMBERED = ("the", "count")  # the next integer after these is a plain number, and part of the word
 ROLES = ("doer", "receiver")  # particles that say how a thing takes part in what it describes
 NOT_NOW = ("past", "future", "maybe", "usually")  # what these describe isn't claimed to be so right now
+LINKS = ("if", "or", "than")  # each takes one thing before it, in brackets: (tired me) if
+AMOUNTS = ("more", "less")
 UNIQUE = ("me", "you")  # there is only one of each, so what is said of them adds up
 
 
@@ -251,7 +253,7 @@ def unroll(node):
 class Grammar:
     def __init__(self, lang):
         self.lang = lang
-        self.special = {lang.read(w).key(): w for w in (*NUMBERED, *NOT_NOW, *UNIQUE, "all")}
+        self.special = {lang.read(w).key(): w for w in (*NUMBERED, *NOT_NOW, *LINKS, *AMOUNTS, *UNIQUE, "all")}
 
     def kind(self, node):
         """The name of a word the grammar treats specially."""
@@ -366,7 +368,13 @@ class Grammar:
                 raise Problem(f"'{self.name(head)}' can't be doer and receiver at once")
             if roles and outermost and set(head.meaning.has) != set(roles):
                 raise Problem(f"'{self.name(head)}' is a {roles[0]}, but of what?")
-            for d in describers:
+            if (link := self.kind(head)) in LINKS and (outermost or len(describers) != 1):
+                raise Problem(f"'{link}' has to describe something" if outermost else f"'{link}' needs one thing before it, in brackets if it's more than a word")
+            for i, d in enumerate(describers):
+                if self.kind(unroll(d)[1]) == "than" and (self.kind(describers[i + 1]) if i + 1 < len(describers) else None) not in AMOUNTS:
+                    raise Problem("'than' goes right before 'more' or 'less'")
+                if self.kind(unroll(d)[1]) == "than" and i + 2 < len(describers):
+                    raise Problem("a comparison goes in brackets: ((me than) more big) you")
                 if isinstance(d, Joined) or (isinstance(d, Word) and d.number is None):
                     visit(d, False)
 
@@ -407,77 +415,241 @@ class Grammar:
             out += self.tree(d, depth + 1)
         return out
 
-    # -- contradictions --
+    # -- what a text claims --
+
+    def link(self, node):
+        """'if', 'or' or 'than', and the thing before it."""
+        describers, head = unroll(node)
+        return (self.kind(head), describers[0]) if self.kind(head) in LINKS and describers else (None, None)
+
+    def rebuilt(self, describers, head):
+        for d in reversed(describers):
+            head = Joined(d, head)
+        return head
+
+    def same_order(self, statement):
+        """Who acts and who is acted on can come in any order, so they are sorted to compare statements."""
+        describers, head = unroll(statement)
+        out, run = [], []
+        for d in [*describers, None]:
+            word = unroll(d)[1] if d is not None else None
+            if isinstance(word, Word) and any(word.meaning.has[r] for r in ROLES):
+                run.append(d)
+                continue
+            out += sorted(run, key=lambda n: self.to_array([n]))
+            run = []
+            if d is not None:
+                out.append(d)
+        return self.rebuilt(out, head)
+
+    def split(self, statement):
+        """Take the outermost 'if' or 'or' apart: ("if", [condition], [result]) or ("or", choices)."""
+        describers, head = unroll(statement)
+        for i, d in enumerate(describers):
+            if d is NOT or self.kind(d) in NOT_NOW:
+                return None  # what follows isn't claimed as it stands
+            kind, before = self.link(d)
+            rest = describers[:i] + describers[i + 1 :]
+            if kind == "if":
+                return "if", [before, self.rebuilt(rest, head)]
+            if kind == "or":
+                return "or", [before, self.rebuilt(rest, head)]
+            inner, word = unroll(d)
+            if inner and self.link(inner[0])[0] == "or":  # ((big or) small) the 1 dog
+                choices = self.link(inner[0])[1], self.rebuilt(inner[1:], word)
+                return "or", [self.rebuilt([*describers[:i], c, *describers[i + 1 :]], head) for c in choices]
+        return None
 
     def about(self, statement):
-        """Who a statement is about, what it says of them, and what it denies. None if it isn't about anyone certain."""
+        """Who a statement is about, or None if it isn't about anyone certain. Then what it says of them and what it denies."""
         describers, head = unroll(statement)
-        if any(self.kind(d) in NOT_NOW for d in describers):
+        if any(self.kind(d) in NOT_NOW or self.link(d)[0] in ("if", "or") for d in describers) or not isinstance(head, Word):
             return None
         marks = [d for d in describers if self.kind(d) in ("the", "all")]
         if len(marks) != 1 and not (self.kind(head) in UNIQUE and not marks):
             return None
-        name = " ".join([*map(self.name, marks), self.name(head)])
-        every = bool(marks) and self.kind(marks[0]) == "all"
-        whole, says, denies, not_all = NOT in describers, [], [], []
+        return " ".join([*map(self.name, marks), self.name(head)]), head.meaning, bool(marks) and self.kind(marks[0]) == "all", NOT in describers, describers
+
+    def comparison(self, d):
+        """((me than) more big) as (who, what quality, which way, denied)."""
+        inner, quality = unroll(d)
+        denied, inner = NOT in inner, [i for i in inner if i is not NOT]
+        if len(inner) != 2 or self.link(inner[0])[0] != "than" or not isinstance(quality, Word):
+            return None
+        way = 1 if self.kind(inner[1]) == "more" else -1
+        for one, other in self.lang.clashes:  # more small is less big
+            if quality.meaning == Meaning(Counter([other])):
+                quality, way = Word(Meaning(Counter([one]))), -way
+        who = self.about(self.link(inner[0])[1])
+        return (who[0], quality.meaning, way, denied) if who else None
+
+    def judge(self, statements):
+        """What can't be true in a text, and what is only surprising."""
+        plain, open_ends, wrong = [], [], []
+
+        def sort_out(statement):
+            parts = self.split(statement)
+            (open_ends if parts else plain).append(parts or self.same_order(statement))
+
+        for statement in statements:
+            sort_out(statement)
+        while True:
+            world = World(self, plain)
+            for parts in open_ends:
+                kind, pieces = parts
+                if kind == "if":
+                    if not world.holds(pieces[0]):
+                        continue
+                    new = pieces[1]
+                else:
+                    left = [p for p in pieces if world.holds(p) is not False]
+                    if any(world.holds(p) for p in left) or len(left) > 1:
+                        continue
+                    if not left:
+                        wrong.append(f"neither can be: {', or '.join(map(self.to_words, pieces))}")
+                        open_ends.remove(parts)
+                        break
+                    new = left[0]
+                open_ends.remove(parts)
+                sort_out(new)
+                break
+            else:
+                return world.wrong + wrong, world.odd
+
+
+class World:
+    """Everything a list of plain statements claims. What holds for all of a kind holds for each of them."""
+
+    def __init__(self, grammar, statements):
+        self.grammar, self.lang = grammar, grammar.lang
+        self.facts, self.wrong, self.odd = list(statements), [], []
+        self.known, self.general, self.denied, self.not_all, self.above, self.not_above = {}, {}, {}, [], set(), []
+        for statement in statements:
+            self.hear(statement)
+            if Joined(NOT, statement) in self.facts:
+                self.wrong.append(f"the text says both that {grammar.to_words(statement)}, and that it isn't so")
+        self.pass_down()
+        self.compare()
+        self.conclude()
+
+    def claims(self, statement):
+        """(name, start, every, says, denies, not all, comparisons) of a statement about someone certain."""
+        about = self.grammar.about(statement)
+        if not about:
+            return None
+        name, start, every, whole, describers = about
+        says, denies, not_all, compared = [], [], [], []
         for d in describers:
             inner, word = unroll(d)
-            if d is NOT or d in marks or word is NOT or word.number is not None:
+            if found := self.grammar.comparison(d):
+                other, quality, way, denied = found
+                compared.append((*((name, other) if way > 0 else (other, name)), quality, denied != whole))
+            if d is NOT or word is NOT or word.number is not None or self.grammar.kind(d) in AMOUNTS:
                 continue
             if not inner:  # "not big all bird" only says that some bird isn't, "(not big) all bird" that none is
                 (says if not whole else not_all if every else denies).append(word)
             elif inner == [NOT]:
                 (says if whole and not every else [] if whole else denies).append(word)
-        return name, head.meaning, every, says, denies, not_all
+        return name, start, every, says, denies, not_all, compared
 
-    def judge(self, statements):
-        """What can't be true in a text, and what is only surprising. What holds for all of a kind holds for each of them."""
-        known, general, denied, not_all, wrong = {}, {}, {}, [], []
-        for name, start, every, says, denies, some in filter(None, map(self.about, statements)):
-            known.setdefault(name, start)
-            denied.setdefault(name, [])
-            if every:
-                general[name] = start
-            for word in says:
-                if clash := self.lang.clash(known[name] | word.meaning):
-                    wrong.append(f"{name} can't be {self.name(word)}, because of {', '.join(clash)}")
-                else:
-                    known[name] |= word.meaning
-            denied[name] += [(word, None) for word in denies]
-            not_all += [(name, word) for word in some]
+    def hear(self, statement):
+        if not (found := self.claims(statement)):
+            return
+        name, start, every, says, denies, not_all, compared = found
+        self.known.setdefault(name, start)
+        self.denied.setdefault(name, [])
+        if every:
+            self.general[name] = start
+        for word in says:
+            if clash := self.lang.clash(self.known[name] | word.meaning):
+                self.wrong.append(f"{name} can't be {self.grammar.name(word)}, because of {', '.join(clash)}")
+            else:
+                self.known[name] |= word.meaning
+        self.denied[name] += [(word, None) for word in denies]
+        self.not_all += [(name, word) for word in not_all]
+        for more, fewer, quality, denied in compared:
+            if denied:
+                self.not_above.append((more, fewer, quality))
+            else:
+                self.above.add((more, fewer, quality.key(), self.grammar.name(Word(quality))))
+
+    def pass_down(self):
         settled = False
-        while not settled:  # pass what is said of all down until nothing new is learned
+        while not settled:
             settled = True
-            for name in known:
-                for kind, start in general.items():
-                    if kind == name or self.lang.missing(known[name], start):
+            for name in self.known:
+                for kind, start in self.general.items():
+                    if kind == name or self.lang.missing(self.known[name], start):
                         continue
-                    new = [(word, kind) for word, _ in denied[kind] if all(word != w for w, _ in denied[name])]
-                    denied[name] += new
+                    new = [(word, kind) for word, _ in self.denied[kind] if all(word != w for w, _ in self.denied[name])]
+                    self.denied[name] += new
                     if new:
                         settled = False
-                    if not self.lang.missing(known[name], known[kind]):
+                    if not self.lang.missing(self.known[name], self.known[kind]):
                         continue
-                    if clash := self.lang.clash(known[name] | known[kind]):
+                    if clash := self.lang.clash(self.known[name] | self.known[kind]):
                         problem = f"{name} can't be what the text says of {kind}, because of {', '.join(clash)}"
-                        if problem not in wrong:
-                            wrong.append(problem)
+                        if problem not in self.wrong:
+                            self.wrong.append(problem)
                         continue
-                    known[name] |= known[kind]
+                    self.known[name] |= self.known[kind]
                     settled = False
-        for name, words in denied.items():
+
+    def compare(self):
+        """Bigger than something bigger than me is bigger than me."""
+        while new := {(a, d, q, n) for a, b, q, n in self.above for c, d, p, _ in self.above if b == c and q == p} - self.above:
+            self.above |= new
+
+    def is_above(self, more, fewer, quality):
+        return any((a, b, q) == (more, fewer, quality.key()) for a, b, q, _ in self.above)
+
+    def conclude(self):
+        for name, words in self.denied.items():
             for word, kind in words:
-                if not self.lang.missing(known[name], word.meaning):
-                    wrong.append(f"{name} is {self.name(word)}, but the text says " + (f"no {kind.removeprefix('all ')} is" if kind else "it isn't"))
-        for name, word in not_all:
-            if not self.lang.missing(known[name], word.meaning):
-                wrong.append(f"the text says {name} are {self.name(word)}, and that not all of them are")
-        odd = []
-        for name, meaning in known.items():
-            single = {p for word, _ in denied[name] if word.meaning.size() == 1 for p in word.meaning.has}
+                if not self.lang.missing(self.known[name], word.meaning):
+                    self.wrong.append(f"{name} is {self.grammar.name(word)}, but the text says " + (f"no {kind.removeprefix('all ')} is" if kind else "it isn't"))
+        for name, word in self.not_all:
+            if not self.lang.missing(self.known[name], word.meaning):
+                self.wrong.append(f"the text says {name} are {self.grammar.name(word)}, and that not all of them are")
+        for quality in sorted({n for a, b, _, n in self.above if a == b}):
+            loop = sorted({a for a, b, _, n in self.above if a == b and n == quality})
+            self.wrong.append(f"{', '.join(loop)}: each would have to be more {quality} than itself")
+        for more, fewer, quality in self.not_above:
+            if self.is_above(more, fewer, quality):
+                self.wrong.append(f"{more} is more {self.grammar.name(Word(quality))} than {fewer}, but the text says it isn't")
+        for name, meaning in self.known.items():
+            single = {p for word, _ in self.denied[name] if word.meaning.size() == 1 for p in word.meaning.has}
             if unusual := self.lang.surprises(meaning | Meaning(Counter(), frozenset(single - set(meaning.has)))):
-                odd.append(f"{name} is usually {', '.join(unusual)}, but not here")
-        return wrong, odd
+                self.odd.append(f"{name} is usually {', '.join(unusual)}, but not here")
+
+    def holds(self, statement):
+        """True or False if the text settles it, None if it doesn't."""
+        parts = self.grammar.split(statement)
+        if parts and parts[0] == "or":
+            answers = [self.holds(p) for p in parts[1]]
+            return True if True in answers else False if answers == [False, False] else None
+        statement = self.grammar.same_order(statement)
+        if statement in self.facts:
+            return True
+        opposite = statement.head if isinstance(statement, Joined) and statement.describer is NOT else Joined(NOT, statement)
+        if opposite in self.facts:
+            return False
+        if parts or not (found := self.claims(statement)):
+            return None
+        name, start, every, says, denies, not_all, compared = found
+        known, denied = self.known.get(name, start), [w for w, _ in self.denied.get(name, [])]
+        for kind, first in self.general.items():  # someone not mentioned yet is still one of their kind
+            if name not in self.known and not self.lang.missing(start, first):
+                known, denied = known | self.known[kind], denied + [w for w, _ in self.denied[kind]]
+        yes = lambda word: not self.lang.missing(known, word.meaning)
+        no = lambda word: bool(self.lang.clash(known | word.meaning)) or any(not self.lang.missing(word.meaning, w.meaning) for w in denied)
+        answers = [True if yes(w) else False if no(w) else None for w in says]
+        answers += [False if yes(w) else True if no(w) else None for w in denies]
+        answers += [False if yes(w) else None for w in not_all]
+        for more, fewer, quality, denial in compared:
+            answer = True if self.is_above(more, fewer, quality) else False if self.is_above(fewer, more, quality) or (more, fewer, quality) in self.not_above else None
+            answers.append(answer if not denial or answer is None else not answer)
+        return False if False in answers else True if answers and all(answers) else None
 
 
 def compile_text(grammar, path):

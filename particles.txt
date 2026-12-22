@@ -15,6 +15,7 @@
 37 time : when, how long
 41 mind : what thinks
 43 begin : the start, the first part
+47 more : a greater amount
 53 flow : has no shape of its own
 59 inside : contained in something
 61 down : below, towards the ground

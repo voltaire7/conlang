@@ -7,13 +7,13 @@ Why did you leave? = (what cause) you*doer past go
 Nobody came. = (count 0 person*doer) past come
 Don't wake the dog. = want not you*doer ((the 1 dog*doer) sleep end*receiver) make
 Birds usually fly. = usually (up go) all bird
+She is taller than me. = ((me than) more big*up) the 1 woman
+If it had rained, I would have stayed home. = ((past fall rain) if) me*doer (((me own) house) inside) past stay . not past fall rain
 
 # (~)
-She is taller than me. = ((me up) big) the 1 woman
-If it had rained, I would have stayed home. = (((maybe past rain) cause) me*doer) past live
+You can have the big one or the small one. = maybe you*doer ((big or) small*receiver) take
 My friend is called Marie. = (sign own) (me own) friend
 The soup is too hot to eat. = hot the 1 food . not me*doer (the 1 food*receiver) eat
-You can have the big one or the small one. = maybe big*receiver you*doer take . maybe small*receiver you*doer take
 I only lied to you once. = (count 1 time) me*doer false*receiver ((you goal) past say)
 My old friend is young. = new (me own) old friend
 Every child loves some dog. = (all child*doer) dog*receiver love
