@@ -47,3 +47,14 @@ animal = less same possible outside it actual outside it : it narrows down what 
 dog = both joined it that same inside that possible that : it is one with a person
 day = same after different outside it before outside it outside it : after everything around it changes, it is all the same again
 yesterday = before same after different outside it before outside it outside it : what came before that
+
+# For the story
+hot = more possible inside it : more and more ways its insides could be
+cold = less possible inside it : fewer and fewer ways its insides could be
+old = more before it : there is more and more behind it
+slow = less different it before it : less and less changes
+flow = same it after different inside it before inside it : its insides change, and it is the same again
+go = different outside it before outside it : what is around it isn't what was around it
+fear = more different possible inside it after outside it : the gap opens between what could be, in here, and what comes next
+hear = same inside it outside that : what is in here is what the other gives off
+leave = both joined before it before that apart it that : they were one, and now they are not

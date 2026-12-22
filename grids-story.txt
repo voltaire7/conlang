@@ -1,0 +1,18 @@
+# "Rex and the snow" on grids, as far as it goes: the scene with Marie and Rex.
+#
+#   English = words : what the grids really say
+#
+# All words of a sentence are about the same "it" and "that". A word in brackets
+# is about something else: cold(outside it) puts "outside it" wherever "cold"
+# has "it", and dog(that, it) also puts "it" wherever "dog" has "that".
+#
+# In this scene, it is Marie and that is Rex. One line comes after the other.
+
+Marie lives near the sea. = person flow(outside it) : she is a person, and what is around her flows
+Rex is her friend. = dog(that, it) love : he is one with her, a person, and what is inside them is one
+He is old and slow. = old(that) slow(that) : there is more and more behind him, and less and less changes
+One night, snow fell. = cold(outside it) cold(outside that) : around her and around him, it gets cold
+Then Rex was gone. = leave : they were one, and now they are not
+Marie was afraid. = fear : what could be, in her, and what comes next drift apart
+She went into the night. = go : what is around her isn't what was around her
+Then she heard Rex. = hear : what is in her is what he gives off
