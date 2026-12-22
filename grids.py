@@ -89,22 +89,22 @@ class Latis:
         return settle(self.parse(row))
 
     def about(self, text):
-        """The atoms of a word in a sentence: cold, or cold(outside it), or dog(that, it)."""
-        match = re.fullmatch(r"([^\s()]+)(?:\(([^()]+)\))?", text)
+        """The atoms of a word in a sentence: cold, cold(outside it), dog(that, it) or because(cold, hot(that))."""
+        match = re.fullmatch(r"([^\s(),]+)(?:\((.+)\))?", text)
         if not match:
             raise Problem(f"can't read '{text}'")
         name, inside = match.groups()
-        given = [spell(part) for part in inside.split(",")] if inside else []
+        given = [[atom for part in split(some, " ") for atom in self.piece(part)] for some in split(inside, ",")] if inside else []
+        for some in given:
+            self.parse(some)
         if name in self.takes:
-            row = [name, *(atom for part in given for atom in (self.words.get(part[0], part) if len(part) == 1 else part))]
+            row = [name, *(atom for some in given for atom in some)]
             self.parse(row)
             return row
         if name not in self.words:
             raise Problem(f"I don't know the word '{name}'")
         if len(given) > 2:
             raise Problem(f"'{text}' can only say what 'it' and 'that' are")
-        for part in given:
-            self.parse(part)
         instead = dict(zip(("it", "that"), given))
         if missing := [slot for slot in instead if slot not in self.words[name]]:
             raise Problem(f"'{name}' has no '{missing[0]}' to replace")
@@ -115,6 +115,9 @@ class Latis:
             return [tree[0], *(atom for t in tree[1:] for atom in swap(t))] if len(tree) > 1 else instead.get(tree[0], [tree[0]])
 
         return swap(self.parse(self.words[name]))
+
+    def piece(self, text):
+        return [text] if text in self.takes else spell(text) if text.isdecimal() else self.about(text)
 
     # The position picks the prime, and the atom is its power. That is Goedel's
     # way to turn a row into one number that can only be read one way.
@@ -166,6 +169,20 @@ def value(tree):
 
 def flat(tree):
     return [tree[0], *(atom for t in tree[1:] for atom in flat(t))]
+
+
+def split(text, at):
+    """Split a text at commas or spaces, but not inside brackets."""
+    parts, depth = [""], 0
+    for letter in text:
+        depth += (letter == "(") - (letter == ")")
+        if letter == at and not depth:
+            parts.append("")
+        else:
+            parts[-1] += letter
+    if depth:
+        raise Problem(f"the brackets in '{text}' don't match")
+    return [part.strip() for part in parts if part.strip()]
 
 
 def spell(text):
@@ -380,7 +397,7 @@ def story(latis):
         try:
             if not match:
                 raise Problem("expected 'English = words : what they say'")
-            words = re.findall(r"[^\s(]+(?:\([^)]*\))?", match[2])
+            words = split(match[2], " ")
             out.append((match[1], words, [latis.about(word) for word in words], match[3]))
         except Problem as problem:
             raise Problem(f"{STORY.name} line {number}: {problem}") from None

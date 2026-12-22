@@ -4,8 +4,8 @@
 #
 # All words of a sentence are about the same "it" and "that". A word in brackets
 # is about something else: cold(outside it) puts "outside it" wherever "cold"
-# has "it", and dog(that, it) also puts "it" wherever "dog" has "that". An atom
-# in brackets takes what it always takes: either(hot, near) says one of the two.
+# has "it", and dog(that, it) also puts "it" wherever "dog" has "that". Words can
+# go in there too: because(leave, fear) says that the first led to the second.
 #
 # A number says who "it" or "that" is, until there is a new number. One sentence
 # comes after the other.
@@ -15,12 +15,12 @@ Rex is her friend. = Rex(that) dog(that, it) love : 2 is one with her, a person,
 He is old and slow. = old(that) slow(that) : there is more and more behind him, and less and less changes
 One night, snow fell. = water(outside it) cold(outside it) : around her there is water, and it gets cold
 Then Rex was gone. = leave : they were one, and now they are not
-Marie was afraid. = fear : what could be, in her, and what comes next drift apart
-She went into the night. = go : what is around her isn't what was around her
+Marie was afraid, because he was gone. = because(leave, fear) : after they came apart, all that could come is that what she wants and what comes next drift apart
+So she went into the night. = because(fear, go) : after that fear, all that could come is that what is around her changes
 Then she heard Rex. = hear : what is in her is what he gives off
 Rex had found a child, small and cold. = Rex third(that) find(before it, before that) young(that) cold(that) : before this, 2 and 3 became one; there is little behind 3, and it gets cold in there
-He lay against the child, and warmed it. = near hot hot(that) : what is around them is one, and it gets hot in both
+He lay against the child, and his warmth warmed it. = near because(hot, hot(that)) : what is around them is one; after it gets hot in 2, all that could come is that it gets hot in 3
 Marie made a fire, and gave the child food. = Marie hot(outside that) alive(that) : 1 is here; it gets hot around 3, and the disorder in 3 goes down
 In the morning, the child's mother came. = fourth mother find : 3 was once inside 4; they were not one, and now they are
 Rex is still old and slow. = Rex old slow : there is more and more behind 2, and less and less changes
-But if you're cold, he's near you. = you Rex(that) either(hot, near) : you are nothing, he is 2; either it gets hot in you, or what is around you is one
+But if you're cold, he's near you. = you Rex(that) if(cold, near) : you are nothing, he is 2; after it gets cold in you, all that could come is that you are near

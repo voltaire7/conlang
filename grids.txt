@@ -66,6 +66,11 @@ find = both apart before it before that joined it that : they were not one, and 
 near = joined outside it outside that : what is around them is one
 young = less before it : there is less and less behind it
 
+# These are about two things that happen, so they are used like this: because(cold, fear)
+because = same possible after it actual that : everything that could come after it is that
+although = different possible after it actual that : what could come after it isn't that, and still that is so
+if = same possible after it possible that : everything that could come after it is what that could be
+
 # Numbers: what is inside something can be counted
 hydrogen = same inside it 1 : there is 1 in its core
 oxygen = same inside it 8 : there are 8 in its core
