@@ -7,13 +7,16 @@
 # An atom comes before what it takes, and always takes the same number of
 # things, so a row of grids can only be read one way.
 
+# "More" and "less" say how something is, not where it is going. To say where it
+# is going, say how it is after this: cold(after it) is something cooling down.
+#
 # A number is a row of atoms too. Nothing is 0, "after" is one more, and "more"
 # is twice as much, so 5 is: after more more after nothing. Their opposites are
 # one less and half as much. In this file, 5 is short for that.
 
 atom it / that 0 : the thing in question / the other thing
 atom same / different 2 : the first is the same as the second / differs from it
-atom more / less 1 : there is more and more of it / less and less
+atom more / less 1 : there is more of it than usual / less than usual
 atom after / before 1 : what comes after it / what came before it
 atom joined / apart 2 : the two are one / not one
 atom inside / outside 1 : what is within it / everything around it
@@ -27,44 +30,44 @@ nothing = different it it : what differs from itself
 change = different it before it : it isn't what it was
 stay = same it before it : it is what it was
 entropy = same possible it actual it : the ways it could be that are the same as the way it is
-alive = less same possible inside it actual inside it : the disorder inside it goes down
-dead = more same possible inside it actual inside it : the disorder inside it goes up
-pain = less more same possible inside it actual inside it : a push against the disorder inside
-joy = more less same possible inside it actual inside it : more and more order inside
+alive = less same possible inside it actual inside it : its insides are in order: few other ways would be the same
+dead = more same possible inside it actual inside it : its insides are in disorder: many other ways would be the same
+pain = apart inside it inside it : its insides are not one
+joy = joined inside it inside it : its insides are one
 
 feel = different inside it before inside it : in here isn't what it was
-sleep = less different inside it before inside it : less and less changes in here
+sleep = less different inside it before inside it : little changes in here
 lie = different inside it outside it : what is in here isn't what shows
 know = same possible inside it actual outside it : what could be, in here, is what is, out there
-learn = more same possible inside it actual outside it : the two match more and more
-forget = less same possible inside it actual outside it : the two match less and less
+learn = same possible inside after it actual outside after it : after this, it knows
+forget = different possible inside after it actual outside after it : after this, it no longer knows
 remember = same inside it before outside it : what is in here is what was out there
 expect = same inside it after outside it : what is in here is what comes next out there
 imagine = same inside it possible outside it : what is in here is what could be out there
-want = less different possible inside it after outside it : the gap closes between what could be, in here, and what comes next
+want = different possible inside it actual outside it : what could be, in here, isn't what is, out there
 
 love = joined inside it inside that : what is inside it and inside the other are one
 child = same before it inside that : what it was before is inside the other
 mother = same inside before it that : what was inside it before is the other
 person = same inside it possible it : what is in here is what it could be
-animal = less same possible outside it actual outside it : it narrows down what can happen around it
+animal = same possible after inside it actual outside it : what is inside it decides what is around it
 dog = both joined it that same inside that possible that : it is one with a person
 day = same after different outside it before outside it outside it : after everything around it changes, it is all the same again
 yesterday = before same after different outside it before outside it outside it : what came before that
 
 # For the story
-hot = more possible inside it : more and more ways its insides could be
-cold = less possible inside it : fewer and fewer ways its insides could be
-old = more before it : there is more and more behind it
-slow = less different it before it : less and less changes
+hot = more possible inside it : there are many ways its insides could be
+cold = less possible inside it : there are few ways its insides could be
+old = more before it : a lot came before it
+slow = less different it before it : little changes
 flow = same it after different inside it before inside it : its insides change, and it is the same again
 go = different outside it before outside it : what is around it isn't what was around it
-fear = more different possible inside it after outside it : the gap opens between what could be, in here, and what comes next
+fear = same inside it possible apart inside it inside it : what is in here is that its insides could come apart
 hear = same inside it outside that : what is in here is what the other gives off
 leave = both joined before it before that apart it that : they were one, and now they are not
 find = both apart before it before that joined it that : they were not one, and now they are
 near = joined outside it outside that : what is around them is one
-young = less before it : there is less and less behind it
+young = less before it : little came before it
 
 # These are about two things that happen, so they are used like this: because(cold, fear)
 because = same possible after it actual that : everything that could come after it is that

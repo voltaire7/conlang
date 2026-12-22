@@ -6,41 +6,45 @@ For each word I covered the name, read only its atoms as strictly as possible, a
 
 nothing, change, stay, entropy, because, although, if, and the names, which are only numbers: you, Marie, Rex, third, fourth
 
-## Close: something related fits too (15)
+## Close: something related fits too (18)
 
 | Word | Also fits |
 |---|---|
 | know | a thermometer |
-| learn | a thermometer that is warming up |
+| learn | a thermometer that will be right soon |
 | forget | a map that gets out of date |
 | expect | a weather forecast |
 | imagine | a blueprint |
-| want | a thermostat |
+| want | being wrong |
+| fear | a warning on a glass box |
 | hear | see, smell, copy |
 | leave | break off |
 | find | meet, get glued together |
 | near | anything in the same world |
-| slow | only slowing down |
-| hot | only heating up |
-| cold | only cooling down |
+| slow | standing still |
+| hot | a messy drawer |
+| cold | a tightly packed box |
+| old | the last one in a long row |
+| young | the first one in it |
 | flow | a river, but also a body or a city |
 | water | a box with an eight, a one and a one, unless you know that it counts cores |
 
-## Too wide: something unrelated fits (17)
+## Too wide: something unrelated fits (18)
 
 | Word | Also fits |
 |---|---|
-| alive | a fridge |
-| dead | melting ice |
-| joy | a fridge that works harder and harder |
+| alive | a crystal |
+| dead | a cloud |
+| pain | a broken cup |
+| joy | a stone |
 | feel | a kettle |
-| sleep | a cup of tea that cools down |
+| sleep | a stone |
 | lie | an egg |
 | remember | a photo, a jar of jam |
 | love | two rooms with a door between them |
 | child | a letter that came out of an envelope |
 | mother | that envelope |
-| animal | a fence |
+| animal | a stove |
 | dog | a cat, a husband, a shoe |
 | day | a year |
 | yesterday | last year |
@@ -48,21 +52,18 @@ nothing, change, stay, entropy, because, although, if, and the names, which are 
 | hydrogen | a purse with one coin |
 | oxygen | a box of eight eggs |
 
-## Wrong: something else fits better (5)
+## Wrong: something else fits better (1)
 
 | Word | What it really says |
 |---|---|
-| old | true of everything, always: there is more and more before it |
-| young | true of nothing, ever: what came before can't shrink |
-| pain | healing: the disorder inside grows less and less quickly |
-| fear | disappointment: what you want and what comes next drift apart |
 | person | an acorn: what is inside it is what it could be |
 
 ## Why
 
-1. **"More" and "less" say where something is going, not how it is.** 15 words start with one of them. That is why old and young fail, and why nothing can simply *be* cold.
-2. **Kinds of things are described by what they do.** Too many things do the same.
-3. **"Inside" doesn't say inside of what.** A mind, a box and a cup of tea all have one.
+1. **Kinds of things are described by what they do.** Too many things do the same.
+2. **"Inside" doesn't say inside of what.** A mind, a box and a cup of tea all have one.
+
+The first round had 5 wrong words. Four of them were wrong because "more" and "less" said where something is going, or because of what was built on that, so now they say how something is.
 
 ## Found on the way
 
