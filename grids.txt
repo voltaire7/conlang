@@ -1,0 +1,49 @@
+# Latis on grids. A program draws every word from its atoms (see grids.py), so
+# whoever knows the atoms can read every word there is. The order of the atoms
+# matters: it gives them their numbers, and those make the shapes.
+#
+#   atom name / opposite  takes : what it says / what its opposite says
+#
+# An atom comes before what it takes, and always takes the same number of
+# things, so a row of grids can only be read one way.
+
+atom it / that 0 : the thing in question / the other thing
+atom same / different 2 : the first is the same as the second / differs from it
+atom more / less 1 : there is more and more of it / less and less
+atom after / before 1 : what comes after it / what came before it
+atom joined / apart 2 : the two are one / not one
+atom inside / outside 1 : what is within it / everything around it
+atom possible / actual 1 : the ways it could be / the way it is
+atom both / either 2 : the two are so / at least one is
+
+# Words:  name = its atoms : what they say
+# A word should have at most 10 atoms. If it doesn't, its definition isn't good enough.
+
+nothing = different it it : what differs from itself
+change = different it before it : it isn't what it was
+stay = same it before it : it is what it was
+entropy = same possible it actual it : the ways it could be that are the same as the way it is
+alive = less same possible inside it actual inside it : the disorder inside it goes down
+dead = more same possible inside it actual inside it : the disorder inside it goes up
+pain = less more same possible inside it actual inside it : a push against the disorder inside
+joy = more less same possible inside it actual inside it : more and more order inside
+
+feel = different inside it before inside it : in here isn't what it was
+sleep = less different inside it before inside it : less and less changes in here
+lie = different inside it outside it : what is in here isn't what shows
+know = same possible inside it actual outside it : what could be, in here, is what is, out there
+learn = more same possible inside it actual outside it : the two match more and more
+forget = less same possible inside it actual outside it : the two match less and less
+remember = same inside it before outside it : what is in here is what was out there
+expect = same inside it after outside it : what is in here is what comes next out there
+imagine = same inside it possible outside it : what is in here is what could be out there
+want = less different possible inside it after outside it : the gap closes between what could be, in here, and what comes next
+
+love = joined inside it inside that : what is inside it and inside the other are one
+child = same before it inside that : what it was before is inside the other
+mother = same inside before it that : what was inside it before is the other
+person = same inside it possible it : what is in here is what it could be
+animal = less same possible outside it actual outside it : it narrows down what can happen around it
+dog = both joined it that same inside that possible that : it is one with a person
+day = same after different outside it before outside it outside it : after everything around it changes, it is all the same again
+yesterday = before same after different outside it before outside it outside it : what came before that
