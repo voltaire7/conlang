@@ -37,6 +37,8 @@ There are two different things to be fundamental *for*:
 - **For structure** the atoms do well. Sets, numbers and geometry all came out of them, and so did tense, "can", "very" and "not".
 - **For people** the building blocks are bigger. Linguists who compared languages ended up with about 65, such as *someone*, *want*, *say* and *good* ([Goddard and Wierzbicka](https://doi.org/10.1075/slcs.60)). In English dictionaries, [about 1% of the words](https://doi.org/10.1111/tops.12211) are enough to define all others, and there are very many ways to choose them. That fits the numbers above.
 
+A draft of such a middle layer is in [`ideas.txt`](../ideas.txt). Its 60 ideas can say 97.9% of the dictionary, where 60 common words picked at random can say 61% to 68%. Only knowing which of the 60 are in a word gives 10.1% of the same neighbours, almost as much as all of its atoms. But it doesn't bring Latis closer to English: with the 60 left closed it's still 12.0%, and 60 random words do about as well (11.9%).
+
 ## Would they work as vectors?
 
 Not by adding them up. Then *mother* and *child* are almost the same, because they have the same atoms in other places, and 110 words can't be told apart at all. An atom has to act on what it takes, like a matrix and not like an arrow. [Tensor products](https://openalex.org/W2100839956) and [similar methods](https://doi.org/10.1162/neco_a_00467) do that with ordinary vectors, so a network could hold Latis exactly.

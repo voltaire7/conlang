@@ -180,6 +180,7 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 | `grids-clashes.txt` | short texts and proofs, with the verdict they should get |
 | `grids.py` | the tool |
 | `dictionary/`, `dictionary.py` | the big dictionary, and the tool for it |
+| `ideas.txt`, `ideas.py` | a draft of 60 ideas between the atoms and the words, and a tool that says words with them |
 | `translate.py`, `translate-tests.txt` | the translator, and sentences it has to get right |
 | `grammar.md` | the grammar, next to other languages |
 | `vectors/` | the comparison with a neural network's word vectors |

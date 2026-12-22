@@ -1,0 +1,86 @@
+# DRAFT: 60 ideas between the atoms and the words. Nothing uses them yet.
+#
+#   name : what it says
+#
+# They are all words that Latis already has, so each is still made of atoms. Two
+# things are free, and get no line of their own: swapping it and the other (to be
+# inside something is that it has you), and turning the first atom around (to stay
+# is not to change, and cold is not hot).
+#
+# One thing is wrong with that: "not know" is exactly "want".
+
+# Minds
+someone : in it is that something is so
+people : many who are someone
+see : in it is light from the other
+hear : in it is what the other gives off
+know : what could be in it is how things are
+think : what is deep in it changes
+want : what could be in it isn't how things are
+feel : in it is that it changes inside
+say : what it shows is what is in it
+joy : in it is that it's whole
+pain : in it is that it isn't whole
+love : in it is that the same is in both
+fear : in it is that it could stop being whole
+goal : the other is in it, and it goes there
+
+# What lives
+alive : in its core is that more of it comes, and it does
+dead : in its core is that more of it comes, but it hardly does
+body : what lives, as one whole
+animal : what can feel
+plant : light is what it will be made of
+child : it began inside the other
+
+# What is done
+make : after it comes the other
+go : it's in another place than before
+give : what was in it is in the other
+have : the other is in it
+absorb : the other will be in it
+
+# How things belong together
+tool : with it, the other can be
+sign : it leads to what is in the other
+part : the other already has it
+group : its insides and their insides, as one
+kind : what it can be is what the other can be
+place : it's what is around the other
+number : something, and one more
+structure : it's one of few ways to be
+whole : its insides are one
+hierarchy : what it says is all that the others can do
+
+# Stuff
+ground : everything around it falls to it
+water : an 8, a 1 and a 1
+light : the fastest movement
+sound : a movement around it that comes back
+solid : its insides hardly move
+soft : it changes easily
+hot : its insides could be many ways
+
+# Shape and space
+long : its insides are far apart
+line : long and thin
+circle : after all it can be, it's itself again
+edge : where the inside meets the outside
+high : far from the ground
+near : the same is around both
+far : a lot is between it and the other
+between : it touches this one, and what is around that one
+
+# Time
+movement : the way from here to where it's next
+change : it isn't what it was
+sudden : it's hardly there before it's something else
+again : it comes after what came before it
+begin : before it there was nothing
+end : after it there is nothing
+day : after a few ways the sky can be, it's the same again
+
+# How much, and how sure
+many : a lot of it and others
+true : it is how it is
+because : all that could come after it is the other
