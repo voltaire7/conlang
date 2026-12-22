@@ -1,0 +1,39 @@
+# The elementary particles. One per line:  prime  name : meaning
+# Every word is a product of these. 1 means "something", 0 means "impossible".
+
+2 matter : physical stuff
+3 alive : living
+5 change : becoming different
+7 feel : sensing, or having an emotion
+11 place : where
+13 cause : making something happen
+17 good : wanted, pleasant, right
+19 own : belonging to someone
+23 energy : heat, effort, power
+29 up : above, away from the ground
+31 part : a piece of something
+37 time : when, how long
+41 mind : what thinks
+43 begin : the start, the first part
+47 light : what makes things visible
+53 flow : has no shape of its own
+59 inside : contained in something
+61 down : below, towards the ground
+67 want : being drawn to something
+71 near : close by
+73 end : the finish, the last part
+79 big : large, or more of something
+83 know : having something in mind
+89 sign : what stands for something else
+97 firm : keeps its shape
+101 small : little, or less of something
+103 bad : unwanted, unpleasant, wrong
+107 many : more than one
+109 male : male
+113 female : female
+
+# Pairs that can't both be true of one thing. A word holding both becomes 0.
+clash big small
+clash good bad
+clash firm flow
+clash male female

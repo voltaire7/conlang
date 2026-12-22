@@ -1,0 +1,30 @@
+# The test sentences:  English = words, relation first
+# Join words with * to make one word: dog*big. "something" is 1, and "not" is -1.
+# A word alone is the kind in general. "the 1 dog" is one certain dog.
+
+I see the dog. = see me the 1 dog
+The dog sees me. = see the 1 dog me
+The man eats the fish. = eat the 1 man the 1 fish
+The fish eats the man. = eat the 1 fish the 1 man
+The fish is in the water. = inside the 1 fish water
+I'm not tired. = not is me tired
+I want to sleep. = want me sleep me
+Eat! = want me eat you food
+What are you eating? = want me know me eat you something
+I ate because I was hungry. = cause past is me hungry past eat me food
+I know that the big dog fears fire. = know me fear the 1 dog*big fire
+The woman gave the child a book. = past give the 1 woman the 1 child count 1 book
+The dog that ate the fish is sleeping. = sleep such the 1 dog past eat the 1 dog the 1 fish
+Rain makes the river grow. = cause fall rain grow the 1 river
+My friend is in the small house. = inside such the 1 friend own me the 1 friend the 1 house*small
+I will go to the sea. = future go me sea
+The enemy killed my dog. = past kill the 1 enemy such the 1 dog own me the 1 dog
+I forgot where the knife is. = past forget me near the 1 knife something
+Eating is good. = is eat something food good
+You love me, and I love you. = and love you me love me you
+I have three dogs. = own me count 3 dog
+I have no food. = own me count 0 food
+One dog is big, and the other is small. = and is the 1 dog big is the 2 dog small
+The dog fears the other dog. = fear the 1 dog the 2 dog
+The first man gave the second man two fish. = past give the 1 man the 2 man count 2 fish
+Dogs are animals. = is dog animal

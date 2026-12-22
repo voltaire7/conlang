@@ -1,0 +1,65 @@
+# The relations: words that take arguments. In an array they come first, and
+# their arguments follow in this order. Every other word is a thing.
+#
+#   name : role, role, ...
+#
+# A role holds a thing. With ! it holds a statement, with ? it holds either.
+# With * it holds a plain number, which has to come first: count 3 dog.
+# A relation makes a statement, unless it says "> thing".
+
+# building sentences
+is : thing?, kind
+and : one!, other!
+cause : reason!, result!
+past : statement!
+future : statement!
+such > thing : thing, statement!
+
+# telling things apart: "the 1 dog" and "the 2 dog" are two dogs, "count 2 dog"
+# is any two of them, and "dog" alone is dogs in general
+the > thing : which*, thing
+count > thing : how many*, thing
+
+# where things are, and whose they are
+inside : thing, container
+near : thing, other
+up : thing, lower
+down : thing, higher
+part : piece, whole
+own : owner, thing
+
+# minds
+want : who, what?
+know : who, what?
+think : who, what?
+feel : who, what?
+say : who, what?
+learn : who, what?
+remember : who, what?
+forget : who, what?
+love : who, what?
+hate : who, what?
+fear : who, what?
+see : who, what?
+hear : who, what?
+
+# doing
+eat : who, food
+drink : who, drink
+make : who, thing
+break : who, thing
+kill : who, victim
+find : who, thing
+take : who, thing
+give : who, receiver, thing
+help : who, helped
+go : who, where
+come : who, where
+live : who
+sleep : who
+be-born : who
+die : who
+grow : what
+fall : what
+play : who
+work : who

@@ -1,0 +1,124 @@
+# 100 test words, then a few for grammar:  word = particles, or other words
+# Naming another word merges it in. Repeating a particle makes it stronger (big big = huge).
+# A minus says what the word can't have: night = time -light. Only particles can be negated.
+
+# people and bodies
+person = matter alive mind
+man = person male
+woman = person female
+child = person small begin
+parent = person cause begin
+friend = person near good
+enemy = person bad
+body = matter alive own -part
+head = matter alive own part up
+hand = matter alive own part cause
+eye = matter alive own part feel light
+ear = matter alive own part feel sign
+mouth = matter alive own part inside begin
+heart = matter alive own part inside feel
+blood = matter alive own part inside flow
+
+# nature
+animal = matter alive change place
+dog = animal near good
+bird = animal up
+fish = animal inside flow
+tree = matter alive firm up
+fruit = food alive part
+water = matter flow down
+fire = matter change energy light
+air = matter flow up
+earth = matter firm down
+stone = matter firm part
+sun = light energy up big
+moon = light up change
+star = light up small
+sky = place up big -matter
+sea = water big
+river = water change place
+mountain = matter firm up big
+rain = water change many
+snow = matter many small down -energy
+wind = air change place
+day = time light
+night = time -light
+
+# things people make and use
+house = place inside own
+door = place inside begin
+road = place change many firm
+knife = tool part
+food = matter energy good
+book = matter sign know
+money = sign own many
+clothes = matter own near
+tool = matter cause want
+machine = tool change energy
+bed = matter place -energy
+gift = matter own change good
+
+# doing
+eat = cause inside energy -matter
+drink = cause inside flow -matter
+sleep = alive time -mind
+see = feel light -matter
+hear = feel sign -matter
+say = cause sign
+know = know
+think = mind change
+want = want
+love = feel good near want
+hate = feel bad want
+fear = feel bad near
+give = own change -near
+take = own change near
+make = cause begin -matter
+break = cause change part
+go = change place -matter
+come = go near
+live = alive time
+be-born = change alive begin
+die = change -alive
+kill = cause change -alive
+grow = change big -place
+fall = change down -matter
+find = know place begin
+play = cause good feel
+work = cause energy want -matter
+help = cause good near
+learn = change know
+remember = know time
+forget = change -know
+
+# qualities
+big = big
+small = small
+good = good
+bad = bad
+hot = feel energy
+cold = feel -energy
+new = time begin
+old = time big -begin
+fast = go time small
+slow = go time big
+hard = firm
+soft = -firm
+happy = feel good -want
+sad = feel bad -want
+hungry = alive want inside -energy
+tired = own -energy
+beautiful = see good
+true = sign know good
+false = sign bad
+
+# grammar: words the sentences need
+me = person near own
+you = person near -own
+is = inside sign
+and = many near
+such = sign know
+the = sign many
+count = many know
+past = time end
+future = time -begin
