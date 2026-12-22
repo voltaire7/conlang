@@ -26,4 +26,4 @@ Every glyph sits in its own 3×3 cell, and all cells lie on one big grid. A spac
 
 ## Commit and push yourself, as you see fit
 
-Commit and push when you think it makes sense, without asking first. Run `./grids.py`, `./proofs.py` and `./tests.py` before that.
+Commit and push when you think it makes sense, without asking first. Run `./grids.py`, `./dictionary.py`, `./proofs.py` and `./tests.py` before that.

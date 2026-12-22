@@ -566,6 +566,8 @@ def facts(tree, who, now):
         return facts(tree[1], who, now) + facts(tree[2], who, now)
     if head == "or":
         return [("or", facts(tree[1], who, now), facts(tree[2], who, now))]
+    if head in ("predecessor", "successor") and tree[1][0] in STATES and "free" not in who:
+        return facts(tree[1], who, now + (1 if head == "successor" else -1))  # it was so before, or will be after
     if head in ("equal", "distinct"):
         for first, second in (tree[1:], tree[:0:-1]):
             # because and although say that both happened, and if says that one brings the other
