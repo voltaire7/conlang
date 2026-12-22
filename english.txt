@@ -3,7 +3,7 @@
 # the word classes that macOS has for English, and corrected by hand.)
 
 adjectives:
-  able able-bodied abrupt absent absent-minded absolute abstract absurd abundant academic accidental accurate active
+  enough interesting surprising boring amazing embarrassing worrying confusing disappointing exciting frightening scary satisfying tiring exhausting annoying amusing entertaining depressing convincing only able able-bodied abrupt absent absent-minded absolute abstract absurd abundant academic accidental accurate active
   addicted additional adequate aerial afraid ageing aggressive aging alert alike alike-looking alive alone amazed
   ambitious ancient angry annual anonymous anxious apparent arrogant artificial ashamed astonished attractive audible
   authentic automatic available awake aware awful awkward backward bald bankrupt bare basic beautiful big binary
@@ -73,7 +73,7 @@ adjectives and nouns:
   vegetarian violet virgin warm west white whole wild wrong young
 
 only verbs:
-  absorb abstain accept accomplish achieve adapt adopt adore agree aim-at allow amuse analyse appreciate approve
+  surprise amaze embarrass absorb abstain accept accomplish achieve adapt adopt adore agree aim-at allow amuse analyse appreciate approve
   arrive ask assign assure attend bake become beg begin begin-it believe betray bleed blush borrow breathe bring
   bring-along bring-up broadcast build bury buy call-out carry celebrate change-it choke choose clarify classify
   clean- close-it come come-back compute concern condemn confuse congratulate conquer conserve contaminate continue

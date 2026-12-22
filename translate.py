@@ -48,6 +48,9 @@ class NoRoom(Exception):
     """More people in one sentence than there are pointers."""
 
 
+AMOUNTS = ("many", "few", "some", "most")
+
+
 class Translator:
     def __init__(self):
         self.latis = Dictionary()
@@ -56,6 +59,7 @@ class Translator:
 
     def start(self):
         self.people, self.seats, self.unknown, self.loose = {}, {"x": None, "y": None}, [], []
+        self.light, self.than, self.plural = [], False, set()
         self.count, self.kinds, self.last, self.story, self.told = 0, {}, [], False, {}
         self.order, self.used = {}, set()
         self.unsaid, self.joined = None, False
@@ -84,6 +88,8 @@ class Translator:
             return np.ref
         if id(np) not in self.refs:
             self.refs[id(np)] = self.find(np)
+            if np.number not in (None, 1, "?") and np.words and np.many is not False:
+                self.plural.add(self.refs[id(np)])
         return self.refs[id(np)]
 
     def head(self, np):
@@ -110,8 +116,13 @@ class Translator:
                 return self.holder
             if self.joined and pron in ("it", "they") and self.subject is not None and self.subject not in self.taken and self.kinds.get(self.subject) in ("", "thing"):
                 return self.subject  # the city burned because it was dry
+            for n in reversed(self.last) if pron == "they" else ():
+                if n in self.plural and n not in self.taken:
+                    return n
             for sure in (True, False):
                 for n in reversed(self.last):
+                    if pron != "they" and n in self.plural:
+                        continue
                     kind = self.kinds.get(n)
                     if n in self.taken or n in (self.people.get("i"), self.people.get("you")) or n in self.nobody or pron in ("he", "she") and kind == "thing" or pron == "it" and kind in ("man", "woman", "name", "someone"):
                         continue
@@ -264,7 +275,7 @@ class Translator:
         if whole in told:
             return []
         for word, degree in np.words or []:
-            if word == "people" and np.number not in (None, "many"):
+            if word == "people" and np.number not in (None, *AMOUNTS):
                 word = "someone"
             if (word, degree) in told and (word in KIN or not np.owner) or word in told and not degree:
                 self.used.add(word)  # that's known by now
@@ -292,8 +303,8 @@ class Translator:
             out.append(self.put("everything", at))
         if np.number == "?":
             out.append(f"unknown(interior {at}, interior {at})")
-        elif np.number in ("many", "few"):
-            out.append(self.put(np.number, at))
+        elif np.number in AMOUNTS:
+            out.append(self.much(self.put(self.amount(np), at), np.very))
         elif np.number not in (None, 1):
             out.append(f"equal(interior {at}, {np.number})")
         more = []
@@ -447,6 +458,7 @@ class Translator:
                 self.gaps.pop()
 
     def one_claim(self, c, doer, tail):
+        self.than = c.than is not None or bool(c.rather)
         self.taken = {self.seats[doer]} if c.subj is None and doer in self.seats else set()
         s, negative, given, pair = c.subj, bool(c.neg), None, None
         if c.verb in WEATHER and (s is None or s.pron == "it"):
@@ -594,6 +606,7 @@ class Translator:
     def core(self, c, sx, sy, pair, theme, by):
         """The verb, and all that is around it."""
         verb, out, around = c.verb, [], []
+        self.thing = sy if c.obj is not None and not c.obj.pron and not self.english.folk(c.obj) else None
         obj = c.obj
         about = [p for p in c.pps or [] if p[0] in ("of", "about")]
         if verb is None:
@@ -648,6 +661,7 @@ class Translator:
             if theme is not None:  # what is given is what will be in the other
                 holder = sx if verb in TAKE else sy or f"exterior {sx}"
                 out += self.held(theme, f"interior {holder}")
+                self.thing = f"interior {holder}"
         if c.aim is not None:
             around.append(f"goal({sx}, {self.body(c.aim, sx)})")
         for way, np in c.pps or []:
@@ -690,6 +704,8 @@ class Translator:
         if c.verb == "be" and not c.comp and not c.inner and not c.pps and not c.advs and not c.times and not c.where:  # you are cold, I am not
             if c.asks or c.there:
                 return [self.put("exist", sx)]
+            if self.unsaid is None and not (c.pps or c.advs or c.times or c.where):  # I think, therefore I am
+                return [self.put("exist", sx)]
             if self.unsaid is None:
                 self.leave_out("is")
                 return []
@@ -720,13 +736,13 @@ class Translator:
                     much, little = ("deficit", "excess") if kind == "less" else ("excess", "deficit")
                     out += [f"{much}({self.put(word, sx)})", f"{little}({self.put(word, p)})"]
             elif kind == "at":
-                out += self.where(word, np, sx, None)
+                out += self.where(word, np, sx, None, "be")
             elif kind == "count":
                 out.append(f"equal(interior {sx}, {word})")
             elif kind == "aged":
                 out += [self.put("year", f"predecessor {sx}"), f"equal(interior predecessor {sx}, {word})"]
             elif np.pron == "those" and not np.words and np.number is not None:  # we are many
-                out.append(self.put(np.number, sx) if np.number in ("many", "few") else f"equal(interior {sx}, {np.number})")
+                out.append(self.put(self.amount(np), sx) if np.number in AMOUNTS else f"equal(interior {sx}, {np.number})")
             elif np.name or np.pron and np.pron not in ("who", "something", "someone"):
                 p = self.place(np, sx)
                 self.said += self.describe(np, p) if p else []
@@ -734,8 +750,8 @@ class Translator:
                     out.append(self.put("same", sx, p))
             elif np.pron == "who":
                 out.append(self.put("unknown", sx, sx))
-            elif not np.words and np.number in ("many", "few"):
-                out.append(self.put(np.number, sx))
+            elif not np.words and np.number in AMOUNTS:
+                out.append(self.put(self.amount(np), sx))
             else:
                 if pair and self.related(self.head(np)) and not np.owner:
                     out += [self.much(self.put(w, sx, pair if self.related(w) else None), d) for w, d in np.words]
@@ -929,6 +945,13 @@ class Translator:
                 p = self.place(np, sx)
                 return [*self.describe(np, p), self.put("without", sx, p)] if p else []
             return [f"without({sx}, {w})" for w in self.describe_one(np.but(ref=self.new()), sx)]
+        if way == "about" and (self.thing or verb == "be"):  # a story about a wolf: it's a sign of the wolf
+            at = self.thing or sx
+            deep, self.deep = self.deep, self.deep + 1
+            p = self.place(np, sx)
+            self.deep = deep
+            if p:
+                return [*self.describe(np, p), self.put("sign", at, p)]
         if way == "about":
             if not person:
                 return self.describe(np, f"interior {sy or sx}")
@@ -961,6 +984,10 @@ class Translator:
         self.deep = deep
         return out
 
+    def amount(self, np):
+        """More water: more than before. More water than him: that's said by excess(...)."""
+        return {"few": "fewer"}.get(np.number, "more") if np.more and not self.than else np.number
+
     def when(self, np, sx, way=""):
         """This morning, for three days, two years ago."""
         if np.ago and not np.words:
@@ -968,8 +995,8 @@ class Translator:
         words = [self.much(self.put(w, sx), d) for w, d in np.words or []]
         if np.det == "every" and not np.whole:
             words.append(self.put("again", sx))
-        if np.number in ("many", "few"):
-            words.append(self.put(np.number, f"exterior {sx}"))
+        if np.number in AMOUNTS:
+            words.append(self.put(self.amount(np), f"exterior {sx}"))
         elif np.number not in (None, 1):
             words.append(f"equal(interior exterior {sx}, {np.number})")
         if np.ago or way in ("after", "since"):
@@ -989,6 +1016,7 @@ class Translator:
             return [f"{much}({self.put(word, sx)})", f"{little}({self.put(word, p)})"]
         if word in ("home", "outside", "inside") and verb in MOTION:
             return [self.put(word, f"successor exterior {sx}")]
+        self.used.add(word)
         word = {"now": "now", "once": "predecessor", "twice": "again", "finally": "end", "sudden": "sudden"}.get(word, word)
         if word == "predecessor":
             return []
@@ -997,6 +1025,13 @@ class Translator:
     def wrap(self, core, around, c, sx, negative, given, tail, sy=None):
         """How sure, when and whether."""
         text = " ".join(core)
+        outer = [self.put(w, sx) for w, *_ in c.advs or [] if w in ("stay", "also", "already", "eventually")]
+        if outer and text:
+            around = [w for w in around if w not in outer]
+            if text in outer:
+                text = ""
+            for w in outer:
+                text = text.removesuffix(f" {w}")
         for cause in getattr(self, "causes", []):
             text = f"because({cause}, {text})"
         self.causes = []
@@ -1028,6 +1063,8 @@ class Translator:
             text = f"end({text})"
         if negative:
             text = f"not({text})"
+        if outer:
+            text = " ".join([text, *(w for w in outer if w not in text.split())])
         if c.meant is not None:
             text = f"goal({sx}, {text}) {text}" if c.meant else f"not(goal({sx}, {text})) {text}"
         if c.order and not c.modal:  # a command says what someone wants: whoever says it, or all of us
@@ -1064,9 +1101,11 @@ class Translator:
         else:
             b, a = words(j.main), words(j.sub)
         self.joined = False
-        a, b = " ".join(a), " ".join(b)
+        a, b = " ".join(a) or "have", " ".join(b) or "have"
         if j.kind in ("because", "although", "if"):
             return [f"{j.kind}({a}, {b})"]
+        if j.kind == "as-if":  # he speaks as if he knew everything
+            return [f"equal({b}, potential({a}))"]
         if j.kind == "unless":
             return [f"if(not({a}), {b})"]
         if j.kind == "so-that":
@@ -1168,6 +1207,9 @@ class Translator:
                     if any(rule for shape in drawn for rule in grids.broken(shape)) or grids.from_grids(self.latis, drawn) != row:
                         raise Problem(f"a glyph of '{shown}' breaks the rules")
                 out.append((shown if k == 0 else "", words, rows))
+            low = re.findall(r"[a-z']+", shown.lower())
+            said = " ".join(w for one in made for w in one)
+            self.light += [w for w in low if w in ("even", "just", "yet", "however", "indeed") or w == "only" and "single" not in said and "equal(interior" not in said]
             if not made and shown not in self.loose:
                 self.loose.append(shown)
         return out
@@ -1273,6 +1315,8 @@ def report(it, lines):
     it.loose = [some for some in it.loose if some]
     if it.loose:
         print(f"Didn't fit in: {', '.join(dict.fromkeys(it.loose))}")
+    if it.light:
+        print(f"Left out, because it says little: {', '.join(dict.fromkeys(it.light))}")
     if places := grids.clash(it.latis, [rows for _, _, rows in lines]):
         print("The text contradicts itself: " + ", ".join(f"{lines[s][1][w]} (sentence {s + 1})" for s, w in places))
 

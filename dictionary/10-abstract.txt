@@ -29,7 +29,7 @@ except, besides = without(everything, x)
 each, every = one-of everything
 any = one-of random
 both-of = pair whole
-several, some = many small
+some = more-than(x, 1)
 most = excess(half)
 another = distinct x y same(kind(x, y), x)
 such = kind like-this
@@ -432,7 +432,7 @@ version = one-of change
 vice = habit bad
 visual = in(x, see)
 vivid = strong colour
-vocabulary = many word language(y)
+vocabulary = many word
 vocal = part voice(y)
 vogue = fashion now
 voluntary = do want free
@@ -473,3 +473,8 @@ list = group order number
 main = core big
 mention = say short(x)
 dear = love good
+
+more = more-than(x, predecessor x)
+fewer, less = less-than(x, predecessor x)
+
+several = more-than(x, 2) few
