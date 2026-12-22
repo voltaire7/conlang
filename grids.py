@@ -564,7 +564,8 @@ def main(args):
 
 
 if __name__ == "__main__":
-    sys.set_int_max_str_digits(0)
+    if hasattr(sys, "set_int_max_str_digits"):  # older versions have no limit
+        sys.set_int_max_str_digits(0)
     try:
         sys.exit(main(sys.argv[1:]) or 0)
     except Problem as problem:
