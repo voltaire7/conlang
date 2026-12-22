@@ -105,15 +105,15 @@ class Latis:
             return row
         if name not in self.words:
             raise Problem(f"I don't know the word '{name}'")
-        if len(given) > 2:
+        if len(given) > 2 and not any(value(t) == -1 for t in subtrees(self.parse(self.words[name]))):
             raise Problem(f"'{text}' can only say what 'it' and 'that' are")
         if missing := [slot for slot, _ in zip(("it", "that"), given) if slot not in self.words[name]]:
             raise Problem(f"'{name}' has no '{missing[0]}' to replace")
         return self.replace(self.words[name], given)
 
     def replace(self, row, given):
-        """A row about something else: what to put for "it", for "that", and for the third pointer, -1."""
-        instead = dict(zip(("it", "that", -1), given))
+        """A row about something else: what to put for "it", for "that", and for the pointers after that, -1, -2 and so on."""
+        instead = dict(zip(("it", "that", *range(-1, -20, -1)), given))
 
         def swap(tree):
             if (n := value(tree)) is not None:  # any other number points at nobody
@@ -177,6 +177,10 @@ def value(tree):
     if tree[0] in ("after", "before", "more", "less") and (n := value(tree[1])) is not None:
         return {"after": n + 1, "before": n - 1, "more": n * 2, "less": n / 2}[tree[0]]
     return None
+
+
+def subtrees(tree):
+    return [tree, *(s for t in tree[1:] for s in subtrees(t))]
 
 
 def flat(tree):

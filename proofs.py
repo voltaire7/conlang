@@ -17,15 +17,20 @@ import grids
 from grids import HERE, INK, SOFT, Problem, facts, fits, split
 
 FOLDER = HERE / "foundations"
-SLOTS = ("it", "that", "-1")
-THIRD = grids.counted(-1)
+SLOTS = ("it", "that", *(str(-n) for n in range(1, 10)))
+MEANS = {  # what "joined", "both" and "apart" do in each kind of foundation
+    "sets": {},
+    "numbers": {"joined": "sum", "both": "product"},
+    "ways": {"joined": "sum", "both": "product", "apart": "way"},
+}
+KINDS = {"sets": {"many"}, "numbers": set(), "ways": {"way", "any"}}  # what a pointer can be, if not one thing
 
 
 class Foundation:
     def __init__(self, path):
         self.name, self.latis = path.stem, grids.Latis()
         self.latis.words = {"if": self.latis.words["if"]}  # a foundation only has the atoms, "if" and its own words
-        self.adds, self.known, self.says, self.many = False, {}, {}, {}
+        self.about, self.known, self.says, self.other = "sets", {}, {}, {}
         self.kind, self.proofs, self.last = {}, {}, None
         for number, line in enumerate(path.read_text().splitlines(), 1):
             line = line.split("#")[0].strip()
@@ -34,19 +39,21 @@ class Foundation:
                     self.read(line)
             except Problem as problem:
                 raise Problem(f"{path.name} line {number}: {problem}") from None
-        self.who = {"it": "it", "that": "that", "free": {"joined": "sum", "both": "product"} if self.adds else {}}
+        self.who = {"it": "it", "that": "that", "free": MEANS[self.about]}
 
     def read(self, line):
         first, _, rest = line.partition(" ")
-        if line == "joined adds":
-            self.adds = True
+        if first == "about":
+            if rest not in MEANS:
+                raise Problem(f"a foundation can be about {', '.join(MEANS)}")
+            self.about = rest
         elif first in ("by", "start", "step") and self.last:
             self.proofs[self.last].setdefault(first, []).extend(split(rest, " "))
-        elif match := re.fullmatch(r"(word|axiom|theorem) (\S+)((?: many)?(?: (?:it|that|-1))*) = (.+) : (.+)", line):
-            kind, name, many, text, says = match.groups()
+        elif match := re.fullmatch(r"(word|axiom|theorem) (\S+)((?: (?:many|way|any|it|that|-\d))*) = (.+) : (.+)", line):
+            kind, name, pointers, text, says = match.groups()
             if name in self.kind:
                 raise Problem(f"'{name}' is already taken")
-            self.kind[name], self.says[name], self.many[name] = kind, says, set(many.split()) - {"many"}
+            self.kind[name], self.says[name], self.other[name] = kind, says, self.pointers(pointers.split())
             self.last = name if kind == "theorem" else None
             if kind == "word":
                 self.latis.words[name] = self.latis.piece(text) if len(split(text, " ")) == 1 else [a for p in split(text, " ") for a in self.latis.piece(p)]
@@ -64,6 +71,18 @@ class Foundation:
         else:
             raise Problem(f"can't read '{line}'")
 
+    def pointers(self, words):
+        """Which pointers aren't one thing: way it that -> {"it": "way", "that": "way"}"""
+        out, kind = {}, None
+        for word in words:
+            if word in SLOTS and kind:
+                out[word] = kind
+            elif word in KINDS[self.about]:
+                kind = word
+            else:
+                raise Problem(f"didn't expect '{word}' here")
+        return out
+
     def facts(self, rows):
         return [f for row in rows for f in facts(self.latis.parse(row), self.who, 0)]
 
@@ -76,37 +95,58 @@ class Foundation:
         if name not in sofar:
             raise Problem(f"'{name}' isn't proved yet at this point")
         given = [[a for part in split(some, " ") for a in self.latis.piece(part)] for some in split(match[2] or "", ",")]
-        if len(given) > 3:
-            raise Problem(f"'{text}' has more than three pointers")
-        if not self.adds:
-            for slot, row in zip(SLOTS, given + [list(THIRD) if s == "-1" else [s] for s in SLOTS[len(given) :]]):
-                if slot not in self.many[name] and not self.one(row, inside):
-                    raise Problem(f"'{' '.join(row)}' in '{text}' could be many things, and '{name}' is about one")
+        if len(given) > len(SLOTS) or self.about == "sets" and len(given) > 3:
+            raise Problem(f"'{text}' has too many pointers")
+        needs, kinds = self.other[name], []
+        used = {t[0] if len(t) == 1 else str(grids.value(t)) for rows in self.known[name] for row in rows for t in grids.subtrees(self.latis.parse(row)) if len(t) == 1 or (grids.value(t) or 0) < 0}
+        for i, slot in enumerate(SLOTS):
+            if slot not in used or self.about == "numbers" or self.about == "sets" and slot == "-2":
+                continue
+            row = given[i] if i < len(given) else list(grids.counted(int(slot))) if slot[0] == "-" else [slot]
+            kind, wanted = self.sort(self.latis.parse(row), inside), needs.get(slot, "one")
+            if wanted == "any":
+                kinds.append(kind)
+            if wanted != "many" and not (wanted == "any" and kind & {"way", "size", "any"}) and wanted not in kind:
+                raise Problem(f"in '{text}', '{' '.join(row)}' isn't {dict(one='one thing', way='a way', any='a way or a size')[wanted]}")
+        if kinds and not set.intersection(*kinds):
+            raise Problem(f"'{text}' mixes ways and sizes")
         for row in given:
             self.latis.parse(row)
         told, goal = ([self.latis.replace(row, given) for row in rows] for rows in self.known[name])
         return [("if", self.facts(told), self.facts(goal))] if told else self.facts(goal)
 
-    def one(self, row, inside):
-        """Whether a row surely points at one thing."""
-        n = grids.value(self.latis.parse(row))
-        if n is not None:
-            return n < 0 and not (n == -1 and "-1" in inside)
-        return row[0] == "outside" or len(row) == 1 and row[0] not in inside
+    def sort(self, tree, inside):
+        """What a tree surely points at: one thing, a way, a size, or none of these if it could be many."""
+        n = grids.value(tree)
+        if len(tree) == 1 or n is not None and n < 0:
+            kind = inside.get(tree[0] if len(tree) == 1 else str(n), "one")
+            return {"any": {"any"}, "many": set()}.get(kind, {kind})
+        if self.about == "sets":
+            return {"one"} if tree[0] == "outside" else set()
+        if n == 0:
+            return {"way", "size", "any"}
+        parts = [self.sort(t, inside) for t in tree[1:]]
+        if tree[0] == "apart" and all("one" in part for part in parts):
+            return {"way"}
+        if tree[0] == "both" and all("way" in part for part in parts):
+            return {"size"}
+        if tree[0] in ("joined", "more", "less"):
+            return set.intersection(*parts) - {"one"}
+        return set()
 
     def prove(self, name, sofar):
         """None if a theorem is proved, or what is wrong."""
         told, (goal,) = self.known[name]
-        proof, many = self.proofs[name], self.many[name]
+        proof, other = self.proofs[name], self.other[name]
         about = lambda row, what: self.latis.replace(row, [what])
         if set(proof) == {"by"}:
             parts = [("", told, goal, proof["by"])]
-        elif set(proof) == {"start", "step"} and self.adds and not told:
+        elif set(proof) == {"start", "step"} and self.about == "numbers" and not told:
             parts = [("start: ", [], about(goal, ["different", "it", "it"]), proof["start"]), ("step: ", [goal], about(goal, ["after", "it"]), proof["step"])]
         else:
             return "it needs 'by', or 'start' and 'step' if everything is a number"
         for part, given, wanted, used in parts:
-            known = self.facts(given) + [f for text in used for f in self.use(text, many, sofar)]
+            known = self.facts(given) + [f for text in used for f in self.use(text, other, sofar)]
             if not fits(known):
                 return part + "what it uses already contradicts itself"
             if fits(known + self.facts([[self.latis.turned[wanted[0]], *wanted[1:]]])):

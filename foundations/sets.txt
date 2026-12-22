@@ -6,6 +6,8 @@
 # can't count anything, so it is free to stand for something. -2 is the endless
 # thing. A pointer after "many" can also be many things, or none.
 
+about sets
+
 word among many it that = same(that, joined it that) : adding it to that changes nothing
 word in many it = same(inside that, joined it inside that) : adding it to what is inside that changes nothing
 word part = same(inside that, joined inside it inside that) : adding all that is inside it to what is inside that changes nothing

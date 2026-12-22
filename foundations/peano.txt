@@ -8,7 +8,7 @@
 # ("start"), and of the next number whenever it is true of one ("step"), is true
 # of every number.
 
-joined adds
+about numbers
 
 axiom start = different(after it, 0) : what comes after a number is never nothing
 axiom step = if(same(after it, after that), same(it, that)) : if the next ones are the same, they are the same

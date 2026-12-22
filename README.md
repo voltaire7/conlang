@@ -71,12 +71,13 @@ A **foundation** is a file of axioms, and you can swap it. The atoms stay the sa
 |---|---|---|
 | [`sets.txt`](foundations/sets.txt) | everything is a set | there is only one empty set, nothing is inside itself, nothing holds everything (Russell) |
 | [`peano.txt`](foundations/peano.txt) | everything is a number | 2 and 2 is 4, it and that is that and it, no number is its own next one |
+| [`geometry.txt`](foundations/geometry.txt) | everything is a point, or a way from one to another | Pythagoras, Thales, and that the middles of any four sides make a parallelogram |
 
-In set theory, *inside* is what a set holds, and *outside* is the one thing around that. So "two sets with the same things inside are the same" becomes "it is what is around its insides". In Peano's arithmetic, *nothing* is 0 and *after* is the next number. His first two axioms are also proved from sets, so one foundation can partly stand on the other.
+In set theory, *inside* is what a set holds, and *outside* is the one thing around that. So "two sets with the same things inside are the same" becomes "it is what is around its insides". In Peano's arithmetic, *nothing* is 0 and *after* is the next number. His first two axioms are also proved from sets, so one foundation can partly stand on the other. In geometry, *apart* is the way from one point to another, *joined* is one way and then the other, and *both* multiplies two ways, which gives lengths and right angles.
 
-![The axioms and theorems of set theory](foundations/sets.svg)
+![The axioms and theorems of geometry](foundations/geometry.svg)
 
-What's missing is the axiom of replacement, and Peano's induction proved from sets. The program only checks proofs. Finding them is up to you.
+What's missing is the axiom of replacement, Peano's induction proved from sets, and a geometry with lines that go on forever, areas and angles other than right ones. The program only checks proofs. Finding them is up to you. In a drawn theorem, the last word is what's proved, and the words before it are what's given.
 
 
 ## The script
