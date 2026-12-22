@@ -63,6 +63,8 @@ The story needs 76 words. [`dictionary/`](dictionary) adds about 2,900 more, and
 | seed | successor(plant) | it will be a plant |
 | fruit | seed(interior x) | what's inside it is a seed |
 | money | sign trade | it stands for something, and changes hands |
+| tiger | animal alone eat animal(y) line(exterior x) | it is alone, eats animals and has lines on it |
+| bat | animal fly dark hear | it flies in the dark, and hears |
 | gene | equal x interior interior alive | it is the core of something alive |
 
 No two words mean the same, none contradicts itself, and none has more than 60 atoms.
@@ -166,8 +168,8 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 - **Many words fit a little too much.** *Hear* also fits seeing, and *pain* fits an alarm that says something is broken. [`grids-check.md`](grids-check.md) goes through all of them.
 - **It only finds some contradictions.** It knows what's the opposite of what, but it doesn't know that a cat isn't a stone.
 - **It can't say what is being counted.** *Dog* is 39 kinds of something in the core of its cells, but a chicken has 39 too.
-- **The big dictionary is coarse.** Many of its words say enough to be told apart, but not enough to be guessed. *Tiger* is something with 19 kinds of chromosome and lines on it.
-- **The translator gets lost** in long sentences, in three people at once, and in words with two meanings.
+- **The big dictionary is coarse.** Many of its words say enough to be told apart, but not enough to be guessed. *Bean* is a seed with 11 kinds of chromosome.
+- **The translator gets lost** in long sentences, in three people at once, and in words with two meanings. It can't do anything to two things at once yet, as in "she saw a dog and a cat", but it says what it left out.
 - **There's no room for more atoms.** The script holds eight and their opposites.
 - **It has no sound.**
 

@@ -9,8 +9,8 @@ Short answer: they're *a* set of building blocks, not *the* set. Neural networks
 | Compared with the English vectors | Same neighbours |
 |---|---|
 | another English model from macOS | 17.0% |
-| Latis, with the core words left closed | 12.0% |
-| Latis, with every word taken apart into atoms | 10.7% |
+| Latis, with the core words left closed | 12.1% |
+| Latis, with every word taken apart into atoms | 10.6% |
 | Latis, with the meanings of the core words mixed up | 10.0% |
 | Latis, only counting atoms | 6.6% |
 | chance | 0.4% |
@@ -41,7 +41,7 @@ A draft of such a middle layer is in [`ideas.txt`](../ideas.txt). Its 60 ideas c
 
 ## Would they work as vectors?
 
-Not by adding them up. Then *mother* and *child* are almost the same, because they have the same atoms in other places, and 112 words can't be told apart at all. An atom has to act on what it takes, like a matrix and not like an arrow. [Tensor products](https://openalex.org/W2100839956) and [similar methods](https://doi.org/10.1162/neco_a_00467) do that with ordinary vectors, so a network could hold Latis exactly.
+Not by adding them up. Then *mother* and *child* are almost the same, because they have the same atoms in other places, and 110 words can't be told apart at all. An atom has to act on what it takes, like a matrix and not like an arrow. [Tensor products](https://openalex.org/W2100839956) and [similar methods](https://doi.org/10.1162/neco_a_00467) do that with ordinary vectors, so a network could hold Latis exactly.
 
 ## Is it what the Platonic Representation Hypothesis expects?
 

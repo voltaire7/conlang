@@ -124,6 +124,8 @@ class Translator:
                                 ("ier", "more", ["y"]), ("er", "more", ["", "e"]), ("ily", "", ["y"]), ("ly", "", ["", "e", "le"]), ("iness", "", ["y"]), ("ness", "", [""])):
             if word.endswith(end) and len(word) > len(end) + 1:
                 stem = word[: -len(end)]
+                if end == "es" and not stem.endswith(("s", "x", "z", "ch", "sh", "o")):
+                    puts = ["e"]  # bees aren't many "be"
                 for base in [stem + put for put in puts] + ([stem[:-1]] if len(stem) > 2 and stem[-1] == stem[-2] else []):
                     if base in self.known or base in SAME:
                         return SAME.get(base, base), mark
@@ -344,6 +346,8 @@ class Translator:
 
     def describe(self, np, at):
         """Says what someone or something is, wherever that is."""
+        if np.both:  # only the one who does it can be two so far
+            self.loose.append("and " + (" ".join(np.both.words) or np.both.name or np.both.kind))
         n = self.seats.get(at)
         said = self.told.setdefault(n, set()) if n is not None else set()
         out = [self.put(w, at) for w in np.words if w not in said]
@@ -476,6 +480,7 @@ class Translator:
                 self.loose.append(" ".join(who.words) or who.name or who.kind)
                 return first, said, []
             first += new
+            pair, who.both = who.both, None
             if mood != "inner":
                 self.subject = self.seats.get(sx)
             if who.owner:
@@ -486,14 +491,14 @@ class Translator:
             if who.every:
                 self.every, said = (sx, said or [self.put("exist", sx)], negative), []
                 negative = False
-            if who.both:
-                other, new = self.seat(who.both)
+            if pair:
+                other, new = self.seat(pair)
                 if other:
                     first += new
-                    said += self.describe(who.both, other) + ["connections"]
+                    said += self.describe(pair, other) + ["connections"]
                     self.pair = other
                 else:
-                    self.loose.append(" ".join(who.both.words) or who.both.name)
+                    self.loose.append(" ".join(pair.words) or pair.name)
             if who.tail:
                 _, more, claim = self.clause(who.tail, sx, "tail")
                 said += more + claim
@@ -680,6 +685,8 @@ class Translator:
 
     def owned(self, np, at, first):
         """Her friend, the king's horse."""
+        if np.both:  # only the one who does it can be two so far
+            self.loose.append("and " + (" ".join(np.both.words) or np.both.name or np.both.kind))
         mine, subject = self.seats[at], self.subject
         if np.owner.kind in ("he", "she", "it", "they") and subject is not None and subject != mine and self.kinds.get(subject) != {"he": "woman", "she": "man"}.get(np.owner.kind, "-"):
             owner, new = next((p for p, n in self.seats.items() if n == subject), None), []  # its own
