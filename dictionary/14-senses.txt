@@ -1,0 +1,17 @@
+# Second meanings: English says these with a word that already means something else.
+# The translator picks one of them by what the word does in the sentence (see SENSES in translate.py).
+
+call-it = say hear(y, x) far(x, y)
+bark-it = emit(exterior x) bark-sound(exterior x, x)
+get-up, get-out-of-bed = wake rise
+wristwatch, pocket-watch = clock small
+matchstick, match-fire = wood thin potential(fire)
+ride-in, take-a-ride = go in(x, y) vehicle(y)
+train-it, drill-it = teach again
+land-it, touch-down = fly(predecessor x) close(successor x, ground)
+fall-for = love(successor x, y)
+give-up = end(try)
+free-of-cost, gratis = without(x, price)
+set-it, lay-out = put order(y)
+put-on = wear(successor x, y)
+take-off = without(successor x, y) wear(predecessor x, y)
