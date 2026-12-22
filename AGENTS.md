@@ -23,3 +23,7 @@ Anything that draws glyphs must check these rules for every glyph it makes.
 ## Text is a grid too
 
 Every glyph sits in its own 3×3 cell, and all cells lie on one big grid. A space between words is an empty 3×3 cell, and nothing else. There is an empty row between sentences.
+
+## Commit and push yourself
+
+When a piece of work is done and the checks pass (`./grids.py` and `./tests.py`), commit it and push it. Don't ask first.
