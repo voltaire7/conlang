@@ -144,6 +144,10 @@ The rules come from [accelerando-8192](https://github.com/gillverd/accelerando-8
 
 A text is one big grid. A space is an empty 3 by 3 cell, and an empty row ends a sentence.
 
+## The website
+
+[`docs/`](docs) is a website where you can write in Latis, take any word apart and read the story. The translator runs in the browser, as the same Python code. Look at it on your own computer with `./website.py serve`, and run `./website.py` after changing any words.
+
 ## Try it
 
 You need Python 3.9 or newer, and nothing else.
@@ -197,6 +201,7 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 | `english.py`, `english.txt` | what reads the English, and what kind of word each English word is |
 | `grammar.md` | the grammar, next to other languages |
 | `vectors/` | the comparison with a neural network's word vectors |
+| `docs/`, `website.py` | the website, and what fills it with the words |
 | `foundations/` | axioms and theorems, one file for each foundation |
 | `duels/` | theorems to prove yourself |
 | `proofs.py` | the proof checker, and the judge in a duel |

@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Fills the website in docs/ with the words, glyphs and drawings of Latis.
+
+  website.py          write docs/data.json, docs/latis.zip and the drawings again
+  website.py serve    do that, and show the site at http://localhost:8080
+"""
+import json
+import re
+import sys
+import zipfile
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+import grids
+import translate
+
+DOCS = grids.HERE / "docs"
+SOURCES = ["grids.py", "grids.txt", "dictionary.py", "english.py", "english.txt", "families.txt", "translate.py"]  # what the translator needs in the browser
+SAMPLES = [
+    "The old man heard a wolf. He was afraid, so he made a fire.",
+    "Why did the empire fall?",
+    "If nobody helps us, we will all die.",
+    "The bridge that the soldiers destroyed was very old.",
+    "I would rather die than live without you.",
+    "The mouse is afraid of the cat, and the cat is afraid of the dog.",
+]
+
+
+def code(latis, row):
+    """A row of atoms as letters 0 to f, one for each."""
+    number = grids.atom_numbers(latis)
+    return "".join(f"{number[atom]:x}" for atom in row)
+
+
+def translated(it, text):
+    """What the page shows for a text. It calls this too, inside the browser."""
+    lines = it.text(text)
+    said = " ".join(w for _, words, _ in lines for w in words)
+    return {
+        "lines": [[english, words, [code(it.latis, row) for row in rows]] for english, words, rows in lines],
+        "made": [f"{word} = {how[1]}" for word, how in it.english.derived.items() if how and re.search(rf"\b{word}\b", said)],
+        "unknown": list(dict.fromkeys(it.unknown)),
+        "lost": list(dict.fromkeys(some for some in it.loose if some)),
+        "clash": [[s, w] for s, w in grids.clash(it.latis, [rows for _, _, rows in lines]) or []],
+    }
+
+
+def shape(some):
+    lines = grids.fill(some)
+    if wrong := grids.broken(lines):
+        raise grids.Problem(f"the glyph for {some} {', '.join(wrong)}")
+    return "".join(chr(97 + grids.LINES.index(line)) for line in sorted(lines))
+
+
+def data():
+    it = translate.Translator()
+    latis = it.latis
+    others = {}
+    for other, name in latis.same.items():
+        if other != name:
+            others.setdefault(name, []).append(other)
+    words = [[name, others.get(name, []), latis.says[name] if name in latis.core else latis.made[name], code(latis, latis.words[latis.find(name)]), latis.topic.get(name, "core")]
+             for name in sorted([*latis.core, *latis.made], key=str.lower) if latis.topic.get(name) != "families"]
+    return {
+        "lines": [[*a, *b] for a, b in grids.LINES],
+        "atoms": [[*pair, latis.takes[pair[0]]] for pair in latis.atoms],
+        "shapes": [shape((a, b)) for a in range(16) for b in range(16)],
+        "single": [shape((a,)) for a in range(16)],
+        "words": words,
+        "story": [[english, names, [code(latis, row) for row in rows], says] for english, names, rows, says in grids.story(latis)],
+        "samples": [[text, translated(it, text)] for text in SAMPLES],
+    }
+
+
+def build():
+    DOCS.mkdir(exist_ok=True)
+    (DOCS / "data.json").write_text(json.dumps(data(), ensure_ascii=False, separators=(",", ":")))
+    with zipfile.ZipFile(DOCS / "latis.zip", "w", zipfile.ZIP_DEFLATED) as out:
+        for path in [*(grids.HERE / name for name in SOURCES), *sorted((grids.HERE / "dictionary").glob("*.txt")), grids.HERE / "website.py"]:
+            entry = zipfile.ZipInfo(str(path.relative_to(grids.HERE)), (2026, 1, 1, 0, 0, 0))  # the same bytes every time
+            entry.compress_type = zipfile.ZIP_DEFLATED
+            out.writestr(entry, path.read_bytes())
+    for name in ("grids.svg", "grids-story.svg"):
+        (DOCS / name).write_bytes((grids.HERE / name).read_bytes())
+    print("wrote docs/")
+
+
+if __name__ == "__main__":
+    build()
+    if sys.argv[1:] == ["serve"]:
+        print("http://localhost:8080")
+        ThreadingHTTPServer(("127.0.0.1", 8080), partial(SimpleHTTPRequestHandler, directory=DOCS)).serve_forever()

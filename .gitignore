@@ -1,2 +1,4 @@
 .DS_Store
 words.svg
+__pycache__/
+.claude/launch.json
