@@ -13,11 +13,16 @@ enemy = person bad
 body = matter alive own -part
 head = matter alive own part up
 hand = matter alive own part cause
-eye = matter alive own part feel light
+eye = matter alive own part feel energy -near
 ear = matter alive own part feel sign
-mouth = matter alive own part inside begin
+mouth = matter alive own part inside energy
 heart = matter alive own part inside feel
 blood = matter alive own part inside flow
+
+# facts about our world, not elementary
+light = energy -near -matter
+female = alive begin inside
+male = alive begin -inside
 
 # nature
 animal = matter alive change place
@@ -27,7 +32,7 @@ fish = animal inside flow
 tree = matter alive firm up
 fruit = food alive part
 water = matter flow down
-fire = matter change energy light
+fire = matter change energy flow
 air = matter flow up
 earth = matter firm down
 stone = matter firm part
@@ -42,7 +47,7 @@ rain = water change many
 snow = matter many small down -energy
 wind = air change place
 day = time light
-night = time -light
+night = time -energy
 
 # things people make and use
 house = place inside own
@@ -96,7 +101,7 @@ big = big
 small = small
 good = good
 bad = bad
-hot = feel energy
+hot = feel energy near
 cold = feel -energy
 new = time begin
 old = time big -begin
@@ -108,7 +113,7 @@ happy = feel good -want
 sad = feel bad -want
 hungry = alive want inside -energy
 tired = own -energy
-beautiful = see good
+beautiful = good feel sign
 true = sign know good
 false = sign bad
 
@@ -118,6 +123,7 @@ you = person near -own
 all = many -part
 what = want know
 goal = place end
+maybe = sign -know
 the = sign many
 count = many know
 past = time end

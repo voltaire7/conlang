@@ -15,7 +15,6 @@
 37 time : when, how long
 41 mind : what thinks
 43 begin : the start, the first part
-47 light : what makes things visible
 53 flow : has no shape of its own
 59 inside : contained in something
 61 down : below, towards the ground
@@ -29,8 +28,6 @@
 101 small : little, or less of something
 103 bad : unwanted, unpleasant, wrong
 107 many : more than one
-109 male : male
-113 female : female
 127 doer : the one acting in what it describes
 131 receiver : the one acted on in what it describes
 
@@ -38,4 +35,3 @@
 clash big small
 clash good bad
 clash firm flow
-clash male female

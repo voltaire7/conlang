@@ -36,3 +36,6 @@ Dogs are animals. = animal all dog
 big like a mountain = mountain big
 a big mountain = big mountain
 How many dogs do you have? = (you own) (what many) dog
+Maybe I'm tired. = maybe tired me
+Maybe the dog ate the fish. = maybe (the 1 dog*doer) (the 1 fish*receiver) past eat
+The water is neither good nor bad. = -good*-bad the 1 water

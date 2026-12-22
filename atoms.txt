@@ -1,0 +1,105 @@
+# The layer under the particles: ideas built by joining atoms.
+#
+#   name = atoms : what that says        a good fit
+#   name ~ atoms : what that says        it works, but it's a stretch
+#   name ? why it doesn't break down
+#
+# It reads like the language: the last word is what it's about, brackets make a
+# group, "something" is a bare point, and a minus means not. A name defined
+# anywhere in this file can be used in other definitions.
+#
+# A word describes everything after it, so "-same place" is another place.
+# Groups standing next to each other can swap: (many from) (same to) change.
+#
+# Opposites come in two kinds. Turning around swaps from and to: want, avoid.
+# A minus takes one atom away: firm, flow.
+
+atoms from to change same many more edge feel
+
+# ---- the 29 particles ----
+
+change = change : an atom
+many = many : an atom
+feel = feel : an atom
+
+begin = change from : where a change comes from
+end = change to : where a change goes
+doer = begin something : something a change comes from
+receiver = end something : something a change goes to
+cause = end change : a change that goes to another change
+want = to feel : a feeling towards
+good ~ want to : what feeling goes towards
+bad ~ avoid from : what feeling goes away from
+
+near = -more from to : a short way from one to the other
+inside = same edge : within the same edge
+place = (many from) same to : one point that many ways lead to
+time = (many change) from to : a way that leads through many changes
+part = (same more edge) edge : an edge within the same bigger edge
+big = more edge : an edge with more to it
+small = -more edge : an edge with no more to it
+firm = -change edge : an edge that doesn't change
+flow = change edge : an edge that changes
+
+alive = ((same from) change) something : something whose changes come from itself
+sign = (-same to) something : something that points to something else
+know = (same to) feel : a feeling that matches what it points to
+mind = (many feel) same edge : many feelings within the same edge
+matter = (-same place) something : something whose place no other thing has
+energy ~ more change : more change
+own ~ -change from to : a distance that doesn't change, so it goes where you go
+down ~ (matter change) to : where matter goes by itself
+up ~ (matter change) from : where falling matter comes from
+
+# ---- the other halves of pairs ----
+
+one = -many something : a single thing
+other = -same something : a different thing
+avoid = from feel : a feeling away from
+far = more from to : a long way from one to the other
+outside = -same edge : not within the same edge
+effect = begin change : a change that comes from another change
+give = (same from) (-same to) change : a change from oneself to another
+follow = (end from) change : a change that begins where another ends
+radiate = (same from) many change : many changes, all from one point
+renewal = (end from) (begin to) change : a change from an end to a beginning
+
+# ---- ideas from the charts ----
+
+relate = from to : a way from one to another
+connect = (relate to) change : a change that ends in a way between them
+connections = many relate : many ways between things
+structure = -change connections : many ways between things that don't change
+merging = (many from) (-many to) change : from many to one
+spreading = (-many from) (many to) change : from one to many
+sharing = (-change from) (many to) change : reaching many while the source stays as it was
+isolation = -from -to edge : an edge with no way in or out
+whole = (many something) same edge : many things within one edge
+half = (same part) part : a part that is the same as the other part
+overlapping = inside outside something : within the same edge and outside it too
+opposite = (same from) -same to : from the same point, the other way
+contradictory ? it's what 0 stands for: nothing can be it, so nothing builds it
+circle = (same from) same to : a way that ends where it began
+centre = (same (many edge) relate) place : the place with the same way to every edge
+directions = (same from) many to : many ways out of one point
+balance = (-same to) same change : equal changes in opposite ways
+chaos = (-same to) many change : many changes, each going somewhere else
+attraction = (same to) many change : many changes, all going to one point
+cooperative = (many doer) (same to) change : many doers with the same end
+hierarchy ~ many (-more from) more to : many steps, each from less to more
+influence = (more relate) cause : a cause that reaches across a distance
+movement = ((-same place) to) change : a change to another place
+expansion = (big to) change : a change to a bigger edge
+extend = ((more relate) to) change : a change to a longer way
+concentration = (many from) (small to) change : from many into a small edge
+transform = ((-same edge) to) change : a change to another shape
+unlock = (firm from) (flow to) change : an edge that couldn't change now can
+vulnerability ~ end edge : an edge that changes go to
+goal = want change to : a wanted end
+aiming = want relate : a wanted way
+act = (feel from) change : a change that comes from feeling
+receive = (-same from) (same to) change : a change from another to oneself
+prepare = (begin to) change : a change that ends where another begins
+express = (inside from) ((-same edge) to) sign : a sign from inside to outside
+realize ~ (feel from) (matter to) change : from feeling to matter
+manifest ~ ((-feel something) from) (feel to) change : from what isn't felt to what is

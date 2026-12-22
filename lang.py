@@ -202,7 +202,7 @@ class Language:
 
 NUMBERED = ("the", "count")  # the next integer after these is a plain number, and part of the word
 ROLES = ("doer", "receiver")  # particles that say how a thing takes part in what it describes
-TIMES = ("past", "future")
+NOT_NOW = ("past", "future", "maybe")  # what these describe isn't claimed to be so right now
 UNIQUE = ("me", "you")  # there is only one of each, so what is said of them adds up
 
 
@@ -236,7 +236,7 @@ def unroll(node):
 class Grammar:
     def __init__(self, lang):
         self.lang = lang
-        self.special = {lang.read(w).key(): w for w in (*NUMBERED, *TIMES, *UNIQUE, "all")}
+        self.special = {lang.read(w).key(): w for w in (*NUMBERED, *NOT_NOW, *UNIQUE, "all")}
 
     def kind(self, node):
         """The name of a word the grammar treats specially."""
@@ -391,7 +391,7 @@ class Grammar:
     def about(self, statement):
         """Who a statement is about, what it says of them, and what it denies. None if it isn't about anyone certain."""
         describers, head = unroll(statement)
-        if any(self.kind(d) in TIMES for d in describers):
+        if any(self.kind(d) in NOT_NOW for d in describers):
             return None
         marks = [d for d in describers if self.kind(d) in ("the", "all")]
         if len(marks) != 1 and not (self.kind(head) in UNIQUE and not marks):
