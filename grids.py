@@ -488,16 +488,20 @@ def draw(latis):
     put, text = pen(out)
     text(48, 56, "Words", 24, INK)
     half = (len(latis.words) + 1) // 2
-    for i, (name, row) in enumerate(latis.words.items()):
-        x, y = 48 + i // half * 780, 88 + i % half * 60
-        for j, shape in enumerate(write(latis, row)):
-            put(x + j * 36, y, 12, shape)
-        text(x + 376, y + 11, name, 17, INK)
-        text(x + 376, y + 29, latis.says[name], 12)
+    words, x = list(latis.words.items()), 48
+    for column in (words[:half], words[half:]):
+        beside = x + max(len(write(latis, row)) for _, row in column) * 36 + 24  # no word is under a caption
+        for i, (name, row) in enumerate(column):
+            y = 88 + i * 60
+            for j, shape in enumerate(write(latis, row)):
+                put(x + j * 36, y, 12, shape)
+            text(beside, y + 11, name, 17, INK)
+            text(beside, y + 29, latis.says[name], 12)
+        x = beside + max(len(latis.says[name]) for name, _ in column) * 6.4 + 40
     y = 88 + half * 60 + 40
     legend(latis, put, text, y)
     height = y + 34 + 224
-    page("grids.svg", out, 1640, height)
+    page("grids.svg", out, max(round(x), 1090), height)
 
 
 # ---- Contradictions ----
@@ -534,6 +538,8 @@ def term(tree, who, now):
     if tree[0] in ("more", "less") and tree[1][0] in ("before", "after") and value(tree[1]) is None:
         return (tree[0], (tree[1][0], term(tree[1][1], who, now)))  # how much came before it, not what
     inside = [term(t, who, now) for t in tree[1:]]
+    if tree[0] == "joined" and inside[0] == inside[1] and value(tree[1]) is None:
+        return ("one", *inside)  # putting it together with itself does nothing, so this says that it is one
     return (tree[0], *(sorted(inside, key=str) if tree[0] in SWAPS else inside))
 
 
@@ -652,6 +658,10 @@ def possible(plain):
                             both_ways |= b
                         going |= link(both_ways, bit)  # with all of their insides, there is nothing left out
     held = {(f[0], *sorted(whole(p) for p in f[1:])) for f in facts_}
+    claims = {(t[0], *sorted(whole(of(p)) for p in t[1:])): whole(bit) for t, bit in list(parts.items()) if t[0] not in ("who", "number")}
+    for a, b in (("same", "different"), ("one", "apart"), ("more", "less")):
+        if any(key[0] == a and claims.get((b, *key[1:])) == bit for key, bit in claims.items()):
+            return False  # something would be its own opposite
     fixed = [whole(bit) for t, bit in parts.items() if t[0] == "number"] + [whole(0)]
     opposites = (("joined", "apart"), ("more", "less"), ("more", "not more"), ("less", "not less"))
     return len(set(fixed)) == len(fixed) and not any(f[0] == "different" and f[1] == f[2] or any(f[0] == a and (b, *f[1:]) in held for a, b in opposites) for f in held)

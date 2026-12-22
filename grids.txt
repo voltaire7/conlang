@@ -31,28 +31,30 @@ nothing = different it it : what differs from itself
 change = different it before it : it isn't what it was
 stay = same it before it : it is what it was
 entropy = same possible it actual it : the ways it could be that are the same as the way it is
-alive = less same possible inside it actual inside it : its insides are in order: few other ways would be the same
-dead = more same possible inside it actual inside it : its insides are in disorder: many other ways would be the same
-pain = apart inside it inside it : its insides are not one
-joy = joined inside it inside it : its insides are one
+alive = same after inside it more it : what comes of its insides is more of it: it grows, heals or has children
+dead = same after inside it less it : what comes of its insides is less of it: it falls apart
+pain = same inside it apart inside it inside it : what is in here is that its insides are not one
+joy = same inside it joined inside it inside it : what is in here is that its insides are one
 
-feel = different inside it before inside it : in here isn't what it was
-sleep = less different inside it before inside it : little changes in here
-lie = different inside it outside it : what is in here isn't what shows
+# A mind holds that something is so. "In here is that ..." can be wrong, and a
+# broken cup is only broken: nothing in it holds that it is.
+feel = same inside it different inside it before inside it : what is in here is that its insides aren't what they were
+sleep = less same inside it different inside it before inside it : it feels less than usual
+lie = same inside it different inside it outside it : what is in here is that what is in here isn't what shows
 know = same possible inside it actual outside it : what could be, in here, is what is, out there
 learn = same possible inside after it actual outside after it : after this, it knows
 forget = different possible inside after it actual outside after it : after this, it no longer knows
-remember = same inside it before outside it : what is in here is what was out there
+remember = same inside it before same inside it outside it : what is in here is how, before, what was in here was what was out there
 expect = same inside it after outside it : what is in here is what comes next out there
 imagine = same inside it possible outside it : what is in here is what could be out there
 want = different possible inside it actual outside it : what could be, in here, isn't what is, out there
 
-love = joined inside it inside that : what is inside it and inside the other are one
-child = same before it inside that : what it was before is inside the other
-mother = same inside before it that : what was inside it before is the other
-animal = same possible after inside it actual outside it : what is inside it decides what is around it
-day = same after different outside it before outside it outside it : after everything around it changes, it is all the same again
-yesterday = before same after different outside it before outside it outside it : what came before that
+love = same inside it joined inside it inside that : what is in here is that what is inside it and inside the other are one
+child = both same possible it possible that joined before it that : it can be all the other can be, and what it was before was one with the other
+mother = both same possible it possible that joined it before that : it can be all the other can be, and what the other was before was one with it
+animal = same possible inside it different inside it before inside it : what can be in here is that its insides aren't what they were: it can feel
+day = same after less possible outside it outside it : after a few of the ways everything around it can be, it is all the same again
+yesterday = before same after less possible outside it outside it : what came before that
 
 # For the story
 hot = more possible inside it : there are many ways its insides could be
@@ -60,7 +62,7 @@ cold = less possible inside it : there are few ways its insides could be
 old = more before it : a lot came before it
 slow = less different it before it : little changes
 flow = same it after different inside it before inside it : its insides change, and it is the same again
-go = different outside it before outside it : what is around it isn't what was around it
+go = apart outside it before outside it : what is around it and what was around it are not one: it is another place
 fear = same inside it possible apart inside it inside it : what is in here is that its insides could come apart
 hear = same inside it outside that : what is in here is what the other gives off
 leave = both joined before it before that apart it that : they were one, and now they are not
@@ -73,9 +75,10 @@ because = same possible after it actual that : everything that could come after 
 although = different possible after it actual that : what could come after it isn't that, and still that is so
 if = same possible after it possible that : everything that could come after it is what that could be
 
-# Numbers: what is inside something can be counted
-hydrogen = same inside it 1 : there is 1 in its core
-oxygen = same inside it 8 : there are 8 in its core
+# Numbers: what is inside something can be counted. What is around the core of an
+# atom is its opposite, so together they are nothing.
+hydrogen = both same inside it 1 same outside inside it -1 : 1 in its core, and -1 around that
+oxygen = both same inside it 8 same outside inside it -8 : 8 in its core, and -8 around that
 water = same inside it joined 8 joined 1 1 : an 8, a 1 and a 1, joined
 
 # What kind of living thing: how many kinds of chromosome are in the core of its

@@ -8,6 +8,14 @@ clash: young / stay old               # but not if it is still what it was
 fine:  change / stay                  # it changed, and then it didn't
 clash: change stay
 clash: joy pain
+clash: alive dead
+fine:  alive / dead
+fine:  pain joined(inside it, inside it)       # it hurts, but nothing is broken
+fine:  apart(inside it, inside it) different(inside it, apart(inside it, inside it))   # a broken cup: not one, and it doesn't hold that
+fine:  love different(inside that, joined(inside it, inside that))   # it loves the other, who doesn't love it back
+clash: go joined(outside it, before outside it)   # a tree when the weather changes: still the same place
+clash: hydrogen oxygen
+clash: hydrogen same(outside inside it, 1)     # a purse with a coin has nothing below zero
 clash: hot cold
 fine:  hot cold(that)                 # it is hot, and the other is cold
 clash: know want                      # what you want isn't there yet

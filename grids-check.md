@@ -2,11 +2,11 @@
 
 For each word I covered the name, read only its atoms as strictly as possible, and looked for something else that fits. I wrote the definitions myself, so this isn't a blind test: someone who has never seen the words would find more.
 
-## Exact: nothing else fits (12)
+## Exact: nothing else fits (14)
 
-nothing, change, stay, entropy, because, although, if, and the names, which are only numbers: you, Marie, Rex, third, fourth
+nothing, change, stay, entropy, because, although, if, hydrogen, oxygen, and the names, which are only numbers: you, Marie, Rex, third, fourth
 
-## Close: something related fits too (22)
+## Close: something related fits too (37)
 
 | Word | Also fits |
 |---|---|
@@ -32,45 +32,58 @@ nothing, change, stay, entropy, because, although, if, and the names, which are 
 | dog | a wolf, a chicken |
 | cat | a tiger, a pig |
 | water | a box with an eight, a one and a one, unless you know that it counts cores |
+| alive | a fire |
+| dead | a candle burning down |
+| pain | an alarm that says something is broken |
+| joy | a machine that says it is in one piece |
+| feel | a machine that keeps track of itself |
+| sleep | being numb, or under anaesthetic |
+| lie | keeping a secret, wearing a disguise |
+| remember | a diary |
+| love | friendship |
+| child | a clone, or a drop that split off another |
+| mother | a father, or the first of those drops |
+| animal | a robot that keeps track of itself |
+| day | a tide, or one turn on a merry-go-round |
+| yesterday | the tide before |
+| go | being carried, a rolling stone |
 
-## Too wide: something unrelated fits (17)
+The weakest are alive, dead, child, mother and day. A fire, a candle, a drop and a merry-go-round aren't far away, but they aren't what the word means either.
 
-| Word | Also fits |
-|---|---|
-| alive | a crystal |
-| dead | a cloud |
-| pain | a broken cup |
-| joy | a stone |
-| feel | a kettle |
-| sleep | a stone |
-| lie | an egg |
-| remember | a photo, a jar of jam |
-| love | two rooms with a door between them |
-| child | a letter that came out of an envelope |
-| mother | that envelope |
-| animal | a stove |
-| day | a year |
-| yesterday | last year |
-| go | a tree, when the weather changes |
-| hydrogen | a purse with one coin |
-| oxygen | a box of eight eggs |
+## Too wide: something unrelated fits (0)
+
+There were 17. This is what fitted, and what keeps it out now:
+
+| Word | Used to fit | What changed |
+|---|---|---|
+| alive | a crystal | more of it comes from inside it |
+| dead | a cloud | less of it comes from inside it |
+| pain, joy | a broken cup, a stone | in here is *that* its insides are not one, or are |
+| feel, sleep | a kettle, a stone | in here is *that* its insides changed, or less of that |
+| lie | an egg | in here is *that* it isn't what shows |
+| remember | a photo, a jar of jam | in here is how it once saw what was out there |
+| love | two rooms with a door | in here is *that* they are one |
+| child, mother | a letter and its envelope | they are of the same kind, and were one |
+| animal | a stove | it can feel |
+| day, yesterday | a year | the round is a short one |
+| go | a tree, when the weather changes | the two places are apart, not only different |
+| hydrogen, oxygen | a purse with one coin, a box of eight eggs | the opposite number is around the core |
 
 ## Wrong: something else fits better (0)
 
-## Why
+## Why some were too wide
 
-1. **Kinds of things are described by what they do.** Too many things do the same.
-2. **"Inside" doesn't say inside of what.** A mind, a box and a cup of tea all have one.
+1. **A mind isn't what happens in it.** A cup can break, but nothing in it holds *that* it is broken. So most words about minds now start with "what is in here is that ...", as fear always did.
+2. **"Different" is less than "apart".** The place around a tree can change and still be the same place.
+3. **A count alone says little.** An atom also has the opposite around it, and together they are nothing.
 
 The first round had 5 wrong words. Four of them were wrong because "more" and "less" said where something is going, or because of what was built on that, so now they say how something is. The fifth was person, which fitted an acorn better. It is a number now.
 
 ## Found on the way
 
-Some words turn out to be other words about something else. Nobody planned these:
-
-- feel = change(inside it)
-- go = change(outside it)
-- sleep = slow(inside it)
-- remember = child(outside it, it): a memory is a child of the world outside
+- You can be in pain without being broken, and love someone who doesn't love you back. The old words didn't allow either.
+- An animal is what *can* feel, so it still is one when it sleeps.
+- Mother and child are the same word, with it and that swapped.
+- sleep = less(feel)
 
 The atoms of person are the atoms of chimp with one *before* added, because 23 comes before 24.

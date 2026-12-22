@@ -37,9 +37,11 @@ An atom comes before what it takes, and always takes the same number of things. 
 | fear | same inside it possible apart inside it inside it | what is in here is that its insides could come apart |
 | because | same possible after it actual that | everything that could come after it is that |
 
-There are no nouns or verbs. Turn the first atom around and you often get the opposite word: *old* and *young*, *joy* and *pain*, *because* and *although*.
+There are no nouns or verbs. Turn the first atom around and you often get the opposite word: *old* and *young*, *know* and *want*, *because* and *although*.
 
 **Numbers** need no atoms of their own. *Nothing* is 0, *after* adds one and *more* doubles, so 5 is "after more more after nothing". Numbers name people, and they say what things are made of. Water is an 8, a 1 and a 1, joined. A person has 23 kinds of chromosome and a chimp has 24, so *person* is *chimp* with one *before* added.
+
+**Minds** hold that something is so. *Pain* is not that its insides are broken, but that *in here is that* they are. So a broken cup isn't in pain, and someone can be in pain without being broken.
 
 ## Sentences
 
@@ -126,9 +128,9 @@ To add a word, put a line in `grids.txt`, such as `old = more before it : a lot 
 
 ## What it can't do yet
 
-- **A third of the words fit too much.** *Alive* also fits a crystal, and *love* fits two rooms with a door between them. [`grids-check.md`](grids-check.md) goes through all of them.
+- **Many words fit a little too much.** *Alive* also fits a fire, and *mother* fits a father. [`grids-check.md`](grids-check.md) goes through all of them.
 - **It only finds some contradictions.** It knows what's the opposite of what, but it doesn't know that a cat isn't a stone.
-- **It can't say what is being counted.** Eight of something inside is oxygen, but also a box of eight eggs.
+- **It can't say what is being counted.** *Dog* is 39 kinds of something in the core of its cells, but a chicken has 39 too.
 - **It has no word for light, night, a house or "me".** *You* is number 0, because you aren't in the story.
 - **There's no room for more atoms.** The script holds eight and their opposites.
 - **It has no sound.**
