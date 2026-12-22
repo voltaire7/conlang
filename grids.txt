@@ -24,7 +24,8 @@ atom possible / actual 1 : the ways it could be / the way it is
 atom both / either 2 : the two are so / at least one is
 
 # Words:  name = its atoms : what they say
-# A word should have at most 10 atoms. If it doesn't, its definition isn't good enough.
+# A word should have at most 10 atoms. If it doesn't, its definition isn't good
+# enough, unless it needs a big number.
 
 nothing = different it it : what differs from itself
 change = different it before it : it isn't what it was
@@ -49,9 +50,7 @@ want = different possible inside it actual outside it : what could be, in here, 
 love = joined inside it inside that : what is inside it and inside the other are one
 child = same before it inside that : what it was before is inside the other
 mother = same inside before it that : what was inside it before is the other
-person = same inside it possible it : what is in here is what it could be
 animal = same possible after inside it actual outside it : what is inside it decides what is around it
-dog = both joined it that same inside that possible that : it is one with a person
 day = same after different outside it before outside it outside it : after everything around it changes, it is all the same again
 yesterday = before same after different outside it before outside it outside it : what came before that
 
@@ -78,6 +77,13 @@ if = same possible after it possible that : everything that could come after it 
 hydrogen = same inside it 1 : there is 1 in its core
 oxygen = same inside it 8 : there are 8 in its core
 water = same inside it joined 8 joined 1 1 : an 8, a 1 and a 1, joined
+
+# What kind of living thing: how many kinds of chromosome are in the core of its
+# cells. That is the same for everyone of a kind, even with one too many or too few.
+person = same inside inside it 23 : there are 23 kinds in the core of its insides
+chimp = same inside inside it 24 : there are 24 kinds in the core of its insides
+dog = same inside inside it 39 : there are 39 kinds in the core of its insides
+cat = same inside inside it 19 : there are 19 kinds in the core of its insides
 
 # Who is who: someone is a number
 you = same it 0 : number nothing, because you aren't in the story

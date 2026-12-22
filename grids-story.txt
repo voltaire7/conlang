@@ -4,14 +4,14 @@
 #
 # All words of a sentence are about the same "it" and "that". A word in brackets
 # is about something else: cold(outside it) puts "outside it" wherever "cold"
-# has "it", and dog(that, it) also puts "it" wherever "dog" has "that". Words can
+# has "it", and find(before it, before that) replaces both. Words can
 # go in there too: because(leave, fear) says that the first led to the second.
 #
 # A number says who "it" or "that" is, until there is a new number. One sentence
 # comes after the other.
 
-Marie lives near the sea. = Marie person water(outside it) : 1 is a person, and around her there is water
-Rex is her friend. = Rex(that) dog(that, it) love : 2 is one with her, a person, and what is inside them is one
+Marie lives near the sea. = Marie person water(outside it) : 1 is someone with 23 kinds in the core, and around her there is water
+Rex is her friend. = Rex(that) dog(that) love : 2 is someone with 39 kinds in the core, and what is inside them is one
 He is old and slow. = old(that) slow(that) : a lot came before him, and little changes
 One night, snow fell. = water(outside it) cold(outside it) : around her there is water, and it is cold there
 Then Rex was gone. = leave : they were one, and now they are not

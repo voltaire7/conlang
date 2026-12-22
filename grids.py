@@ -149,13 +149,19 @@ class Latis:
 # Numbers: nothing is 0, "after" adds one, "more" doubles, and their opposites undo that.
 
 
+@cache
 def counted(n):
-    """A whole number as a row of atoms."""
+    """A whole number as the shortest row of atoms."""
     if n == 0:
-        return ["different", "it", "it"]
+        return ("different", "it", "it")
     if n % 2 == 0:
-        return ["more", *counted(n // 2)]
-    return ["after", *counted(n - 1)] if n > 0 else ["before", *counted(n + 1)]
+        return ("more", *counted(n // 2))
+    one_less, one_more = ("after", n - 1), ("before", n + 1)
+    if abs(n) == 1:
+        ways = [one_less if n > 0 else one_more]
+    else:
+        ways = [one_less, one_more] if n > 0 else [one_more, one_less]
+    return min(((atom, *counted(rest)) for atom, rest in ways), key=len)
 
 
 def value(tree):
