@@ -18,7 +18,7 @@ a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; padding: 0; text-align: inherit; }
 :focus-visible { outline: 2px solid var(--bright); outline-offset: 4px; }
-svg { display: block; fill: none; stroke: var(--line); stroke-linecap: round; stroke-linejoin: round; }
+svg { display: block; fill: none; stroke: var(--line); stroke-linejoin: miter; stroke-miterlimit: 4; }
 h1, h2, h3, p, dl, dd, figure, ol, ul, fieldset { margin: 0; padding: 0; border: 0; }
 ol, ul { list-style: none; }
 h1, h2 { font-weight: 400; letter-spacing: -.045em; line-height: 1; text-wrap: balance; }
@@ -98,9 +98,10 @@ fieldset { min-width: 0; }
 .glass { text-align: center; }
 .glass svg { width: 100%; aspect-ratio: 1; }
 .glass circle { fill: var(--dim); stroke: none; }
-.glass .level { stroke: var(--line); }
-.glass .up { stroke: #16a81f; }
-.glass .slant { stroke: var(--dim); }
+.glass path { stroke: none; }
+.glass .level { fill: var(--line); }
+.glass .up { fill: #16a81f; }
+.glass .slant { fill: var(--dim); }
 #reading { min-height: 3.2em; color: var(--soft); }
 #reading b { font-weight: 400; color: var(--bright); }
 .aside { margin-top: 44px; max-width: 46em; color: var(--soft); }

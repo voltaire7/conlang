@@ -41,6 +41,7 @@ def translated(it, text):
         "made": [f"{word} = {how[1]}" for word, how in it.english.derived.items() if how and re.search(rf"\b{word}\b", said)],
         "unknown": list(dict.fromkeys(it.unknown)),
         "lost": list(dict.fromkeys(some for some in it.loose if some)),
+        "light": list(dict.fromkeys(it.light)),
         "clash": [[s, w] for s, w in grids.clash(it.latis, [rows for _, _, rows in lines]) or []],
     }
 

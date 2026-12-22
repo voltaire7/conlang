@@ -16,6 +16,7 @@ from collections import Counter, defaultdict
 from fractions import Fraction
 from functools import cache
 from itertools import combinations, count, product
+from math import atan2, tau
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -433,9 +434,21 @@ def story(latis):
     return out
 
 
+def strokes(shape):
+    """The lines of a shape, and its corners as paths of their own, so that they come out pointed. Where three lines meet, that's the outer corner."""
+    out = [[a, b] for a, b in sorted(shape)]
+    for p, ways in sorted(meeting(shape).items()):
+        ways = sorted(ways, key=lambda way: atan2(way[1], way[0]))
+        if len(ways) > 1:
+            gap = [(atan2(b[1], b[0]) - atan2(a[1], a[0])) % tau for a, b in zip(ways, ways[1:] + ways[:1])]
+            k = gap.index(max(gap))
+            out.append([(p[0] + way[0], p[1] + way[1]) for way in (ways[k], (0, 0), ways[(k + 1) % len(ways)])])
+    return out
+
+
 def pen(out):
-    def put(x, y, step, shape, colour=INK, width=0.25):
-        path = "".join(f"M{x + a[0] * step:.1f} {y + a[1] * step:.1f}L{x + b[0] * step:.1f} {y + b[1] * step:.1f}" for a, b in sorted(shape))
+    def put(x, y, step, shape, colour=INK, width=0.18):
+        path = "".join("M" + "L".join(f"{x + a * step:.1f} {y + b * step:.1f}" for a, b in stroke) for stroke in strokes(shape))
         out.append(f'<path d="{path}" stroke="{colour}" stroke-width="{step * width:.1f}"/>')
 
     def text(x, y, words, size=15, colour=SOFT, anchor="start"):
@@ -445,7 +458,7 @@ def pen(out):
 
 
 def page(name, out, width, height):
-    (HERE / name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" fill="none" stroke-linecap="round" stroke-linejoin="round" font-family="system-ui, sans-serif"><rect width="100%" height="100%" fill="{PAPER}"/>{"".join(out)}</svg>\n')
+    (HERE / name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" fill="none" stroke-linejoin="miter" stroke-miterlimit="4" font-family="system-ui, sans-serif"><rect width="100%" height="100%" fill="{PAPER}"/>{"".join(out)}</svg>\n')
     print(f"wrote {name}")
 
 

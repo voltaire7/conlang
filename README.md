@@ -72,7 +72,7 @@ The story needs 76 words. [`dictionary/`](dictionary) adds about 4,500 more, and
 
 No two words mean the same, none contradicts itself, and none has more than 60 atoms.
 
-**Can you guess them?** A language model that had never seen the dictionary got 100 definitions, each with the right word and its four closest neighbours. It got 85 right from the words, and 65 when it saw only atoms. After I fixed the words it missed, it got 89 right on 100 other words. Luck would give 20. Picking from five is easier than guessing freely, though.
+**Can you guess them?** A language model that had never seen the dictionary got 100 definitions, each with the right word and its four closest neighbours. It got 85 right from the words, and 65 when it saw only atoms. After I fixed the words it missed, it got 89 right on 100 other words. On 100 of the 1,350 words that I added after that, it got 92. Luck would give 20. Picking from five is easier than guessing freely, though.
 
 ## The translator
 

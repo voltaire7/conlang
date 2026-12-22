@@ -88,6 +88,11 @@ Sanskrit makes the doer, the tool and what can be done from a root in a fixed wa
 | not, without | `not(W)`, `without(x, W)` | *unafraid*, *fearless* |
 | making so | `make(x, W(y))` | *harden* |
 | again, too much | `W again`, `excess(W) bad` | *rewrite*, *oversleep* |
+| undoing, badly | `end(W)`, `W bad` | *unfold*, *miscount* |
+| full of it, a little | `excess(W)`, `deficit(W)` | *muddy*, *greenish* |
+| the same | `W` | *discovery* is *discover*, and *absence* is *absent* |
+
+The last one is there because Latis has no nouns and verbs. English needs a new word to talk about a deed, and Latis doesn't.
 
 ## The order of atoms
 
