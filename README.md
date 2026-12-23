@@ -75,7 +75,7 @@ The story needs 76 words. [`dictionary/`](dictionary) adds about 4,800 more, and
 | Word | Made of | So it says |
 |---|---|---|
 | plant | absorb(x, light) | light is what will be inside it |
-| seed | successor(plant) | it will be a plant |
+| seed | successor plant | it will be a plant |
 | fruit | seed(interior x) | what's inside it is a seed |
 | money | sign trade | it stands for something, and changes hands |
 | bat | animal potential(fly dark hear) | it can fly in the dark, by hearing |
@@ -83,7 +83,9 @@ The story needs 76 words. [`dictionary/`](dictionary) adds about 4,800 more, and
 
 No two words mean the same, none contradicts itself, and none has more than 60 atoms.
 
-**Can you guess them?** A language model that had never seen the dictionary got 100 definitions, each with the right word and its four closest neighbours. It got 85 right from the words, and 65 when it saw only atoms. After I fixed the words it missed, it got 89 right on 100 other words. On 100 of the 1,350 words that I added after that, it got 92. Luck would give 20. Picking from five is easier than guessing freely, though.
+**Can you guess them?** A language model that had never seen the dictionary got 100 definitions, each with the right word and its four closest neighbours. It got 85 right from the words, and 65 when it saw only atoms. After I fixed the words it missed, it got 89 right on 100 other words. On 100 of the 1,350 words that I added after that, it got 92. Luck would give 20.
+
+Picking from five is easy, so later models had to name the word with nothing to choose from. On 800 random words, 47% came first and 65% were among three guesses. I then rewrote 900 of the 4,800 definitions, mostly ones that had been missed. New models, on the same 800 words, got 57% first and 76% in three. Of the misses that are left, many are close: *surplus* for *too much*, or *triumph* for *prevail*.
 
 ## The translator
 
@@ -197,7 +199,7 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 - **It only finds some contradictions.** It knows what's the opposite of what, but it doesn't know that a cat isn't a stone.
 - **It has no senses.** *Red* can only be measured. What red looks like has no atoms.
 - **It can't say what is being counted.** *Dog* is 39 kinds of something in the core of its cells, but a chicken has 39 too.
-- **The big dictionary is coarse.** Many of its words say enough to be told apart, but not enough to be guessed. *Art* is something beautiful that was imagined and made, and so is a garden.
+- **The big dictionary is coarse.** About one definition in four isn't enough to guess the word, even in three tries. Longer ones would help, but a basic word such as *sea* or *hand* is inside so many others that making it longer takes some of them past 60 atoms. *Art* is something beautiful that was imagined and made, and so is a garden.
 - **The translator gets lost** in long sentences, with four people at once, and in words with two meanings. It says what it left out, and often where it could have misread something, but not always.
 - **"Neither true nor false" is a contradiction.** *True* and *false* leave no room between them.
 - **There's no room for more atoms.** The script holds eight and their opposites.
