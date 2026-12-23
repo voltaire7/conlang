@@ -41,7 +41,7 @@ class Doubt:
     def reasons(self, text, said, prons, again):
         """Why a sentence could be wrong. prons: who it, he, she and they were, and who else they could be."""
         out = tokens(said)
-        return [*self.lost(text, out, again), *self.meanings(text, out), *self.mixed(prons), *self.shape(text, out)]
+        return [*self.lost(text, out, again), *self.meanings(text, out), *self.mixed(prons), *self.named(text, out), *self.shape(text, out)]
 
     # ---- The checks ----
 
@@ -62,6 +62,12 @@ class Doubt:
         """It, he, she or they, when someone else could be meant just as well."""
         for pron, chosen, other in prons:
             yield f"“{pron}” was taken as {chosen}, but it could be {other}" if chosen else f"“{pron}” was taken as someone or something new, but it could be {other}"
+
+    def named(self, text, out):
+        """A first word that could be a name: they all have a capital there."""
+        found = re.match(r"([A-Z][a-z]+)('s)? (?:is|was|isn't|wasn't|[a-z]+(?:s|ed|ght|me|nt))\b", text)
+        if found and found[1] in english.NAMELIKE - {"Summer", "Autumn", "Dawn", "Sky", "River"} and found[1] not in self.english.names and found[1].lower() in out:
+            yield f"“{found[1]}” was taken as the word, but it could be someone's name"
 
     def shape(self, text, out):
         """Ways to say things that often go wrong."""

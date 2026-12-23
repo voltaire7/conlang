@@ -55,6 +55,10 @@ GIVE = set("give send bring show sell lend pay teach offer tell ask hand-over re
 BUY = set("buy cook fetch find draw sing bake knit pour order-it get choose prepare sew save leave".split())
 MAKE = {"make", "let", "force-it", "force", "allow", "help", "see", "hear", "watch", "want", "ask", "tell", "teach", "order-it", "order", "expect", "need", "feel", "beg", "forbid", "find",
         "cause", "command", "invite", "persuade", "encourage", "warn", "get", "notice"}
+NAMELIKE = set("Joy Hope Faith Dawn Ivy Ruby Star Heather Summer Autumn Pearl Amber Olive Holly Iris Jasmine Violet Sky River Robin Hunter Mason".split())  # words that are often names
+PERSONAL = set("""say tell ask answer smile laugh cry sleep eat drink read write think know want wish like love hate marry meet call phone visit work study learn teach buy sell pay cook wash dress sing dance walk sit stand run swim drive ride wear watch see hear
+    listen speak talk shout whisper forget remember decide promise agree hug kiss sneeze cough yawn wait wake-up send feel thank invite hurry nod sigh""".split())  # what someone does, and hope or dawn seldom do
+PERSONS = set("tired hungry thirsty angry ill sick asleep awake married pregnant busy late sad happy old young tall afraid rich poor clever kind nice nervous proud shy bored drunk born home here lonely jealous".split())
 CALL = {"elect", "appoint", "make", "find", "call", "name", "name-it", "keep", "turn", "leave", "paint", "think", "consider", "choose"}
 THAT = set("think believe know hope wish fear imagine dream expect remember forget feel say tell promise claim see hear learn understand notice discover guess decide doubt "
            "realize recognize suppose suggest prove show explain announce agree swear answer write read find mean admit pretend teach predict complain regret complain "
@@ -822,7 +826,7 @@ class English:
             if i and word[0].isupper() and (out[i - 1] in ("the", "a", "an") or lowered == i - 1) and self.forms(low) and plain not in self.names:
                 out[i], lowered = low, i  # the North Wind
                 continue
-            is_name = word[0].isupper() and low not in ("i", "god") and (plain in self.names or i == 0 and (self.alone(low, out[1:2]) or self.before_name(low, out[1:2])) or i == 0 and plain in self.people and not (out[1:2] and (out[1].lower() in DETS or out[1].lower() in OWNERS or out[1].lower() in PRONOUNS)) or (i > 0 and out[i - 1] not in (":", ";")) or not (self.forms(plain.lower()) or self.closed(low) or plain.lower().split("-")[0] in ("long",)))
+            is_name = word[0].isupper() and low not in ("i", "god") and (plain in self.names or i == 0 and (self.someone(word, out[1:]) or self.alone(low, out[1:2]) or self.before_name(low, out[1:2])) or i == 0 and plain in self.people and not (out[1:2] and (out[1].lower() in DETS or out[1].lower() in OWNERS or out[1].lower() in PRONOUNS)) or (i > 0 and out[i - 1] not in (":", ";")) or not (self.forms(plain.lower()) or self.closed(low) or plain.lower().split("-")[0] in ("long",)))
             if is_name:
                 self.names.add(plain)
             out[i] = word if is_name else low.replace(";", ",").replace(":", ",")
@@ -840,6 +844,26 @@ class English:
         """An animal without "the" is someone's name: Wolf was kind."""
         made = self.latis.made.get(self.known.get(word), "")
         return made.split(" ")[0] in ("animal", "bird", "mammal", "reptile", "insect") and word not in ("animal", "bird", "chicken", "duck", "goose", "turkey", "lamb") and bool(after) and any(self.is_verb(b) and form in ("s", "past") or b in ("is", "was", "has", "had") for b, form in [(after[0], ""), *self.forms(after[0])])
+
+    def someone(self, word, after):
+        """Whether a first word like Joy or Hope is a person here: Joy came home, but hope is good."""
+        if word.removesuffix("'s") not in NAMELIKE or not after:
+            return False
+        if word.endswith("'s"):  # Star's owner slept
+            return not after[0][0].isupper() and self.is_noun(after[0])
+        while after[1:] and after[0] in ("never", "always", "often", "just", "really", "still", "also", "only", "will", "would", "can", "could", "did", "does", "doesn't", "didn't", "can't", "couldn't", "won't", "not"):
+            after = after[1:]
+        if after[0] == "and":
+            return after[1:2] != [] and after[1][0].isupper()
+        if after[0] in ("is", "was", "isn't", "wasn't"):
+            rest = [w for w in after[1:] if w not in ("very", "not", "so", "too", "always", "still", "never")]
+            return bool(rest) and (rest[0] in PERSONS or (rest[0] in DETS or rest[0] in OWNERS) and any(self.is_folk(b) for w in rest[1:3] for b, _ in self.forms(w)))
+        bases = {b for b, _ in self.forms(after[0])}
+        if after[0] in ("has", "had") and after[1:]:  # Joy has a dog
+            return after[1] in ("a", "an", "two", "three") and any(self.latis.topic.get(self.known.get(b)) in ("03-life", "06-people", "07-things", "13-everyday") and b not in ("price", "cost", "value", "prize") or b in ("dog", "cat") for w in after[2:4] for b, _ in self.forms(w))
+        if bases & {"come", "go"}:
+            return after[1:2] != [] and after[1] in ("home", "back", "in", "to", "from", "with", "late", "early", "here", "over")
+        return bool(bases & PERSONAL)
 
     def before_name(self, word, after):
         """Whether a first word is part of the name after it: Brave Wolf ran, but poor Rose cried."""

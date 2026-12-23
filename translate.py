@@ -2026,6 +2026,9 @@ class Translator:
             tree = tree.main.but(inner=("that", Join(kind=tree.kind, main=inner, sub=tree.sub.but(tense=None), front=False)))
             self.keep.append(tree)
         some = self.spread(tree) if isinstance(tree, Clause) else [tree]
+        if isinstance(tree, Clause) and some == [tree] and tree.verb == "leave" and tree.obj is None and tree.subj is not None and tree.subj.items and tree.subj.conj == "and" and not tree.neg:
+            some = [tree.but(subj=one) for one in tree.subj.items]  # Rose and Ben left: each did, and not one from the other
+            self.keep += some
         out = []
         for one in some:
             saved = self.state()
