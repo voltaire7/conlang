@@ -315,3 +315,4 @@ litre = measure water
 second-hand = have(predecessor exterior x, x)
 allergic = sick because(near(y, x), pain)
 blackboard, chalkboard = board black
+hide-and-seek = game hide

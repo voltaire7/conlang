@@ -13,6 +13,7 @@ in grammar.md.
 """
 import re
 import sys
+import unicodedata
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -59,10 +60,12 @@ QUALITIES = {"kind": "kind-hearted", "mean": "cruel", "second": "second-one", "l
 DEEDS = {"sign": "sign-it", "bark": "bark-it", "rest": "rest-it", "wave": "wave-it", "train": "train-it", "land": "land-it", "set": "set-it", "book": "reserve"}
 HARD = set("bed rock ground floor stone bread wood seat chair surface wall ice metal nut shell".split())
 RIDES = set("bus train taxi plane airplane ferry tram subway metro cab ship".split())
+LESS_OF = set("work sleep talk speak walk run laugh cry smile travel worry eat drink smoke exercise read write study practise practice play sing dance rest hurt help listen think complain argue swim cook".split())  # to work more: more of the work itself, and not of something else
 FEELINGS = set("anxious proud afraid surprised jealous happy sad angry satisfied disappointed bored unhappy glad annoyed tired pleased delighted content".split())
 OPENED = set("door window box letter mail-letter book bag jar bottle gift present wallet envelope drawer gate parcel package suitcase lid can purse chest cupboard".split())
 HUMAN = set("pay say tell ask sell buy laugh thank invite decide talk speak write read marry work build make smile promise listen answer agree cook call-up call help teach learn lend borrow steal arrest".split())
 MET = set("visit thank invite help call call-up meet tell ask hug kiss marry greet introduce teach phone warn promise forgive join persuade".split())
+CHILDREN = set("child boy girl kid pupil student son daughter brother sister baby grandchild schoolchild".split())
 GROUPS = set("class family team crew police government company crowd audience army couple staff band".split())
 LIVING = set("sleep eat drink run walk jump climb bark die death live alive breathe look see hear love want swim fly follow visit play escape bite cry wake smell sit lie shake shiver like enjoy hate chase hide".split())
 FELT = set("hungry thirsty tired afraid frightened happy sad scared angry sleepy ill sick alive dead lonely friendly thin fat asleep young shy frighten".split())
@@ -158,6 +161,10 @@ class Translator:
                 self.plural.add(n)
                 self.members[n] = list(self.pair)
                 return n
+            if pron == "they" and self.hint == "children":  # they told their parents
+                for n in reversed(self.last):
+                    if n in self.plural and n not in self.taken and self.nouns.get(n, ("",))[0] in CHILDREN:
+                        return n
             for n in sorted(self.last[:-9:-1], key=lambda n: -self.weight.get(n, 0)) if pron == "they" else ():
                 if (n in self.plural or self.nouns.get(n, ("",))[0] in GROUPS) and n not in self.taken and n not in self.nobody and not (self.hint == "human" and self.kinds.get(n) not in ("man", "woman", "someone", "name") and self.nouns.get(n, ("",))[0] not in GROUPS and self.nouns.get(n)):
                     return n
@@ -196,6 +203,8 @@ class Translator:
                 self.nouns[n] = "people", ""
                 self.plural.add(n)
             return n
+        if pron == "those" and np.of and np.owner is not None and np.owner.pron == "they":  # one of the men is a man
+            return self.new(next((self.kinds.get(n) for n in reversed(self.last) if n in self.plural and self.kinds.get(n) in ("man", "woman", "someone", "thing")), ""))
         if pron or np.items or not np.words:
             return self.new("someone" if pron in ("someone", "who", "everyone", "nobody") else "thing" if pron == "something" else "")
         head = self.head(np)
@@ -403,6 +412,8 @@ class Translator:
             whole = self.owner(np.owner)
             kind = self.nouns.get(whole)
             out += [*([self.put(kind[0], at)] if kind and kind[0] != "people" else []), f"part({at}, {self.shown(whole)})"]
+        if np.among is not None and at in ("x", "y"):
+            out.append(f"part({at}, {self.shown(np.among)})")
         if np.only:  # only four
             out.append(self.put("few", at))
         if np.rank:  # page ten: up to it, there are ten
@@ -571,6 +582,8 @@ class Translator:
         self.taken = {self.seats[doer]} if c.subj is None and doer in self.seats else set()
         s, negative, given, pair = c.subj, bool(c.neg), None, None
         self.hint = "latest" if s is not None and s.pron == "it" and c.verb == "be" and c.tense == "past" and self.story and not self.deep and c.comp and len(c.comp) == 1 and isinstance(c.comp[0], tuple) and c.comp[0][0] == "who" and c.comp[0][4].det == "the" and not c.comp[0][4].owner else "human" if s is not None and s.pron == "they" and (c.verb in HUMAN or any(a[0] in ("together", "happily") for a in c.advs or [])) or c.obj is not None and c.obj.pron == "they" and c.verb in MET else "alive" if (c.verb in LIVING or any(isinstance(i, tuple) and i[1] in FELT for i in c.comp or [])) and not c.passive else None
+        if s is not None and s.pron == "they" and any(np is not None and np.owner is not None and np.owner.pron == "they" and np.words and np.words[-1][0] in ("parent", "mother", "father", "teacher", "homework", "toy") for np in (c.obj, c.to, *(np for _, np in c.pps or []))):
+            self.hint = "children"
         if c.verb in WEATHER and (s is None or s.pron == "it") and c.so is not None:  # it rained so hard that we couldn't see
             c = Join(kind="because", main=c.so, sub=c.but(so=None), front=True)
             self.keep.append(c)
@@ -747,6 +760,13 @@ class Translator:
                     break
         if isinstance(tree, Np) and tree.pron == "those" and tree.of and tree.owner is not None and tree.owner.pron == "they":  # one of them, and the other one
             self.several = next((self.nouns[n] for n in reversed(self.last) if n in self.plural and n in self.nouns), self.several)
+        if isinstance(tree, Np) and tree.pron == "those" and tree.of and tree.number not in (None, 0) and tree.owner is not None and tree.owner.words and tree.owner.det == "the" and tree.owner.many and not tree.words:  # one of the men: a man
+            group = tree.owner
+            known = None if group.owner is not None else next((n for (name, _), n in reversed([(k, n) for k, n in self.people.items() if isinstance(k, tuple)]) if name == self.head(group) and n in self.plural), None)
+            tree.words, tree.owner, tree.number = group.words, group.owner, tree.number
+            tree.pron = tree.of = None
+            tree.det, tree.many, tree.rels, tree.pps = "a" if tree.number == 1 else "", tree.number != 1, group.rels, group.pps
+            tree.fresh, tree.among = True, known
         if isinstance(tree, Np) and tree.ones and tree.words and not tree.sensed and self.noun:  # a new one
             tree.words = [*tree.words, self.several if tree.det == "the" and self.several else self.noun]  # two brothers: the older one
         if isinstance(tree, Np) and tree.words and not tree.sensed:
@@ -771,8 +791,12 @@ class Translator:
                 self.noun = tree.words[-1] if not tree.pred else self.noun
                 if tree.number not in (None, 1) and not tree.pred:
                     self.several = self.noun
-        if isinstance(tree, Np) and tree.pron == "those" and tree.number == 1 and not tree.det and self.noun and not (tree.words or tree.of or tree.owner or tree.pps or tree.rels):  # he looked for a name, but he didn't find one
+        if isinstance(tree, Np) and tree.pron == "those" and tree.number == 1 and not tree.sensed and not tree.det and self.noun and not (tree.words or tree.of or tree.owner or tree.pps or tree.rels):  # he looked for a name, but he didn't find one
             tree.pron, tree.number, tree.det, tree.words, tree.sensed = None, None, "a", [self.noun], True
+        if isinstance(tree, (Clause, Np)):
+            for way, np in tree.pps or []:
+                if way in ("at", "by", "before", "after", "since", "until", "around") and np.pron == "those" and np.number == 1 and not np.of:  # at one: an hour
+                    np.sensed = True
         if isinstance(tree, Clause) and not tree.sensed:
             tree.sensed = True
             if tree.than is not None and tree.obj is not None and tree.obj.more and tree.obj.number in ("few", "many"):  # less money than him: she has it less than he does
@@ -873,6 +897,11 @@ class Translator:
                 tree.pps = [("because-of" if way == "for" and not self.english.is_time(np) and not (self.english.folk(np)) else way, np) for way, np in tree.pps]
             if tree.verb == "do" and obj is None and any(a[0] == "also" for a in tree.advs or []) and not tree.inner and not tree.asks:  # he did too
                 tree.verb = "do-so"
+            if isinstance(tree.obj, Np) and tree.obj.pron == "those" and tree.obj.more and not tree.obj.words and not tree.obj.pps and not tree.obj.of and not tree.than and tree.obj.number in ("many", "few") and tree.verb in LESS_OF:  # he works more: the working is more
+                tree.degree, tree.obj = "excess" if tree.obj.number == "many" else "deficit", None
+            if tree.comp and tree.pps and any(isinstance(i, tuple) and i[0] == "is" and i[1] in ("tired", "interested") for i in tree.comp):  # tired of the rain, interested in the past
+                tired = any(isinstance(i, tuple) and i[1] == "tired" for i in tree.comp)
+                tree.pps = [("because-of" if tired and way == "of" else "of" if not tired and way == "in" and not self.english.is_time(np) else way, np) for way, np in tree.pps]
             if tree.verb == "point" and obj is None and (np := next((np for way, np in tree.pps or [] if way in ("to", "at")), None)) is not None:
                 tree.verb, tree.obj, tree.pps = "point-at", np, [q for q in tree.pps if q[1] is not np]
             ways = [way for way, _ in tree.pps or []]
@@ -1522,8 +1551,8 @@ class Translator:
                 text = f"{'deficit' if c.fewer else 'excess'}({again})"
         if text and c.degree and not (self.story is None):
             text = self.much(text, c.degree)
-        tense = "before" if tail and c.tense == "past" else c.tense
-        if around and text and (c.asks == "whether" and c.advs or negative or given is not None or c.modal == "will" or c.order):  # "not in the forest" is about the forest too
+        tense = "before" if tail and c.tense == "past" or c.modal == "must" and c.tense == "past" and c.subj is not None else c.tense
+        if around and text and (c.asks == "whether" and c.advs or c.modal == "must" and c.tense == "past" and c.advs or negative or given is not None or c.modal == "will" or c.order):  # "not in the forest" is about the forest too
             text, around = " ".join([text, *around]), []
         elif not text:
             text, around = " ".join(around), []
@@ -1690,6 +1719,8 @@ class Translator:
         """A whole text: (English, words, rows) for each sentence of Latis."""
         self.start()
         english = " ".join(english.replace("“", '"').replace("”", '"').split())
+        english = "".join(c for c in unicodedata.normalize("NFKD", english) if not unicodedata.combining(c))  # café: cafe
+        english = re.sub(r", (?:so|and|but) (?=(?:can|could|would|will|shall|do|does|did|is|are|was|were|have|has|what|where|why|how|who|when) (?:I|you|he|she|it|we|they|the|my|your)\b[^.!?]*\?)(\w)", lambda m: ". " + m[1].upper(), english)  # so could you buy some?
         english = re.sub(r"\b(You (?:can|may|could)\b[^.!?\"]*?), but ((?:please |don't |do not )?([a-z]+)\b)", lambda m: f"{m[1]}. {m[2].capitalize()}" if m[3] in ("give", "bring", "take", "put", "return") or m[2].startswith(("please", "don't", "do not")) else m[0], english)  # but give it back
         out, words = [], re.findall(r"[a-z]+", re.sub(r'"[^"]*"', "", english).lower())
         verbs = [form for w in words for base, form in self.english.forms(w)[:1] if self.english.is_verb(base)]

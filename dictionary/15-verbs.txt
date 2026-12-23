@@ -63,3 +63,4 @@ record-it = write keep(x, y)
 experience-it = live feel(x, y)
 double-up = equal successor x union x x
 double-it = make(x, double-up(y))
+photograph-it = make(x, picture(y)) light(predecessor x)

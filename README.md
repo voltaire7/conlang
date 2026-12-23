@@ -91,7 +91,7 @@ No two words mean the same, none contradicts itself, and none has more than 60 a
 
 ![A few sentences, translated](translation.svg)
 
-It works by rules, so it never makes anything up. Words that it doesn't know are left out, and it says so. To see how good it is, a language model that hadn't seen the tests wrote 100 new sentences and judged the results: 83 came out right. For 15 of the other 17, it didn't notice that anything was wrong.
+It works by rules, so it never makes anything up. Words that it doesn't know are left out, and it says so. To see how good it is, a language model that hadn't seen the tests wrote 100 new sentences and judged the results, twice, with different sentences: 83 came out right, and then 79. For most of the others, it didn't notice that anything was wrong.
 
 [`english.py`](english.py) reads the English, and `translate.py` says it in Latis. It can handle lists, questions, commands, quotes, and clauses such as "the bridge that the soldiers destroyed".
 
