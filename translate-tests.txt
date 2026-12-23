@@ -314,3 +314,11 @@ She whistled. = equal(x, -2) whistle-it(x, _)
 The storm wrecked the ship. = equal(x, -2) equal(y, -3) storm(x, _) ship(y) wreck-it
 The smoke is black. = equal(x, -2) smoke black
 They piled the stones. = equal(x, -2) equal(y, -3) stone(y) many(y, _) pile-it
+
+# Sums
+2 is equal to 1 plus 1. = equal(2, union(1, 1))
+What is 2 plus 3 times 4? = equal(x, union(2, and(3, 4))) unknown(x, x)
+5 is more than 2. = equal(x, 5) equal(y, 2) excess(x) deficit(y)
+If x plus 3 is 5, what is x? = equal(union(x, 3), 5) unknown(x, x)
+Is 2 plus 2 5? = or(equal(union(2, 2), 5), not(equal(union(2, 2), 5)))
+What is 7 minus 10? = equal(x, union(7, -10)) unknown(x, x)

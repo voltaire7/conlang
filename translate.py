@@ -15,6 +15,7 @@ import re
 import sys
 from pathlib import Path
 
+import compute
 import grids
 from dictionary import Dictionary
 from english import GIVE, Clause, English, Group, Join, Node, Np
@@ -76,7 +77,7 @@ class Translator:
         self.nobody, self.mine = set(), None
         self.refs, self.keep, self.gaps, self.pair, self.voice, self.holder, self.subject = {}, [], [], None, None, None, None
         self.english.names = set()
-        self.deed, self.members = None, {}
+        self.deed, self.members, self.sums = None, {}, []
         self.open()
 
     def open(self):
@@ -1276,10 +1277,11 @@ class Translator:
 
     def sentence(self, text):
         """English to a list of sentences, each a list of words."""
-        sums = re.fullmatch(r"(\w+) (?:plus|and) (\w+) (?:is|are|equals|makes) (\w+)\.?", text.strip().lower())
-        if sums and all(w in self.english.numbers or w.isdigit() for w in sums.groups()):
-            a, b, c = (self.english.numbers[w] if w in self.english.numbers else int(w) for w in sums.groups())
-            return [[f"equal(union({a}, {b}), {c})"]]
+        if made := compute.read(text, self.english.numbers):  # 2 is equal to 1 plus 1
+            if said := compute.reply(made[0], self.latis, made[1]):
+                self.sums.append((text, said))
+            self.seats = {"x": None, "y": None}  # x and y were numbers, so whoever comes next says who they are
+            return [made[0]]
         trees, skipped, strange = self.read(text)
         if trees is None:
             self.loose.append(text)
@@ -1406,7 +1408,7 @@ def sentences(text):
     # a quote that ends a sentence ends it outside too, unless "said the king" comes next
     marked = re.sub(r"<(\d+)>(?=\s*(?:[A-Z<]|$))", lambda m: f"<{m[1]}>." if int(m[1]) in ends else m[0], marked)
     verbs = "said|asked|cried|answered|replied|shouted|whispered|called|thought|says|asks"
-    for sentence in re.findall(r"[^.!?]+[.!?]*", marked):
+    for sentence in re.findall(r"(?:[^.!?]|\.(?=\d))+[.!?]*", marked):
         if not re.search(r"\w", sentence):
             continue
         some = [held[int(k)] for k in re.findall(r"<(\d+)>", sentence)]
@@ -1426,6 +1428,8 @@ def report(it, lines):
         print(f"  {' '.join(words)}\n    {'  '.join(' '.join(row) for row in rows)}")
     if made := [f"{word} = {it.english.derived[word][1]}" for word in it.english.derived if it.english.derived[word] and any(re.search(rf"\b{word}\b", w) for _, words, _ in lines for w in words)]:
         print(f"Made by rule: {', '.join(made)}")
+    for english, said in it.sums:
+        print(f"{english} {said}")
     if it.unknown:
         print(f"Words it doesn't know, left out: {', '.join(dict.fromkeys(it.unknown))}")
     it.loose = [some for some in it.loose if some]

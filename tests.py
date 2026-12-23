@@ -14,6 +14,7 @@ import sys
 from xml.dom.minidom import parseString
 
 import atoms
+import compute
 import lang
 import script
 
@@ -257,6 +258,8 @@ def main():
         ("README examples", test_readme(failures)),
     ):
         print(f"{count:6,} {title}")
+    if compute.check():
+        failures.append("sums: see above, or run ./compute.py")
     for failure in failures[:20]:
         print(f"FAILED {failure}")
     print(f"{len(failures)} failed" + (", only the first 20 are shown" if len(failures) > 20 else "") if failures else "Everything works.")

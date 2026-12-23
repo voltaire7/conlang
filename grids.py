@@ -180,6 +180,26 @@ def value(tree):
     return None
 
 
+def reckon(head, inside):
+    """What an atom does to numbers. An atom and its opposite undo each other."""
+    a, b = inside[0], inside[-1]
+    if head in ("union", "disjoint", "and"):
+        return {"union": a + b, "disjoint": abs(a - b), "and": a * b}[head]
+    if head == "or":
+        return max(a, b) / min(a, b) if a > 0 and b > 0 else None
+    return {"successor": a + 1, "predecessor": a - 1, "excess": a * 2, "deficit": a / 2}.get(head)
+
+
+def amount(tree):
+    """The number that a sum is: union(1, 1) is 2. Two numbers below zero are someone and someone, and not a sum."""
+    if (n := value(tree)) is not None or len(tree) == 1:
+        return n
+    inside = [amount(t) for t in tree[1:]]
+    if None in inside or len(inside) == 2 and all(value(t) is not None and value(t) < 0 for t in tree[1:]):
+        return None
+    return reckon(tree[0], [Fraction(n) for n in inside])
+
+
 def subtrees(tree):
     return [tree, *(s for t in tree[1:] for s in subtrees(t))]
 
@@ -568,7 +588,7 @@ def term(tree, who, now):
     """What a tree points at, at a moment."""
     if "free" in who:  # in a proof there is no time, and only the axioms say what a number is
         return timeless(tree, who)
-    if (n := value(tree)) is not None:
+    if (n := amount(tree)) is not None:
         return ("number", n)
     if tree[0] in ("x", "y"):
         return ("who", who[tree[0]], now)
@@ -765,7 +785,7 @@ def clash(latis, sentences):
         trees, named = [latis.parse(row) for row in rows], {}
         for i, tree in enumerate(trees):
             # "equal x 2" says who it is, from now on
-            if tree[0] == "equal" and tree[1][0] in who and (n := value(tree[2])) is not None:
+            if tree[0] == "equal" and tree[1][0] in who and (n := amount(tree[2])) is not None:
                 if named.setdefault(tree[1][0], (n, i))[0] != n:
                     return [(now, named[tree[1][0]][1]), (now, i)]
         for i, tree in enumerate(trees):  # without a number, who says or hears this is enough

@@ -77,7 +77,7 @@ class Dictionary(grids.Latis):
                     raise Problem(f"'{rest[n]}' isn't an atom")
                 open_ += self.takes[rest[n]] - 1
                 n += 1
-            if rest[0] == "and":  # its two halves are said side by side too
+            if rest[0] == "and" and not counts(self.parse(rest[:n])):  # its two halves are said side by side too
                 rest = rest[1:]
                 continue
             if rest[:n] not in trees:
@@ -137,6 +137,15 @@ class Dictionary(grids.Latis):
 
 
 NOTHING = ["distinct", "x", "x"]
+
+
+def counts(tree):
+    """Whether something is a number or names something, so that "and" multiplies it. 5 and 5 isn't 5."""
+    if len(tree) == 1 or tree[0] in ("interior", "exterior") or grids.amount(tree) is not None:
+        return True
+    if tree[0] in ("union", "disjoint"):
+        return any(grids.amount(t) for t in tree[1:])
+    return tree[0] == "and" and any(counts(t) for t in tree[1:])
 
 
 def check(latis):

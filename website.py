@@ -15,9 +15,10 @@ import grids
 import translate
 
 DOCS = grids.HERE / "docs"
-SOURCES = ["grids.py", "grids.txt", "dictionary.py", "english.py", "english.txt", "families.txt", "translate.py"]  # what the translator needs in the browser
+SOURCES = ["grids.py", "grids.txt", "dictionary.py", "english.py", "english.txt", "families.txt", "compute.py", "translate.py"]  # what the translator needs in the browser
 SAMPLES = [
     "The old man heard a wolf. He was afraid, so he made a fire.",
+    "2 is equal to 1 plus 1. If 3 times x minus 4 is 11, what is x? 1 plus 1 is 3.",
     "Why did the empire fall?",
     "If nobody helps us, we will all die.",
     "The bridge that the soldiers destroyed was very old.",
@@ -42,6 +43,7 @@ def translated(it, text):
         "unknown": list(dict.fromkeys(it.unknown)),
         "lost": list(dict.fromkeys(some for some in it.loose if some)),
         "light": list(dict.fromkeys(it.light)),
+        "sums": [f"{english} {said}" for english, said in it.sums],
         "clash": [[s, w] for s, w in grids.clash(it.latis, [rows for _, _, rows in lines]) or []],
     }
 

@@ -43,6 +43,17 @@ There are no nouns or verbs. In the captions, *x* is "it" and *y* is "the other"
 
 **Numbers** need no atoms of their own. *Nothing* is 0, *successor* adds one and *excess* doubles, so 5 is "successor excess excess successor nothing". Numbers count, and they say what things are made of. Water is an 8, a 1 and a 1, joined. A person has 23 kinds of chromosome and a chimp has 24, so *person* is *chimp* with one *predecessor* added.
 
+**Sums** need no atoms of their own either, because on numbers an atom and its opposite undo each other:
+
+| Atoms | On numbers |
+|---|---|
+| successor, predecessor | one more, one less |
+| excess, deficit | twice, half |
+| union, disjoint | plus, and how far apart they are |
+| and, or | times, and how many times one goes into the other |
+
+So "2 is equal to 1 plus 1" is `equal(2, union(1, 1))`, and [`compute.py`](compute.py) can tell that it's true. It also finds unknown numbers: "If 3 times x minus 4 is 11, what is x?" gives 5.
+
 **Names** are numbers below zero, so nobody can be mistaken for a count. −2 is the first one in a text, −3 the next. And −1 is what is being said right now. That's all it takes for *I* (what gives it off), *you* (it will be in you), *here*, *now* and *this*.
 
 **Minds** hold that something is so. *Pain* is not that its insides are broken, but that *in here is that* they are. So a broken cup isn't in pain, and someone can be in pain without being broken.
@@ -161,6 +172,8 @@ You need Python 3.9 or newer, and nothing else.
 ./grids.py count 2026           # a number as atoms
 ./grids.py clash "young / stay old"   # look for a contradiction, "/" ends a sentence
 ./grids.py draw                 # draw the words and the story again
+./compute.py 2 is equal to 1 plus 1   # is it true?
+./compute.py "What is 2 plus 3?"      # work it out
 ./proofs.py                     # check every proof
 ./proofs.py peano either-way    # look at one theorem
 ./proofs.py draw                # draw the foundations
