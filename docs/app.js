@@ -13,7 +13,9 @@ const svg = (tag, told = {}, ...inside) => {
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/";
 
-const data = await (await fetch("data.json")).json();
+/** Which version of the site this is. All its files are asked for with it, so a browser never mixes old and new ones. */
+const version = new URL(import.meta.url).search;
+const data = await (await fetch(`data.json${version}`)).json();
 const names = data.atoms.flatMap(([a, b], i) => [[i, a, b], [15 - i, b, a]]).sort((a, b) => a[0] - b[0]).map(([, a]) => a);
 const words = data.words.map(([name, others, made, code, topic, atoms]) => ({ name, others, made, code, topic, atoms }));
 const entry = new Map(words.flatMap((w) => [w.name, ...w.others].map((n) => [n, w])));
@@ -115,7 +117,7 @@ function syllablesOf(code) {
 let audio, voice, playing;
 /** The recording, cut into its syllables. */
 async function wakeVoice() {
-  const file = await fetch("sounds.mp3");
+  const file = await fetch(`sounds.mp3${version}`);
   if (!file.ok) throw new Error(`sounds.mp3: ${file.status}`);
   const whole = await audio.decodeAudioData(await file.arrayBuffer());
   const all = whole.getChannelData(0), slot = data.slot * whole.sampleRate;
@@ -294,7 +296,7 @@ async function wake() {
   $("#state").textContent = "Loading the translator. The first time takes a few seconds.";
   const { loadPyodide } = await import(`${PYODIDE}pyodide.mjs`);
   const run = await loadPyodide({ indexURL: PYODIDE });
-  run.unpackArchive(await (await fetch("latis.zip")).arrayBuffer(), "zip");
+  run.unpackArchive(await (await fetch(`latis.zip${version}`)).arrayBuffer(), "zip");
   run.runPython("import json, sys\nsys.path.insert(0, '.')\nimport translate, website\nit = translate.Translator()\n");
   return run.runPython("lambda text: json.dumps(website.translated(translate.Translator(), text))");
 }

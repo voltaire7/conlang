@@ -4,6 +4,7 @@
   website.py          write docs/data.json, docs/latis.zip and the drawings again
   website.py serve    do that, and open the site in the browser
 """
+import hashlib
 import json
 import re
 import sys
@@ -113,6 +114,14 @@ def icon():
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#000"/><path d="M{path}Z" fill="#5dff62"/></svg>\n'
 
 
+def stamp():
+    """Write the version of the site into its page: it changes when any of its files does. So a browser with old files gets all the new ones."""
+    files = [DOCS / name for name in ("app.js", "style.css", "data.json", "latis.zip", "sounds.mp3")]
+    version = hashlib.sha256(b"".join(path.read_bytes() for path in files)).hexdigest()[:10]
+    page = DOCS / "index.html"
+    page.write_text(re.sub(r'"(app\.js|style\.css)(\?v=\w+)?"', rf'"\1?v={version}"', page.read_text()))
+
+
 def build():
     DOCS.mkdir(exist_ok=True)
     (DOCS / "icon.svg").write_text(icon())
@@ -124,6 +133,7 @@ def build():
             out.writestr(entry, path.read_bytes())
     for name in ("grids.svg", "grids-story.svg"):
         (DOCS / name).write_bytes((grids.HERE / name).read_bytes())
+    stamp()
     print("wrote docs/")
 
 
