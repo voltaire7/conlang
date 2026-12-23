@@ -49,6 +49,15 @@ THINGS = set("type iron water milk mark nail stamp seal film queue score flood s
 ATOMIC = {"people", "possible", "impossible", "true", "false", "certain", "necessary", "same"}  # said with atoms, and not always with a word
 
 
+# In English "he" and "she" depend on who has a name like this. Latis has no names, so these only say who is meant.
+MEN = set("""Adam Alan Albert Andrew Anthony Arthur Ben Benjamin Bill Bob Brian Carl Carlos Charles Charlie Chris Colin Daniel Dan Dave David Dennis Diego Edward Eric Ethan Felix Frank Fred Gary Geoff George Gerald Graham Greg Harry Henry Hugo Ian Isaac
+    Ivan Jack Jacob Jake James Jason Jeff Jerry Jim Joe John Jonathan Joseph Josh Juan Karl Keith Ken Kevin Leo Leon Liam Louis Lucas Luke Marco Mark Martin Matthew Matt Max Michael Mike Mohammed Nathan Neil Nick Noah Oliver Omar Oscar Owen Pablo Patrick Paul Pedro
+    Pete Peter Philip Phil Ralph Richard Rick Rob Robert Roger Ryan Sean Simon Stephen Steve Steven Stuart Thomas Tim Toby Tom Tony Victor Walter William Socrates""".split())
+WOMEN = set("""Abigail Alice Amanda Amelia Amy Ana Andrea Angela Ann Anna Anne Barbara Bella Beth Betty Brenda Carla Carol Caroline Catherine Charlotte Chloe Christine Claire Clara Daisy Diana Donna Dorothy Elena Elizabeth Ella Ellen Emily Emma Eva Eve Fatima Fiona
+    Grace Hannah Heather Helen Ida Irene Isabel Jane Janet Jennifer Jenny Jessica Joan Judith Julia Julie Karen Kate Katie Laura Lena Lily Linda Lisa Liz Louise Lucy Lydia Maggie Margaret Maria Marie Martha Mary Maya Megan Mia Molly Nancy Naomi Nina Nora Olivia Patricia Paula Rachel
+    Rebecca Rita Rosa Rose Ruth Sandra Sara Sarah Sofia Sophia Sophie Stella Susan Susie Tina Vera Victoria Wendy Zoe""".split())
+
+
 class NoRoom(Exception):
     """More people in one sentence than there are pointers."""
 
@@ -108,6 +117,7 @@ class Translator:
         self.deed, self.members, self.sums, self.ahead = None, {}, [], False
         self.called, self.whole, self.given = None, {}, set()
         self.seen, self.count_said, self.parts = {}, 0, set()
+        self.lately, self.selling, self.repairs = None, False, False
         self.born, self.weight, self.nouns, self.noun, self.lost, self.several, self.cash = {}, {}, {}, None, None, None, None
         self.open()
 
@@ -150,6 +160,10 @@ class Translator:
                 self.plural.add(self.refs[id(np)])
         return self.refs[id(np)]
 
+    def is_ware(self, word):
+        """Whether someone could sell it: a bicycle, and not the end of August."""
+        return self.latis.topic.get(self.english.known.get(word)) in ("07-things", "13-everyday") and word not in MONEY | {"money"}
+
     def head(self, np):
         return np.words[-1][0] if np.words else "thing"
 
@@ -159,7 +173,7 @@ class Translator:
             return self.voice[pron]
         if np.name:
             if np.name not in self.people:
-                self.people[np.name] = self.new("name")
+                self.people[np.name] = self.new("man" if np.name in MEN else "woman" if np.name in WOMEN else "name")
             return self.people[np.name]
         if pron in ("i", "you", "we"):
             if pron not in self.people:
@@ -221,6 +235,10 @@ class Translator:
                 some = [n for n in self.last if self.nouns.get(n, ("",))[0] in HOLDS | OPENED | {"pocket", "pan", "oven", "fridge", "nest", "cage", "car", "drawer", "hole"} and n not in self.taken and n not in self.plural]
                 if some and self.count_said - self.seen.get(some[-1], 0) < 3:
                     return some[-1]
+            if pron == "it" and self.hint == "machine" and self.sought is None and self.repairs:  # money to repair it: the roof, and not the storm
+                some = [n for n in self.last if n in self.nouns and self.is_ware(self.nouns[n][0]) and n not in self.taken and n not in self.plural and n not in self.nobody]
+                if some and not any(self.nouns[n][0] in MACHINES for n in some):
+                    return max(some, key=lambda n: self.weight.get(n, 0))
             if pron == "it" and self.hint == "machine":  # it started: the motorcycle, and not the petrol
                 some = [n for n in self.last if self.nouns.get(n, ("",))[0] in MACHINES | {"horse", "donkey", "camel", "elephant"} and n not in self.taken and n not in self.plural]
                 if some:
@@ -237,6 +255,8 @@ class Translator:
                         continue
                     kind = self.kinds.get(n)
                     if sure and pron == "it" and (self.hint == "alive" and kind != "" or self.hint == "open" and self.nouns.get(n, ("",))[0] not in OPENED):
+                        continue
+                    if self.hint == "ware" and sure and n in self.nouns and not self.is_ware(self.nouns[n][0]) and self.nouns[n][0] not in PLACES and kind != "":  # they had sold it: not the money
                         continue
                     if self.hint == "handy" and sure and self.nouns.get(n, ("",))[0] in TOWNS | PLACES:  # he gave it back: not the house
                         continue
@@ -267,6 +287,11 @@ class Translator:
         if (np.det == "the" or np.owner) and not np.fresh:
             for (name, whose), n in reversed([(k, n) for k, n in self.people.items() if isinstance(k, tuple)]):
                 if n in self.plural and (np.many is False and np.owner or np.ones and not np.many):  # two friends; his friend
+                    if name == head and np.ones and not np.owner and n not in self.members and np.det == "the":
+                        np.among = n
+                    continue
+                if n in self.plural and name == head and np.many is False and any(d in ("excess", "most") or w in ("first", "second-one", "last-one", "other") for w, d in np.words[:-1]) and not np.owner and n not in self.members:  # two sisters; the older sister is one of them
+                    np.among = n
                     continue
                 fresh = {w for w, _ in np.words} - {w for w in self.told.get(n, ()) if isinstance(w, str)} - {head}
                 if name == head and n not in self.taken and not fresh - {"other", "same"} and (owner is None or whose in (None, owner)):
@@ -275,7 +300,7 @@ class Translator:
             for n in reversed(self.last):
                 if n not in self.taken and self.nouns.get(n, ("",))[0] == head and (n in self.plural) == bool(np.many) and all((w, d) in self.told.get(n, ()) for w, d in np.words[:-1]):
                     return n
-        if np.det == "the" and not np.owner and len(np.words) > 1 and not {w for w, _ in np.words} & {"other", "another", "same", "second-one", "last-one", "first", "next", "new"} and (n := self.people.get((head, None))) is not None \
+        if np.det == "the" and not np.owner and len(np.words) > 1 and not {w for w, _ in np.words} & {"other", "another", "same", "second-one", "last-one", "first", "next", "new"} and (n := self.people.get((head, None))) is not None and np.among is None \
                 and n not in self.taken and not (np.ones and not np.many and n in self.plural) and not any(isinstance(w, tuple) and w[0] not in (head, "all") for w in self.told.get(n, ())):  # a cake; the black cake
             return n
         if np.det == "the" and head in ("man", "woman", "boy", "girl") and len(np.words) == 1:  # his granddaughter came; the girl was cold
@@ -485,6 +510,8 @@ class Translator:
         elif np.number not in (None, 1):
             out += self.counted(f"interior {at}", np)
         if np.pron == "those" and np.of and np.owner is not None and np.owner.pron in ("they", "we", "you"):  # one of them
+            if np.owner.pron == "they" and self.subject is not None and self.subject not in self.plural:  # the company sent three of them: not of the company
+                np.owner.notmine = True
             whole = self.owner(np.owner)
             kind = self.nouns.get(whole)
             out += [*([self.put(kind[0], at)] if kind and kind[0] != "people" else []), f"part({at}, {self.shown(whole)})"]
@@ -688,7 +715,7 @@ class Translator:
             else:
                 if s.pron == "they" and c.obj is not None and (c.obj.pron in ("he", "she") or c.obj.words and c.obj.det == "the" and self.english.folk(c.obj)) and id(s) not in self.refs:  # they visited her: she isn't one of them
                     self.taken.add(self.number(c.obj))
-                if s.pron in ("he", "she") and c.verb in ("come", "arrive", "come-back", "hurry", "answer", "answer-it", "pick-up") and not self.deep and self.hint is None:
+                if s.pron in ("he", "she") and c.verb in ("come", "arrive", "come-back", "hurry", "answer", "answer-it", "pick-up", "climb", "bring", "bring-along") and not self.deep and self.hint is None:
                     self.hint = "comer"
                 sx = self.place(s)
                 if not tail and not (s.gap):
@@ -726,6 +753,9 @@ class Translator:
             self.hint = "handy"
         if self.hint is None and c.verb in ("visit", "invite", "thank", "marry", "tell", "ask", "teach", "greet") and c.obj is not None and c.obj.pron == "they":
             self.hint = "human"
+        self.selling, self.repairs = c.verb in ("sell", "buy"), c.verb in ("repair", "fix")
+        if self.repairs and self.hint is None:
+            self.hint = "machine"
         c, sy, theme, by = self.sort(c, sx)
         self.hint = None
         if c.verb in ("call-it", "call-up", "phone", "send-for", "telephone") and sy in self.seats and not self.deep:
@@ -870,6 +900,19 @@ class Translator:
             tree.pron = tree.of = None
             tree.det, tree.many, tree.rels, tree.pps = "a" if tree.number == 1 else "", tree.number != 1, group.rels, group.pps
             tree.fresh, tree.among = True, known
+        if isinstance(tree, Clause) and not tree.sensed:  # the car, or it: "a new one" is another of those
+            for np in (tree.subj, tree.obj):
+                if isinstance(np, Np) and not np.gap and np.det in ("the", None):
+                    if np.pron == "it" and tree.verb != "be":
+                        some = [n for n in self.last if self.kinds.get(n) == "thing" and n in self.nouns and n not in self.plural and self.is_ware(self.nouns[n][0])]
+                        self.lately = self.nouns[max(some, key=lambda n: self.weight.get(n, 0))] if some else self.lately
+                    elif np.words and not np.pron and not np.ones and not self.english.folk(np) and not self.english.is_time(np) and self.head(np) not in TOWNS | PLACES and self.latis.topic.get(self.english.known.get(self.head(np))) in ("07-things", "13-everyday"):
+                        self.lately = np.words[-1]
+                elif isinstance(np, Np) and np.words and np.det == "a" and not np.ones:
+                    self.lately = None
+        if isinstance(tree, Np) and tree.ones and tree.det == "a" and tree.words and not tree.sensed and self.lately and any(w in ("new", "another", "different", "better") for w, _ in tree.words):  # sold it and bought a new one
+            tree.words = [*tree.words, self.lately]
+            tree.ones = None
         if isinstance(tree, Np) and tree.ones and tree.words and not tree.sensed and self.noun:  # a new one
             tree.words = [*tree.words, self.several if tree.det == "the" and self.several else self.noun]  # two brothers: the older one
         if isinstance(tree, Np) and tree.words and not tree.sensed:
@@ -898,7 +941,7 @@ class Translator:
                 if tree.number not in (None, 1) and not tree.pred:
                     self.several = self.noun
         if isinstance(tree, Np) and tree.pron == "those" and tree.number == 1 and not tree.sensed and not tree.det and self.noun and not (tree.words or tree.of or tree.owner or tree.pps or tree.rels):  # he looked for a name, but he didn't find one
-            tree.pron, tree.number, tree.det, tree.words, tree.sensed = None, None, "a", [self.noun], True
+            tree.pron, tree.number, tree.det, tree.words, tree.sensed = None, None, "a", [self.lately if self.lately and self.noun[0] in TOWNS | PLACES else self.noun], True
         if isinstance(tree, (Clause, Np)):
             for way, np in tree.pps or []:
                 if way in ("at", "by", "before", "after", "since", "until", "around") and np.pron == "those" and np.number == 1 and not np.of:  # at one: an hour
@@ -917,6 +960,8 @@ class Translator:
                 tree.comp = [(i[0], known.get(i[1], i[1]), *i[2:]) if isinstance(i, tuple) and i[0] in ("is", "more", "less", "as") and not (len(i) > 4 and i[4] is True) else i for i in tree.comp]
             if tree.verb == "go" and s is not None and s.words and self.head(s) in ("light", "fire", "candle", "lamp", "electricity") and any(a[0] == "outside" for a in tree.advs or []):
                 tree.verb, tree.advs = "end", [a for a in tree.advs if a[0] != "outside"]  # the lights went out
+            if tree.verb in ("look", "sound", "taste", "smell") and obj is None and not tree.comp and any(way == "like" for way, _ in tree.pps or []) and not any(way == "at" for way, _ in tree.pps):  # he looks like a king: nobody is looking
+                tree.verb, tree.comp = "be", []
             if tree.comp and thing:
                 tree.comp = [(i[0], {"kind-hearted": "pleasant", "nice": "pleasant", "great": "good"}.get(i[1], i[1]), *i[2:]) if isinstance(i, tuple) and i[0] == "is" else i for i in tree.comp]
             if tree.verb in ("get", "be") and s is not None and len(tree.comp or []) == 1 and isinstance(tree.comp[0], tuple) and tree.comp[0][:2] == ("is", "marry") and not any(way in ("by", "to") for way, _ in tree.pps or []):
@@ -1297,6 +1342,12 @@ class Translator:
             return [f"equal({at}, {self.gaps[-1]})"]
         if np.gap:
             np = self.gaps[-1]
+        if np.pron == "those" and (np.of or np.words or np.number is not None):  # sent three of them
+            return self.describe(np, at)
+        if np.pron == "it" and self.selling:
+            self.hint = "ware"
+            self.number(np)
+            self.hint = None
         if np.pron or np.name or np.gap:
             return [f"equal({at}, {self.shown(self.number(np))})"] if np.pron not in ("something", "nothing", "everything", "who", "this") and not np.gap else [self.put("unknown", at, at)] if np.pron == "who" else [self.put("exist", at)]
         if np.owner and np.owner.pron and not np.of and self.owner(np.owner) == self.subject:  # his cow: that's clear from the giving
@@ -1422,7 +1473,7 @@ class Translator:
                 out.append(f"goal({sx}, {self.body(deed, sx)})")
             else:
                 out.append(f"have({sx}, {self.body(deed)})")
-        return out or [self.put("exist", sx)]
+        return out or ([] if any(way == "like" for way, _ in c.pps or []) else [self.put("exist", sx)])
 
     def turns(self, c, verb, what, sx):
         """She became a queen, he grew old, it seems good."""
@@ -1592,7 +1643,7 @@ class Translator:
             p = self.place(np, sx)
             return [*self.describe(np, p), self.put(alike, sx, p)] if p else []
         if way == "like":
-            if np.pron or np.name:
+            if np.pron or np.name or np.owner and np.words and self.related(self.head(np)):  # she looks like her mother: like that very one
                 p = self.place(np, sx)
                 return [*self.describe(np, p), f"potential({self.put('same', sx, p)})"] if p else []
             return [f"potential({' '.join(self.describe_one(np.but(ref=self.new()), sx))})"]
@@ -2002,7 +2053,7 @@ class Translator:
             low = re.findall(r"[a-z']+", shown.lower())
             self.light += re.findall(r"\bat least\b|\bat most\b", shown.lower()) if "excess(" not in " ".join(w for one in made for w in one) else []
             said = " ".join(w for one in made for w in one)
-            self.light += [w for w in low if not (w == "yet" and re.search(r"\b(now|already)\b", said) or w == "just" and "recent" in said) and w in ("even", "just", "yet", "however", "indeed") and not (w == "however" and "although(" in said) or w == "only" and "not only" not in shown.lower() and "single" not in said and "equal(interior" not in said]
+            self.light += [w for w in low if not (w == "yet" and re.search(r"\b(now|already)\b", said) or w == "just" and ("recent" in said or "exact" in said)) and w in ("even", "just", "yet", "however", "indeed") and not (w == "however" and "although(" in said) or w == "only" and "not only" not in shown.lower() and "single" not in said and "equal(interior" not in said]
             if not made and shown not in self.loose:
                 self.loose.append(shown)
         return out
@@ -2105,6 +2156,8 @@ def report(it, lines):
         print(f"Made by rule: {', '.join(made)}")
     for english, said in it.sums:
         print(f"{english} {said}")
+    if named := [f"{name} is {it.order[n]}" for name, n in it.people.items() if isinstance(name, str) and name[0].isupper() and n in it.order]:
+        print(f"Names, said as numbers: {', '.join(named)}")
     if it.unknown:
         print(f"Words it doesn't know, left out: {', '.join(dict.fromkeys(it.unknown))}")
     it.loose = [some for some in it.loose if some]

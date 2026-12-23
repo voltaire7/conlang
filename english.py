@@ -390,7 +390,11 @@ class English:
         self.verbs |= set("""photograph burgle acknowledge acquire admire apply assume attract award bother calculate chop comment concentrate consist consult contain cough design dine dislike distract express fit flash forecast grate
             inject itch mention overcome pat produce protest provide publish race recover recycle refer rent reward risk scrub sneeze sprint tour transport tug tumble whine wriggle zip""".split())
         self.verbs |= {"cost", "sign", "double", "tear-up", "tear", "ache", *PHRASES.values(), *BARE.values()}
-        self.irregular = {}
+        self.verbs |= set("""despise pity relish loathe ponder retain utter assert lack tiptoe torment access accompany advance ambush anticipate assess charm cling commute compensate compose compromise conclude craft cripple dangle
+            daydream delegate delight dictate dip discipline disguise dread emphasize ensure equip evolve exhibit fascinate foresee frown fuse analyze irritate evaluate retry dodge deprive enroll pardon prick distrust disobey disapprove halve
+            lecture quote envy quiz coach honour litter pant slaughter crack-it exceed extract forge groan highlight interfere merge mumble nag obsess overhear persecute pierce plunge regulate revive revolve
+            smuggle soothe specify stagger sue supervise sustain testify thrive vary verify sprout exploit accelerate""".split())
+        self.irregular, self.respelling = {}, False
         self.idioms = Idioms(HERE / "idioms.txt", self.forms)
         for entry in IRREGULAR.split():
             verb, past, *part = entry.split(":")
@@ -516,6 +520,17 @@ class English:
                     for form in some:
                         add(base, form)
         self.cache[w] = out
+        if not out and not self.respelling:  # British or American: recognise, color, traveler
+            for one, other in (("is(?=e|ing|ation)", "iz"), ("iz(?=e|ing|ation)", "is"), ("ys(?=e|ing)", "yz"), ("yz(?=e|ing)", "ys"), ("our", "or"), ("or", "our"), ("ll(?=e|ing)", "l"), ("l(?=e[drs]|ing)", "ll"), ("re$", "er"), ("er$", "re"), ("ogue$", "og"), ("ence$", "ense"), ("ense$", "ence"), ("grey", "gray"), ("aeroplane", "airplane")):
+                if (spelled := re.sub(one, other, w)) == w or len(w) < 5:
+                    continue
+                self.respelling = True  # only once, or it would go in circles
+                some = self.forms(spelled)
+                self.respelling = False
+                if some:
+                    self.cache[w] = out = some
+                    break
+                self.cache.pop(spelled, None)
         return out
 
     def is_adjective(self, base):
@@ -713,6 +728,22 @@ class English:
         text = re.sub(r"\b(stand|stood|sleep|slept|sit|sat|cry|cried|talk|talked|laugh|laughed|sing|sang|argue|argued) all the way home\b", r"\1 on the way home", text)
         text = re.sub(r"\b(is|are|am|was|were) ((?:very |quite |really )?\w+) (at|in|to|with|for|about) (\w+) but ((?:very |quite |really )?)(\w+) (at|in|to|with|for|about)\b",
                       lambda m: f"{m[1]} {m[2]} {m[3]} {m[4]} but {m[1]} {m[5]}{m[6]} {m[7]}" if self.is_adjective(m[6]) else m[0], text)
+        text = re.sub(r"(?<=[a-z]) at first\b(?! (?:light|sight|glance|[a-z]+))", " in the beginning", text)  # not angry at someone
+        text = re.sub(r"\b(look|looks|looked|sound|sounds|sounded|is|was|are|were|be|smell|smells|taste|tastes) just like\b", r"\1 exactly like", text)
+        text = re.sub(r"\bon (?:the|my|your|his|her|our|their) way back\b(?! to\b)", "while returning", text) if re.search(r"^On \w+ way back\b", text) else text
+        text = re.sub(r"\beither (on|in|at|by|with|to|from|for|under|near) ", r"\1 ", text)
+        text = re.sub(r"\b(on|in|at|by|with|to|from|for|under|near) ((?:[\w'-]+ ){0,2}[\w'-]+) or \1 ", r"\1 \2 or ", text)  # on Monday or on Tuesday
+        text = re.sub(r"\b(I|you|he|she|we|they|He|She|We|They|You|who|[A-Z][a-z]+|(?:the|my|your|his|her|our|their|The|My|Your|His|Her|Our|Their) [a-z]+) (am|is|are|was|were) the only one (who|that)\b", r"\1 \2 the only person who", text)
+        text = re.sub(r"\b(charged|charges|charge) (me|you|him|her|us|them|(?:the|my|his|her|our|their) [a-z]+) (?=(?:[a-z-]+|\d+) (?:dollar|euro|pound|cent|coin)s?\b)", lambda m: f"{ {'charged': 'made', 'charges': 'makes', 'charge': 'make'}[m[1]]} {m[2]} pay ", text)
+        text = re.sub(r"\b(is|was|were|are|got|been) (?:fired|sacked)\b", r"\1 dismissed", text)
+        text = re.sub(r"\b(websites?|internet|network|server|system|site)( is| was| are| were) down\b", r"\1\2 broken", text)
+        text = re.sub(r"\b(milk|meat|fish|food|cheese|cream|soup|yoghurt|yogurt|chicken|ham) (?:(has|have|had) )?(?:gone|went) (?:off|bad)\b", lambda m: f"{m[1]} {'was' if m[2] == 'had' else 'is' if m[2] else 'became'} rotten", text)
+        text = re.sub(r"\b(alarm|alarm clock|bell)( has| had|) (?:went|gone) off\b", r"\1\2 rang", text)
+        text = re.sub(r"\b(call|calls|called|calling) (?=(?:the|my|our|his|her|their|a) (?:[a-z]+ )?(?:company|station|office|shop|bank|hotel|restaurant|school|hospital|police|ambulance|agency|helpline|taxi|number)\b(?! (?:a|an|the)\b))", lambda m: m[1].replace("calling", "phoning").replace("called", "phoned").replace("calls", "phones").replace("call", "phone") + " ", text)
+        if alone := re.match(r"Only (I|you|he|she|we|they) ([a-z]+)\b", text):  # only he remembered: he was the only person who did
+            past = alone[2] in ("was", "were", "had", "did", "could") or any(form == "past" for _, form in self.forms(alone[2])[:1])
+            be = ("were" if alone[1] in ("you", "we", "they") else "was") if past else {"I": "am", "he": "is", "she": "is"}.get(alone[1], "are")
+            text = f"{alone[1][0].upper()}{alone[1][1:]} {be} the only person who {text[alone.start(2):]}"
         for phrase, one in MULTI:
             text = re.sub(rf"\b(?:{phrase})(?![\w'-])" if not phrase.startswith("a (?=") else rf"\b{phrase}", one, text, flags=re.I)
         text = re.sub(r"\b(looks?|looking|looked) forward to ([a-z]+ing)\b", lambda m: f"{'hoped' if m[1] == 'looked' else 'hopes' if m[1] == 'looks' else 'hoping' if m[1] == 'looking' else 'hope'} to {next((b for b, f in self.forms(m[2]) if f == 'ing'), m[2])}", text)

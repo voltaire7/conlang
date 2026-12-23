@@ -792,6 +792,29 @@ def as_tuple(tree):
     return (tree[0], *(as_tuple(t) for t in tree[1:]))
 
 
+def usual(some):
+    """What a word with several parts says about how much there is of something: only that it's usual.
+
+    An oak is big, but it can be small for an oak. An insect has six legs inside its number, and three insects are still three."""
+    told = []
+    for f in some:
+        if f[0] in ("excess", "deficit", "not excess", "not deficit"):
+            f = (f"usually {f[0]}", *f[1:])
+        elif f[0] in ("equal", "distinct") and any(p[0] == "count" for p in f[1:]):
+            f = (f[0], *(("usual count", *p[1:]) if p[0] == "count" else p for p in f[1:]))
+        told.append(f)
+    return told
+
+
+def definite(latis):
+    """The core words, about anyone: dead is never alive, and that isn't only usual."""
+    if not getattr(latis, "definite", None):
+        core = getattr(latis, "core", latis.words)
+        ways = [("x", "y"), ("y", "x"), *((a, f"exterior {a}") for a in ("x", "y")), *((f"exterior {a}", b) for a in ("x", "y") for b in ("x", "y", f"exterior exterior {a}"))]
+        latis.definite = {tuple(latis.replace(latis.words[word], [x.split(), y.split()])) for word in core for x, y in ways}
+    return latis.definite
+
+
 def clash(latis, sentences):
     """The first words that can't be true together, as (sentence, word) numbers, or None. Sentences are lists of rows."""
     who, said, ends = {"x": "x", "y": "y"}, [], [0]
@@ -822,6 +845,7 @@ def clash(latis, sentences):
                 return [place for place, _ in guilty]
             step //= 2
 
+    exact = definite(latis)
     for now, rows in enumerate(sentences):
         trees, named = [latis.parse(row) for row in rows], {}
         for i, tree in enumerate(trees):
@@ -839,7 +863,7 @@ def clash(latis, sentences):
         for i, tree in enumerate(trees):
             if tree[0] == "distinct" and tree[1][0] in who and value(tree) is None and value(tree[2]) == who[tree[1][0]] is not None:
                 return first() or [(now, j) for j in sorted({i, *(j for n, j in named.values() if n == who[tree[1][0]])})]
-        said += [((now, i), facts(tree, who, now)) for i, tree in enumerate(trees) if i not in names and not (tree[0] == "equal" and tree[1][0] in who and value(tree[2]) is not None)]
+        said += [((now, i), usual(facts(tree, who, now)) if tree[0] == "and" and tuple(rows[i]) not in exact else facts(tree, who, now)) for i, tree in enumerate(trees) if i not in names and not (tree[0] == "equal" and tree[1][0] in who and value(tree[2]) is not None)]
         ends.append(len(said))
     return first()
 

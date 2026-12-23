@@ -345,3 +345,7 @@ centimetre, centimeter = length small(step-of-one)
 shower-bath = tool water falling
 charger = tool(x, charge-up(y))
 bus-stop = place(x, wait) bus(exterior x)
+crack-it = make(x, crack(y))
+halve = make(x, half(y))
+bookshop, bookstore = place(x, sell book(y))
+drone = machine fly small

@@ -11,12 +11,16 @@ import random
 import re
 import subprocess
 import sys
+import tempfile
+import zipfile
 from xml.dom.minidom import parseString
 
 import atoms
 import compute
+import grids
 import lang
 import script
+import translate
 
 CASES = {
     "descriptions": [
@@ -232,6 +236,40 @@ def test_script(grammar, failures):
     return len(shapes)
 
 
+ENGLISH = [
+    ("fine", "A small oak stood on the hill."),
+    ("fine", "He ate some grapes."),
+    ("fine", "Three insects sat on a big flea."),
+    ("fine", "The plane flew over the mountains."),
+    ("fine", "The grass is high."),
+    ("fine", "The minister is dead."),
+    ("fine", "The king died. The king was dead."),
+    ("clash", "The door is open and closed."),
+    ("clash", "He is asleep and awake."),
+    ("clash", "The soup is hot. The soup is still cold."),
+    ("clash", "The dog is a cat."),
+]
+
+
+def test_english(failures):
+    """Whether a text contradicts itself, with words from the whole dictionary."""
+    it = translate.Translator()
+    for verdict, text in ENGLISH:
+        found = grids.clash(it.latis, [rows for _, _, rows in it.text(text)])
+        failures.expect((found is not None) == (verdict == "clash"), f"'{text}' should be {verdict}")
+    return len(ENGLISH)
+
+
+def test_website(failures):
+    """The translator in the browser has every file it needs, and says the same as this one."""
+    with tempfile.TemporaryDirectory() as folder:
+        with zipfile.ZipFile(lang.HERE / "docs/latis.zip") as packed:
+            packed.extractall(folder)
+        said = [subprocess.run([sys.executable, "translate.py", "She ran out of paper."], cwd=where, capture_output=True, text=True).stdout for where in (folder, lang.HERE)]
+    failures.expect(said[0] and said[0] == said[1], "docs/latis.zip doesn't work or is out of date: run ./website.py")
+    return 1
+
+
 def test_readme(failures):
     """What the README shows is what you get."""
     readme = (lang.HERE / "README.md").read_text()
@@ -255,6 +293,8 @@ def main():
         ("sentences in the project's own texts", test_texts(grammar, failures)),
         ("random texts read back", test_reading_back(grammar, failures)),
         ("random texts in different orders", test_order(grammar, failures)),
+        ("English texts with a known verdict", test_english(failures)),
+        ("website that works", test_website(failures)),
         ("README examples", test_readme(failures)),
     ):
         print(f"{count:6,} {title}")
