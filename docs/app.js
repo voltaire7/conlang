@@ -57,17 +57,35 @@ function setOut(sentences, wide) {
   return [cells, row - 1];
 }
 
+/** The same without keeping words whole: the cells simply go on in the next row, as in the drawings. */
+function flow(sentences, wide) {
+  const out = [];
+  let row = 0;
+  sentences.forEach((words, s) => {
+    let cell = 0;
+    words.forEach((code, w) => {
+      const long = cellsOf(code).length;
+      out.push({ s, w, code, row: row + Math.floor(cell / wide), at: cell % wide, long });
+      cell += long + 1;
+    });
+    row += Math.ceil((cell - 1) / wide) + 1;
+  });
+  return [out, row - 1];
+}
+
 function drawText(box, sentences, best, over = () => {}, press = () => {}, least = 1) {
   const width = box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) - parseFloat(getComputedStyle(box).paddingRight);
   const longest = Math.max(least, ...sentences.flat().map((c) => cellsOf(c).length));
-  const wide = Math.max(longest, Math.floor(width / (3 * best)));
+  const whole = width / (3 * longest) >= 6; // on a narrow screen, a long word goes on in the next row
+  const wide = whole ? Math.max(longest, Math.floor(width / (3 * best))) : Math.floor(width / 20);
   const step = Math.min(best, width / (3 * wide));
-  const [cells, rows] = setOut(sentences, wide);
+  const [cells, rows] = whole ? setOut(sentences, wide) : flow(sentences, wide);
   const page = svg("svg", { width, height: Math.max(1, rows * 3 * step) });
   for (const { s, w, code, row, at, long } of cells) {
     const group = svg("g", { "data-at": `${s} ${w}` });
-    group.append(svg("rect", { x: at * 3 * step - step / 2, y: row * 3 * step - step / 2, width: long * 3 * step, height: 3 * step }));
-    group.append(svg("path", { d: cellsOf(code).map((c, i) => pathOf(c, (at + i) * 3 * step, row * 3 * step, step)).join("") }));
+    const spot = (i) => [((at + i) % wide) * 3 * step, (row + Math.floor((at + i) / wide)) * 3 * step];
+    for (let i = 0; i < long; i++) group.append(svg("rect", { x: spot(i)[0] - step / 2, y: spot(i)[1] - step / 2, width: 3 * step, height: 3 * step }));
+    group.append(svg("path", { d: cellsOf(code).map((c, i) => pathOf(c, ...spot(i), step)).join("") }));
     group.addEventListener("pointerenter", () => over(s, w));
     group.addEventListener("pointerleave", () => over());
     group.addEventListener("click", () => press(s, w));
