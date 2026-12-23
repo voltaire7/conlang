@@ -429,6 +429,8 @@ class Translator:
         When both are taken, they become something around whoever does it."""
         if np.gap:
             if isinstance(self.gaps[-1], str):
+                if self.seats.get(self.gaps[-1]) is not None:
+                    self.taken.add(self.seats[self.gaps[-1]])  # his friend, who smiled at him: not at herself
                 return self.gaps[-1]
             np = self.gaps[-1]
         n = self.number(np)
@@ -609,7 +611,7 @@ class Translator:
         for rel in np.rels or []:
             more.append((self.others(rel), lambda rel=rel: self.relative(rel, at)))
         for who, say in more:
-            if at in ("x", "y") and not self.deep and not self.room(who):
+            if at in ("x", "y") and not self.deep and not self.room(who, at):
                 self.aside(at, out, say)
                 out = []
             else:
@@ -628,8 +630,13 @@ class Translator:
         some = [c.subj, c.obj, c.to, c.fill] + [np for way, np in c.pps or [] if way == "by" and c.passive or np.pron and np.pron not in ("this", "something") or np.name] + [i[4] for i in c.comp or [] if isinstance(i, tuple) and i[0] in ("more", "less", "as")]
         return [who for who in some if who is not None and not who.gap and not who.own and not who.deed]
 
-    def room(self, some):
-        seats = {self.number(np) for np in some if not np.gap} - set(self.seats[p] for p in self.busy)
+    def room(self, some, at):
+        taken = self.taken
+        if self.seats.get(at) is not None and not any(np.pron == "it" for np in some):  # his friend, who smiled at him: not at herself
+            self.taken = {self.seats[at]}
+        numbers = {self.number(np) for np in some if not np.gap}
+        self.taken = taken
+        seats = numbers - set(self.seats[p] for p in self.busy)
         return len(seats) <= 2 - len(self.busy)
 
     def aside(self, at, words, say):

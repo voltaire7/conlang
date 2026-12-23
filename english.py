@@ -1125,7 +1125,7 @@ class English:
             if w.endswith("'s"):
                 yield from self.nominal(i + 1, Np(owner=Np(name=w[:-2]), det="the"), 0)
             else:
-                yield i + 1, 0, Np(name=w, words=[("language", "")]) if w in LANGUAGES.split("|") else Np(name=w)
+                yield i + 1, 0, Np(name=w, words=[("language", "")]) if w in LANGUAGES.split("|") and not (i + 1 < len(t) and self.is_noun(t[i + 1]) and not self.closed(t[i + 1]) and t[i + 1] not in ADVERBS | {"well", "better", "fast", "today"}) else Np(name=w)
             return
         if w == "what":  # what we see depends on what we know
             for end, c, who in self.np(i + 1):

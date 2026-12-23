@@ -2524,3 +2524,6 @@ He worked hard this week. = equal(x, -2) work(x, _) week now hard(x, _)
 Which subject did you like best? = you equal(y, -2) subject(y, _) unknown(y, y) excess(like) deficit(like(x, exterior x))
 Every winter he sends her a pen. = equal(x, -2) equal(y, -3) send pen(interior y, _) winter again
 It rained in the mountains. = rain(exterior x) mountain(exterior exterior x) many(exterior exterior x, _)
+Daniel was nervous. Then he saw his friend Maria, who smiled at him. = equal(x, -2) nervous(x, _) / equal(y, -3) friend(y, x) predecessor(smile(y, x)) see
+Daniel was nervous. Then he saw his teacher, who smiled at him. = equal(x, -2) nervous(x, _) / equal(y, -3) teacher(y, _) have predecessor(smile(y, x)) see
+She speaks German well. = equal(x, -2) equal(y, -3) language(y, _) say have skilled(x, _)

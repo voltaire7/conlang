@@ -105,9 +105,9 @@ Picking from five is easy, so later models had to name the word with nothing to 
 
 ![A few sentences, translated](translation.svg)
 
-It works by rules, so it never makes anything up. Words that it doesn't know are left out, and it says so. To see how good it is, three language models that hadn't seen the tests each wrote 100 new sentences and judged the results: 249 of the 300 came out right, about five in six. The three rounds before that gave 241, 236 and 226. Every round had new sentences and new judges, so a few points up or down mean little. Nearly all of the 51 mistakes have been fixed since, and the score doesn't count that.
+It works by rules, so it never makes anything up. Words that it doesn't know are left out, and it says so. To see how good it is, three language models that hadn't seen the tests each wrote 100 new sentences and judged the results: 242 of the 300 came out right, about four in five. The four rounds before that gave 241, 236, 226 and 249. Every round had new sentences and new judges, so a few points up or down mean little. Mistakes get fixed after each round, but the next one finds new ones: English has a great many of them.
 
-It also says where it isn't sure, and why: a word with two meanings, an "it" that could be someone else, a word that left no trace. In that same round it noticed 26 of the 51 mistakes. It also doubted or reported 32 of the 249 good sentences. So a sentence without a warning was right about 90% of the time, and one with a warning was wrong nearly half of the time.
+It also says where it isn't sure, and why: a word with two meanings, an "it" that could be someone else, a word that left no trace. In that same round it noticed 32 of the 58 mistakes. It also doubted or reported 35 of the 242 good sentences. So a sentence without a warning was right about 89% of the time, and one with a warning was wrong nearly half of the time.
 
 [`english.py`](english.py) reads the English, and `translate.py` says it in Latis. It can handle lists, questions, commands, quotes, and clauses such as "the bridge that the soldiers destroyed".
 
