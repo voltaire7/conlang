@@ -62,6 +62,8 @@ adjectives:
   waterproof weak wealthy weary weekly weighty weird western wet wicked wide willing wireless wise wonderful woolen
   worldwide worthy yearly yellow
 
+  third-one
+
 adjectives and nouns:
   flat acid adult alien alternative amateur antique average bad black blue bottom brown centre chemical chief cold compact
   complete complex concrete constant content criminal dark dead divine east evil executive female fit fluid front fun
@@ -73,6 +75,7 @@ adjectives and nouns:
   vegetarian violet virgin warm west white whole wild wrong young
 
 only verbs:
+  ache
   go come
   surprise
    amaze embarrass absorb abstain accept accomplish achieve adapt adopt adore agree aim-at allow amuse analyse appreciate approve

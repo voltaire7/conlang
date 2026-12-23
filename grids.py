@@ -668,7 +668,7 @@ def possible(plain):
     means: whoever has all parts of a has those of b too, and the other way
     round. Parts made in the same way from the same things are the same.
     """
-    parts, rules, sides = {}, set(), set()
+    parts, rules, sides, known = {}, set(), set(), {}
 
     def of(t):
         """The parts of something, as bits."""
@@ -686,18 +686,23 @@ def possible(plain):
         return parts[t]
 
     def whole(bits):
-        while True:
-            more = bits
-            for first, second in rules:
-                if first & more == first:
-                    more |= second
-            if more == bits:
-                return bits
-            bits = more
+        if bits not in known:  # it stays the same until there is a new rule
+            all_ = bits
+            while True:
+                more = all_
+                for first, second in rules:
+                    if first & more == first:
+                        more |= second
+                if more == all_:
+                    break
+                all_ = more
+            known[bits] = all_
+        return known[bits]
 
     def link(first, second):
         if whole(first) | second != whole(first):
             rules.add((first, second))
+            known.clear()
             return True
         return False
 
@@ -789,14 +794,41 @@ def as_tuple(tree):
 
 def clash(latis, sentences):
     """The first words that can't be true together, as (sentence, word) numbers, or None. Sentences are lists of rows."""
-    who, said = {"x": "x", "y": "y"}, []
+    who, said, ends = {"x": "x", "y": "y"}, [], [0]
+
+    def fitting(some):
+        return fits([f for _, facts_ in some for f in facts_])
+
+    def first():
+        """The words of the first sentence that doesn't fit what came before it, with only what's needed.
+
+        If everything fits together, so does every part of it, so one look at the whole is mostly enough."""
+        if fitting(said):
+            return None
+        good, bad = 0, len(ends) - 1  # so the first bad one can be found by halves
+        while bad - good > 1:
+            half = (good + bad) // 2
+            good, bad = (half, bad) if fitting(said[:ends[half]]) else (good, half)
+        guilty, step = said[:ends[bad]], max(1, ends[bad] // 2)
+        while True:  # leave out everything that isn't needed, in big pieces first
+            k = 0
+            while k < len(guilty):
+                fewer = guilty[:k] + guilty[k + step:]
+                if fitting(fewer):
+                    k += step
+                else:
+                    guilty = fewer
+            if step == 1:
+                return [place for place, _ in guilty]
+            step //= 2
+
     for now, rows in enumerate(sentences):
         trees, named = [latis.parse(row) for row in rows], {}
         for i, tree in enumerate(trees):
             # "equal x 2" says who it is, from now on
             if tree[0] == "equal" and tree[1][0] in who and (n := amount(tree[2])) is not None:
                 if named.setdefault(tree[1][0], (n, i))[0] != n:
-                    return [(now, named[tree[1][0]][1]), (now, i)]
+                    return first() or [(now, named[tree[1][0]][1]), (now, i)]
         for i, tree in enumerate(trees):  # without a number, who says or hears this is enough
             for p in who:
                 for n, side in (("I", ("exterior", (p,))), ("you", ("successor", ("interior", (p,))))):
@@ -806,16 +838,10 @@ def clash(latis, sentences):
         names = {i for _, i in named.values()}
         for i, tree in enumerate(trees):
             if tree[0] == "distinct" and tree[1][0] in who and value(tree) is None and value(tree[2]) == who[tree[1][0]] is not None:
-                return [(now, j) for j in sorted({i, *(j for n, j in named.values() if n == who[tree[1][0]])})]
+                return first() or [(now, j) for j in sorted({i, *(j for n, j in named.values() if n == who[tree[1][0]])})]
         said += [((now, i), facts(tree, who, now)) for i, tree in enumerate(trees) if i not in names and not (tree[0] == "equal" and tree[1][0] in who and value(tree[2]) is not None)]
-        if not fits([f for _, some in said for f in some]):
-            guilty = said
-            for one in said:  # leave out everything that isn't needed
-                fewer = [other for other in guilty if other is not one]
-                if not fits([f for _, some in fewer for f in some]):
-                    guilty = fewer
-            return [place for place, _ in guilty]
-    return None
+        ends.append(len(said))
+    return first()
 
 
 def text_of(latis, text):
