@@ -449,7 +449,7 @@ class Translator:
         word = self.english.known.get(word, word)
         if word == "half" and head not in (None, "half"):  # half of her salary is half the salary, and not half of her
             return False
-        return word in KIN or word in ("middle", "centre") or self.latis.made.get(word, "").startswith("part ") and not self.latis.made[word].startswith("part house")
+        return word in KIN or word in ("middle", "centre", "brain", "thumb") or self.latis.made.get(word, "").startswith("part ") and not self.latis.made[word].startswith("part house")
 
     # ---- What they are ----
 

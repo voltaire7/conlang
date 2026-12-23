@@ -48,7 +48,7 @@ PEOPLE = set("hierarchy man woman boy girl king queen child dog cat person someo
              "spouse husband wife widow orphan bachelor colleague crew member-of villain victim witness employer politician prince princess slave pirate leader-of-team party-political "
              "gang tribe troop staff junior liar knight traitor court atheist orchestra creature puppy kitten mule calf herd adult ghost army navy".split())
 NO_PEOPLE = set("war religion prison party school country city town village suburb capital kingdom peace concert education fever cold-illness infection cancer plague election arrest "
-                "revolution rebel-against sacrifice culture sex male female".split())
+                "revolution rebel-against sacrifice culture sex male female parenthood siblinghood racial teenage ritual dictatorship".split())
 TOWARDS = {"look": "at", "laugh": "at", "smile": "at", "shout": "at", "stare": "at", "point": "at", "listen": "to", "belong": "to", "wait": "for", "search": "for", "hope": "for", "pray": "for", "believe": "in",
            "depend": "on", "rely": "on", "care": "about for", "think": "about of", "dream": "about of", "worry": "about", "forget": "about", "know": "about", "hear": "about of", "ask": "for", "agree": "with", "fight": "with against"}
 GIVE = set("give send bring show sell lend pay teach offer tell ask hand-over read write throw promise bring-along make build".split())
@@ -1566,6 +1566,8 @@ class English:
     def edible(self, word, deep=0):
         """Whether it's something to eat or drink."""
         made = self.latis.made.get(self.known.get(word), "")
+        if not deep and (self.latis.topic.get(self.known.get(word)) in ("04-doing", "06-people", "07-things", "11-science", "15-verbs") or self.is_folk(word)):
+            return False
         return word in ("food", "drink", "milk", "sugar", "water", "coffee", "tea", "bread", "meal", "salt") or deep < 4 and any(self.edible(w, deep + 1) for w in re.findall(r"(?<![\w(-])[a-z-]+(?![\w(-])", re.sub(r"\([^()]*\)", "", made)) if w != word)
 
     def worn(self, word):
