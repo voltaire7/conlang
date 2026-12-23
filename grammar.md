@@ -64,10 +64,10 @@ Sanskrit is the closest relative that Latis has, for four reasons.
 
 | Sanskrit | Means | In the dictionary |
 |---|---|---|
-| *karmadhāraya* | it's both | words side by side: `whale = animal in(x, sea) excess(big)` |
+| *karmadhāraya* | it's both | words side by side: `whale = mammal excess(big) potential(in(x, sea))` |
 | *tatpuruṣa* | one depends on the other | brackets: `burn = make(x, hot(y)) light(y)`, "makes *something* hot and light" |
 | *bahuvrīhi* | it has something that is so | `interior x`: `fruit = seed(interior x)`, "whose inside is a seed" |
-| *dvandva* | both together | `union x y`, as in `merging` and `we` |
+| *dvandva* | both together | `union(x, y)`: `federal = country union(x, y)`, "a country, and it and the other are one" |
 
 **It argued about Latis' main idea.** Does meaning sit in the smallest pieces, in words or in sentences? [Pāṇini started from the pieces, Patañjali from words and Bhartṛhari from the whole sentence](https://doi.org/10.3406/hel.1998.2690). For Bhartṛhari, words are only cut out of it afterwards. The Buddhist Dignāga said that a word only means [what it excludes](https://doi.org/10.34275/kibs.2023.59.077). Latis starts from the pieces like Pāṇini, and its atoms come in opposites, which is close to Dignāga.
 
@@ -77,7 +77,7 @@ What Latis doesn't take over: endings that must agree, three genders, eight case
 
 ## Word families
 
-Sanskrit makes the doer, the tool and what can be done from a root in a fixed way. Latis does so too. The rules are in [`families.txt`](families.txt), and the dictionary follows them. The translator also uses them for words that the dictionary doesn't have, which gives it nearly 6,000 more:
+Sanskrit makes the doer, the tool and what can be done from a root in a fixed way. Latis does so too. The rules are in [`families.txt`](families.txt), and the dictionary follows them. The translator also uses them for words that the dictionary doesn't have, which gives it thousands more:
 
 | Family | It says | For example |
 |---|---|---|
@@ -90,7 +90,7 @@ Sanskrit makes the doer, the tool and what can be done from a root in a fixed wa
 | again, too much | `W again`, `excess(W) bad` | *rewrite*, *oversleep* |
 | undoing, badly | `end(W)`, `W bad` | *unfold*, *miscount* |
 | full of it, a little | `excess(W)`, `deficit(W)` | *muddy*, *greenish* |
-| the same | `W` | *discovery* is *discover*, and *absence* is *absent* |
+| the same | `W` | *discovery* is *discover*, and *illustration* is *illustrate* |
 
 The last one is there because Latis has no nouns and verbs. English needs a new word to talk about a deed, and Latis doesn't.
 
@@ -100,12 +100,12 @@ People prefer words that belong together to [stand close together](https://doi.o
 
 | Order | Atoms apart |
 |---|---|
-| as it is | 2.18 |
-| shorter part first | 2.02 |
-| at random | 2.77 |
-| longer part first | 3.52 |
+| as it is | 2.14 |
+| shorter part first | 1.99 |
+| at random | 2.78 |
+| longer part first | 3.59 |
 
-The words are already close to the best order. Changing it would win 8%, but the same word would then be written in two ways, so it stays.
+The words are already close to the best order. Changing it would win 7%, but the same word would then be written in two ways, so it stays.
 
 ## Where it still copies English
 

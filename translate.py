@@ -42,6 +42,7 @@ YOUNG = set("son daughter grandson granddaughter prince princess nephew niece br
 FACT = set("know see hear learn understand notice discover realize recognize remember prove show find explain".split())
 SAYING = set("say tell claim explain announce agree swear answer reply argue shout scream whisper write read admit teach complain declare warn suggest show prove cry call-out promise".split())
 ASKED = set("think dream worry talk speak ask care forget sing laugh joke read write hear".split())
+SENT = {"send", "hire", "pay"}
 SPOKE = {"say", "ask", "cry", "answer", "reply", "shout", "whisper", "call", "think", "tell"}
 COLOURS = set("red yellow green blue white black brown orange pink purple violet grey gray gold silver".split())
 WEATHER = {"rain", "snow", "storm", "thunder", "hail"}
@@ -491,6 +492,8 @@ class Translator:
             return f"excess({text}) deficit({name}(exterior {args or 'x)'})"
         if degree == "almost":  # almost dead: hardly not dead
             return f"deficit(not({text}))"
+        if degree == "?":  # how much
+            return f"or(excess({text}), deficit({text}))"
         return f"{degree}({text})" if degree in ("excess", "deficit") else text
 
     def related(self, word, head=None):
@@ -1063,6 +1066,17 @@ class Translator:
             if tree.verb == "be" and len(tree.comp or []) == 1 and isinstance(tree.comp[0], tuple) and tree.comp[0][0] == "is" and any(way == "by" for way, _ in tree.pps or []):
                 if base := next((b for b, form in self.english.forms(tree.comp[0][1]) if form == "part"), None):
                     tree.verb, tree.comp, tree.passive = base, None, True  # broken by a ball
+            if tree.verb in SENT and isinstance(tree.to, Np) and not tree.aim and isinstance(tree.obj, Np) and tree.to.rels and isinstance(tree.to.rels[-1], Clause) and tree.to.rels[-1].modal == "can" and tree.to.rels[-1].passive and tree.to.rels[-1].obj is None and self.english.folk(tree.to):  # sent two men to carry his goods
+                tree.aim, tree.to.rels = tree.to.rels[-1].but(modal=None, passive=None, subj=None, obj=tree.obj), tree.to.rels[:-1]
+                tree.obj, tree.to = tree.to, None
+            if tree.verb in SENT and isinstance(tree.obj, Np) and not tree.aim and tree.obj.rels and isinstance(tree.obj.rels[-1], Clause) and tree.obj.rels[-1].modal == "can" and tree.obj.rels[-1].subj is not None and tree.obj.rels[-1].subj.gap and self.english.folk(tree.obj):  # hired two men to carry it
+                tree.aim = tree.obj.rels[-1].but(modal=None, passive=None, subj=None)
+                tree.obj.rels = tree.obj.rels[:-1]
+            if tree.pps and tree.verb != "be" and len(like := [np for way, np in tree.pps if way == "as"]) == 2 and like[0].pron == "those" and like[0].number == "many":  # she loves him as much as gold
+                tree.alike, tree.pps = like[1], [p for p in tree.pps if p[0] != "as"]
+            lifeless = lambda np: np is not None and np.words and not self.english.folk(np) and not np.thinks
+            if isinstance(tree.obj, Np) and not tree.obj.more and tree.verb != "be" and s is not None and (s.pron in ("i", "you", "he", "she", "we", "they") or self.english.folk(s)) and (lifeless(tree.than) or lifeless(tree.alike)):
+                tree.better = True  # she loves him more than gold: gold loves nobody
             if tree.verb == "be" and tree.inner and tree.inner[0] == "to" and tree.tense in ("past", "before") and any(isinstance(i, tuple) and i[1] in FELT_BY for i in tree.comp or []):  # happy to see her
                 tree.aim, tree.inner = tree.inner[1], None
             if tree.verb == "be" and tree.than is not None and len(tree.comp or []) == 1 and isinstance(tree.comp[0], tuple) and tree.comp[0][0] == "is" and tree.comp[0][2] in ("excess", "deficit"):  # better at chess than I am
@@ -1319,7 +1333,7 @@ class Translator:
             out = self.turns(c, verb, self.is_what(c, sx, pair), sx)
         elif c.comp:  # it made him happy, they called her a fool
             what = " ".join(self.is_what(c.but(obj=None), sy, None))
-            out = [f"declare({sx}, {what})"] if verb in ("call", "name-it") else [f"have({sx}, {what})"] if verb in ("find", "think", "consider") else [self.put(verb, sx, sy), f"successor({what})"] if verb in ("elect", "appoint", "choose") else [f"{f"make({sx}, {what} {self.put('stay', sy)})" if verb in ('leave', 'keep') else f'make({sx}, {what})'}"]
+            out = [f"declare({sx}, {what})"] if verb in ("call", "name-it") else [f"have({sx}, {what})"] if verb in ("find", "think", "consider") else [self.put(verb, sx, sy), f"successor({what})"] if verb in ("elect", "appoint", "choose") else [f"make({sx}, {what} {self.put('stay', sy)})" if verb in ("leave", "keep") else f"make({sx}, {what})"]
         elif obj is not None and obj.pron == "each-other":
             other = pair or f"exterior {sx}"
             out = [self.put(self.verb(verb, True), sx, other), self.put(self.verb(verb, True), other, sx)]
@@ -1350,7 +1364,8 @@ class Translator:
         elif c.aim is not None and verb == "be" and c.tense in ("past", "before") and any(isinstance(i, tuple) and i[1] in FELT_BY for i in c.comp or []):
             out = [f"because({self.body(c.aim, sx)}, {' '.join(out)})"]  # happy to see her
         elif c.aim is not None:
-            around.append(f"goal({sx}, {self.body(c.aim, sx)})")
+            doer = sy if verb in SENT and sy and c.obj is not None else sx  # she sent him to buy bread: he buys it
+            around.append(f"goal({doer}, {self.body(c.aim, doer)})")
         self.ahead = c.tense not in ("past", "before") and not self.story
         for way, np in c.pps or []:
             if way == "with" and np.det == "no" and sy and obj is not None and self.english.folk(obj):  # she hired a man with no experience
@@ -1388,14 +1403,14 @@ class Translator:
                 around += self.where("to", np, sx, sy, verb)
                 continue
             there = sy in ("x", "y") and not (verb == "have" and way == "at") and verb in PUT and way in ("in", "on", "under", "at", "near", "behind", "above", "below", "inside", "between") and not c.passive and not self.english.is_time(np)
-            around += self.where(way, np, sy if there else sx, None if there else sy, verb)
+            around += self.where(way, np, sy if there or sy and way == "without" and verb == "leave" and self.kinds.get(self.seats.get(sx)) == "thing" else sx, None if there else sy, verb)
         for np in c.times or []:
             around += self.when(np, sx)
         for adverb in c.advs or []:
             if c.neg and adverb[0] in ("beginning", "eventually", "end", "finally"):  # at first he didn't like it: that isn't denied
                 self.late += self.how(adverb, sx, verb)
                 continue
-            around += self.how(adverb, sx, verb)
+            around += self.how(adverb, sy if sy and (adverb[0] in ("away", "outside", "inside") and verb in ("leave", "put", "keep") or adverb[0] == "away" and verb in SENT) or adverb[0] == "away" and sy and verb in {"take", "drive", "carry", "chase", "push", "pull", "put", "bring", "bring-along", "lead"} else sx, verb)
         for deed in (c.also, c.first):
             if deed is not None:
                 around += [w for one in self.spread(deed) for w in self.claim(one, sx if not deed.passive else None) if not deed.passive] if isinstance(deed, Clause) and not deed.passive else \
@@ -1469,7 +1484,7 @@ class Translator:
                 out.append(self.put("home", f"exterior {sx}"))
             elif kind == "is":
                 text = self.put(word, sx, pair if word in KIN or word in ("same", "different", "equal") else None)
-                out.append(f"or(excess({text}), deficit({text}))" if degree == "?" else self.much(text, degree))
+                out.append(self.much(text, degree))
             elif kind in ("more", "less") and self.english.is_time(np) and not (c.subj is not None and self.english.is_time(c.subj)):  # cleaner than last summer
                 much, little = ("deficit", "excess") if kind == "less" else ("excess", "deficit")
                 out += [f"{much}({self.put(word, sx)})", f"predecessor({little}({self.put(word, sx)}) {' '.join(self.when(np, sx))})"]
@@ -1622,7 +1637,7 @@ class Translator:
                 return [self.put(verb, sx, sy), f"declare({sx}, {self.body(asked)})", *hears]
             if way in ("whether", "why", "where", "when", "how", "who"):
                 asked = deed.but(asks=None if way == "who" else way) if isinstance(deed, Clause) else deed
-                if way == "whether" and verb not in ("ask", "wonder", "say", "tell"):
+                if way == "whether" and verb not in ("ask", "wonder", "say", "tell") and not (isinstance(deed, Clause) and deed.degree == "?"):
                     text = self.body(deed)
                     return [f"or(have({sx}, {text}), have({sx}, not({text})))"]
                 doer = sy if sy in ("x", "y") and verb in ("teach", "tell", "show") else sx
@@ -1901,6 +1916,9 @@ class Translator:
         for cause in getattr(self, "causes", []):
             text = f"because({cause}, {text})"
         self.causes = []
+        if c.alike is not None and sx in self.seats and text and (p := self.place(c.alike, sx)):
+            self.said += self.describe(c.alike, p)
+            text = f"equal({text}, {self.put(self.verb(c.verb, bool(sy)), sx, p) if c.better else self.put(self.verb(c.verb, bool(sy)), p, sy)})"
         if c.than is not None and sx in self.seats:  # she has more money than him
             p = self.place(c.than, sx)
             if p and c.better:  # she likes it more than she likes that
@@ -1965,7 +1983,7 @@ class Translator:
             if c.modal == "must":
                 text = f"want(exterior {sx}, {text})"
         E = f"exterior {sx}"
-        if c.asks == "whether":
+        if c.asks == "whether" and c.degree != "?":
             text = f"or({text}, not({text}))"  # a question is all of its answers
         elif c.asks == "why":
             text = f"because(unknown({E}, {E}), {text})"

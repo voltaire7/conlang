@@ -89,7 +89,7 @@ The story needs 76 words. [`dictionary/`](dictionary) adds about 4,800 more, and
 | plant | absorb(x, light) | light is what will be inside it |
 | seed | successor plant | it will be a plant |
 | fruit | seed(interior x) | what's inside it is a seed |
-| money | sign trade | it stands for something, and changes hands |
+| money | tool trade | it's what you trade with |
 | bat | animal potential(fly dark hear) | it can fly in the dark, by hearing |
 | gene | equal x interior interior alive | it is the core of something alive |
 
@@ -107,7 +107,7 @@ Picking from five is easy, so later models had to name the word with nothing to 
 
 It works by rules, so it never makes anything up. Words that it doesn't know are left out, and it says so. To see how good it is, three language models that hadn't seen the tests each wrote 100 new sentences and judged the results: 226 of the 300 came out right, about three in four. Two rounds before that gave 241 and 236.
 
-It also says where it isn't sure, and why: a word with two meanings, an "it" that could be someone else, a word that left no trace. In that same round it noticed 41 of the 74 mistakes, where before it would have noticed 25. It also doubted or reported 31 of the 226 good sentences. So a sentence without a warning is right about 86% of the time, and one with a warning is wrong more often than not. A few more checks were added after that count.
+It also says where it isn't sure, and why: a word with two meanings, an "it" that could be someone else, a word that left no trace. In that same round it noticed 41 of the 74 mistakes, where before it would have noticed 25. It also doubted or reported 31 of the 226 good sentences. So a sentence without a warning was right about 86% of the time, and one with a warning was wrong more often than not. Many sentence patterns and a few more checks were added after that round, and nobody has judged it again since.
 
 [`english.py`](english.py) reads the English, and `translate.py` says it in Latis. It can handle lists, questions, commands, quotes, and clauses such as "the bridge that the soldiers destroyed".
 
@@ -220,7 +220,9 @@ You need Python 3.9 or newer, and nothing else.
 ./dictionary.py show teacher    # take a word apart
 ./dictionary.py uses light      # find the words that are made from it
 ./translate.py "She heard the dog."   # translate
+./translate.py text.txt         # translate a file
 ./translate.py draw text.txt    # translate a file and draw it
+./translate.py test             # try all the test sentences
 ```
 
 To add a word, put a line in one of the files in `dictionary/`, such as `seed = successor plant`, and run `./dictionary.py`. To change the core, put a line in `grids.txt`, such as `old = excess predecessor x : a lot came before it`. To write a text, change `grids-story.txt`. Then run `./grids.py`.
@@ -249,23 +251,24 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 | `grids.py` | the tool |
 | `dictionary/`, `dictionary.py` | the big dictionary, and the tool for it |
 | `ideas.txt`, `ideas.py` | a draft of 60 ideas between the atoms and the words, and a tool that says words with them |
-| `translate.py`, `translate-tests.txt` | the translator, and about 2,300 sentences with what they should become |
+| `translate.py`, `translate-tests.txt` | the translator, and about 2,400 sentences with what they should become |
 | `doubt.py`, `doubts.txt`, `rewordings.txt` | what says where the translator could be wrong, the words with two meanings, and the usual rewordings |
 | `families.txt` | the rules that make *washable* from *wash* |
 | `english.py`, `english.txt` | what reads the English, and what kind of word each English word is |
+| `idioms.txt` | English phrases that don't mean what their words say, in plain words |
 | `grammar.md` | the grammar, next to other languages |
 | `vectors/` | the comparison with a neural network's word vectors |
 | `docs/`, `website.py`, `run-website.command` | the website, and what fills it with the words |
 | `foundations/` | axioms and theorems, one file for each foundation |
 | `duels/` | theorems to prove yourself |
 | `proofs.py` | the proof checker, and the judge in a duel |
-| `grids.svg`, `grids-story.svg` | the drawings |
+| `grids.svg`, `grids-story.svg`, `translation.svg` | the drawings |
 | `grids-check.md` | what else each word could mean |
 | `AGENTS.md` | the rules that anything working on Latis has to follow |
 
 ## The first version
 
-Before this, Latis was an array of integers. A word was a product of primes, one symbol joined the words, and a program could check a text for contradictions. It has 124 words and still works, with Python 3.10 or newer:
+Before this, Latis was an array of integers. A word was a product of primes, one symbol joined the words, and a program could check a text for contradictions. It has 124 words and still works, with Python 3.10 or newer. `tests.py` checks both versions:
 
 ```bash
 ./lang.py show dog             # take a word apart
@@ -281,4 +284,4 @@ Before this, Latis was an array of integers. A word was a product of primes, one
 | `atoms.txt`, `lines.txt` | what its ideas are made of, and how they're drawn |
 | `lang.py`, `atoms.py`, `script.py`, `tests.py` | its tools |
 | `lines.svg`, `story.svg` | its drawings |
-| `compare.md`, `old/` | notes, and an even older version |
+| `compare.md` | its two grammars, side by side |

@@ -4,6 +4,8 @@ Short answer: they're *a* set of building blocks, not *the* set. Neural networks
 
 ## What was measured
 
+This was measured before many definitions were rewritten and more words were added, and `measure.py` only runs on a Mac. So the numbers would come out a little different today.
+
 [`measure.py`](measure.py) takes 2,720 words that are both in Latis and in the word vectors that macOS has for English. It asks for the 10 nearest words of each, and counts how many are the same in both.
 
 | Compared with the English vectors | Same neighbours |
@@ -37,7 +39,7 @@ There are two different things to be fundamental *for*:
 - **For structure** the atoms do well. Sets, numbers and geometry all came out of them, and so did tense, "can", "very" and "not".
 - **For people** the building blocks are bigger. Linguists who compared languages ended up with about 65, such as *someone*, *want*, *say* and *good* ([Goddard and Wierzbicka](https://doi.org/10.1075/slcs.60)). In English dictionaries, [about 1% of the words](https://doi.org/10.1111/tops.12211) are enough to define all others, and there are very many ways to choose them. That fits the numbers above.
 
-A draft of such a middle layer is in [`ideas.txt`](../ideas.txt). Its 60 ideas can say 97.9% of the dictionary, where 60 common words picked at random can say 61% to 69%. Only knowing which of the 60 are in a word gives 10.1% of the same neighbours, almost as much as all of its atoms. But it doesn't bring Latis closer to English: with the 60 left closed it's still 12.0%, and 60 random words do about as well (11.7% to 12.1%).
+A draft of such a middle layer is in [`ideas.txt`](../ideas.txt). Its 60 ideas can say 97.4% of the dictionary as it is now. When it was first measured they could say 97.9%, and 60 common words picked at random 61% to 69%. Only knowing which of the 60 are in a word gives 10.1% of the same neighbours, almost as much as all of its atoms. But it doesn't bring Latis closer to English: with the 60 left closed it's still 12.0%, and 60 random words do about as well (11.7% to 12.1%).
 
 ## Would they work as vectors?
 
