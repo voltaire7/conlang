@@ -643,6 +643,15 @@ def facts(tree, who, now):
         return [(f"not {tree[2][0]}", term(tree[2][1], who, now))]  # that there is more of it than usual, is nothing
     if head == "potential":
         return [("distinct", ("number", 0), term(tree, who, now))]
+    if head in ("equal", "distinct") and "free" not in who:
+        for one, other in (tree[1:], tree[:0:-1]):
+            thing = other
+            while thing[0] in ("exterior", "interior"):
+                thing = thing[1]
+            if one[0] == "interior" and other[0] != "interior" and thing[0] in who:  # one of the things in there: a house has a bedroom, and a kitchen too
+                return [("distinct" if head == "equal" else "equal", ("number", 0), ("has", term(one[1], who, now), term(other, who, now)))]
+            if one[0] == "interior" and value(one) is None and amount(other):  # how many are in it, and not what: three bedrooms
+                return [(head, ("count", term(one[1], who, now)), term(other, who, now))]
     if head in ("equal", "distinct", "union", "disjoint"):
         return [(head, term(tree[1], who, now), term(tree[2], who, now))]
     return [term(tree, who, now)] if head in ("excess", "deficit") else []
