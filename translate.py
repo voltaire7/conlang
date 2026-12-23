@@ -65,7 +65,7 @@ PLACES = set("shop cafe restaurant house flat apartment farm hotel bakery factor
 LESS_OF = set("work sleep talk speak walk run laugh cry smile travel worry eat drink smoke exercise read write study practise practice play sing dance rest hurt help listen think complain argue swim cook".split())  # to work more: more of the work itself, and not of something else
 FEELINGS = set("anxious proud afraid surprised jealous happy sad angry satisfied disappointed bored unhappy glad annoyed tired pleased delighted content".split())
 OPENED = set("door window box letter mail-letter book bag jar bottle gift present wallet envelope drawer gate parcel package suitcase lid can purse chest cupboard".split())
-HUMAN = set("pay say tell ask sell buy laugh thank invite decide talk speak write read marry work build make smile promise listen answer agree cook call-up call help teach learn lend borrow steal arrest".split())
+HUMAN = set("search look-for repair paint celebrate divorce drive decide plan phone order travel open close sing dance argue discuss clean wash print pay say tell ask sell buy laugh thank invite decide talk speak write read marry work build make smile promise listen answer agree cook call-up call help teach learn lend borrow steal arrest".split())
 MET = set("visit thank invite help call call-up meet tell ask hug kiss marry greet introduce teach phone warn promise forgive join persuade".split())
 CHILDREN = set("child boy girl kid pupil student son daughter brother sister baby grandchild schoolchild".split())
 GROUPS = set("class family team crew police government company crowd audience army couple staff band".split())
@@ -963,6 +963,8 @@ class Translator:
             place = obj is not None and obj.words and self.head(obj) in PLACES
             if tree.verb in ("run", "lead", "guide", "have", "buy", "own", "open", "open-it", "sell", "manage") and place and tree.pps and all(way in ("near", "in", "on", "at") for way, _ in tree.pps):  # a shop near the harbour
                 obj.pps, tree.pps = [*(obj.pps or []), *tree.pps], None
+            if tree.verb in ("make", "cook", "bake", "prepare") and obj is not None and obj.owner is not None and obj.owner.pron == "she" and s is not None and s.words and not tree.to and head in ("breakfast", "lunch", "dinner", "supper", "tea", "coffee", "soup", "cake", "sandwich", "meal"):  # his wife made her breakfast: for her
+                tree.to, obj.owner, obj.det = Np(pron="she"), None, ""
             if tree.verb in ("run", "lead", "guide") and place:
                 tree.verb = "manage"
             if tree.verb == "point" and obj is None and (np := next((np for way, np in tree.pps or [] if way in ("to", "at")), None)) is not None:
@@ -1466,6 +1468,8 @@ class Translator:
                 p = self.place(np, sx)
                 return [*self.describe(np, p), f"potential({self.put('same', sx, p)})"] if p else []
             return [f"potential({' '.join(self.describe_one(np.but(ref=self.new()), sx))})"]
+        if way == "as" and sy in ("x", "y") and verb in ("give", "use", "take", "keep", "choose", "get", "send", "offer", "bring", "receive", "hire"):  # she gave him the map as a present: the map is it
+            return self.describe_one(np.but(ref=self.new()), f"interior {sy}" if verb in ("give", "send", "offer", "bring") else sy)
         if way == "as":
             return self.describe_one(np.but(ref=self.new()), sx)
         if way in ("at", "by", "before", "until", "after", "since", "around") and np.pron == "those" and isinstance(np.number, int) and np.number < 25:  # at six: six hours came before
@@ -1558,6 +1562,8 @@ class Translator:
             words.append(self.put(self.amount(np), f"exterior {sx}"))
         elif np.number not in (None, 1):
             words += self.counted(f"interior exterior {sx}", np)
+        if np.owner and np.of and np.owner.words:  # the first Sunday of the month
+            words += self.describe(np.owner, f"exterior exterior {sx}")
         if np.rank:  # the fourth day
             words.append(f"equal(interior predecessor exterior {sx}, {np.rank})")
         if way == "in" and np.number not in (None, 1) and self.ahead and self.head(np) in ("second", "minute", "hour", "day", "week", "month", "year"):  # in ten minutes

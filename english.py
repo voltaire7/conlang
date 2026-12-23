@@ -446,8 +446,10 @@ class English:
         return f"{self.idioms.form(base, form)}{m[4]} for {m[2].removeprefix('all ') if not m[2].startswith('all ') else 'the whole ' + m[2][4:].removeprefix('of the ')}"
 
     def had_done(self, m):
-        """I had my hair cut: someone cut it, because I wanted that."""
-        return m[0]
+        """I had my hair cut: I made someone cut it."""
+        base = next((b for b, f in self.forms(m[3]) if f in ("part", "past", "base") and self.is_verb(b)), None)
+        make = {"had": "made", "got": "made", "has": "makes", "gets": "makes", "having": "making", "getting": "making"}.get(m[1], "make")
+        return f"{make} someone {base} {m[2]}" if base else m[0]
 
     def forms(self, w):
         """What a word can be a form of: (word, form)."""
@@ -566,6 +568,14 @@ class English:
         text = re.sub(r"^So (do|does|did|can|could|will|would) (I|he|she|we|they|(?:the|my|your|his|her|our|their) \w+)(?=[.!?]|$)", lambda m: f"{m[2][0].upper() + m[2][1:]} also {m[1] if m[1] in ('can', 'could', 'will', 'would', 'did') else ''} do{'es' if m[1] == 'does' else ''} that", text, flags=re.I)
         text = re.sub(r"^See you (?=\w)", "I will see you ", text, flags=re.I)
         text = re.sub(r"^That is why ", "Because of that, ", text, flags=re.I)
+        text = re.sub(r"\b(had|has|have|having|get|got|gets|getting) ((?:my|your|his|her|our|their|the) (?!to\b)\w+) (cut|\w+ed|built|made|done)(?=[.,!?]|$| (?:by|yesterday|today|tomorrow|last|next|before|in|on|at|every)\b)", self.had_done, text)
+        text = re.sub(r"\b(name|names|named|call|called) ((?:the|my|your|his|her|our|their|a) \w+) after (me|you|him|her|us|them)(?=[.,!?]|$| and\b| but\b)", lambda m: f"{'gave' if m[1].endswith('d') else 'gives' if m[1].endswith('s') else 'give'} {m[2]} {({'me': 'my', 'you': 'your', 'him': 'his', 'her': 'her', 'us': 'our', 'them': 'their'})[m[3]]} name", text)
+        text = re.sub(r"\b(am|is|are|was|were|be|been|'m|'s|'re) back (?=(?:at|on|in the|in my|in his|in her|in our)\b)", r"\1 again ", text)
+        text = re.sub(r"\b(the|a|his|her|my|their|our) stand(?=[.,!?]|$| (?:and|in|on|at|near|was|is)\b)", r"\1 market-stall", text)
+        text = re.sub(r"\bwindow ?sill\b", "windowsill", text)
+        text = re.sub(r"\bfor all of (us|you|them)\b", r"for \1", text)
+        text = re.sub(r"\b(?:each|all) of (us|you|them)(?= (?:a|an|the|some|two|three|his|her|my|our|their)\b)", r"\1", text)
+        text = re.sub(r"(?<!\bis )(?<!\bwas )(?<!\bare )(?<!\bwere )(?<!\bnot )\bhis(?=[.,!?]|$| and\b| but\b)", "his thing", text)
         text = self.idioms.swap(text)
         for phrase, one in MULTI:
             text = re.sub(rf"\b(?:{phrase})(?![\w'-])" if not phrase.startswith("a (?=") else rf"\b{phrase}", one, text, flags=re.I)
@@ -591,7 +601,6 @@ class English:
         text = re.sub(r"\b(pay|pays|paid|earn|earns|earned|spend|spends|spent|cost|costs)( me| you| him| her| us| them)? (very little|too little|little|a lot|very much|too much|so much|enough)(?=[.,!?]|$| for | and | but )", r"\1\2 \3 money", text)
         text = re.sub(r"\bbetween (\w+) and (\w+)(?=[.,!?]|$)", lambda m: f"after {m[1]} and before {m[2]}" if m[1] in HOURS and m[2] in HOURS else m[0], text)  # he comes between two and four
         text = re.sub(r"\b(spent|spends|spend) ((?:the|a|an|all|two|three|four|five|many|most|half)(?: (?:whole|entire|day|long|of the))? \w+) ([a-z]+ing)\b([^.,!?]*)", self.spent, text)
-        text = re.sub(r"\b(had|have|has|having|get|got|gets|getting) ((?:my|your|his|her|our|their|the|a) \w+) (cut|\w+ed|built|made|cleaned)(?=[.,!?]|$| by | yesterday| today| tomorrow| last | next | before | in | on | at )", self.had_done, text)
         text = re.sub(r"\b(the|my|your|his|her|our|their|a|an) (\d+(?:th|st|nd|rd)|[a-z]+(?:th|nd|st|rd)) ([a-z]+)\b", lambda m: f"{m[1]} {m[3]} rank-{ORDINALS[m[2]]}" if m[2] in ORDINALS and self.is_noun(m[3]) else m[0], text, flags=re.I)  # the fifth floor: floor five
         text = re.sub(r"\b(costs?) (?:(\w+ times) )?(?:(much|a lot|far) )?(more|less) than\b", lambda m: f"{'is' if m[1] == 'costs' else 'was'} {m[2] + ' ' if m[2] else ''}{'much ' if m[3] else ''}{m[4]} expensive than", text)
         text = re.sub(r"\b(the|my|your|his|her|our|their|good|low|high|better|more) pay(?= (?:is|was|will|went|has|had|and)\b|[.,!?]|$)", r"\1 salary", text, flags=re.I)

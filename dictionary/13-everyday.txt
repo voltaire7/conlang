@@ -320,3 +320,5 @@ flowerpot = tool(x, flower)
 free-space = place(x, _) empty
 sandcastle = sand toy
 fine-money = pay(y, x) punishment
+market-stall = place(x, sell) small
+windowsill = flat near(x, window)
