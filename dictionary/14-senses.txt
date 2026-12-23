@@ -15,3 +15,6 @@ free-of-cost, gratis = without(x, price)
 set-it, lay-out = put order(y)
 put-on = wear(successor x, y)
 take-off = without(successor x, y) wear(predecessor x, y)
+turn-down = make(x, quiet(y))
+turn-up = make(x, loud(y))
+break-down = broken(successor x) sudden

@@ -3,7 +3,7 @@
 # the word classes that macOS has for English, and corrected by hand.)
 
 adjectives:
-  spinal slippery sticky unemployed unable enough interesting surprising boring amazing embarrassing worrying confusing disappointing exciting frightening scary satisfying tiring exhausting annoying amusing entertaining depressing convincing only able able-bodied abrupt absent absent-minded absolute abstract absurd abundant academic accidental accurate active
+  fine spinal slippery sticky unemployed unable enough interesting surprising boring amazing embarrassing worrying confusing disappointing exciting frightening scary satisfying tiring exhausting annoying amusing entertaining depressing convincing only able able-bodied abrupt absent absent-minded absolute abstract absurd abundant academic accidental accurate active
   addicted additional adequate aerial afraid ageing aggressive aging alert alike alike-looking alive alone amazed
   ambitious ancient angry annual anonymous anxious apparent arrogant artificial ashamed astonished attractive audible
   authentic automatic available awake aware awful awkward backward bald bankrupt bare basic beautiful big binary

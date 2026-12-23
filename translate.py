@@ -77,7 +77,7 @@ class Translator:
         self.nobody, self.mine = set(), None
         self.refs, self.keep, self.gaps, self.pair, self.voice, self.holder, self.subject = {}, [], [], None, None, None, None
         self.english.names = set()
-        self.deed, self.members, self.sums = None, {}, []
+        self.deed, self.members, self.sums, self.ahead = None, {}, [], False
         self.open()
 
     def open(self):
@@ -660,8 +660,10 @@ class Translator:
             s, obj, head = tree.subj, tree.obj, self.head(tree.obj) if tree.obj is not None and tree.obj.words else ""
             thing = s is not None and bool(s.words) and not self.english.folk(s) or s is not None and s.pron == "it"
             if tree.comp:
-                known = {**QUALITIES, **({"free": "free-of-cost"} if thing else {}), **({"light": "light"} if s is not None and s.words and self.head(s) in ("room", "sky", "day", "house", "morning") else {}), **({"fine": "healthy"} if not thing else {})}
+                known = {**QUALITIES, **({"free": "empty" if s is not None and s.words and self.head(s) in ("seat", "room", "table", "chair", "place", "line", "bed") else "free-of-cost"} if thing else {}), **({"light": "light"} if s is not None and s.words and self.head(s) in ("room", "sky", "day", "house", "morning") else {}), **({"fine": "healthy"} if not thing else {})}
                 tree.comp = [(i[0], known.get(i[1], i[1]), *i[2:]) if isinstance(i, tuple) and i[0] in ("is", "more", "less", "as") and not (len(i) > 4 and i[4] is True) else i for i in tree.comp]
+            if tree.verb == "go" and s is not None and s.words and self.head(s) in ("light", "fire", "candle", "lamp", "electricity") and any(a[0] == "outside" for a in tree.advs or []):
+                tree.verb, tree.advs = "end", [a for a in tree.advs if a[0] != "outside"]  # the lights went out
             verb = tree.verb = DEEDS.get(tree.verb, tree.verb)
             if verb == "call" and not tree.comp and not tree.inner:
                 tree.verb = "call-it" if obj is not None or tree.passive else "call-out"
@@ -685,6 +687,11 @@ class Translator:
                 if way == "out-of" and np.words and self.head(np) in ("money", "time", "food", "water", "milk", "fuel", "gas", "bread", "sugar", "energy", "patience", "luck", "petrol", "wood") and verb == "run":
                     tree.verb, tree.obj, tree.pps = "lose", np, [p for p in tree.pps if p[1] is not np]
                     break
+            if verb == "prefer":  # tea to coffee
+                other = next((np for way, np in tree.pps or [] if way == "to"), None)
+                tree.verb = "like"
+                if other is not None:
+                    tree.than, tree.pps, tree.better = other, [p for p in tree.pps if p[1] is not other], True
             if verb in ("like", "love", "want") and any(a[:2] == ("good", "excess") for a in tree.advs or []):  # which do you like better
                 tree.degree, tree.advs = "excess", [a for a in tree.advs if a[:2] != ("good", "excess")]
             tree.advs = [("good" if verb in ("sleep", "feel", "eat") else "skilled", *a[1:]) if a[0] == "well" else a for a in tree.advs or []] or None
@@ -765,6 +772,7 @@ class Translator:
                 self.thing = f"interior {holder}"
         if c.aim is not None:
             around.append(f"goal({sx}, {self.body(c.aim, sx)})")
+        self.ahead = c.tense not in ("past", "before") and not self.story
         for way, np in c.pps or []:
             there = sy in ("x", "y") and verb in PUT and way in ("in", "on", "under", "at", "near", "behind", "above", "below", "inside", "between") and not c.passive and not self.english.is_time(np)
             around += self.where(way, np, sy if there else sx, None if there else sy, verb)
@@ -844,6 +852,11 @@ class Translator:
                 out += self.where(word, np, sx, None, "be")
             elif kind == "count":
                 out.append(f"equal(interior {sx}, {word})")
+            elif kind in ("years-more", "years-less"):  # the years before it are two and those before that one
+                p = self.place(np, sx)
+                self.said += self.describe(np, p) if p else []
+                a, b = (sx, p) if kind == "years-more" else (p, sx)
+                out += [self.put("year", f"predecessor {sx}"), f"equal(interior predecessor {a}, union({word}, interior predecessor {b}))"]
             elif kind == "aged":
                 out += [self.put("year", f"predecessor {sx}"), f"equal(interior predecessor {sx}, {word})"]
             elif np.pron == "those" and not np.words and np.number is not None:  # we are many
@@ -1038,10 +1051,12 @@ class Translator:
             return [f"potential({' '.join(self.describe_one(np.but(ref=self.new()), sx))})"]
         if way == "as":
             return self.describe_one(np.but(ref=self.new()), sx)
-        if way == "at" and np.pron == "those" and isinstance(np.number, int):  # at six: six hours came before
-            return [self.put("hour", f"predecessor exterior {sx}"), f"equal(interior predecessor exterior {sx}, {np.number})"]
-        if way == "in" and np.pron == "those" and isinstance(np.number, int) and np.number > 99:  # in 1950
-            return [self.put("year", f"predecessor exterior {sx}"), f"equal(interior predecessor exterior {sx}, {np.number})"]
+        if way in ("at", "by", "before", "until", "after", "since", "around") and np.pron == "those" and isinstance(np.number, int) and np.number < 25:  # at six: six hours came before
+            some = [self.put("hour", f"predecessor exterior {sx}"), f"equal(interior predecessor exterior {sx}, {np.number})"]
+            return some if way in ("at", "around") else [f"{'predecessor' if way in ('after', 'since') else 'successor'}({' '.join(some)})"]
+        if way in ("in", "since", "after", "until", "before", "by") and np.pron == "those" and isinstance(np.number, int) and np.number > 99:  # in 1950
+            some = [self.put("year", f"predecessor exterior {sx}"), f"equal(interior predecessor exterior {sx}, {np.number})"]
+            return some if way == "in" else [f"{'predecessor' if way in ('after', 'since') else 'successor'}({' '.join(some)})"]
         if self.english.is_time(np) and way in ("in", "at", "on", "for", "during", "by", "since", "until", "within", "after", "before"):
             return self.when(np, sx, way)
         if np.name and way in ("in", "inside", "into"):  # in Spain
@@ -1105,6 +1120,8 @@ class Translator:
         """This morning, for three days, two years ago."""
         if np.ago and not np.words:
             return [self.put("time", f"predecessor {sx}"), self.put("long", f"predecessor {sx}")]
+        if np.owner and not np.of:  # for her son's birthday
+            return self.describe(np, f"exterior {sx}")
         words = [self.much(self.put(w, sx), d) for w, d in np.words or []]
         if np.det == "every" and not np.whole:
             words.append(self.put("again", sx))
@@ -1112,6 +1129,8 @@ class Translator:
             words.append(self.put(self.amount(np), f"exterior {sx}"))
         elif np.number not in (None, 1):
             words.append(f"equal(interior exterior {sx}, {np.number})")
+        if way == "in" and np.number not in (None, 1) and self.ahead and self.head(np) in ("second", "minute", "hour", "day", "week", "month", "year"):  # in ten minutes
+            return [f"successor({' '.join(words)})"]
         if np.ago or way in ("after", "since"):
             return [f"predecessor({' '.join(words)})"]
         return [f"successor({' '.join(words)})"] if way in ("before", "until") else words
@@ -1152,7 +1171,10 @@ class Translator:
         self.causes = []
         if c.than is not None and sx in self.seats:  # she has more money than him
             p = self.place(c.than, sx)
-            if p:
+            if p and c.better:  # she likes it more than she likes that
+                self.said += self.describe(c.than, p)
+                around, text = [*around, f"deficit({self.put(c.verb, sx, p)})"], f"excess({' '.join(core)})"
+            elif p:
                 self.said += self.describe(c.than, p)
                 again = " ".join(core)
                 verb = self.verb(c.verb, bool(sy)) if c.verb not in ("be", None) else None
