@@ -12,7 +12,7 @@ This is a hard constraint. Every glyph is one 3×3 grid of points, and:
 6. At most 3 lines meet at a point.
 7. It has at most 2 sharp corners, narrower than a right angle.
 
-12,098 shapes follow these rules. Accelerando's 8,192 are the simplest of them, with the fewest lines and sharp corners. Follow the rules, but don't copy its glyphs: use the harder shapes, which it doesn't have.
+12,098 shapes follow these rules. Use the simplest one for each pair of atoms, with the fewest lines and sharp corners. It's fine if accelerando has the same glyph.
 
 ## Glyphs are procedural
 

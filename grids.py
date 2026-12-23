@@ -266,7 +266,6 @@ def primes():
 
 PER_GRID = 2
 WIDTH = 13  # cells in a row of text
-TAKEN = 18  # accelerando has the simplest shapes, up to this effort, so Latis takes harder ones
 INK, SOFT, PAPER = "#5dff62", "#3f8f49", "#000000"
 POINTS = list(product(range(3), repeat=2))
 LINES = [(a, b) for a, b in combinations(POINTS, 2) if max(abs(a[0] - b[0]), abs(a[1] - b[1])) == 1]
@@ -340,10 +339,9 @@ def numbers(shape):
 
 
 def beauty(shape):
-    """Which of the shapes with the same meaning to draw: the one closest to accelerando's, but harder, with the most loose ends."""
+    """Which of the shapes with the same meaning to draw: the simplest, with the most loose ends."""
     ends = sum(len(ways) == 1 for ways in meeting(shape).values())
-    work = effort(shape)
-    return work <= TAKEN, abs(work - TAKEN), -ends, sorted(shape)
+    return effort(shape), -ends, sorted(shape)
 
 
 @cache
@@ -939,7 +937,7 @@ def check(latis):
     wrong += [f"{' and '.join(names)} mean the same" for names in same.values() if len(names) > 1]
     wrong += [f"{' and '.join(names)} look the same" for names in drawn.values() if len(names) > 1]
     print(f"The rules allow {size} shapes. All {len(found)} pairs of atoms have one, and it reads back.")
-    print(f"Glyphs as simple as accelerando's hardest, though it has none of them: {sum(effort(shape) <= TAKEN for shape in found.values())}")
+    print(f"Lines in a glyph: {sum(map(len, found.values())) / len(found):.1f} on average")
     print(f"{len(latis.words)} words from {len(latis.atoms)} atoms and their opposites, {grids_used / len(latis.words):.1f} grids long on average")
     print(f"More than {LONGEST} atoms: {', '.join(n for n, row in latis.words.items() if len(row) > LONGEST) or 'none'}")
     print(f"{len(lines)} sentences, {sum(len(write(latis, row)) for _, _, rows, _ in lines for row in rows) / len(lines):.1f} grids long on average")

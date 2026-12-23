@@ -89,8 +89,18 @@ def data():
     }
 
 
+def icon():
+    """The logo: the first glyph of "nothing"."""
+    latis = grids.Latis()
+    number = grids.atom_numbers(latis)
+    points = grids.outline(grids.fill(tuple(number[atom] for atom in latis.words["nothing"][:2])))
+    path = "L".join(f"{5 + 11 * x:.2f} {5 + 11 * y:.2f}" for x, y in points)
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#000"/><path d="M{path}Z" fill="#5dff62"/></svg>\n'
+
+
 def build():
     DOCS.mkdir(exist_ok=True)
+    (DOCS / "icon.svg").write_text(icon())
     (DOCS / "data.json").write_text(json.dumps(data(), ensure_ascii=False, separators=(",", ":")))
     with zipfile.ZipFile(DOCS / "latis.zip", "w", zipfile.ZIP_DEFLATED) as out:
         for path in [*(grids.HERE / name for name in SOURCES), *sorted((grids.HERE / "dictionary").glob("*.txt")), grids.HERE / "website.py"]:

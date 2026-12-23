@@ -169,7 +169,7 @@ No glyph is drawn by hand. A program finds every shape that follows these rules,
 
 Every glyph is drawn to fill a square. Its outer lines lie flat along the sides, and slanted lines are cut off flat where they reach one.
 
-The rules come from [accelerando-8192](https://github.com/gillverd/accelerando-8192), an alien alphabet for ordinary text. 12,098 shapes follow them. Accelerando uses 8,192 of the simplest ones. Latis uses 256 others, so the two have no glyph in common.
+The rules come from [accelerando-8192](https://github.com/gillverd/accelerando-8192), an alien alphabet for ordinary text. 12,098 shapes follow them. Accelerando uses 8,192 of the simplest ones. Latis takes the simplest shape for each pair of atoms, so accelerando has all of its 256 glyphs too. There they stand for pieces of English text.
 
 A text is one big grid. A space is an empty 3 by 3 cell, and an empty row ends a sentence.
 
