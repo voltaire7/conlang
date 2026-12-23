@@ -18,7 +18,7 @@ from grids import HERE
 CLOSE = 0.75  # when someone else is this near to being meant, "it" could be them
 SMALL = set("""the a an i you he she it we they me him her us them my your his its our their this that these those is are was were am be been being do does did have has had will would can could should must may might
     shall and or but so if when while because until before after to of in on at for from by with about as than not no never very too just only also there here who what where why how which one some any all every each both
-    more most less much many few lot lots into onto over under up down out off then now even still really quite last next please probably perhaps maybe somewhere anywhere anything ever back""".split())  # words that say how the others belong together
+    more most less much many few lot lots into onto over under up down out off then now even still really quite last next please cannot probably perhaps maybe somewhere anywhere anything ever back""".split())  # words that say how the others belong together
 ONES = r"\b(?:the|this|that|next|last|new|other) (?:\w+ )?ones?\b(?! of)"
 BARE = r"(?<!at )(?<!by )(?<!past )(?<!to )(?<!until )(?<!before )(?<!after )\b(?:two|three|four|five|six|seven|eight|nine|ten)(?=[.,!?])"
 FITS = {"he": ("man", "someone", "name", ""), "she": ("woman", "someone", "name", ""), "it": ("thing", "")}
@@ -71,7 +71,7 @@ class Doubt:
 
     def shape(self, text, out):
         """Ways to say things that often go wrong."""
-        if re.search(r"n't\b|\b(?:not|never|no|nobody|nothing|without)\b", text) and not out & {"not", "without", "nothing", "deficit", "reject"}:
+        if re.search(r"n't\b|\b(?:not|never|no|nobody|nothing|without)\b", text) and not out & {"not", "without", "nothing", "deficit", "reject"} and not (re.search(r"\buntil\b", text) and "predecessor" in out):  # not until noon: after noon
             yield "nothing says “not”"
         if found := re.search(ONES, text, re.I) or re.search(BARE, text, re.I):
             yield f"it had to guess what “{found[0]}” is about"

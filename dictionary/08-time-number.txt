@@ -141,6 +141,7 @@ meter, metre = length step-of-one
 step-of-one = one-of walk
 gallon, pint, ounce, pound, ton = weight-unit
 weight-unit = measure weight one-of
+heat-unit = measure hot one-of
 handful = many hand(interior x)
 mouthful = food mouth full
 percentage = percent

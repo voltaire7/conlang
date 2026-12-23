@@ -78,7 +78,7 @@ PAINTED = set("kitchen wall room house door fence gate ceiling boat chair table 
 PLACES = set("shop cafe restaurant house flat apartment farm hotel bakery factory bar school garage garden cottage company office".split())
 LESS_OF = set("work sleep talk speak walk run laugh cry smile travel worry eat drink smoke exercise read write study practise practice play sing dance rest hurt help listen think complain argue swim cook".split())  # to work more: more of the work itself, and not of something else
 FEELINGS = set("anxious proud afraid surprised jealous happy sad angry satisfied disappointed bored unhappy glad annoyed tired pleased delighted content".split())
-OPENED = set("door window box letter mail-letter book bag jar bottle gift present wallet envelope drawer gate parcel package suitcase lid can purse chest cupboard".split())
+OPENED = set("door window box letter mail-letter book bag jar bottle gift present wallet envelope drawer gate parcel package suitcase lid can purse chest cupboard shop cafe restaurant museum bakery".split())
 HUMAN = set("search look-for repair paint celebrate divorce drive decide plan phone order travel open close sing dance argue discuss clean wash print pay say tell ask sell buy laugh thank invite decide talk speak write read marry work build make smile promise listen answer agree cook call-up call help teach learn lend borrow steal arrest".split())
 MET = set("visit thank invite help call call-up meet tell ask hug kiss marry greet introduce teach phone warn promise forgive join persuade".split())
 CATCHABLE = set("bus train tram plane flight boat ferry target goal shot ball meeting lesson class appointment chance opportunity turn call point mark deadline exit stop connection show film".split())  # to miss one is not to long for it
@@ -1125,7 +1125,7 @@ class Translator:
                 tree.obj, tree.pps = tree.pps[0][1], None
                 obj = tree.obj
             if obj is not None and obj.words and self.english.folk(obj) and "with" in ways and not tree.passive:  # a man with a grey beard
-                worn = [q for q in tree.pps if q[0] == "with" and q[1].words and (self.related(self.head(q[1])) and self.head(q[1]) not in KIN or self.head(q[1]) in ("beard", "moustache", "hat", "hair", "scar", "smile", "glasses", "voice"))]
+                worn = [q for q in tree.pps or [] if q[0] == "with" and q[1].words and (self.related(self.head(q[1])) and self.head(q[1]) not in KIN or self.head(q[1]) in ("beard", "moustache", "hat", "hair", "scar", "smile", "glasses", "voice"))]
                 if worn and tree.verb not in ("hit", "touch", "kick", "push", "hold", "beat"):
                     obj.pps, tree.pps = [*(obj.pps or []), *worn], [q for q in tree.pps if q not in worn] or None
             if tree.verb == "double" and obj is None:
@@ -1133,7 +1133,7 @@ class Translator:
             if tree.verb == "get" and obj is None and not tree.comp and "to" in ways:
                 tree.verb = "go"
             if obj is not None and obj.words and "in" in ways and any(q[0] == "in" and self.head(q[1]) in ("size", "colour", "color", "style") for q in tree.pps if q[1].words):  # this shirt in a larger size
-                worn = [q for q in tree.pps if q[0] == "in" and q[1].words and self.head(q[1]) in ("size", "colour", "color", "style")]
+                worn = [q for q in tree.pps or [] if q[0] == "in" and q[1].words and self.head(q[1]) in ("size", "colour", "color", "style")]
                 obj.pps, tree.pps = [*(obj.pps or []), *worn], [q for q in tree.pps if q not in worn] or None
             if obj is not None and head == "pound" and isinstance(obj.number, int) and tree.verb not in ("weigh", "lose", "gain") and not obj.of:
                 obj.words[-1] = ("money-unit", "")
@@ -2175,6 +2175,11 @@ class Translator:
         self.keep.append(trees)
         self.loose += skipped
         self.unknown += strange
+        both = trees[0][1]
+        if isinstance(both, Group) and both.conj == "and" and all(isinstance(tree, Clause) and tree.subj is not None for tree in both.items) and both.items[0].verb not in SPOKE:  # he stood up and said
+            trees = [(trees[0][0] if k == 0 else "", tree) for k, tree in enumerate(both.items)] + trees[1:]
+        saying = next((k for k, (_, tree) in enumerate(trees) if isinstance(tree, Clause) and tree.verb in SPOKE), 0)
+        before, trees = self.tell(trees[:saying]) if saying else [], trees[saying:]  # she was angry, and she said
         first = trees[0][1]
         while isinstance(first, (Group, Join)):
             first = first.items[0] if isinstance(first, Group) else first.main
@@ -2185,6 +2190,8 @@ class Translator:
         other = self.number(hearer) if hearer else next((n for n in reversed(self.last) if n != speaker and self.kinds.get(n) != "thing"), None) or self.new("someone")
         for k, quote in enumerate(s for q in said for s in re.findall(r"[^.!?]+[.!?]*", q) if re.search(r"\w", s)):
             inner, skipped, strange = self.read(quote.strip())
+            if quote.strip(" .!?,").lower() in ("yes", "no"):
+                inner, skipped, strange = [("", Clause(verb="be", subj=Np(pron="this"), comp=[("is", "true" if quote.strip()[0] in "Yy" else "false", "", "", False)]))], [], []
             if inner is None:
                 self.loose.append(quote.strip())
                 inner = []
@@ -2193,14 +2200,14 @@ class Translator:
             self.unknown += strange
             for link, tree in inner:
                 self.voice = {"i": speaker, "you": other}
-                out += self.say(Clause(verb="say", subj=Np(ref=speaker) if out else first.subj, inner=("quote", tree), tense=first.tense if not self.story else None))
+                out += self.say(Clause(verb="say", subj=Np(ref=speaker) if out else first.subj, inner=("quote", tree), advs=None if out else [a for a in first.advs or [] if a[0] in self.english.known], tense=first.tense if not self.story else None))
                 self.voice = None
         if hearer is not None and hearer.words and other != speaker:
             out = [[f"equal(y, {self.shown(other)})", *self.describe(hearer, "y")], *out] if not set(self.told.get(other, ())) & {self.head(hearer)} else out
         rest = trees[1:] if first is trees[0][1] else [("", Group(items=trees[0][1].items[1:], conj="and"))] + trees[1:] if isinstance(trees[0][1], Group) else trees[1:]
         out += self.tell(rest)
         self.loose += [w for k in range(kept, len(self.keep)) for w in content(self.keep[k]) if w not in self.used and f"{w}-it" not in self.used and w not in SPOKE and w not in self.loose]
-        return [list(dict.fromkeys(w for w in words if w)) for words in out if words]
+        return [list(dict.fromkeys(w for w in words if w)) for words in [*before, *out] if words]
 
 
 def content(tree):
