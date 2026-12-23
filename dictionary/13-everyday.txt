@@ -316,3 +316,7 @@ second-hand = have(predecessor exterior x, x)
 allergic = sick because(near(y, x), pain)
 blackboard, chalkboard = board black
 hide-and-seek = game hide
+flowerpot = tool(x, flower)
+free-space = place(x, _) empty
+sandcastle = sand toy
+fine-money = pay(y, x) punishment

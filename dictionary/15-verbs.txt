@@ -64,3 +64,5 @@ experience-it = live feel(x, y)
 double-up = equal successor x union x x
 double-it = make(x, double-up(y))
 photograph-it = make(x, picture(y)) light(predecessor x)
+give-birth = make(x, child(y, x)) begin(y)
+burgle = break(x, _) enter(x, y) bad(x, _)

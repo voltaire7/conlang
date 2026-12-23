@@ -211,7 +211,7 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 | `grids.py` | the tool |
 | `dictionary/`, `dictionary.py` | the big dictionary, and the tool for it |
 | `ideas.txt`, `ideas.py` | a draft of 60 ideas between the atoms and the words, and a tool that says words with them |
-| `translate.py`, `translate-tests.txt` | the translator, and about 1,200 sentences with what they should become |
+| `translate.py`, `translate-tests.txt` | the translator, and about 1,500 sentences with what they should become |
 | `families.txt` | the rules that make *washable* from *wash* |
 | `english.py`, `english.txt` | what reads the English, and what kind of word each English word is |
 | `grammar.md` | the grammar, next to other languages |
