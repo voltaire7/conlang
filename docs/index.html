@@ -36,7 +36,7 @@
   <div><dt>atoms</dt><dd>16</dd></div>
   <div><dt>glyphs</dt><dd>256</dd></div>
   <div><dt>words</dt><dd id="count">4,624</dd></div>
-  <div><dt>sounds</dt><dd>0</dd></div>
+  <div><dt>syllables</dt><dd>272</dd></div>
 </dl>
 
 <section id="write">
@@ -53,7 +53,7 @@
     <div class="to">
       <div class="bar"><span>Latis</span><span id="spot" aria-live="polite"></span></div>
       <div id="page" class="page"></div>
-      <p class="foot"><span id="state" role="status"></span><button type="button" id="save">Save as SVG</button></p>
+      <p class="foot"><span id="state" role="status"></span><span class="does"><button type="button" id="listen" class="listen">Listen</button><button type="button" id="save">Save as SVG</button></span></p>
     </div>
   </div>
   <ol id="gloss" class="gloss"></ol>
@@ -67,7 +67,7 @@
   </div>
   <div class="reader">
     <fieldset id="first"><legend>First atom, in the level lines</legend></fieldset>
-    <div class="glass"><svg id="glyph" role="img"></svg><p id="reading"></p></div>
+    <div class="glass"><svg id="glyph" role="img"></svg><p id="reading"></p><button type="button" id="say" class="listen"></button></div>
     <fieldset id="second"><legend>Second atom, in the upright lines</legend></fieldset>
   </div>
   <p class="aside">To read a glyph, look at its left and right half for the level lines, and at its top and bottom half for the upright ones. Each half has three places for a line. What counts is the odd one out: the only one that’s drawn, or the only one that’s missing.</p>
@@ -92,6 +92,7 @@
   <div class="head">
     <h2>Rex <em>and the snow</em></h2>
     <p>A whole story. All words lie on one big grid. An empty cell is a space, and an empty row ends a sentence.</p>
+    <p><button type="button" id="tell" class="listen">Listen to the story</button></p>
   </div>
   <div id="tale" class="tale"></div>
 </section>
@@ -102,6 +103,7 @@
     <p>No atom stands for anything human. Feelings have to be described as what they are: things that change, come apart or become one.</p>
   </div>
   <div class="points">
+    <article><h3>One glyph, one syllable</h3><p>The first atom is the consonant and the second is the vowel. Its opposite has the same sound with a voice, <i>p</i> and <i>b</i>, or with an <i>n</i> at the end. <i>Old</i> is <i>penfë</i>, and <i>young</i> is <i>benfë</i>.</p></article>
     <article><h3>There’s only one way to read it</h3><p>An atom comes before what it takes, and always takes the same number of things. So a row of atoms needs no brackets.</p></article>
     <article><h3>No nouns, no verbs</h3><p>Every word is a claim about <i>x</i> and <i>y</i>, “it” and “the other”. Words side by side are all true at once.</p></article>
     <article><h3>Names are numbers below zero</h3><p>−1 is what is being said right now. <i>I</i> give it off, and it will be in <i>you</i>.</p></article>
@@ -128,6 +130,7 @@
   <svg id="entry-glyphs" aria-hidden="true"></svg>
   <h3 id="entry-name"></h3>
   <p id="entry-others"></p>
+  <p id="entry-sound" class="sound"></p>
   <div id="entry-tree" class="tree"></div>
   <p id="entry-atoms" class="atoms"></p>
   <p id="entry-uses" class="uses"></p>

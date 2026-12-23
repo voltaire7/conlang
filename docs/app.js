@@ -103,6 +103,88 @@ const linked = (text, press) => text.split(/([A-Za-z][A-Za-z'-]*)/).map((part, i
   return button;
 });
 
+// ---- Sound ----
+
+const syllable = (cell) => data.sounds.start[parseInt(cell[0], 16)] + (cell[1] ? data.sounds.end[parseInt(cell[1], 16)] : data.sounds.weak);
+let audio, voice, playing;
+/** The recording, cut into its syllables. */
+async function wakeVoice() {
+  const file = await fetch("sounds.mp3");
+  if (!file.ok) throw new Error(`sounds.mp3: ${file.status}`);
+  const whole = await audio.decodeAudioData(await file.arrayBuffer());
+  const all = whole.getChannelData(0), slot = data.sounds.slot * whole.sampleRate;
+  return Array.from({ length: 272 }, (_, i) => {
+    let from = Math.round(i * slot), to = Math.min(all.length, Math.round((i + 1) * slot)) - 1;
+    while (from < to && Math.abs(all[from]) < 0.004) from++;
+    while (to > from && Math.abs(all[to]) < 0.004) to--;
+    const cut = audio.createBuffer(1, to - from + 1, whole.sampleRate);
+    cut.copyToChannel(all.subarray(from, to + 1), 0);
+    return cut;
+  });
+}
+function hush() {
+  const last = playing;
+  playing = undefined;
+  if (!last) return;
+  clearTimeout(last.timer);
+  last.sources.forEach((source) => source.stop());
+  last.button.textContent = last.label;
+  last.button.removeAttribute("aria-pressed");
+  last.at();
+}
+/** Says sentences of words, and tells `at` which syllable is heard. Pressing the same button again stops it. */
+async function speak(button, sentences, at = () => {}) {
+  const same = playing?.button === button;
+  hush();
+  const cells = sentences.flatMap((codes, s) => codes.flatMap((code, w) => cellsOf(code).map((cell, i, all) => ({ s, w, i, cell, ends: i === all.length - 1, last: i === all.length - 1 && w === codes.length - 1 }))));
+  if (same || !cells.length) return;
+  const mine = (playing = { button, label: button.textContent, sources: new Set(), at });
+  button.textContent = "Stop";
+  button.setAttribute("aria-pressed", "true");
+  try {
+    audio ??= new AudioContext();
+    audio.resume(); // before anything is awaited, or the browser no longer counts it as a click
+    voice ??= wakeVoice();
+    voice.catch(() => (voice = undefined));
+    const cuts = await voice;
+    if (playing !== mine) return;
+    const heard = [];
+    let n = 0, time = audio.currentTime + 0.1;
+    const step = () => {
+      if (playing !== mine) return;
+      while (n < cells.length && time < audio.currentTime + 1.5) {
+        const { i, cell, ends, last } = cells[n], source = audio.createBufferSource(), gain = audio.createGain();
+        source.buffer = cuts[cell[1] ? parseInt(cell, 16) : 256 + parseInt(cell, 16)];
+        source.playbackRate.value = i === 0 ? 1.1 : last ? 0.94 : 1; // every word starts higher, and a sentence ends lower
+        gain.gain.value = i === 0 ? 1 : 0.8;
+        source.connect(gain).connect(audio.destination);
+        source.start(time);
+        mine.sources.add(source);
+        source.onended = () => mine.sources.delete(source);
+        heard.push([time, cells[n++]]);
+        time += source.buffer.duration / source.playbackRate.value + (last ? 0.55 : ends ? 0.2 : 0.04);
+      }
+      let now;
+      while (heard.length && heard[0][0] <= audio.currentTime) [, now] = heard.shift();
+      if (now) mine.at(now);
+      if (n === cells.length && audio.currentTime >= time - 0.3) return hush();
+      mine.timer = setTimeout(step, 30);
+    };
+    step();
+  } catch (problem) {
+    console.error(problem);
+    if (playing !== mine) return;
+    hush();
+    button.textContent = "The sound didn’t load";
+    setTimeout(() => (button.textContent = mine.label), 2500);
+  }
+}
+/** Lights up the glyph that is heard. */
+function follow(box, now, s = now?.s) {
+  box.querySelectorAll("rect.now").forEach((r) => r.classList.remove("now"));
+  if (now) box.querySelector(`[data-at="${s} ${now.w}"]`)?.querySelectorAll("rect")[now.i]?.classList.add("now");
+}
+
 // ---- One word, taken apart ----
 
 const isCore = (w) => w.topic === "core";
@@ -130,6 +212,11 @@ function show(w) {
   Object.assign($("#entry-glyphs").style, { width: `${width}px`, aspectRatio: `${width} / ${height}` });
   $("#entry-name").textContent = w.name;
   $("#entry-others").textContent = w.others.length ? `also ${w.others.join(", ")}` : "";
+  hush();
+  const said = cellsOf(w.code).map((cell) => el("span", { textContent: syllable(cell) }));
+  const listen = el("button", { type: "button", className: "listen", textContent: "Listen" });
+  listen.addEventListener("click", () => speak(listen, [[w.code]], (now) => said.forEach((span, i) => span.classList.toggle("now", i === now?.i))));
+  $("#entry-sound").replaceChildren(listen, el("i", {}, ...said.flatMap((span, i) => (i ? ["\u00ad", span] : [span]))));
   $("#entry-tree").replaceChildren(...branch(w).childNodes);
   $("#entry-atoms").textContent = isCore(w) ? "" : atomsOf(w.code);
   $("#entry-atoms").hidden = isCore(w);
@@ -140,6 +227,7 @@ function show(w) {
   $("#entry").scrollTop = 0;
 }
 $("#entry").addEventListener("click", (e) => e.target === $("#entry") && $("#entry").close());
+$("#entry").addEventListener("close", hush);
 const firstWord = (caption) => (caption.match(/[A-Za-z][A-Za-z'-]*/g) ?? []).map((n) => entry.get(n)).find((w) => w && !names.includes(w.name));
 
 // ---- The field at the top ----
@@ -224,6 +312,7 @@ async function translate() {
 }
 
 function tell(result) {
+  if (playing?.button === $("#listen")) hush();
   now = result;
   const said = result.lines.map(([, w]) => w), marks = [];
   const over = (s, w) => {
@@ -247,6 +336,7 @@ function tell(result) {
     return [el("li", {}, el("span", { textContent: english }), code)];
   }));
   const glyphs = result.lines.flatMap(([, , codes]) => codes).reduce((n, c) => n + cellsOf(c).length, 0);
+  $("#listen").hidden = !glyphs;
   $("#state").textContent = glyphs ? `${glyphs} glyphs in ${result.lines.length} ${result.lines.length === 1 ? "sentence" : "sentences"}` : "Nothing to translate yet";
   $("#notes").replaceChildren(
     ...(result.sums ?? []).map((said) => el("p", {}, el("b", { textContent: said }))),
@@ -262,6 +352,10 @@ let wait;
 $("#source").addEventListener("input", () => { clearTimeout(wait); wait = setTimeout(translate, 450); });
 let sample = 0;
 $("#sample").addEventListener("click", () => { $("#source").value = data.samples[++sample % data.samples.length][0]; translate(); });
+$("#listen").addEventListener("click", () => speak($("#listen"), now.lines.map(([, , codes]) => codes), (here) => {
+  follow($("#page"), here);
+  $("#spot").textContent = here ? `${now.lines[here.s][1][here.w]}: ${syllable(here.cell)}` : "";
+}));
 $("#save").addEventListener("click", () => {
   const page = $("#page svg").cloneNode(true), pad = 24, w = +page.getAttribute("width") + 2 * pad, h = +page.getAttribute("height") + 2 * pad;
   page.querySelectorAll("rect").forEach((r) => r.remove());
@@ -315,8 +409,12 @@ function drawGlyph() {
     svg("g", { "clip-path": "url(#outline)" }, ...lines.map((l) => svg("path", { class: kind(l), d: barOf(l, lines, 0.09) }))));
   node.setAttribute("aria-label", `The glyph for ${names[first]} ${names[second]}`);
   $("#reading").replaceChildren(el("b", { textContent: names[first] }), `, ${GIST[names[first]]}`, el("br"), el("b", { textContent: names[second] }), `, ${GIST[names[second]]}`);
+  if (playing?.button === $("#say")) hush();
+  $("#say").textContent = `Say “${syllable(some)}”`;
   for (const side of ["first", "second"]) document.querySelectorAll(`#${side} button`).forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.n === picked[side])));
 }
+
+$("#say").addEventListener("click", () => speak($("#say"), [[picked.first.toString(16) + picked.second.toString(16)]]));
 
 // ---- The dictionary ----
 
@@ -351,7 +449,21 @@ $("#random").addEventListener("click", () => show(words[Math.floor(Math.random()
 
 // ---- The story ----
 
+$("#tell").addEventListener("click", () => {
+  let told;
+  speak($("#tell"), data.story.map(([, , codes]) => codes), (here) => {
+    if (here?.s !== told && $("#tale").children[told]) follow($("#tale").children[told]);
+    const article = $("#tale").children[here?.s];
+    if (here && here.s !== told) {
+      const { top, bottom } = article.getBoundingClientRect();
+      if (told !== undefined && (bottom > innerHeight || top < 0)) article.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
+      told = here.s;
+    }
+    if (article) follow(article, here, 0);
+  });
+});
 function drawTale() {
+  if (playing?.button === $("#tell")) hush();
   $("#tale").replaceChildren(...data.story.map(([english, , , says]) => el("article", {}, el("div"), el("div", {}, el("h3", { textContent: english }), el("p", { textContent: says })))));
   const longest = Math.max(...data.story.flatMap(([, , codes]) => codes.map((c) => cellsOf(c).length)));
   data.story.forEach(([, said, codes, says], i) => {

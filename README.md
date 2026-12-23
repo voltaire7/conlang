@@ -161,6 +161,25 @@ The rules come from [accelerando-8192](https://github.com/gillverd/accelerando-8
 
 A text is one big grid. A space is an empty 3 by 3 cell, and an empty row ends a sentence.
 
+## The sound
+
+A glyph is one syllable. Its first atom is the consonant and its second is the vowel, so you can hear a word's meaning as well as read it. An atom's opposite has the same consonant with a voice, or the same vowel with an *n* after it. Only *union* and *and* have other pairs, *l* / *r* and *w* / *y*.
+
+| Atom / opposite | First in a glyph | Second in a glyph |
+|---|---|---|
+| x / y | f / v | a / an |
+| equal / distinct | t / d | i / in |
+| excess / deficit | p / b | ai / ain |
+| successor / predecessor | k / g | e / en |
+| union / disjoint | l / r | u / un |
+| interior / exterior | s / z | o / on |
+| potential / actual | ch / j | au / aun |
+| and / or | w / y | oi / oin |
+
+The vowels are as in Italian, *ai* is as in *Thai* and *au* as in *Audi*. An atom that is left alone at the end of a word gets a weak vowel, *ë*, like the *a* in *sofa*. The first syllable of a word is stressed.
+
+So *old* is *penfë* and *young* is *benfë*. *Change* is *daga*, and *fear* is *tofaurofofë*. No syllable starts with a vowel or an *n*, so it's always clear where the next one starts, and [`sounds.py`](sounds.py) turns any sound back into its atoms. The website says everything aloud.
+
 ## The website
 
 [`docs/`](docs) is a website where you can write in Latis, take any word apart and read the story. The translator runs in the browser, as the same Python code. To open it on your own computer, run `./run-website.command`, or double-click it on a Mac, and run `./website.py` after changing any words.
@@ -171,6 +190,7 @@ You need Python 3.9 or newer, and nothing else.
 
 ```bash
 ./grids.py                      # check every word, every glyph and the story
+./sounds.py say old wolf        # how words sound
 ./grids.py show fear            # take a word apart
 ./grids.py read excess predecessor x  # find out what a row of atoms says
 ./grids.py count 2026           # a number as atoms
@@ -203,13 +223,15 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 - **The translator gets lost** in long sentences, with four people at once, and in words with two meanings. It says what it left out, and often where it could have misread something, but not always.
 - **"Neither true nor false" is a contradiction.** *True* and *false* leave no room between them.
 - **There's no room for more atoms.** The script holds eight and their opposites.
-- **It has no sound.**
+- **It takes long to say.** A word in the dictionary has 15 syllables in the middle of the range, and 30 at most. The voice says about three a second.
+- **Nobody has heard it yet but a program.** The sounds were chosen to be easy to tell apart, but no one has tried to learn them.
 
 ## Files
 
 | File | What's in it |
 |---|---|
 | `grids.txt` | the atoms and all the words |
+| `sounds.py` | how every glyph sounds, and the voice for the website |
 | `grids-story.txt` | the story, with English |
 | `grids-clashes.txt` | short texts and proofs, with the verdict they should get |
 | `grids.py` | the tool |

@@ -21,6 +21,7 @@ import doubt
 import grids
 import lang
 import script
+import sounds
 import translate
 
 CASES = {
@@ -294,6 +295,13 @@ def test_website(failures):
     return 1
 
 
+def test_sounds(failures):
+    """Every word comes back from its sound, and the website's recording has the same sounds."""
+    latis = translate.Translator().latis
+    failures.extend(f"sounds: {wrong}" for wrong in sounds.check(latis))
+    return len(latis.words)
+
+
 def test_readme(failures):
     """What the README shows is what you get."""
     readme = (lang.HERE / "README.md").read_text()
@@ -320,6 +328,7 @@ def main():
         ("English texts with a known verdict", test_english(failures)),
         ("English texts with a known doubt", test_doubts(failures)),
         ("website that works", test_website(failures)),
+        ("words that come back from their sound", test_sounds(failures)),
         ("README examples", test_readme(failures)),
     ):
         print(f"{count:6,} {title}")

@@ -70,6 +70,14 @@ textarea { flex: 1; width: 100%; min-height: 260px; padding: 22px; resize: verti
 .page path, .tale path { transition: fill .15s; }
 .page g, .tale g { cursor: pointer; }
 .page rect, .tale rect { fill: transparent; }
+.page rect.now, .tale rect.now { fill: #5dff6255; }
+.does { display: flex; gap: 22px; }
+button.listen { color: var(--line); white-space: nowrap; }
+button.listen:hover { color: var(--bright); }
+button.listen::before { content: "▶\FE0E"; display: inline-block; width: 1.5em; font-size: .8em; }
+button.listen[aria-pressed]::before { content: "■"; }
+.sound { display: flex; gap: 18px; align-items: baseline; }
+.sound .now { color: var(--bright); background: #5dff6240; }
 g.on path { fill: var(--bright); filter: drop-shadow(0 0 5px #5dff62aa); }
 g.wrong path { fill: #ffb35d; }
 .foot { display: flex; justify-content: space-between; gap: 16px; padding: 14px 22px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--soft); min-height: 53px; }

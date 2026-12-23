@@ -13,10 +13,11 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 import grids
+import sounds
 import translate
 
 DOCS = grids.HERE / "docs"
-SOURCES = ["grids.py", "grids.txt", "dictionary.py", "english.py", "english.txt", "idioms.txt", "families.txt", "compute.py", "doubt.py", "doubts.txt", "rewordings.txt", "translate.py"]  # what the translator needs in the browser
+SOURCES = ["grids.py", "grids.txt", "dictionary.py", "english.py", "english.txt", "idioms.txt", "families.txt", "compute.py", "doubt.py", "doubts.txt", "rewordings.txt", "sounds.py", "translate.py"]  # what the translator needs in the browser
 SAMPLES = [
     "The old man heard a wolf. He was afraid, so he made a fire.",
     "2 is equal to 1 plus 1. If 3 times x minus 4 is 11, what is x? 1 plus 1 is 3.",
@@ -69,6 +70,8 @@ def data():
     for other, name in latis.same.items():
         if other != name:
             others.setdefault(name, []).append(other)
+    voice = sounds.Sounds(latis)
+    in_order = sorted(voice.number, key=voice.number.get)
     words = [[name, others.get(name, []), latis.says[name] if name in latis.core else latis.made[name], code(latis, latis.words[latis.find(name)]), latis.topic.get(name, "core")]
              for name in sorted([*latis.core, *latis.made], key=str.lower) if latis.topic.get(name) != "families"]
     return {
@@ -78,6 +81,7 @@ def data():
         "single": [shape((a,)) for a in range(16)],
         "edges": [edge((a, b)) for a in range(16) for b in range(16)],
         "singleEdges": [edge((a,)) for a in range(16)],
+        "sounds": {"start": [voice.start[a] for a in in_order], "end": [voice.end[a] for a in in_order], "weak": sounds.WEAK, "slot": sounds.SLOT},
         "words": words,
         "story": [[english, names, [code(latis, row) for row in rows], says] for english, names, rows, says in grids.story(latis)],
         "samples": [[text, translated(it, text)] for text in SAMPLES],
