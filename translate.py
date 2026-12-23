@@ -1077,7 +1077,12 @@ class Translator:
                 tree.verb = "fetch"
             if tree.verb == "have" and tree.tense == "past" and obj is not None and obj.words and obj.words[-1][0] in ("baby", "kitten", "puppy", "calf", "lamb", "foal", "twin", "cub", "chick") and (tree.times or tree.advs) and not tree.there:
                 tree.verb = "give-birth"
-            if tree.verb in ("paint", "draw") and obj is not None and obj.words and obj.words[-1][0] in PAINTED:
+            if tree.verb == "spend" and obj is not None and obj.words and self.english.is_time(obj) and (tree.pps or tree.advs):  # spent three days in the mountains: stayed there for so long
+                tree.verb, tree.obj, tree.pps = "stay", None, [*(tree.pps or []), ("for", obj)]
+                obj = None
+            if tree.verb in ("miss", "miss-it") and obj is not None and obj.items and all(self.english.folk(one) for one in obj.items):  # we miss him and his cat
+                tree.verb = "long-for"
+            if tree.verb in ("paint", "draw") and not tree.comp and obj is not None and obj.words and obj.words[-1][0] in PAINTED:
                 tree.verb = "dye"
             if tree.verb == "exist" and tree.there and s is not None and s.words and s.words[-1][0] == "room" and not s.many and not s.det and not s.one:  # enough room for everyone
                 s.words = [*s.words[:-1], ("free-space", "")]
@@ -2029,6 +2034,8 @@ class Translator:
         english = "".join(c for c in unicodedata.normalize("NFKD", english) if not unicodedata.combining(c))  # café: cafe
         english = re.sub(r", (?:so|and|but) (?=(?:can|could|would|will|shall|do|does|did|is|are|was|were|have|has|what|where|why|how|who|when) (?:I|you|he|she|it|we|they|the|my|your)\b[^.!?]*\?)(\w)", lambda m: ". " + m[1].upper(), english)  # so could you buy some?
         english = re.sub(r"\b(You (?:can|may|could)\b[^.!?\"]*?), but ((?:please |don't |do not )?([a-z]+)\b)", lambda m: f"{m[1]}. {m[2].capitalize()}" if m[3] in ("give", "bring", "take", "put", "return") or m[2].startswith(("please", "don't", "do not")) else m[0], english)  # but give it back
+        english = re.sub(r", or (?=(?:do|did|are|can|will) (?:I|you|he|she|it|we|they)\b[^.!?]*\?)(\w)", lambda m: "? " + m[1].upper(), english)
+        english = re.sub(r", (?:so|and) please don't ", ". Don't ", english)  # it starts at nine, so please don't be late
         english = re.sub(r"(?<![^.!?] )\b(Yes|No), (?!no\b|yes\b)(\w)", lambda m: f"{m[1]}. {m[2].upper()}", english)
         out, words = [], re.findall(r"[a-z]+", re.sub(r'"[^"]*"', "", english).lower())
         verbs = [form for w in words for base, form in self.english.forms(w)[:1] if self.english.is_verb(base)]

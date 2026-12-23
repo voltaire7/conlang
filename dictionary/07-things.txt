@@ -416,7 +416,7 @@ hatch = low open-it(y, x)
 haystack = group(grass)
 attic-window = window roof(y)
 magnifier = glass big(see(y, y))
-lawnmower = tool(x, cut) grass(y)
+lawnmower, mower = tool(x, cut) grass(y)
 barbecue = roast outside
 
 baggage = luggage

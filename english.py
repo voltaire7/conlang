@@ -393,7 +393,7 @@ class English:
         self.verbs |= set("""despise pity relish loathe ponder retain utter assert lack tiptoe torment access accompany advance ambush anticipate assess charm cling commute compensate compose compromise conclude craft cripple dangle
             daydream delegate delight dictate dip discipline disguise dread emphasize ensure equip evolve exhibit fascinate foresee frown fuse analyze irritate evaluate retry dodge deprive enroll pardon prick distrust disobey disapprove halve
             lecture quote envy quiz coach honour litter pant slaughter crack-it exceed extract forge groan highlight interfere merge mumble nag obsess overhear persecute pierce plunge regulate revive revolve
-            smuggle soothe specify stagger sue supervise sustain testify thrive vary verify sprout exploit accelerate""".split())
+            smuggle soothe specify stagger sue supervise sustain testify thrive vary verify sprout exploit accelerate hail""".split())
         self.irregular, self.respelling = {}, False
         self.idioms = Idioms(HERE / "idioms.txt", self.forms)
         for entry in IRREGULAR.split():
@@ -472,6 +472,10 @@ class English:
             return m[0]
         form = {"spent": "past", "spends": "s", "spend": "base"}[m[1]]
         return f"{self.idioms.form(base, form)}{m[4]} for {m[2].removeprefix('all ') if not m[2].startswith('all ') else 'the whole ' + m[2][4:].removeprefix('of the ')}"
+
+    def unwind(self, word):
+        """Driving: drive."""
+        return next((b for b, f in self.forms(word.lower()) if f == "ing" and self.is_verb(b)), word)
 
     def had_done(self, m):
         """I had my hair cut: I made someone cut it."""
@@ -577,6 +581,7 @@ class English:
         return self.memo[key]
 
     def tokens(self, text):
+        text = re.sub(r"\b((?:[Dd]oes|[Dd]id) [^.?!]*?)\bhurt(?=[?]| (?:when|if|a lot|much|now|today)\b)", r"\1ache", text)
         low = text.lower()
         self.compared = set() if re.search(r"\bthan\b|^the \w+er\b", low) else {b for w in re.findall(r"\b[a-z]+er\b", low) for b, f in self.forms(w) if f == "er"} | {"good" for w in re.findall(r"\bbetter\b", low)} | {"bad" for w in re.findall(r"\bworse\b", low)} | set(re.findall(r"\bmore ([a-z]+)\b", low))
         text = text.replace("’", "'").replace("—", ", ").replace(" - ", ", ")
@@ -740,6 +745,27 @@ class English:
         text = re.sub(r"\b(milk|meat|fish|food|cheese|cream|soup|yoghurt|yogurt|chicken|ham) (?:(has|have|had) )?(?:gone|went) (?:off|bad)\b", lambda m: f"{m[1]} {'was' if m[2] == 'had' else 'is' if m[2] else 'became'} rotten", text)
         text = re.sub(r"\b(alarm|alarm clock|bell)( has| had|) (?:went|gone) off\b", r"\1\2 rang", text)
         text = re.sub(r"\b(call|calls|called|calling) (?=(?:the|my|our|his|her|their|a) (?:[a-z]+ )?(?:company|station|office|shop|bank|hotel|restaurant|school|hospital|police|ambulance|agency|helpline|taxi|number)\b(?! (?:a|an|the)\b))", lambda m: m[1].replace("calling", "phoning").replace("called", "phoned").replace("calls", "phones").replace("call", "phone") + " ", text)
+        text = re.sub(r"^((?:When|Where) did (?:I|you|he|she|it|we|they|(?:the|your|my|his|her|our|their) [a-z]+)) last ", r"\1 ", text)
+        text = re.sub(r"\b(get|gets|got|getting|need|needs|needed) (?:some |more |enough |a little |a good )?rest(?=[.,!?]|$| (?:and|before|after|now|today|tonight)\b)", lambda m: {"get": "rest-up", "gets": "rests-up", "got": "rested-up", "getting": "resting-up"}.get(m[1], m[1] + " to rest-up").replace("rests-up", "relaxes").replace("rested-up", "relaxed").replace("resting-up", "relaxing").replace("rest-up", "relax"), text)
+        text = re.sub(r"\b(return|returns|returned|returning) (?=(?:the|this|that|these|those|my|your|his|her|our|their|it|them|some)\b(?! (?:day|morning|evening|night|week|month|year|summer|winter|time|same)\b))", lambda m: {"return": "give back", "returns": "gives back", "returned": "gave back", "returning": "giving back"}[m[1]] + " ", text)
+        text = re.sub(r"\b((?:wrong|right|correct|exact|small|loose|enough|any|some|your|the|my|his|her) )change(?=[.,!?]|$| (?:for|at|in|back|on)\b)(?! in)", r"\1change-money", text) if re.search(r"\b(?:gave|give|keep|kept|counted|wrong|exact|loose|have|got|cashier|coins?)\b[^.]*\bchange\b", text) else text
+        text = re.sub(r"\b(can't|cannot|can not|couldn't|could not) (\w+) until (?=\w)", lambda m: f"{'can' if m[1].startswith('can') else 'could'} {m[2]} after ", text)
+        text = re.sub(r"\b[Ii]t(?: is|'s| was) (?:getting|really|very|so) (cold|hot|dark|late|warm|windy)(?= in here| outside|[.,!?]|$)", lambda m: f"the weather {'was' if 'was' in m[0] else 'is'}{' getting' if 'getting' in m[0] else ' very'} {m[1]}" if m[1] in ("cold", "hot", "warm") and (" when " in text or "in here" in text) else m[0], text)
+        text = re.sub(r"\b(rain(?:s|ed|ing)?|snow(?:s|ed|ing)?|blow(?:s|ing)?|blew)( so| very| too| really|) hard\b", lambda m: m[1] + {" so": " so much", " too": " too much"}.get(m[2], " a lot"), text)
+        text = re.sub(r"\b(work|works|worked|working|study|studies|studied|train|trained|try|tried) harder(?: than (?:anyone|everyone|anybody|everybody) else)?\b", lambda m: m[1] + (" more than the others" if " than " in m[0] else " more" if text[m.end():].startswith(" than") else " a lot"), text)
+        text = re.sub(r"^Do (I|we|you|they) need ((?:a|an|the|your|some) [a-z]+) to (?=[a-z]+ (?:the|a|this|in|to)\b)", r"Must \1 have \2 to ", text)
+        text = re.sub(r"\b([Nn]eed|[Nn]eeds) ((?:a|an|the|your|some) [a-z]+) to (?=[a-z]+ (?:the|a|this|in|to)\b)", lambda m: f"must have {m[2]} to ", text) if not re.search(r"\bdoes\b", text, re.I) else text
+        text = re.sub(r"\bacross from\b", "near", text)
+        text = re.sub(r"\b(walk|walks|walked|walking|drive|drives|drove|driving|go|goes|went|run|ran) past(?= (?:the|a|an|my|your|his|her|our|their)\b)", lambda m: {"walk": "pass", "drive": "pass", "go": "pass", "run": "pass", "walks": "passes", "drives": "passes", "goes": "passes", "walking": "passing", "driving": "passing"}.get(m[1], "passed"), text)
+        text = re.sub(r"\bparking (?:lot|space)\b", "parking-lot", text)
+        text = re.sub(r"\blawn ?mower\b", "lawnmower", text)
+        text = re.sub(r"\b(phone|computer|music|laptop|radio|cable|bluetooth|connect\w*)\b([^.?!]*) (speakers?)\b", r"\1\2 loud\3", text)
+        text = re.sub(r"\b(like|likes|liked|love|loves|loved|hate|hates|hated|enjoyed) it (here|there)\b", lambda m: f"{m[1]} {'this' if m[2] == 'here' else 'that'} place", text)
+        text = re.sub(r"\b([Ww]ho |[Ss]omeone |[Ss]omebody |I |[Hh]e |[Ss]he |[Ww]e |[Tt]hey |[Yy]ou )(?:left|leaves|leave) ((?:the|my|your|his|her) (?:lights?|oven|stove|TV|radio|heating|computer|tap|iron|engine|lamp))((?: [a-z]+){0,3}?) on\b", r"\1did not turn off \2\3", text)
+        text = re.sub(r"\b(lose|loses|lost) ((?:the|a|an|every|our|their|his|her|this|that) (?:[a-z]+ )?(?:match|game|race|fight|final|war|battle|election|contest))\b", lambda m: {"lose": "did not win" if re.search(r"\b(?:we|they|I|you)\s*$", text[:m.start()]) else "not win", "loses": "does not win", "lost": "did not win"}[m[1]] + " " + m[2], text)
+        text = re.sub(r"\b(act|acts|acted|look|looks|looked) (?:the same|alike)(?=[.,!?]|$)", lambda m: {"s": "is", "d": "were"}.get(m[1][-1], "are") + " similar" if m[1].startswith("look") else m[0], text)
+        text = re.sub(r"\b(so |too |)(slow|old|weak|small|new|fast) to run (?=(?:this|that|the|my|new|any) )", r"\1\2 to use ", text)
+        text = re.sub(r"(?<=[a-z]) both (?=[a-z]+(?:ed|ght|ew|id|nt)\b)", " ", text)
         if alone := re.match(r"Only (I|you|he|she|we|they) ([a-z]+)\b", text):  # only he remembered: he was the only person who did
             past = alone[2] in ("was", "were", "had", "did", "could") or any(form == "past" for _, form in self.forms(alone[2])[:1])
             be = ("were" if alone[1] in ("you", "we", "they") else "was") if past else {"I": "am", "he": "is", "she": "is"}.get(alone[1], "are")
@@ -1977,6 +2003,7 @@ class English:
     def read(self, text):
         """The cheapest way to read a sentence: (tree, skipped words, unknown words)."""
         asks = text.rstrip(" \"'").endswith("?")
+        text = re.sub(r"^([A-Z][a-z]*ing)( [^.]*?)? is (\w+er|more \w+) than ([a-z]+ing)( [^.]+)?\.$", lambda m: f"It is {m[3]} to {self.unwind(m[1])}{m[2] or ''} than to {self.unwind(m[4])}{m[5] or ''}.", text)
         if better := re.fullmatch(r"(It (?:is|was|would be|'s)) (more \w+|\w+) to (.+?) than (?:to )?(.+?)([.!]*)", text):
             word = better[2].removeprefix("more ")
             if base := word if " " in better[2] else next((b for b, form in self.forms(word) if form == "er"), None):
