@@ -105,7 +105,7 @@ Picking from five is easy, so later models had to name the word with nothing to 
 
 ![A few sentences, translated](translation.svg)
 
-It works by rules, so it never makes anything up. Words that it doesn't know are left out, and it says so. To see how good it is, three language models that hadn't seen the tests each wrote 100 new sentences and judged the results: 249 of the 300 came out right, about five in six. The three rounds before that gave 241, 236 and 226. Every round had new sentences and new judges, so a few points up or down mean little.
+It works by rules, so it never makes anything up. Words that it doesn't know are left out, and it says so. To see how good it is, three language models that hadn't seen the tests each wrote 100 new sentences and judged the results: 249 of the 300 came out right, about five in six. The three rounds before that gave 241, 236 and 226. Every round had new sentences and new judges, so a few points up or down mean little. Nearly all of the 51 mistakes have been fixed since, and the score doesn't count that.
 
 It also says where it isn't sure, and why: a word with two meanings, an "it" that could be someone else, a word that left no trace. In that same round it noticed 26 of the 51 mistakes. It also doubted or reported 32 of the 249 good sentences. So a sentence without a warning was right about 90% of the time, and one with a warning was wrong nearly half of the time.
 
@@ -251,7 +251,7 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 | `grids.py` | the tool |
 | `dictionary/`, `dictionary.py` | the big dictionary, and the tool for it |
 | `ideas.txt`, `ideas.py` | a draft of 60 ideas between the atoms and the words, and a tool that says words with them |
-| `translate.py`, `translate-tests.txt` | the translator, and about 2,400 sentences with what they should become |
+| `translate.py`, `translate-tests.txt` | the translator, and about 2,500 sentences with what they should become |
 | `doubt.py`, `doubts.txt`, `rewordings.txt` | what says where the translator could be wrong, the words with two meanings, and the usual rewordings |
 | `families.txt` | the rules that make *washable* from *wash* |
 | `english.py`, `english.txt` | what reads the English, and what kind of word each English word is |

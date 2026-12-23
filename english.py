@@ -254,6 +254,56 @@ def clock(minutes, hour):
     return f"clock-{h}-{minutes}" if minutes >= 0 else f"clock-{(h - 1) or 12}-{60 + minutes}"
 
 
+LANGUAGES = "English|German|French|Spanish|Italian|Portuguese|Dutch|Russian|Polish|Greek|Latin|Arabic|Hebrew|Turkish|Chinese|Japanese|Korean|Hindi|Swedish|Danish|Norwegian|Finnish|Hungarian|Czech|Latis"
+
+
+def early(text):
+    """Whole phrases that are clearer in other words, before anything else is read."""
+    for phrase, one in EARLY:
+        text = swap(phrase, one, text)
+    return text
+
+
+EARLY = [
+    (rf"\b(?:a little|a bit of|some|good|fluent) (?=(?:{LANGUAGES})(?=[.,!?]| and\b| at\b| in\b| from\b| with\b))", ""),
+    (r"\b(?:a little|a bit|slightly) (?=(?:better|worse|[a-z]+ier|older|younger|taller|smaller|bigger|larger|longer|shorter|warmer|colder|cheaper|faster|slower|higher|lower|weaker|stronger|louder|quieter|darker|lighter|hotter|cooler|thinner|fatter|nicer|harder|more [a-z]+)\b)", ""),
+    (r"\b(I|[Hh]e|[Ss]he) felt ((?:much )?)better\b", r"\1 was \2healthier"), (r"\b([Hh]e|[Ss]he) feels ((?:much )?)better\b", r"\1 is \2healthier"),
+    (r"^(?:Could|Can|May) (I|we) (?:please )?(?:have|get) ([^?]+?)(?:,? please)?\?", r"\1 would like \2."),
+    (r"(?<=[a-z,] )([Ii])t (looks|looked) like (rain|snow)\b", lambda m: f"{'M' if m[1] == 'I' else 'm'}aybe it {'will' if m[2] == 'looks' else 'would'} {m[3]}"),
+    (r"\b(?:this|that|the) ([a-z]+) in a (larger|bigger|smaller) size\b", r"a \2 \1"),
+    (r"\b[Ii]t (is|was) ((?:almost |nearly )?)closing time\b", r"the shop \1 \2closed"),
+    (r"\b(are|were) (?:both )?the same age(?! as)\b", r"\1 equally old"),
+    (r"\b(am|is|are|was|were) the same age as\b", r"\1 as old as"),
+    (r"\b(a woman|a man|someone|somebody|[Hh]e|[Ss]he|I|[Ww]e|[Tt]hey) (have|has|had) been (friends|married|neighbours|a couple|enemies)([^.,?!]*?) since (?=(?:I|he|she|we|they|you) (?:was|were)\b)", r"\1 became \3\4 when "),
+    (r"\b([Ww])e(?:'ve) been (friends|married|neighbours|enemies)([^.,?!]*?) since (?=(?:I|he|she|we|they|you) (?:was|were)\b)", r"\1e became \2\3 when "),
+    (r"\bwhen (I|he|she|we|they|you) (was|were) (six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|\d+)(?=[.,!?])", r"when \1 \2 \3 years old"),
+    (r"\blay(?:ing)? (eggs|an egg)\b", lambda m: ("making " if "ing" in m[0] else "make ") + m[1]), (r"\blays (eggs|an egg)\b", r"makes \1"), (r"\blaid ((?:[a-z]+ )?eggs?)\b", r"made \1"),
+    (r"\b(I|[Yy]ou|[Hh]e|[Ss]he|[Ww]e|[Tt]hey) (am|is|are|was|were) (completely |totally |really |)worn out\b", r"\1 \2 exhausted"),
+    (r"\b(is|are|was|were) (?:completely |totally |)worn out\b", r"\1 old and broken"),
+    (r"\b(spen[dt]s?) (more|less) time ([a-z]+ing) than ([a-z]+ing)\b", lambda m: (does := {"spent": "did", "spends": "does"}.get(m[1], "do")) and ", but ".join(f"{does} {'' if much else 'hardly '}{'catch fish' if one == 'fishing' else 'BASE:' + one}{' a lot' if much else ''}" for one, much in ((m[3], m[2] == "more"), (m[4], m[2] == "less")))),
+    (r"\b(lost|lose|loses)\b([^.,?!]*) by (one|two|three|four|five|six|seven|eight|nine|ten|\d+) (goals?|points?)(?=[.,!?])", r"\1\2, and the difference was \3 points"),
+    (r"\b(win|won|wins|lose|lost|loses|play|played|reach|reached) the final(?=[.,!?]| and| against| on| in)", r"\1 the last match"),
+    (r"\b[Hh]ow many times (?:a|an|per|each|every) (day|week|month|year) ([^?]+)\?", r"How often \2 every \1?"),
+    (r"\bgo running\b", "run"), (r"\bgoes running\b", "runs"), (r"\bwent running\b", "ran"),
+    (r"\bhalf an hour\b", "thirty minutes"),
+    (r"\b([Ee]very|[Ll]ast|[Tt]his|[Nn]ext) Christmas\b", r"\1 winter at the holiday"),
+    (r"\b(at|over|for|before|after|until) Christmas\b", r"\1 the winter holiday"), (r"\bChristmas\b(?! \w+s?\b)", "the winter holiday"),
+    (r"\b(pay|pays|paid|paying)\b([^.,?!]*?) in cash\b", r"\1\2 with cash"), (r"\bby (?:credit |debit |bank )?card\b", "with a credit-card"),
+    (r"\bthan the last one\b", "than the previous one"),
+    (r"\b(has|have) never been (?:out|outside)(?: of)? (?=[A-Z])", r"\1 never left "), (r"\bhad never been (?:out|outside)(?: of)? (?=[A-Z])", "had never left "),
+    (rf"\b(my|your|his|her|our|their|the) ({LANGUAGES}) (homework|lesson|lessons|teacher|class|exam|test|book)\b", r"\1 language \3"),
+    (r"\b(was|were) going to ([a-z]+ [^.?!]*?),? but\b", lambda m: f"wanted to {m[2]}, but"),
+    (r"\b(called|calls|call) to (?=(?:thank|say|ask|tell|invite|complain|apologize|congratulate|wish)\b)", lambda m: {"called": "phoned", "calls": "phones", "call": "phone"}[m[1]] + " to "),
+    (r"\bthe finish(?:ing)? line\b", "the end of the race"), (r"\b(cross|crosses|crossed) the end of the race\b", lambda m: {"cross": "reach", "crosses": "reaches", "crossed": "reached"}[m[1]] + " the end of the race"),
+    (r"\ball the way(?=[.,!?])", "all the time"),
+    (r"\b(visit\w*|help\w*)( [^.,?!]*?)\b(him|her|them)\b([^.,?!]*) and (do|does|did) (?:his|her|their) (shopping|homework|laundry|cooking|cleaning)\b", r"\1\2\3\4 and \5 the \6 for \3"),
+    (r"\b(gave|give|gives) (me|you|him|her|us|them) (two|three|four|five|six|seven|eight|nine|ten|\d+)(?=[.,!?]| and\b| but\b)", r"\1 \3 to \2"),
+    (r"\b(live|lives|lived|is|are|was|were) (two|three|four|five|six|a few|\d+) (streets|houses|doors) (?:away )?from (me|us)\b", lambda m: f"{m[1]} near {m[4]}, and there {'were' if m[1] in ('lived', 'was', 'were') else 'are'} {m[2]} {m[3].replace('doors', 'houses')} between us"),
+    (r"^((?:All |Many |Most )?[A-Z]?[a-z]+s) (are|were) ([a-z]+er|more [a-z]+) ((?:at|in|on) (?:the|a) [a-z]+) than (?=(?:at|in|on) (?:the|a) [a-z]+[.!])", lambda m: f"{m[1]} {m[4]} {m[2]} {m[3]} than {m[1][0].lower()}{m[1][1:]} that {m[2]} "),
+    (r"\b(feel|feeling|feels|felt) all ?right\b", r"\1 well"),
+]
+
+
 MULTI = [(rf"half past ({OCLOCK})", lambda m: clock(30, m[1])), (rf"(?:a )?quarter past ({OCLOCK})", lambda m: clock(15, m[1])), (rf"(?:a )?quarter to ({OCLOCK})", lambda m: clock(-15, m[1])),
          (rf"(five|ten|twenty|twenty-five)(?: minutes)? past ({OCLOCK})", lambda m: clock(HOURS[m[1]], m[2])), (rf"(?<=at )(five|ten|twenty|twenty-five) to ({OCLOCK})", lambda m: clock(-HOURS[m[1]], m[2])),
          (r"(\d\d?):(\d\d)", lambda m: clock(int(m[2]), m[1])),
@@ -631,6 +681,7 @@ class English:
         return self.memo[key]
 
     def tokens(self, text):
+        text = early(text)
         text = swap(r"\b((?:[Dd]oes|[Dd]id) [^.?!]*?)\bhurt(?=[?]| (?:when|if|a lot|much|now|today)\b)", r"\1ache", text)
         low = text.lower()
         self.compared = set() if re.search(r"\bthan\b|^the \w+er\b", low) else {b for w in re.findall(r"\b[a-z]+er\b", low) for b, f in self.forms(w) if f == "er"} | {"good" for w in re.findall(r"\bbetter\b", low)} | {"bad" for w in re.findall(r"\bworse\b", low)} | set(re.findall(r"\bmore ([a-z]+)\b", low))
@@ -1074,7 +1125,7 @@ class English:
             if w.endswith("'s"):
                 yield from self.nominal(i + 1, Np(owner=Np(name=w[:-2]), det="the"), 0)
             else:
-                yield i + 1, 0, Np(name=w)
+                yield i + 1, 0, Np(name=w, words=[("language", "")]) if w in LANGUAGES.split("|") else Np(name=w)
             return
         if w == "what":  # what we see depends on what we know
             for end, c, who in self.np(i + 1):
@@ -1114,7 +1165,7 @@ class English:
             if w in ("a", "an", "another", "some", "any"):
                 np = np.but(det="a", one=w in ("a", "an", "another") or None, number="some" if w == "some" else np.number, words=[("another", "")] if w == "another" else np.words)
             elif w in SURE:
-                np = np.but(det="the")
+                np = np.but(det="the", here=w == "this" or None)
             elif w in ("every", "each", "all"):
                 np = np.but(det="every", whole=w == "all" or None, one=w != "all" or None)
             elif w == "no":
@@ -1236,6 +1287,8 @@ class English:
                         np = np.but(number=None)
                     said = np.but(words=[*words, (base, "")], many=many or base in SAMES and None, number="many" if form == "s" and np.number is None and np.det != "every" else np.number)
                     yield end, c + (0.1 if not (sure or many) and False else 0), said
+                    if np.det == "the" and not many and t[end:end + 1] and t[end][0].isupper() and not t[end].endswith("'s") and t[end].lower() not in DAYS and self.folk(said):  # my brother Tom
+                        yield end + 1, c + 0.2, said.but(called=t[end])
                     if form == "base" or end - j > 1:
                         stack.append((end, [*words, (base, "")], c + 0.05, True))
             w = t[j] if j < len(t) else ","
@@ -1779,7 +1832,7 @@ class English:
                 if form == "ly" or form in ("er", "est") and claim.verb != "be" or base in ("fast", "hard", "loud", "slow", "quick", "high", "low", "deep", "alone", "far", "late", "early") and form == "base" and claim.verb != "be":
                     if t[end:end + 1] == ["than"] and (form == "er" or v in ("more", "less")):
                         found += [(end2, c + c2, claim.but(advs=[*(claim.advs or []), (base, "less" if v == "less" else "more", who)]), gap) for end2, c2, who in self.than(end + 1)]
-                    found.append((end, c + extra + 0.05, claim.but(advs=[*(claim.advs or []), (base, "most" if form == "est" else "excess" if form == "er" else degree)], overly=v == "too" or claim.overly), gap))
+                    found.append((end, c + extra + (1 if i > 0 and claim.verb == "make" and claim.obj is not None and form in ("er", "est") else 0.05), claim.but(advs=[*(claim.advs or []), (base, "most" if form == "est" else "excess" if form == "er" else degree)], overly=v == "too" or claim.overly), gap))
                     if form == "ly" and t[end:end + 1] == ["and"]:  # slowly and clearly
                         found += [(end2, c + c2 + 0.05, claim.but(advs=[*(claim.advs or []), (base, degree), (base2, "")]), gap) for end2, base2, form2, c2 in self.readings(end + 1) if form2 == "ly"]
             for end, c, np in self.plain(j):
