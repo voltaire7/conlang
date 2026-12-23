@@ -105,9 +105,9 @@ Picking from five is easy, so later models had to name the word with nothing to 
 
 ![A few sentences, translated](translation.svg)
 
-It works by rules, so it never makes anything up. Words that it doesn't know are left out, and it says so. To see how good it is, three language models that hadn't seen the tests each wrote 100 new sentences and judged the results: 226 of the 300 came out right, about three in four. Two rounds before that gave 241 and 236.
+It works by rules, so it never makes anything up. Words that it doesn't know are left out, and it says so. To see how good it is, three language models that hadn't seen the tests each wrote 100 new sentences and judged the results: 249 of the 300 came out right, about five in six. The three rounds before that gave 241, 236 and 226. Every round had new sentences and new judges, so a few points up or down mean little.
 
-It also says where it isn't sure, and why: a word with two meanings, an "it" that could be someone else, a word that left no trace. In that same round it noticed 41 of the 74 mistakes, where before it would have noticed 25. It also doubted or reported 31 of the 226 good sentences. So a sentence without a warning was right about 86% of the time, and one with a warning was wrong more often than not. Many sentence patterns and a few more checks were added after that round, and nobody has judged it again since.
+It also says where it isn't sure, and why: a word with two meanings, an "it" that could be someone else, a word that left no trace. In that same round it noticed 26 of the 51 mistakes. It also doubted or reported 32 of the 249 good sentences. So a sentence without a warning was right about 90% of the time, and one with a warning was wrong nearly half of the time.
 
 [`english.py`](english.py) reads the English, and `translate.py` says it in Latis. It can handle lists, questions, commands, quotes, and clauses such as "the bridge that the soldiers destroyed".
 
