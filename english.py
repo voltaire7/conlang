@@ -55,7 +55,7 @@ GIVE = set("give send bring show sell lend pay teach offer tell ask hand-over re
 BUY = set("buy cook fetch find draw sing bake knit pour order-it get choose prepare sew save leave".split())
 MAKE = {"make", "let", "force-it", "force", "allow", "help", "see", "hear", "watch", "want", "ask", "tell", "teach", "order-it", "order", "expect", "need", "feel", "beg", "forbid", "find",
         "cause", "command", "invite", "persuade", "encourage", "warn", "get", "notice"}
-CALL = {"elect", "appoint", "make", "find", "call", "name-it", "keep", "turn", "leave", "paint", "think", "consider", "choose"}
+CALL = {"elect", "appoint", "make", "find", "call", "name", "name-it", "keep", "turn", "leave", "paint", "think", "consider", "choose"}
 THAT = set("think believe know hope wish fear imagine dream expect remember forget feel say tell promise claim see hear learn understand notice discover guess decide doubt "
            "realize recognize suppose suggest prove show explain announce agree swear answer write read find mean admit pretend teach predict complain regret complain "
            "worry declare warn argue reply shout scream whisper ask want find-out".split())
@@ -816,14 +816,36 @@ class English:
             low, plain = word.lower(), word.removesuffix("'s")
             if word in ("USED", "LETUS", "anearly"):
                 continue
+            if word.startswith("named-") and word[6:7].isupper():
+                self.names.add(word[6:].replace("-", " "))
+                continue
             if i and word[0].isupper() and (out[i - 1] in ("the", "a", "an") or lowered == i - 1) and self.forms(low) and plain not in self.names:
                 out[i], lowered = low, i  # the North Wind
                 continue
-            is_name = word[0].isupper() and low not in ("i", "god") and (plain in self.names or i == 0 and plain in self.people and not (out[1:2] and (out[1].lower() in DETS or out[1].lower() in OWNERS or out[1].lower() in PRONOUNS)) or (i > 0 and out[i - 1] not in (":", ";")) or not (self.forms(plain.lower()) or self.closed(low) or plain.lower().split("-")[0] in ("long",)))
+            is_name = word[0].isupper() and low not in ("i", "god") and (plain in self.names or i == 0 and (self.alone(low, out[1:2]) or self.before_name(low, out[1:2])) or i == 0 and plain in self.people and not (out[1:2] and (out[1].lower() in DETS or out[1].lower() in OWNERS or out[1].lower() in PRONOUNS)) or (i > 0 and out[i - 1] not in (":", ";")) or not (self.forms(plain.lower()) or self.closed(low) or plain.lower().split("-")[0] in ("long",)))
             if is_name:
                 self.names.add(plain)
             out[i] = word if is_name else low.replace(";", ",").replace(":", ",")
-        return out
+        whole = []
+        for word in out:  # Billy Butcher is one person
+            plain = word.removesuffix("'s")
+            if whole and word[0].isupper() and whole[-1][0].isupper() and not whole[-1].endswith("'s") and not {plain.lower().removesuffix("s"), whole[-1].lower().removesuffix("s")} & {day.lower() for day in DAYS} and "I" not in (plain, whole[-1]):
+                whole[-1] += " " + word
+                self.names.add(whole[-1].removesuffix("'s"))
+            else:
+                whole.append(word)
+        return whole
+
+    def alone(self, word, after):
+        """An animal without "the" is someone's name: Wolf was kind."""
+        made = self.latis.made.get(self.known.get(word), "")
+        return made.split(" ")[0] in ("animal", "bird", "mammal", "reptile", "insect") and word not in ("animal", "bird", "chicken", "duck", "goose", "turkey", "lamb") and bool(after) and any(self.is_verb(b) and form in ("s", "past") or b in ("is", "was", "has", "had") for b, form in [(after[0], ""), *self.forms(after[0])])
+
+    def before_name(self, word, after):
+        """Whether a first word is part of the name after it: Brave Wolf ran, but poor Rose cried."""
+        if not after or not after[0][0].isupper() or after[0].lower() in DAYS or after[0].lower() == "i" or self.closed(word) or self.is_time_word(word) or word in ("yesterday", "today", "tomorrow", "tonight", "poor", "dear") or self.is_verb(word) or any(self.is_verb(b) for b, _ in self.forms(word)):
+            return False
+        return self.is_noun(word) or self.is_adjective(word) and after[0].removesuffix("'s") not in self.people
 
     # ---- Someone or something ----
 
@@ -881,6 +903,8 @@ class English:
         if t[i].startswith("rank-") and np.words:  # page ten
             w = t[i].removeprefix("rank-")
             found.append((i + 1, -0.5, np.but(rank=HOURS.get(w) or int(w))))
+        if t[i].startswith("named-") and np.words:  # a man called Wolf
+            found.append((i + 1, -0.5, np.but(rels=[*(np.rels or []), Clause(verb="name", obj=Np(name=t[i][6:].replace("-", " ")), subj=Np(gap=True), passive=True)])))
         if t[i] == "of" and not np.name:
             found += [(end, c + (0.6 if owner.items and not owner.items[0].det and owner.items[-1].det == "a" else 0), np.but(owner=owner, of=True)) for end, c, owner in self.np(i + 1) if not np.owner]
         elif t[i] in PREPS and t[i] not in ("as", "like") and (not np.pron or np.pron in ("everyone", "someone", "nobody", "something", "nothing", "everything")):
@@ -1493,7 +1517,7 @@ class English:
             c += 0.4 if w == "her" and who.owner and verb in ("tell", "teach", "show", "give", "offer", "send", "bring", "ask") and end == len(t) else 0  # he told her funny stories
             if end < len(t) and (verb, t[end]) in PHRASES and not (t[end] in ("on", "in", "over") and end + 1 < len(t) and t[end + 1] not in (",", "and", "but") and t[end + 1] not in SUBS):  # give it back
                 yield end + 1, c - 0.2, bare.but(verb=PHRASES[verb, t[end]], obj=who), gap
-            c += 0.15 if verb in ("call", "name-it") and len(who.words or []) > 1 else 0  # called the light day
+            c += 0.15 if verb in ("call", "name", "name-it") and len(who.words or []) > 1 else 0  # called the light day
             c += 0.3 if self.is_time(who) and verb not in ("love", "hate", "like", "see", "remember", "forget", "spend", "waste", "need", "want", "have", "call") else 0
             yield end, c + (1 if verb in ("sleep", "come", "arrive", "die", "exist", "live") and (not who.words or who.words[-1][0] != "life") else 0), bare.but(obj=who), gap
             if verb in GIVE | {"take"} and end < len(t) and (who.pron or who.name or who.items or self.folk(who)):
@@ -1505,7 +1529,7 @@ class English:
             if verb in CALL and end < len(t):
                 for end2, c2, item in self.what(end):
                     if item[0] in ("is", "who"):
-                        yield end2, c + c2 + (0.1 if item[0] == "is" else 0.05 if verb in ("call", "name-it") else 0.4 if verb in ("make", "call", "name-it", "think", "consider", "choose") else 3), bare.but(obj=who, comp=[item]), gap
+                        yield end2, c + c2 + (0.1 if item[0] == "is" else 0.05 if verb in ("call", "name", "name-it") else 0.4 if verb in ("make", "call", "name-it", "think", "consider", "choose") else 3), bare.but(obj=who, comp=[item]), gap
             if verb in MAKE and end < len(t):
                 to = t[end] == "to"
                 no = t[end:end + 2] == ["not", "to"]

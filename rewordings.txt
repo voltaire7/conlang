@@ -137,6 +137,7 @@ moment = ?
 move = dwell think predecessor
 mrs = ?
 myself = ?
+name = ?
 neither = not
 nice = pleasant
 nobody = someone

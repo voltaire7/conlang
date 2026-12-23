@@ -64,7 +64,9 @@ So "2 is equal to 1 plus 1" is `equal(2, union(1, 1))`, and [`compute.py`](compu
 | `called(x, old)` | someone called Old | *ta-ken-penfë* |
 | `called(y, old)` | someone else called Old | *tan-ken-penfë* |
 
-So someone called Old can be young without a contradiction. The translator doesn't use this yet: names in English still become numbers.
+So someone called Old can be young without a contradiction. You only need the name once in a text, together with a number. After that the number is enough.
+
+The translator does this too. *Billy Butcher met Rose* becomes `equal(x, -2) equal(y, -3) called(x, butcher) called(y, rose) meet`. A name that isn't a word, like *Ben*, is only a number. So is *Bill*, since a Bill isn't an invoice.
 
 **Minds** hold that something is so. *Pain* is not that its insides are broken, but that *in here is that* they are. So a broken cup isn't in pain, and someone can be in pain without being broken.
 

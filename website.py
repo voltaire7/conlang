@@ -21,6 +21,7 @@ SOURCES = ["grids.py", "grids.txt", "dictionary.py", "english.py", "english.txt"
 SAMPLES = [
     "The old man heard a wolf. He was afraid, so he made a fire.",
     "2 is equal to 1 plus 1. If 3 times x minus 4 is 11, what is x? 1 plus 1 is 3.",
+    "Billy Butcher met a girl called Rose. Her dog is named Star. Star is young.",
     "Why did the empire fall?",
     "If nobody helps us, we will all die.",
     "The bridge that the soldiers destroyed was very old.",

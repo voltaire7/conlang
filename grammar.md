@@ -1,6 +1,6 @@
 # The grammar of Latis, next to other languages
 
-What each part of grammar does in Latis, where the idea is also found, and where Latis still copies English. The translator follows these rules. There are no sounds and no names of people here.
+What each part of grammar does in Latis, where the idea is also found, and where Latis still copies English. The translator follows these rules. How it sounds and how people are named is in the README.
 
 | Feature | In Latis | Compare |
 |---|---|---|

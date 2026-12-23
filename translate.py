@@ -18,6 +18,7 @@ from multiprocessing import Pool
 from pathlib import Path
 
 import compute
+import english
 import grids
 from dictionary import Dictionary
 from doubt import Doubt, rivals
@@ -50,8 +51,8 @@ THINGS = set("type iron water milk mark nail stamp seal film queue score flood s
 ATOMIC = {"people", "possible", "impossible", "true", "false", "certain", "necessary", "same"}  # said with atoms, and not always with a word
 
 
-# In English "he" and "she" depend on who has a name like this. Latis has no names, so these only say who is meant.
-MEN = set("""Adam Alan Albert Andrew Anthony Arthur Ben Benjamin Bill Bob Brian Carl Carlos Charles Charlie Chris Colin Daniel Dan Dave David Dennis Diego Edward Eric Ethan Felix Frank Fred Gary Geoff George Gerald Graham Greg Harry Henry Hugo Ian Isaac
+# In English "he" and "she" depend on who has a name like this. In Latis it doesn't, so these only say who is meant.
+MEN = set("""Adam Alan Albert Andrew Anthony Arthur Ben Benjamin Bill Billy Bob Brian Carl Carlos Charles Charlie Chris Colin Daniel Dan Dave David Dennis Diego Edward Eric Ethan Felix Frank Fred Gary Geoff George Gerald Graham Greg Harry Henry Hugo Ian Isaac
     Ivan Jack Jacob Jake James Jason Jeff Jerry Jim Joe John Jonathan Joseph Josh Juan Karl Keith Ken Kevin Leo Leon Liam Louis Lucas Luke Marco Mark Martin Matthew Matt Max Michael Mike Mohammed Nathan Neil Nick Noah Oliver Omar Oscar Owen Pablo Patrick Paul Pedro
     Pete Peter Philip Phil Ralph Richard Rick Rob Robert Roger Ryan Sean Simon Stephen Steve Steven Stuart Thomas Tim Toby Tom Tony Victor Walter William Socrates""".split())
 WOMEN = set("""Abigail Alice Amanda Amelia Amy Ana Andrea Angela Ann Anna Anne Barbara Bella Beth Betty Brenda Carla Carol Caroline Catherine Charlotte Chloe Christine Claire Clara Daisy Diana Donna Dorothy Elena Elizabeth Ella Ellen Emily Emma Eva Eve Fatima Fiona
@@ -84,6 +85,8 @@ CATCHABLE = set("bus train tram plane flight boat ferry target goal shot ball me
 CHARGED = set("battery phone telephone laptop computer car camera toy torch".split())
 WORKED = set("company bank government newspaper firm hospital school university business factory shop museum agency police army council".split())
 MONEY = set("dollar euro pound cent coin money-unit penny".split())
+CHANCE = set("Betty Bill Billy Eve Mark Pat Peter Rob Sue Will".split())  # these only look like a word: a Bill is no invoice
+LANDS = set("China Turkey Bath Reading Nice Cork New North South East West Great United Saint San Los Mr Mrs Ms Miss Dr Prof St Sir Lord Lady King Queen Uncle Aunt".split())  # and these don't name anyone by an idea
 TOWNS = set("town city village country market street station school shop supermarket park beach sea airport home work barn office".split())  # "it" is seldom one of these
 MACHINES = set("motorcycle car engine machine bike bicycle boat bus truck van tractor computer lawnmower motor plane scooter lorry".split())
 CAUSED = set("boil bounce melt shrink roll spin spread shake sink swing drown explode float freeze".split())  # to boil water: to make it boil
@@ -112,7 +115,7 @@ class Translator:
         self.doubts, self.prons, self.again = [], [], set()  # why each sentence could be wrong; who a pronoun could also be; what was named before
         self.hint = self.sought = None
         self.count, self.kinds, self.last, self.story, self.told = 0, {}, [], False, {}
-        self.order, self.used = {}, set()
+        self.order, self.used, self.titled, self.asking = {}, set(), set(), False
         self.unsaid, self.joined = None, False
         self.tight, self.each, self.speaker = False, False, None
         self.nobody, self.mine, self.met, self.greeted = set(), None, None, None
@@ -173,6 +176,50 @@ class Translator:
         """Whether someone could sell it: a bicycle, and not the end of August."""
         return self.latis.topic.get(self.english.known.get(word)) in ("07-things", "13-everyday") and word not in MONEY | {"money"}
 
+    def known_as(self, name):
+        """Who was named before with more of a name, or with less of it: Billy Butcher, and then Billy."""
+        parts = set(name.split())
+        some = {n for other, n in self.people.items() if isinstance(other, str) and other[0].isupper() and (parts < (known := set(other.split())) or known < parts) and not (parts & known) <= LANDS}
+        return some.pop() if len(some) == 1 else None
+
+    def idea(self, name):
+        """The words that a name is made of, if it has any: Rose, or Billy Butcher."""
+        parts = name.split()
+        if parts[0] in LANDS:
+            return ""
+        some = [english.SAME.get(p.lower(), p.lower()) for p in parts if p not in CHANCE]
+        return " ".join(p for p in some if p in self.english.known and p not in self.latis.takes)
+
+    def call(self, p, n):
+        """What x or y is called, the first time that someone with a name is there."""
+        for name, who in self.people.items():
+            if who == n and isinstance(name, str) and (title := name.split()[0]) in ("King", "Queen", "Uncle", "Aunt") and " " in name and name not in self.titled:
+                self.titled.add(name)
+                self.said.append(self.put(title.lower(), p))
+            if p in ("x", "y") and who == n and isinstance(name, str) and name[0].isupper() and name not in self.titled and (idea := self.idea(name)) and not any(self.idea(other) == idea for other in self.titled if self.people.get(other) == n):
+                self.titled.add(name)
+                self.said.append(f"called({p}, {idea})")
+
+    def naming(self, c):
+        """Who a clause gives a name to, and which: my name is Hope, she is called Rose, I am Rose."""
+        if c.subj is None or c.modal or self.asking or self.deep and not (self.voice and c.verb == "be"):
+            return None
+        told = c.comp[0] if c.comp and len(c.comp) == 1 and isinstance(c.comp[0], tuple) and c.comp[0][0] == "who" and isinstance(c.comp[0][4], Np) else None
+        name = told[4].name if told else None
+        if c.verb == "be" and name:
+            if c.subj.words and self.head(c.subj) == "name" and c.subj.owner is not None:
+                return c.subj.owner, name
+            if c.neg:
+                return None
+            if name not in self.people and not self.known_as(name) and not c.subj.name and not c.subj.gap and c.subj.pron not in ("who", "what", "nobody", "something") and self.idea(name):
+                return c.subj, name
+        elif c.verb in ("call", "call-it", "name", "name-it") and not c.neg:
+            if c.passive and c.obj is not None and c.obj.name and not c.comp:
+                return c.subj, c.obj.name
+            if name and c.obj is not None and not c.passive and not c.obj.gap:
+                return c.obj, name
+        return None
+
     def head(self, np):
         return np.words[-1][0] if np.words else "thing"
 
@@ -182,7 +229,8 @@ class Translator:
             return self.voice[pron]
         if np.name:
             if np.name not in self.people:
-                self.people[np.name] = self.new("man" if np.name in MEN else "woman" if np.name in WOMEN else "name")
+                first = np.name.split()[0]
+                self.people[np.name] = self.known_as(np.name) or self.new("man" if first in MEN or first == "Mr" else "woman" if first in WOMEN or first in ("Mrs", "Ms", "Miss") else "name")
             return self.people[np.name]
         if pron in ("i", "you", "we"):
             if pron not in self.people:
@@ -408,6 +456,7 @@ class Translator:
         self.names.pop(p, None)
         me = next((word for word in ("i", "you") if self.people.get(word) == n), None)
         self.names[p] = self.put({"i": "I", "you": "you"}[me], p) if me and not self.voice else f"equal({p}, {self.shown(n)})"
+        self.call(p, n)
 
     def shown(self, n):
         """The number in the text: below nothing, so that it can't be how many there are. -1 is the text itself."""
@@ -683,6 +732,27 @@ class Translator:
                 self.gaps.pop()
 
     def one_claim(self, c, doer, tail):
+        if naming := self.naming(c):
+            who, name = naming
+            self.used |= {"name", "call", "call-it", "name-it"}
+            if c.neg:  # my name is not Rose
+                p, idea = self.place(who), self.idea(name)
+                return [*self.describe(who, p), f"not(called({p}, {idea}))" if idea and p in ("x", "y") else f"not(equal({p}, {self.shown(self.number(Np(name=name)))}))"]
+            a = None if c.verb == "be" or c.passive else self.place(c.subj)
+            n = self.number(who)
+            self.people[name] = n
+            if self.deep:  # "I am Rose," said the girl
+                p, idea = self.place(who), self.idea(name)
+                self.titled.add(name)
+                return [f"called({p}, {idea})" if idea and p in ("x", "y") else f"equal({p}, {self.shown(n)})"]
+            if a:  # they called the boy Wolf
+                b = self.place(who, "y")
+                known = [*self.describe(c.subj, a), *self.describe(who, b)]
+                self.call(b, n)
+                return self.wrap([*known, self.put("name-it", a, b)], [], c, a, False, None, tail)
+            p = self.place(who)
+            self.call(p, n)
+            return [f"equal({p}, {self.shown(n)})", *self.describe(who, p)]
         if c.verb == "do-so":  # but my father did not
             if self.deed is None:
                 self.leave_out("did")
@@ -1992,7 +2062,7 @@ class Translator:
         return out
 
     def state(self):
-        return {k: v.copy() if hasattr(v, "copy") else v for k, v in vars(self).items() if k in ("seats", "loose", "count", "kinds", "last", "refs", "people", "pair", "subject", "gaps", "order", "weight", "nouns", "born")} | {"told": {n: set(s) for n, s in self.told.items()}}
+        return {k: v.copy() if hasattr(v, "copy") else v for k, v in vars(self).items() if k in ("seats", "loose", "count", "kinds", "last", "refs", "people", "pair", "subject", "gaps", "order", "titled", "weight", "nouns", "born")} | {"told": {n: set(s) for n, s in self.told.items()}}
 
     def restore(self, state):
         vars(self).update(state)
@@ -2006,6 +2076,7 @@ class Translator:
             return [made[0]]
         if (said := text.strip(" .!?,").lower()) in ("yes", "no"):  # what is around is true, or it isn't
             return [["true(exterior x)" if said == "yes" else "false(exterior x)"]]
+        self.asking = text.rstrip(" \"'").endswith("?")
         trees, skipped, strange = self.read(text)
         if trees is None:
             self.loose.append(text)
@@ -2030,6 +2101,12 @@ class Translator:
                 self.keep.append(tree)
             out += self.say(tree)
             k += 1
+        for name, n in list(self.people.items()):  # Rose was only around the others so far, so say who she is
+            if isinstance(name, str) and name[0].isupper() and n in self.order and name not in self.titled and self.idea(name) and n not in self.seats.values():
+                self.open()
+                self.seat("y", n)
+                if self.said:
+                    out.append([*self.names.values(), *self.said])
         return [list(dict.fromkeys(w for w in words if w)) for words in out if words]
 
     def text(self, english):
@@ -2039,6 +2116,10 @@ class Translator:
             english = re.sub(r"\bfor (ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|\d+)(?=[.,!?])", rf"for \1 {unit[1]}", english[unit.end():]).join([english[:unit.end()], ""])
         there = r"((?:in|on|under|near|behind) (?:the|my|our|your|his|her|their) [a-z]+)"
         english = re.sub(rf"\bThere (is|are|was|were) ([a-z]+) ([a-z]+) {there},? and (one|two|three|four|five|six|some|a few|many) {there}(?=[.!])", r"There \1 \2 \3 \4. There \1 \5 \3 \6", english)
+        mark = lambda m: f"{m[1]} named-{m[2].replace(' ', '-')}"
+        english = re.sub(r"\b([a-z]+), (?:called|named) ((?:[A-Z][a-z]+ ?)+),", mark, english)  # the dog, called Star, barked
+        english = re.sub(r"\b((?:[Aa]n?|[Oo]ne) (?:[a-z]+ ){0,2}[a-z]+) (?:called|named) ([A-Z][a-z]+(?: [A-Z][a-z]+)*)", mark, english)  # a man called Wolf lived here
+        english = re.sub(rf"(?<![^.!?] )(Poor|Dear|Little|Old|Young|Lucky|Clever|Sweet) ({'|'.join(sorted(MEN | WOMEN))}) (?=[^.!?]*[.!])", lambda m: f"{m[2]} is {m[1].lower()}. {m[2]} ", english)  # poor Rose cried
         english = re.sub(r"\b(Mr|Mrs|Ms|Dr|Prof|St)\.(?= [A-Z])", r"\1", english)
         english = re.sub(r"(?<=[a-z,;] )(Mum|Mom|Mama|Dad|Papa|Grandma|Grandpa|Granny|Grandad)\b", lambda m: m[1].lower(), english)
         english = " ".join(english.replace("“", '"').replace("”", '"').split())
@@ -2061,7 +2142,7 @@ class Translator:
             except (KeyError, TypeError, AttributeError, ValueError, IndexError):  # a mistake in here: better to say so than to stop
                 self.restore(saved)
                 self.said, self.before, made = [], [], []
-            shown = sentence if not quotes else quotes[1]
+            shown = re.sub(r"\bnamed-([A-Z][A-Za-z-]*)", lambda m: f"called {m[1].replace('-', ' ')}", sentence if not quotes else quotes[1])
             for k, words in enumerate(made):
                 rows = [self.latis.together(w) for w in words]
                 for row in rows:  # the rules in AGENTS.md
@@ -2178,8 +2259,8 @@ def report(it, lines):
         print(f"Made by rule: {', '.join(made)}")
     for english, said in it.sums:
         print(f"{english} {said}")
-    if named := [f"{name} is {it.order[n]}" for name, n in it.people.items() if isinstance(name, str) and name[0].isupper() and n in it.order]:
-        print(f"Names, said as numbers: {', '.join(named)}")
+    if named := [f"{name} is {it.order[n]}" + (f", called “{it.idea(name)}”" if name in it.titled else "") for name, n in it.people.items() if isinstance(name, str) and name[0].isupper() and n in it.order]:
+        print(f"Names: {'; '.join(named)}")
     if it.unknown:
         print(f"Words it doesn't know, left out: {', '.join(dict.fromkeys(it.unknown))}")
     it.loose = [some for some in it.loose if some]
