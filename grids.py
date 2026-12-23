@@ -939,7 +939,7 @@ def check(latis):
     wrong += [f"{' and '.join(names)} mean the same" for names in same.values() if len(names) > 1]
     wrong += [f"{' and '.join(names)} look the same" for names in drawn.values() if len(names) > 1]
     print(f"The rules allow {size} shapes. All {len(found)} pairs of atoms have one, and it reads back.")
-    print(f"Pairs that need a shape as simple as accelerando's: {sum(effort(shape) <= TAKEN for shape in found.values())}")
+    print(f"Glyphs as simple as accelerando's hardest, though it has none of them: {sum(effort(shape) <= TAKEN for shape in found.values())}")
     print(f"{len(latis.words)} words from {len(latis.atoms)} atoms and their opposites, {grids_used / len(latis.words):.1f} grids long on average")
     print(f"More than {LONGEST} atoms: {', '.join(n for n, row in latis.words.items() if len(row) > LONGEST) or 'none'}")
     print(f"{len(lines)} sentences, {sum(len(write(latis, row)) for _, _, rows, _ in lines for row in rows) / len(lines):.1f} grids long on average")
