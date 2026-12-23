@@ -22,12 +22,14 @@ words.forEach((w) => entry.set(w.name, w));
 
 // ---- Drawing ----
 
-const linesOf = (some) => [...(some.length === 2 ? data.shapes[parseInt(some, 16)] : data.single[parseInt(some, 16)])].map((c) => data.lines[c.charCodeAt(0) - 97]);
-const cellsOf = (code) => code.match(/..?/g) ?? [];
+/** Every glyph by its atoms, as [atoms, lines, outline]. A single atom at the end of a word borrows one. */
+const glyphs = new Map(data.glyphs.map((g) => [g[0], g]));
+data.single.forEach((some, a) => glyphs.set(a.toString(16), glyphs.get(some)));
+const linesOf = (some) => [...glyphs.get(some)[1]].map((c) => data.lines[c.charCodeAt(0) - 97]);
+const cellsOf = (code) => code.split(".");
 /** The outline of a glyph. Its outer lines lie flat against the sides of the square it fills. */
 function pathOf(some, x, y, step) {
-  const edge = (some.length === 2 ? data.edges : data.singleEdges)[parseInt(some, 16)], points = [];
-  for (let i = 0; i < edge.length; i += 2) points.push(`${(x + edge[i] * step).toFixed(2)} ${(y + edge[i + 1] * step).toFixed(2)}`);
+  const points = [...glyphs.get(some)[2]].map((c) => data.points[c.charCodeAt(0) - 0x100]).map(([a, b]) => `${(x + a * step).toFixed(2)} ${(y + b * step).toFixed(2)}`);
   return `M${points.join("L")}Z`;
 }
 
@@ -106,6 +108,11 @@ const linked = (text, press) => text.split(/([A-Za-z][A-Za-z'-]*)/).map((part, i
 // ---- Sound ----
 
 const syllable = (cell) => data.sounds.start[parseInt(cell[0], 16)] + (cell[1] ? data.sounds.end[parseInt(cell[1], 16)] : data.sounds.weak);
+/** The syllables of a word, two atoms in each, and the place of the glyph that each one starts in. */
+function syllablesOf(code) {
+  const places = cellsOf(code).flatMap((cell, i) => [...cell].map(() => i));
+  return code.replaceAll(".", "").match(/..?/g).map((cell, i) => ({ cell, glyph: places[i * 2] }));
+}
 let audio, voice, playing;
 /** The recording, cut into its syllables. */
 async function wakeVoice() {
@@ -136,7 +143,7 @@ function hush() {
 async function speak(button, sentences, at = () => {}) {
   const same = playing?.button === button;
   hush();
-  const cells = sentences.flatMap((codes, s) => codes.flatMap((code, w) => cellsOf(code).map((cell, i, all) => ({ s, w, i, cell, ends: i === all.length - 1, last: i === all.length - 1 && w === codes.length - 1 }))));
+  const cells = sentences.flatMap((codes, s) => codes.flatMap((code, w) => syllablesOf(code).map(({ cell, glyph }, i, all) => ({ s, w, i, cell, glyph, ends: i === all.length - 1, last: i === all.length - 1 && w === codes.length - 1 }))));
   if (same || !cells.length) return;
   const mine = (playing = { button, label: button.textContent, sources: new Set(), at });
   button.textContent = "Stop";
@@ -182,13 +189,13 @@ async function speak(button, sentences, at = () => {}) {
 /** Lights up the glyph that is heard. */
 function follow(box, now, s = now?.s) {
   box.querySelectorAll("rect.now").forEach((r) => r.classList.remove("now"));
-  if (now) box.querySelector(`[data-at="${s} ${now.w}"]`)?.querySelectorAll("rect")[now.i]?.classList.add("now");
+  if (now) box.querySelector(`[data-at="${s} ${now.w}"]`)?.querySelectorAll("rect")[now.glyph]?.classList.add("now");
 }
 
 // ---- One word, taken apart ----
 
 const isCore = (w) => w.topic === "core";
-const atomsOf = (code) => [...code].map((c) => names[parseInt(c, 16)]).join(" ");
+const atomsOf = (code) => [...code.replaceAll(".", "")].map((c) => names[parseInt(c, 16)]).join(" ");
 
 function branch(w) {
   const line = el("p");
@@ -213,7 +220,7 @@ function show(w) {
   $("#entry-name").textContent = w.name;
   $("#entry-others").textContent = w.others.length ? `also ${w.others.join(", ")}` : "";
   hush();
-  const said = cellsOf(w.code).map((cell) => el("span", { textContent: syllable(cell) }));
+  const said = syllablesOf(w.code).map(({ cell }) => el("span", { textContent: syllable(cell) }));
   const listen = el("button", { type: "button", className: "listen", textContent: "Listen" });
   listen.addEventListener("click", () => speak(listen, [[w.code]], (now) => said.forEach((span, i) => span.classList.toggle("now", i === now?.i))));
   $("#entry-sound").replaceChildren(listen, el("i", {}, ...said.flatMap((span, i) => (i ? ["\u00ad", span] : [span]))));
@@ -368,12 +375,12 @@ $("#save").addEventListener("click", () => {
 // ---- Reading a glyph ----
 
 const GIST = { x: "it", y: "the other", equal: "one is the other", distinct: "one isn’t the other", union: "the two are one", disjoint: "the two are apart", and: "both are so", or: "at least one is so", excess: "more of it than usual", deficit: "less of it than usual", successor: "what comes after it", predecessor: "what came before it", interior: "what is within it", exterior: "what is around it", potential: "the ways it could be", actual: "the way it is" };
-const picked = { first: names.indexOf("interior"), second: names.indexOf("x") };
+const picked = { first: names.indexOf("interior"), second: names.indexOf("x"), more: 0 };
 for (const side of ["first", "second"]) {
   data.atoms.forEach((_, i) => $(`#${side}`).append(el("div", { className: "pair" }, ...[i, 15 - i].map((n) => {
     const button = el("button", { type: "button", textContent: names[n] });
     button.dataset.n = n;
-    button.addEventListener("click", () => { picked[side] = n; drawGlyph(); });
+    button.addEventListener("click", () => { picked[side] = n; picked.more = 0; drawGlyph(); });
     return button;
   }))));
 }
@@ -397,9 +404,9 @@ function barOf(line, lines, half) {
   return `M${[...sides[0], ...sides[1]].map((q) => q.join(" ")).join("L")}Z`;
 }
 function drawGlyph() {
-  const { first, second } = picked, node = $("#glyph");
+  const { first, second, more } = picked, node = $("#glyph");
   node.setAttribute("viewBox", "-0.35 -0.35 2.7 2.7");
-  const some = first.toString(16) + second.toString(16);
+  const pair = first.toString(16) + second.toString(16), family = data.glyphs.map(([row]) => row).filter((row) => row.startsWith(pair)), some = family[more];
   const kind = ([a, b, c, d]) => (b === d ? "level" : a === c ? "up" : "slant");
   const lines = linesOf(some).sort((a, b) => ["slant", "up", "level"].indexOf(kind(a)) - ["slant", "up", "level"].indexOf(kind(b)));
   node.replaceChildren(
@@ -407,14 +414,23 @@ function drawGlyph() {
     svg("clipPath", { id: "outline" }, svg("path", { d: pathOf(some, 0, 0, 1) })),
     svg("path", { class: "slant", d: pathOf(some, 0, 0, 1) }),
     svg("g", { "clip-path": "url(#outline)" }, ...lines.map((l) => svg("path", { class: kind(l), d: barOf(l, lines, 0.09) }))));
-  node.setAttribute("aria-label", `The glyph for ${names[first]} ${names[second]}`);
-  $("#reading").replaceChildren(el("b", { textContent: names[first] }), `, ${GIST[names[first]]}`, el("br"), el("b", { textContent: names[second] }), `, ${GIST[names[second]]}`);
+  node.setAttribute("aria-label", `The glyph for ${atomsOf(some)}`);
+  $("#reading").replaceChildren(el("b", { textContent: names[first] }), `, ${GIST[names[first]]}`, el("br"), el("b", { textContent: names[second] }), `, ${GIST[names[second]]}`, ...(more ? [el("br"), el("b", { textContent: `then ${atomsOf(some.slice(2))}` })] : []));
+  $("#family-says").textContent = `${family.length} glyphs start with ${names[first]} ${names[second]}, simplest first. The first one stops there. The others go on.`;
+  $("#family").replaceChildren(...family.map((row, i) => {
+    const small = svg("svg", { "aria-hidden": "true" }), button = el("button", { type: "button", title: atomsOf(row) }, small);
+    drawWord(small, row, 10);
+    button.setAttribute("aria-label", atomsOf(row));
+    button.setAttribute("aria-pressed", String(i === more));
+    button.addEventListener("click", () => { picked.more = i; drawGlyph(); $("#family").children[i].focus(); });
+    return button;
+  }));
   if (playing?.button === $("#say")) hush();
-  $("#say").textContent = `Say “${syllable(some)}”`;
+  $("#say").textContent = `Say “${syllablesOf(some).map(({ cell }) => syllable(cell)).join("")}”`;
   for (const side of ["first", "second"]) document.querySelectorAll(`#${side} button`).forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.n === picked[side])));
 }
 
-$("#say").addEventListener("click", () => speak($("#say"), [[picked.first.toString(16) + picked.second.toString(16)]]));
+$("#say").addEventListener("click", () => speak($("#say"), [[data.glyphs.map(([row]) => row).filter((row) => row.startsWith(picked.first.toString(16) + picked.second.toString(16)))[picked.more]]]));
 
 // ---- The dictionary ----
 
@@ -479,7 +495,7 @@ function drawTale() {
 
 // ---- Start ----
 
-drawWord($("#logo"), entry.get("nothing").code.slice(0, 2), 10);
+drawWord($("#logo"), cellsOf(entry.get("nothing").code)[0], 10);
 $("#count").textContent = words.length.toLocaleString("en");
 $("#source").value = data.samples[0][0];
 const drawAll = () => { drawField(); tell(now); drawTale(); };

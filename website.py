@@ -31,9 +31,9 @@ SAMPLES = [
 
 
 def code(latis, row):
-    """A row of atoms as letters 0 to f, one for each."""
+    """A row of atoms as letters 0 to f, one for each, with a dot between glyphs."""
     number = grids.atom_numbers(latis)
-    return "".join(f"{number[atom]:x}" for atom in row)
+    return ".".join("".join(f"{n:x}" for n in part) for part in grids.cut(tuple(number[atom] for atom in row)))
 
 
 def translated(it, text):
@@ -52,16 +52,15 @@ def translated(it, text):
     }
 
 
-def shape(some):
-    lines = grids.fill(some)
-    if wrong := grids.broken(lines):
-        raise grids.Problem(f"the glyph for {some} {', '.join(wrong)}")
-    return "".join(chr(97 + grids.LINES.index(line)) for line in sorted(lines))
-
-
-def edge(some):
-    """The outline of a glyph, as x and y in turn."""
-    return [round(k, 3) for point in grids.outline(grids.fill(some)) for k in point]
+def drawings():
+    """Every glyph: its atoms, its lines and its outline, as letters that stand for places in "lines" and "points"."""
+    points, out = {}, []
+    for lines, row in grids.meanings().items():
+        if wrong := grids.broken(lines):
+            raise grids.Problem(f"the glyph for {row} {', '.join(wrong)}")
+        edge = [points.setdefault(tuple(round(k, 3) for k in point), len(points)) for point in grids.outline(lines)]
+        out.append(["".join(f"{n:x}" for n in row), "".join(chr(97 + grids.LINES.index(line)) for line in sorted(lines)), "".join(chr(0x100 + n) for n in edge)])
+    return list(points), out
 
 
 def data():
@@ -75,13 +74,13 @@ def data():
     in_order = sorted(voice.number, key=voice.number.get)
     words = [[name, others.get(name, []), latis.says[name] if name in latis.core else latis.made[name], code(latis, latis.words[latis.find(name)]), latis.topic.get(name, "core")]
              for name in sorted([*latis.core, *latis.made], key=str.lower) if latis.topic.get(name) != "families"]
+    points, glyphs = drawings()
     return {
         "lines": [[*a, *b] for a, b in grids.LINES],
         "atoms": [[*pair, latis.takes[pair[0]]] for pair in latis.atoms],
-        "shapes": [shape((a, b)) for a in range(16) for b in range(16)],
-        "single": [shape((a,)) for a in range(16)],
-        "edges": [edge((a, b)) for a in range(16) for b in range(16)],
-        "singleEdges": [edge((a,)) for a in range(16)],
+        "points": points,
+        "glyphs": glyphs,
+        "single": ["".join(f"{n:x}" for n in grids.meanings()[grids.fill((a,))]) for a in range(16)],
         "sounds": {"start": [voice.start[a] for a in in_order], "end": [voice.end[a] for a in in_order], "weak": sounds.WEAK, "slot": sounds.SLOT},
         "words": words,
         "story": [[english, names, [code(latis, row) for row in rows], says] for english, names, rows, says in grids.story(latis)],
@@ -92,8 +91,7 @@ def data():
 def icon():
     """The logo: the first glyph of "nothing"."""
     latis = grids.Latis()
-    number = grids.atom_numbers(latis)
-    points = grids.outline(grids.fill(tuple(number[atom] for atom in latis.words["nothing"][:2])))
+    points = grids.outline(grids.write(latis, latis.words["nothing"])[0])
     path = "L".join(f"{5 + 11 * x:.2f} {5 + 11 * y:.2f}" for x, y in points)
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#000"/><path d="M{path}Z" fill="#5dff62"/></svg>\n'
 

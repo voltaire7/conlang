@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Latis on 3 by 3 grids: two atoms in a grid, and a word is a row of grids.
+"""Latis on 3 by 3 grids: a glyph fills a grid and holds two to six atoms, and a word is a row of them.
 
   grids.py                 check every word in grids.txt, and the story in grids-story.txt
   grids.py show WORD       a word, its number and its opposite
@@ -15,8 +15,9 @@ import sys
 from collections import Counter, defaultdict
 from fractions import Fraction
 from functools import cache
+from heapq import heappop, heappush
 from itertools import combinations, count, product
-from math import atan2, hypot
+from math import atan2, hypot, inf
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -250,8 +251,13 @@ def primes():
 
 # ---- Glyphs: the rules in AGENTS.md make every shape, and nothing is drawn by hand ----
 #
-# A grid is 3 by 3 points, and holds two atoms: the first in its level lines, the
-# second in its upright lines. The slanted lines only join them up, and say nothing.
+# A grid is 3 by 3 points, and holds two to six atoms. The first is in its level
+# lines and the second in its upright lines.
+#
+# Many shapes show the same two atoms, and what follows is in which of them it is.
+# The simplest shape means the two atoms and nothing more. The next simplest adds
+# the likeliest atoms after them, and so on, until every shape that the rules allow
+# has a meaning. LIKELY says how surprising each atom is after each other one.
 #
 # An atom is a number from 0 to 15, so it has two halves from 0 to 3, and each
 # half is seen in its own half of the grid. There are three places for a line
@@ -264,7 +270,27 @@ def primes():
 # The number of an opposite is 15 minus its atom's: top is bottom, left is
 # right, and middle is none.
 
-PER_GRID = 2
+# How surprising one atom is after another, from 1 to 9: a row for each atom, a column for
+# what follows, both by number. "translate.py weigh" worked it out from the dictionary and
+# the test sentences. Changing it changes what the glyphs mean.
+LIKELY = """
+3344445376463665
+3783923999396964
+7623385799832867
+2547935699395633
+3944929999295994
+1796949899295992
+5481829499349945
+9137498989949459
+9267495599957819
+2398949599194893
+1695959799396892
+2995929998294993
+2738929699398923
+4256932699625866
+1894935899599994
+6344435286453665
+""".split()
 WIDTH = 13  # cells in a row of text
 INK, SOFT, PAPER = "#5dff62", "#3f8f49", "#000000"
 POINTS = list(product(range(3), repeat=2))
@@ -346,19 +372,15 @@ def beauty(shape):
 
 @cache
 def glyphs():
-    """Every shape the rules allow, and for each two atoms the best of them."""
-    found, size = {}, 0
+    """Every shape the rules allow, by the two atoms it shows, simplest first."""
+    found = defaultdict(list)
     crossed = {a: {b for b in LINES if b != a and all(a[0][k] + a[1][k] == b[0][k] + b[1][k] for k in (0, 1))} for a in LINES}
 
     def grow(start, lines, group):
-        nonlocal size
-        if len(lines) >= 3:
+        if len(lines) >= 3 and len({p for line in lines for p in line}) == len(lines) + 1:  # joined up
             shape = frozenset(lines)
             if not broken(shape):
-                size += 1
-                key = numbers(shape)
-                if key not in found or beauty(shape) < beauty(found[key]):
-                    found[key] = shape
+                found[numbers(shape)].append(shape)
         if len(lines) == 8:
             return
         for i in range(start, len(LINES)):
@@ -371,7 +393,29 @@ def glyphs():
             grow(i + 1, new, {p: group[a] if g == group[b] else g for p, g in group.items()})
 
     grow(0, [], {p: p for p in POINTS})
-    return found, size
+    return {key: sorted(shapes, key=beauty) for key, shapes in found.items()}
+
+
+def rows_after(pair):
+    """The rows of atoms that start with these two, likeliest first, without end."""
+    waiting = [(0, 2, pair)]
+    while True:
+        cost, size, row = heappop(waiting)
+        yield row
+        for n in range(16):
+            heappush(waiting, (cost + int(LIKELY[row[-1]][n]), size + 1, (*row, n)))
+
+
+@cache
+def meanings():
+    """What each shape means, as numbers of atoms."""
+    return {shape: row for pair, shapes in glyphs().items() for shape, row in zip(shapes, rows_after(pair))}
+
+
+@cache
+def shapes():
+    """The shape for each row of atoms that has one."""
+    return {row: shape for shape, row in meanings().items()}
 
 
 def atom_numbers(latis):
@@ -383,22 +427,36 @@ def atom_numbers(latis):
 
 @cache
 def fill(some):
-    """The best shape for two atoms, or for one: then the other can be anything."""
-    found, _ = glyphs()
-    return min((found[some + rest] for rest in product(range(16), repeat=PER_GRID - len(some))), key=beauty)
+    """The shape for a row of atoms, or for a single one at the end of a word: then the second can be anything."""
+    return shapes()[some] if len(some) > 1 else min((shapes()[*some, n] for n in range(16)), key=beauty)
+
+
+@cache
+def cut(row):
+    """A row of numbers in as few glyphs as possible, and then in the simplest."""
+    longest = max(map(len, shapes()))
+    best = [(0, 0, ())] * (len(row) + 1)  # for what is left from each place on: glyphs, effort, the parts
+    for i in reversed(range(len(row))):
+        ways = []
+        for end in range(i + 1, min(i + longest, len(row)) + 1):
+            part = row[i:end]
+            if part in shapes() or end == i + 1 == len(row):
+                needed, work, rest = best[end]
+                ways.append((needed + 1, work + effort(fill(part)), (part, *rest)))
+        best[i] = min(ways) if ways else (inf, 0, ())
+    return best[0][2]
 
 
 def write(latis, row):
     """A row of atoms as grids."""
     number = atom_numbers(latis)
-    codes = [number[atom] for atom in row]
-    return [fill(tuple(codes[i : i + PER_GRID])) for i in range(0, len(codes), PER_GRID)]
+    return [fill(part) for part in cut(tuple(number[atom] for atom in row))]
 
 
 def from_grids(latis, drawn):
     """Lines back into atoms. A word is over when every atom has what it takes, and what comes after that says nothing."""
     names, row, open_places = {n: a for a, n in atom_numbers(latis).items()}, [], 1
-    for n in (n for shape in drawn for n in numbers(shape)):
+    for n in (n for shape in drawn for n in meanings()[shape]):
         if not open_places:
             break
         row.append(names[n])
@@ -438,7 +496,7 @@ def read_page(latis, page):
                 if row:
                     raise Problem("there is a space inside a word")
                 continue
-            for n in numbers(cell):
+            for n in meanings()[cell]:
                 row.append(names[n])
                 open_places += latis.takes[names[n]] - 1
                 if not open_places:
@@ -540,7 +598,7 @@ def draw_story(latis):
 
 def legend(latis, put, text, y):
     """All atoms, and how to see them in a grid."""
-    text(48, y, "Atoms: the 1st in a grid is in its level lines, the 2nd in its upright lines. In each half, look for the odd one out", 20, INK)
+    text(48, y, "Atoms: the 1st in a glyph is in its level lines, the 2nd in its upright lines. In each half, look for the odd one out", 20, INK)
     level_at = {0: [], 1: [2], 2: [0], 3: [1]}
     for i, (name, n) in enumerate(atom_numbers(latis).items()):
         x, top = 48 + i // 2 * 124, y + 34 + i % 2 * 112
@@ -891,18 +949,19 @@ def text_of(latis, text):
 
 def check(latis):
     wrong, same, drawn = [], defaultdict(list), defaultdict(list)
-    found, size = glyphs()
-    for key in product(range(16), repeat=PER_GRID):
-        if key not in found:
-            wrong.append(f"no shape for {key}")
-            continue
-        wrong += [f"the shape for {key} {rule}" for rule in broken(found[key])]
-        if numbers(found[key]) != key:
-            wrong.append(f"the shape for {key} reads as {numbers(found[key])}")
-        edge = outline(found[key])
+    for key in product(range(16), repeat=2):
+        if fill(key) != glyphs()[key][0]:
+            wrong.append(f"the simplest shape for {key} means more than that")
+    if len(shapes()) != len(meanings()):
+        wrong.append("two shapes mean the same")
+    for shape, row in meanings().items():
+        wrong += [f"the shape for {row} {rule}" for rule in broken(shape)]
+        if numbers(shape) != row[:2]:
+            wrong.append(f"the shape for {row} reads as {numbers(shape)}")
+        edge = outline(shape)
         for axis, side in product((0, 1), (-0.09, 2.09)):  # its square's four sides: something must lie flat along each
             if not any(abs(a[axis] - side) + abs(b[axis] - side) < 1e-6 for a, b in zip(edge, edge[1:] + edge[:1])):
-                wrong.append(f"the shape for {key} doesn't lie flat against its square")
+                wrong.append(f"the shape for {row} doesn't lie flat against its square")
     grids_used = 0
     for name, row in latis.words.items():
         same[latis.meaning(row)].append(name)
@@ -936,9 +995,9 @@ def check(latis):
             wrong.append(f"{n} doesn't read back as a number")
     wrong += [f"{' and '.join(names)} mean the same" for names in same.values() if len(names) > 1]
     wrong += [f"{' and '.join(names)} look the same" for names in drawn.values() if len(names) > 1]
-    print(f"The rules allow {size} shapes. All {len(found)} pairs of atoms have one, and it reads back.")
-    print(f"Lines in a glyph: {sum(map(len, found.values())) / len(found):.1f} on average")
-    print(f"{len(latis.words)} words from {len(latis.atoms)} atoms and their opposites, {grids_used / len(latis.words):.1f} grids long on average")
+    print(f"The rules allow {len(meanings())} shapes. Every one of them means a row of {min(map(len, shapes()))} to {max(map(len, shapes()))} atoms, and reads back.")
+    print(f"Lines in a glyph: {sum(map(len, meanings())) / len(meanings()):.1f} on average")
+    print(f"{len(latis.words)} words from {len(latis.atoms)} atoms and their opposites, {grids_used / len(latis.words):.1f} glyphs long on average")
     print(f"More than {LONGEST} atoms: {', '.join(n for n, row in latis.words.items() if len(row) > LONGEST) or 'none'}")
     print(f"{len(lines)} sentences, {sum(len(write(latis, row)) for _, _, rows, _ in lines for row in rows) / len(lines):.1f} grids long on average")
     print(f"The story doesn't contradict itself, and {tried} short texts get the right verdict" if not wrong else "Something is wrong, see below")

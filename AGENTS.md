@@ -12,7 +12,7 @@ This is a hard constraint. Every glyph is one 3×3 grid of points, and:
 6. At most 3 lines meet at a point.
 7. It has at most 2 sharp corners, narrower than a right angle.
 
-12,098 shapes follow these rules. Use the simplest one for each pair of atoms, with the fewest lines and sharp corners. It's fine if accelerando has the same glyph.
+12,098 shapes follow these rules, and Latis uses every one of them, so that words are as short as possible. The simpler a shape is, the more common what it means. It's fine if accelerando has the same glyph.
 
 ## Glyphs are procedural
 

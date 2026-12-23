@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""How Latis sounds: two atoms make a glyph, and a glyph is one syllable.
+"""How Latis sounds: every two atoms of a word are one syllable.
 
 sounds.py                check every syllable and every word
 sounds.py say WORDS...   how words sound: "old wolf"

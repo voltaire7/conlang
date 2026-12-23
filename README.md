@@ -56,7 +56,7 @@ So "2 is equal to 1 plus 1" is `equal(2, union(1, 1))`, and [`compute.py`](compu
 
 **Who is who** is told by numbers below zero, so nobody can be mistaken for a count. −2 is the first one in a text, −3 the next. And −1 is what is being said right now. That's all it takes for *I* (what gives it off), *you* (it will be in you), *here*, *now* and *this*.
 
-**Given names** can be any idea. Parents could call their child *Brave* or *Old Wolf*. A name starts with two glyphs that no word starts with: *equal x successor predecessor*, "it is called", said **ta-ken**. With *y* it's **tan-ken**, "the other is called". The atoms *successor* and *predecessor* undo each other, so they claim nothing, and only mark that a name follows.
+**Given names** can be any idea. Parents could call their child *Brave* or *Old Wolf*. A name starts with four atoms that no word starts with: *equal x successor predecessor*, "it is called", said **ta-ken**. With *y* it's **tan-ken**, "the other is called". The atoms *successor* and *predecessor* undo each other, so they claim nothing, and only mark that a name follows.
 
 | You type | It says | Sound |
 |---|---|---|
@@ -157,11 +157,15 @@ In the 16th century, mathematicians fought duels with problems, and wrote their 
 
 ![Every word and atom](grids.svg)
 
-A glyph is a few lines on a grid of 3 by 3 points, and holds two atoms. The first is in its **level** lines and the second in its **upright** lines. The slanted lines only join them up.
+A glyph is a few lines on a grid of 3 by 3 points, and holds two to six atoms. The first is in its **level** lines and the second in its **upright** lines.
 
 To read one, look at each half of the grid. There are three places for a line there, and what counts is the odd one out: the only one that's drawn, or the only one that's missing. The bottom of the picture shows which atom that makes.
 
-No glyph is drawn by hand. A program finds every shape that follows these rules, then picks one for each of the 256 pairs of atoms:
+Between 24 and 74 shapes show the same two atoms. The simplest of them means just those two. The next one adds the likeliest atoms after them, and so on. You can see the first two atoms by eye, but for the others you have to know the glyph, or look it up on the website.
+
+A word is written in as few glyphs as possible: about five for a word in everyday text, and it would be ten with two atoms in each.
+
+No glyph is drawn by hand. A program finds every shape that follows these rules, 12,098 in all, and gives each one its meaning:
 
 - it's joined up, fills the grid and has 3 to 8 lines
 - no lines cross, and there are no closed loops
@@ -169,15 +173,15 @@ No glyph is drawn by hand. A program finds every shape that follows these rules,
 
 Every glyph is drawn to fill a square. Its outer lines lie flat along the sides, and slanted lines are cut off flat where they reach one.
 
-The rules come from [accelerando-8192](https://github.com/gillverd/accelerando-8192), an alien alphabet for ordinary text. It doesn't state them, so they are worked out from its shapes: all 8,192 follow these rules, and none of the simpler shapes that the rules allow is missing. In all, 12,098 shapes follow them. Accelerando uses 8,192 of the simplest ones. Latis takes the simplest shape for each pair of atoms, so accelerando has all of its 256 glyphs too. There they stand for pieces of English text.
+The rules come from [accelerando-8192](https://github.com/gillverd/accelerando-8192), an alien alphabet for ordinary text. It doesn't state them, so they are worked out from its shapes: all 8,192 follow these rules, and none of the simpler shapes that the rules allow is missing. Accelerando uses 8,192 of the simplest shapes, and Latis uses all 12,098. In accelerando they stand for pieces of English text.
 
 A text is one big grid. A space is an empty 3 by 3 cell, and an empty row ends a sentence.
 
 ## The sound
 
-A glyph is one syllable. Its first atom is the consonant and its second is the vowel, so you can hear a word's meaning as well as read it. An atom's opposite has the same consonant with a voice, or the same vowel with an *n* after it. Only *union* and *and* have other pairs, *l* / *r* and *w* / *y*.
+Every two atoms of a word are one syllable. The first is the consonant and the second is the vowel, so you can hear a word's meaning as well as read it. A glyph can be one syllable or a few. An atom's opposite has the same consonant with a voice, or the same vowel with an *n* after it. Only *union* and *and* have other pairs, *l* / *r* and *w* / *y*.
 
-| Atom / opposite | First in a glyph | Second in a glyph |
+| Atom / opposite | First in a syllable | Second in a syllable |
 |---|---|---|
 | x / y | f / v | a / an |
 | equal / distinct | t / d | i / in |
@@ -245,7 +249,7 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 | File | What's in it |
 |---|---|
 | `grids.txt` | the atoms and all the words |
-| `sounds.py` | how every glyph sounds, and the voice for the website |
+| `sounds.py` | how words sound, and the voice for the website |
 | `grids-story.txt` | the story, with English |
 | `grids-clashes.txt` | short texts and proofs, with the verdict they should get |
 | `grids.py` | the tool |

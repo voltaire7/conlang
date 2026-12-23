@@ -112,6 +112,10 @@ fieldset { min-width: 0; }
 #reading { min-height: 3.2em; color: var(--soft); }
 #reading b { font-weight: 400; color: var(--bright); }
 .aside { margin-top: 44px; max-width: 46em; color: var(--soft); }
+.family { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.family button { padding: 9px; line-height: 0; }
+.family svg { width: 26px; height: 26px; }
+.family button[aria-pressed=true] { outline: 2px solid var(--line); }
 
 .controls { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; }
 .controls > * { height: 52px; border: 1px solid var(--rule); background: var(--pane); padding: 0 18px; border-radius: 0; }

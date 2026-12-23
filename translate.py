@@ -5,6 +5,7 @@
   translate.py text.txt               the same for a file
   translate.py draw text.txt          draw it (translation.svg)
   translate.py test                   try the sentences in translate-tests.txt
+  translate.py weigh                  work out LIKELY in grids.py again: what atoms follow each other
 
 It works by rules, so it never makes anything up: what it doesn't know, it leaves
 out and says so. It also says where it could be wrong (doubt.py). First english.py reads a sentence, as a tree of who does what.
@@ -14,6 +15,8 @@ in grammar.md.
 import re
 import sys
 import unicodedata
+from collections import Counter
+from math import log2
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -2379,6 +2382,8 @@ def main(args):
         print(__doc__.strip())
         return 1
     it = Translator()
+    if args == ["weigh"]:
+        return weigh(it)
     if args == ["test"]:
         return test(it)
     draw = args[0] == "draw" and len(args) > 1
@@ -2422,6 +2427,27 @@ def compare(line):
 
 
 tester = None
+
+
+def rows_of(line):
+    """The atoms of a test sentence."""
+    global tester
+    tester = tester or Translator()
+    return [row for _, _, rows in tester.text(line.partition(" = ")[0]) for row in rows]
+
+
+def weigh(it):
+    """How surprising each atom is after each other one, in the dictionary and the test sentences."""
+    number, follows, seen = grids.atom_numbers(it.latis), Counter(), Counter()
+    lines = [line for line in (line.split("#")[0].strip() for line in TESTS.read_text().splitlines()) if line]
+    with Pool() as pool:
+        rows = [row for some in pool.imap(rows_of, lines, 8) for row in some]
+    for row in [*(it.latis.about(word) for word in it.latis.made), *rows]:
+        for one, after in zip(row, row[1:]):
+            follows[number[one], number[after]] += 1
+            seen[number[one]] += 1
+    for one in range(16):
+        print("".join(str(max(1, min(9, round(-log2((follows[one, after] + 0.5) / (seen[one] + 8)))))) for after in range(16)))
 
 
 def test(it):
