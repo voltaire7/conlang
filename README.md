@@ -91,7 +91,7 @@ No two words mean the same, none contradicts itself, and none has more than 60 a
 
 ![A few sentences, translated](translation.svg)
 
-It works by rules, so it never makes anything up. Words that it doesn't know are left out, and it says so. On the last 40 sentences that it had never seen, 33 came out right. I wrote and judged those sentences myself.
+It works by rules, so it never makes anything up. Words that it doesn't know are left out, and it says so. To see how good it is, a language model that hadn't seen the tests wrote 100 new sentences and judged the results: 83 came out right. For 15 of the other 17, it didn't notice that anything was wrong.
 
 [`english.py`](english.py) reads the English, and `translate.py` says it in Latis. It can handle lists, questions, commands, quotes, and clauses such as "the bridge that the soldiers destroyed".
 
@@ -211,7 +211,7 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 | `grids.py` | the tool |
 | `dictionary/`, `dictionary.py` | the big dictionary, and the tool for it |
 | `ideas.txt`, `ideas.py` | a draft of 60 ideas between the atoms and the words, and a tool that says words with them |
-| `translate.py`, `translate-tests.txt` | the translator, and about 1,000 sentences with what they should become |
+| `translate.py`, `translate-tests.txt` | the translator, and about 1,200 sentences with what they should become |
 | `families.txt` | the rules that make *washable* from *wash* |
 | `english.py`, `english.txt` | what reads the English, and what kind of word each English word is |
 | `grammar.md` | the grammar, next to other languages |

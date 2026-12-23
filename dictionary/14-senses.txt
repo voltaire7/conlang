@@ -40,3 +40,4 @@ sign-it = make(x, sign(exterior y)) own
 call-up, phone-it, telephone-it = say hear(y, x) phone(exterior x)
 wake-it = make(x, awake(y))
 tip-money = give money extra(y)
+money-unit = money one-of

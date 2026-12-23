@@ -437,7 +437,7 @@ pant = breathe fast
 ranch = farm animal(y)
 rag = cloth old
 
-heater = tool(x, hot(y))
+heater, heating = tool(x, hot(y))
 locker = box lock(y, x)
 slipper = shoe sleep
 dresser = table clothes(interior x)

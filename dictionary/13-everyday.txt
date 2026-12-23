@@ -313,3 +313,5 @@ bin = place(throw-away(y, interior x))
 cheque = paper(x) money(successor x)
 litre = measure water
 second-hand = have(predecessor exterior x, x)
+allergic = sick because(near(y, x), pain)
+blackboard, chalkboard = board black

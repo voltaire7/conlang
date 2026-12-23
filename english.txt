@@ -3,7 +3,7 @@
 # the word classes that macOS has for English, and corrected by hand.)
 
 adjectives:
-  second-hand fine pleased skillful accustomed spinal slippery sticky unemployed unable enough interesting surprising boring amazing embarrassing worrying confusing disappointing exciting frightening scary satisfying tiring exhausting annoying amusing entertaining depressing convincing only able able-bodied abrupt absent absent-minded absolute abstract absurd abundant academic accidental accurate active
+  allergic second-hand fine pleased skillful accustomed spinal slippery sticky unemployed unable enough interesting surprising boring amazing embarrassing worrying confusing disappointing exciting frightening scary satisfying tiring exhausting annoying amusing entertaining depressing convincing only able able-bodied abrupt absent absent-minded absolute abstract absurd abundant academic accidental accurate active
   addicted additional adequate aerial afraid ageing aggressive aging alert alike alike-looking alive alone amazed
   ambitious ancient angry annual anonymous anxious apparent arrogant artificial ashamed astonished attractive audible
   authentic automatic available awake aware awful awkward backward bald bankrupt bare basic beautiful big binary
@@ -24,7 +24,7 @@ adjectives:
   entropy envious essential eternal ethical everyday evident ex exact excellent exceptional excited exhausted exotic
   expensive exponential external extinct extra extraordinary extreme fabulous fair faithful fake falling false
   familiar famous fancy fantastic far fascinating fashionable fast fat fatal favorite favourite federal feeble fellow
-  feminine fertile fierce filthy final financial firm first flat flavourful flaw-less flexible fluent fluffy flush
+  feminine fertile fierce filthy final financial firm first flavourful flaw-less flexible fluent fluffy flush
   foggy fond foolish foreign formal former fortunate forward fourth fragile frank free frequent fresh friendly frozen
   frugal frustrated full functional fundamental funny furious futuristic generous gentle genuine giant gigantic glad
   global golden gone gradual grand grateful gray great greedy grey gross grown-up guilty handsome happy hard
@@ -63,7 +63,7 @@ adjectives:
   worldwide worthy yearly yellow
 
 adjectives and nouns:
-  acid adult alien alternative amateur antique average bad black blue bottom brown centre chemical chief cold compact
+  flat acid adult alien alternative amateur antique average bad black blue bottom brown centre chemical chief cold compact
   complete complex concrete constant content criminal dark dead divine east evil executive female fit fluid front fun
   future general gold good grave green half hollow human ideal individual instant intellectual jazz key kind last
   level liberal light liquid magic major male marine mass material maximum medium middle military mineral minimum
