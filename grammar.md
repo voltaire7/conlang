@@ -52,7 +52,7 @@ What each part of grammar does in Latis, where the idea is also found, and where
 
 [Kēlen](https://terjemar.net/kelen/relats2.php) has no verbs, only four words for how things relate, which is close to `equal` and `union`. [UNLWS](https://s.ai/nlws/) is drawn on a plane and never spoken, so it's the closest relative of the script.
 
-**What semantic metalanguage showed:** of its 65 basic ideas, Latis could say 27 well, 23 loosely and 15 badly. The worst were *not*, *make*, *I*, *this*, *do* and *say*, and they've been rewritten since. What's still weak is *some*, *more*, *word* and the emotions.
+**What semantic metalanguage showed:** of its 65 basic ideas, Latis could say 27 well, 23 loosely and 15 badly. The worst were *not*, *make*, *I*, *this*, *do* and *say*, and they've been rewritten since. *Some*, *more*, *word* and the emotions followed: *some* is there but isn't everything, *more* has what was there before as a part, a *word* is said and means something, but its insides don't, and most emotions say what they're about: *sad* is pain because it lost something, and *angry* wants the other to feel the pain that it made.
 
 ## Sanskrit
 
