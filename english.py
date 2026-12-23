@@ -402,6 +402,7 @@ class English:
             self.irregular.setdefault(part[0] if part else past, []).append((verb, "part"))
         self.names, self.cache, self.numbers, self.derived = set(), {}, NUMBERS, {}
         self.families, self.no_family = [], set()
+        self.people = set()  # first names: Mark left, but mark the page
         for line in (HERE / "families.txt").read_text().splitlines():
             if line.startswith("not family:"):
                 self.no_family |= set(line.partition(":")[2].split())
@@ -818,7 +819,7 @@ class English:
             if i and word[0].isupper() and (out[i - 1] in ("the", "a", "an") or lowered == i - 1) and self.forms(low) and plain not in self.names:
                 out[i], lowered = low, i  # the North Wind
                 continue
-            is_name = word[0].isupper() and low not in ("i", "god") and (plain in self.names or (i > 0 and out[i - 1] not in (":", ";")) or not (self.forms(plain.lower()) or self.closed(low) or plain.lower().split("-")[0] in ("long",)))
+            is_name = word[0].isupper() and low not in ("i", "god") and (plain in self.names or i == 0 and plain in self.people and not (out[1:2] and (out[1].lower() in DETS or out[1].lower() in OWNERS or out[1].lower() in PRONOUNS)) or (i > 0 and out[i - 1] not in (":", ";")) or not (self.forms(plain.lower()) or self.closed(low) or plain.lower().split("-")[0] in ("long",)))
             if is_name:
                 self.names.add(plain)
             out[i] = word if is_name else low.replace(";", ",").replace(":", ",")

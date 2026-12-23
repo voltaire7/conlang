@@ -205,7 +205,7 @@ async function wake() {
 
 async function translate() {
   const text = $("#source").value.trim(), mine = ++asked;
-  if (!text) return tell({ lines: [], made: [], unknown: [], lost: [], light: [], sums: [], clash: [] });
+  if (!text) return tell({ lines: [], made: [], unknown: [], lost: [], light: [], doubts: [], sums: [], clash: [] });
   if (known.has(text)) return tell(known.get(text));
   try {
     python ??= wake();
@@ -254,6 +254,7 @@ function tell(result) {
     ...(result.unknown.length ? ["Words it doesn’t know, left out: ", el("b", { textContent: result.unknown.join(", ") }), ". "] : []),
     ...(result.lost.length ? ["Didn’t fit in: ", el("b", { textContent: result.lost.join(", ") }), ". "] : []),
     ...(result.light.length ? ["Left out, because it says little: ", el("b", { textContent: result.light.join(", ") }), ". "] : []),
+    ...((result.doubts ?? []).length ? ["Not sure about:", el("ul", {}, ...result.doubts.map(([english, why]) => el("li", {}, el("b", { textContent: english }), ` ${why}.`)))] : []),
     ...(result.clash.length ? [el("b", { textContent: "This text contradicts itself, at the orange words." })] : []));
 }
 

@@ -1,0 +1,78 @@
+# Words with two meanings that translate.py can't always tell apart.
+#
+#   word = the meaning that it took | the other meaning it could have
+#
+# translate.py has rules for many of these. When one of them picks the other
+# meaning, another word comes out, and there's no doubt. A line here only counts
+# when the plain word comes out, so when no rule had anything to say. Words
+# whose other meaning is rare, or a verb where this one is a noun, aren't here: warning
+# about those was nearly always wrong.
+
+hard = difficult | with much force
+rest = what's left | a pause to relax
+run = go fast on foot | work, or manage
+spend = lose money | use time
+lose = no longer have | be beaten
+return = go again | give back
+order = ask for | put in a row
+right = correct | not left
+ring = a bell's sound | jewellery, or a phone call
+last = at the end | the one before this
+figure = a shape | a number
+kind = a sort | friendly
+note = something written | a sound in music, or money
+point = a small spot | a score, or the reason
+race = run against others | a people
+record = keep a sound | the best result
+save = rescue | keep for later
+score = points | twenty
+single = only one | not married
+strike = hit | stop working in protest
+subject = what it's about | a school subject
+suit = clothes | go well with
+tip = the end of something | money for a waiter, or advice
+pick = choose | take from a plant, or lift
+card = for a game | with a message, or for paying
+case = a box | an event, or a matter for a court
+character = how someone is | someone in a story, or a sign
+charge = a price | fill with electricity, or blame
+degree = from a university | a unit of heat
+fair = just | a market with games, or pale
+line = long and thin | a row of people, or words
+match = be the same | a game, or a fire stick
+matter = what things are made of | be important
+period = a time | a full stop
+pitch = throw | a field, or how high a sound is
+row = a line | a quarrel, or move a boat
+scale = measures weight | how big something is, or a fish's skin
+share = have together | a part
+spot = a small mark | a place, or notice
+square = a shape | an open place in a town
+term = a word | part of a school year, or a condition
+change = become different | money back, or other clothes
+turn = go round | whose moment it is, or become
+deal = an agreement | give out cards, or handle
+fit = be the right size | healthy
+review = judge | look at again
+scene = a place | part of a play
+short = not long | not tall
+speaker = someone who speaks | a machine for sound
+treat = handle | something nice to eat, or cure
+volume = a book | how loud something is
+yard = a garden | a length
+mad = angry | insane
+funny = that makes one laugh | strange
+odd = a number that isn't even | strange
+attend = be at | take care of
+beat = hit | win against
+chip = part of a computer | fried potato
+common = that's often there | shared
+cool = a bit cold | good
+crash = hit something | stop working
+interest = wanting to know | paid on a loan
+spare = more than needed | not hurt
+tough = strong | difficult
+paint = make a picture | put a colour on
+capital = a city | money
+free = able to do as one likes | that costs nothing
+bill = what has to be paid | a piece of money

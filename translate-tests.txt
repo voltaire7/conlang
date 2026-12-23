@@ -2319,3 +2319,7 @@ Tom borrowed his father's lawn mower on Saturday. = equal(x, -2) equal(y, -3) bo
 Bees make honey from the nectar of flowers. = equal(x, -2) equal(y, -3) bee(x, _) many(x, _) honey(y, _) make nectar(predecessor exterior x, _) flower(interior predecessor exterior x) many(interior predecessor exterior x, _)
 My laptop is too slow to run this game. = equal(x, -2) I(y) laptop(x, _) have(y, x) because(excess(slow), not(potential(game(exterior x, _) use(x, exterior x))))
 It started to hail, and they ran to the car. = equal(x, -2) begin(hail(exterior x)) / run car(successor exterior x)
+Mark left his wallet on the bus. He called the company. = equal(x, -2) equal(y, -3) wallet(y, _) have leave bus(exterior y, _) / equal(y, -4) company(y, _) phone-it
+Mark the page. = you equal(y, -2) page(y, _) want(exterior x, mark-it)
+Peter told his brother that he was late. = equal(x, -2) equal(y, -3) brother(y, x) declare(x, late) hear(y, x)
+Mrs. Lopez teaches science. = equal(x, -2) equal(y, -3) science(exterior y, _) teach(y, exterior y) equal(interior exterior y, x) / exist

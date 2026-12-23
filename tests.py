@@ -17,6 +17,7 @@ from xml.dom.minidom import parseString
 
 import atoms
 import compute
+import doubt
 import grids
 import lang
 import script
@@ -260,6 +261,29 @@ def test_english(failures):
     return len(ENGLISH)
 
 
+DOUBTS = [
+    ("The music was very hard.", "“hard”"),
+    ("The cup hit the plate, and it broke.", "“it”"),
+    ("He asked when the next one was coming.", "“the next one”"),
+    ("The dog sleeps in the garden.", None),
+    ("I bought a red coat yesterday.", None),
+    ("My sister doesn't like fish.", None),
+]
+
+
+def test_doubts(failures):
+    """It says when it could be wrong, and not all the time."""
+    it = translate.Translator()
+    for text, about in DOUBTS:
+        it.text(text)
+        why = "; ".join(reason for _, reasons in it.doubts for reason in reasons)
+        failures.expect(about in why if about else not why, f"'{text}': expected {'a doubt about ' + about if about else 'no doubt'}, got '{why}'")
+    for word in it.doubt.two:
+        failures.expect(it.english.word(word), f"doubts.txt: '{word}' isn't a word")
+    failures.expect((lang.HERE / "rewordings.txt").read_text() == doubt.learned(), "rewordings.txt is out of date: run ./doubt.py learn")
+    return len(DOUBTS)
+
+
 def test_website(failures):
     """The translator in the browser has every file it needs, and says the same as this one."""
     with tempfile.TemporaryDirectory() as folder:
@@ -294,6 +318,7 @@ def main():
         ("random texts read back", test_reading_back(grammar, failures)),
         ("random texts in different orders", test_order(grammar, failures)),
         ("English texts with a known verdict", test_english(failures)),
+        ("English texts with a known doubt", test_doubts(failures)),
         ("website that works", test_website(failures)),
         ("README examples", test_readme(failures)),
     ):

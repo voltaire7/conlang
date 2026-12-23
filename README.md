@@ -91,7 +91,9 @@ No two words mean the same, none contradicts itself, and none has more than 60 a
 
 ![A few sentences, translated](translation.svg)
 
-It works by rules, so it never makes anything up. Words that it doesn't know are left out, and it says so. To see how good it is, three language models that hadn't seen the tests each wrote 100 new sentences and judged the results: 241 of the 300 came out right, about four in five. For most of the others, the translator didn't notice that anything was wrong. Those mistakes have since been worked on, so the next count will be made with new sentences.
+It works by rules, so it never makes anything up. Words that it doesn't know are left out, and it says so. To see how good it is, three language models that hadn't seen the tests each wrote 100 new sentences and judged the results: 226 of the 300 came out right, about three in four. Two rounds before that gave 241 and 236.
+
+It also says where it isn't sure, and why: a word with two meanings, an "it" that could be someone else, a word that left no trace. In that same round it noticed 41 of the 74 mistakes, where before it would have noticed 25. It also doubted or reported 31 of the 226 good sentences. So a sentence without a warning is right about 86% of the time, and one with a warning is wrong more often than not. A few more checks were added after that count.
 
 [`english.py`](english.py) reads the English, and `translate.py` says it in Latis. It can handle lists, questions, commands, quotes, and clauses such as "the bridge that the soldiers destroyed".
 
@@ -196,7 +198,7 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 - **It has no senses.** *Red* can only be measured. What red looks like has no atoms.
 - **It can't say what is being counted.** *Dog* is 39 kinds of something in the core of its cells, but a chicken has 39 too.
 - **The big dictionary is coarse.** Many of its words say enough to be told apart, but not enough to be guessed. *Art* is something beautiful that was imagined and made, and so is a garden.
-- **The translator gets lost** in long sentences, with four people at once, and in words with two meanings. It says what it left out, but not when it misreads something.
+- **The translator gets lost** in long sentences, with four people at once, and in words with two meanings. It says what it left out, and often where it could have misread something, but not always.
 - **"Neither true nor false" is a contradiction.** *True* and *false* leave no room between them.
 - **There's no room for more atoms.** The script holds eight and their opposites.
 - **It has no sound.**
@@ -212,6 +214,7 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 | `dictionary/`, `dictionary.py` | the big dictionary, and the tool for it |
 | `ideas.txt`, `ideas.py` | a draft of 60 ideas between the atoms and the words, and a tool that says words with them |
 | `translate.py`, `translate-tests.txt` | the translator, and about 2,300 sentences with what they should become |
+| `doubt.py`, `doubts.txt`, `rewordings.txt` | what says where the translator could be wrong, the words with two meanings, and the usual rewordings |
 | `families.txt` | the rules that make *washable* from *wash* |
 | `english.py`, `english.txt` | what reads the English, and what kind of word each English word is |
 | `grammar.md` | the grammar, next to other languages |

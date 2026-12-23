@@ -7,7 +7,7 @@
   translate.py test                   try the sentences in translate-tests.txt
 
 It works by rules, so it never makes anything up: what it doesn't know, it leaves
-out and says so. First english.py reads a sentence, as a tree of who does what.
+out and says so. It also says where it could be wrong (doubt.py). First english.py reads a sentence, as a tree of who does what.
 Then this turns the tree into Latis. The rules, and why they are like this, are
 in grammar.md.
 """
@@ -20,6 +20,7 @@ from pathlib import Path
 import compute
 import grids
 from dictionary import Dictionary
+from doubt import Doubt, rivals
 from english import GAP, GIVE, TOWARDS, Clause, English, Group, Join, Node, Np
 from grids import HERE, Problem
 
@@ -101,11 +102,14 @@ class Translator:
     def __init__(self):
         self.latis = Dictionary()
         self.english = English(self.latis)
+        self.english.people = MEN | WOMEN
+        self.doubt = Doubt(self.latis, self.english, (MEN | WOMEN, NOUNS, QUALITIES, DEEDS))
         self.start()
 
     def start(self):
         self.people, self.seats, self.unknown, self.loose = {}, {"x": None, "y": None}, [], []
         self.light, self.than, self.plural = [], False, set()
+        self.doubts, self.prons, self.again = [], [], set()  # why each sentence could be wrong; who a pronoun could also be; what was named before
         self.hint = self.sought = None
         self.count, self.kinds, self.last, self.story, self.told = 0, {}, [], False, {}
         self.order, self.used = {}, set()
@@ -145,7 +149,12 @@ class Translator:
         if np.ref is not None:
             return np.ref
         if id(np) not in self.refs:
+            weight, last, taken, many = dict(self.weight), self.last[-8:], set(self.taken), self.count
             self.refs[id(np)] = self.find(np)
+            if np.pron in ("he", "she", "it", "they") and not self.voice and (other := rivals(self, np, self.refs[id(np)], weight, last, taken, TOWNS | PLACES)):
+                self.prons.append((np.pron, *other))
+            if np.words and self.refs[id(np)] <= many:
+                self.again |= {w for w, _ in np.words}
             self.keep.append(np)  # or another one could get its id
             n = self.refs[id(np)]
             self.seen[n] = self.count_said
@@ -2030,6 +2039,8 @@ class Translator:
             english = re.sub(r"\bfor (ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|\d+)(?=[.,!?])", rf"for \1 {unit[1]}", english[unit.end():]).join([english[:unit.end()], ""])
         there = r"((?:in|on|under|near|behind) (?:the|my|our|your|his|her|their) [a-z]+)"
         english = re.sub(rf"\bThere (is|are|was|were) ([a-z]+) ([a-z]+) {there},? and (one|two|three|four|five|six|some|a few|many) {there}(?=[.!])", r"There \1 \2 \3 \4. There \1 \5 \3 \6", english)
+        english = re.sub(r"\b(Mr|Mrs|Ms|Dr|Prof|St)\.(?= [A-Z])", r"\1", english)
+        english = re.sub(r"(?<=[a-z,;] )(Mum|Mom|Mama|Dad|Papa|Grandma|Grandpa|Granny|Grandad)\b", lambda m: m[1].lower(), english)
         english = " ".join(english.replace("“", '"').replace("”", '"').split())
         english = "".join(c for c in unicodedata.normalize("NFKD", english) if not unicodedata.combining(c))  # café: cafe
         english = re.sub(r", (?:so|and|but) (?=(?:can|could|would|will|shall|do|does|did|is|are|was|were|have|has|what|where|why|how|who|when) (?:I|you|he|she|it|we|they|the|my|your)\b[^.!?]*\?)(\w)", lambda m: ". " + m[1].upper(), english)  # so could you buy some?
@@ -2044,6 +2055,7 @@ class Translator:
         self.story = past > here  # in a story, the past goes without saying
         for sentence, quotes in sentences(english):
             saved = self.state()
+            self.prons, sums = [], len(self.sums)
             try:
                 made = self.sentence(sentence) if not quotes else self.speech(sentence, quotes)
             except (KeyError, TypeError, AttributeError, ValueError, IndexError):  # a mistake in here: better to say so than to stop
@@ -2057,6 +2069,9 @@ class Translator:
                     if any(rule for shape in drawn for rule in grids.broken(shape)) or grids.from_grids(self.latis, drawn) != row:
                         raise Problem(f"a glyph of '{shown}' breaks the rules")
                 out.append((shown if k == 0 else "", words, rows))
+            if made and not self.sums[sums:] and (why := self.doubt.reasons(shown, " ".join(w for one in made for w in one), dict.fromkeys(self.prons), self.again)):
+                self.doubts.append((shown, why))
+            self.again |= {self.doubt.plain(w) for w in re.findall(r"[a-z]+", shown.lower())}
             low = re.findall(r"[a-z']+", shown.lower())
             self.light += re.findall(r"\bat least\b|\bat most\b", shown.lower()) if "excess(" not in " ".join(w for one in made for w in one) else []
             said = " ".join(w for one in made for w in one)
@@ -2172,6 +2187,10 @@ def report(it, lines):
         print(f"Didn't fit in: {', '.join(dict.fromkeys(it.loose))}")
     if it.light:
         print(f"Left out, because it says little: {', '.join(dict.fromkeys(it.light))}")
+    if it.doubts:
+        print("Not sure about:")
+        for english, why in it.doubts:
+            print(f"  {english}\n    {'; '.join(why)}")
     if places := grids.clash(it.latis, [rows for _, _, rows in lines]):
         print("The text contradicts itself: " + ", ".join(f"{lines[s][1][w]} (sentence {s + 1})" for s, w in places))
 
