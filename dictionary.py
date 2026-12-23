@@ -42,7 +42,7 @@ class Dictionary(grids.Latis):
         for name in (first, *others):
             if not re.fullmatch(r"[A-Za-z][a-z'-]*", name) or not made:
                 raise Problem("expected 'name, same, same = words'")
-            if name in self.made or name in self.same or name in self.words or name in self.takes:
+            if name in self.made or name in self.same or name in self.words or name in self.takes or name == "called":
                 raise Problem(f"'{name}' is already taken")
         self.topic[first] = topic
         if re.fullmatch(r"[A-Za-z][a-z'-]*", made) and made not in self.takes:
@@ -119,6 +119,8 @@ class Dictionary(grids.Latis):
             given.append(["exterior", *given[0]])
         if name == "not" and len(given) == 1:
             return self.turn(self.parse(given[0]))
+        if name == "called" and len(texts) == 2 and "_" not in texts:
+            return self.called(*given)
         if name in self.takes:
             if given and len(given) != self.takes[name]:
                 raise Problem(f"'{name}' takes {self.takes[name]}, not {len(given)}")

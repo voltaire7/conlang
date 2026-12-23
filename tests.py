@@ -302,6 +302,24 @@ def test_sounds(failures):
     return len(latis.words)
 
 
+def test_names(failures):
+    """Any word can be a name, it still sounds like itself, and nobody can take it for the word."""
+    latis = translate.Translator().latis
+    for name in latis.made:
+        latis.find(name)
+    voice = sounds.Sounds(latis)
+    for name, row in latis.words.items():
+        failures.expect(not latis.unnamed(list(row)), f"'{name}' looks like a name")
+        for who in "xy":
+            named = latis.called([who], list(row))
+            latis.parse(named)
+            failures.expect(latis.unnamed(named) == (who, list(row)) and voice.hear("".join(voice.say(named))) == named, f"'{name}' doesn't come back as a name")
+            failures.expect(voice.say(named)[2:] == voice.say(row), f"'{name}' sounds different as a name")
+    for text, clash in (("called(x, old) young", False), ("called(x, old) called(x, young)", False), ("called(x, old) called(y, old)", False), ("called(x, 5) equal(x, 4)", False), ("old young", True)):
+        failures.expect(bool(grids.clash(latis, [[latis.piece(part) for part in grids.split(text, " ")]])) == clash, f"names: '{text}' should {'' if clash else 'not '}be a contradiction")
+    return len(latis.words)
+
+
 def test_readme(failures):
     """What the README shows is what you get."""
     readme = (lang.HERE / "README.md").read_text()
@@ -329,6 +347,7 @@ def main():
         ("English texts with a known doubt", test_doubts(failures)),
         ("website that works", test_website(failures)),
         ("words that come back from their sound", test_sounds(failures)),
+        ("words that can be names", test_names(failures)),
         ("README examples", test_readme(failures)),
     ):
         print(f"{count:6,} {title}")

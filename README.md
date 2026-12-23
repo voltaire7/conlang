@@ -54,7 +54,17 @@ There are no nouns or verbs. In the captions, *x* is "it" and *y* is "the other"
 
 So "2 is equal to 1 plus 1" is `equal(2, union(1, 1))`, and [`compute.py`](compute.py) can tell that it's true. It also finds unknown numbers: "If 3 times x minus 4 is 11, what is x?" gives 5.
 
-**Names** are numbers below zero, so nobody can be mistaken for a count. −2 is the first one in a text, −3 the next. And −1 is what is being said right now. That's all it takes for *I* (what gives it off), *you* (it will be in you), *here*, *now* and *this*.
+**Who is who** is told by numbers below zero, so nobody can be mistaken for a count. −2 is the first one in a text, −3 the next. And −1 is what is being said right now. That's all it takes for *I* (what gives it off), *you* (it will be in you), *here*, *now* and *this*.
+
+**Given names** can be any idea. Parents could call their child *Brave* or *Old Wolf*. A name starts with two glyphs that no word starts with: *equal x successor predecessor*, "it is called", said **ta-ken**. With *y* it's **tan-ken**, "the other is called". The atoms *successor* and *predecessor* undo each other, so they claim nothing, and only mark that a name follows.
+
+| You type | It says | Sound |
+|---|---|---|
+| `old` | it is old | *penfë* |
+| `called(x, old)` | someone called Old | *ta-ken-penfë* |
+| `called(y, old)` | someone else called Old | *tan-ken-penfë* |
+
+So someone called Old can be young without a contradiction. The translator doesn't use this yet: names in English still become numbers.
 
 **Minds** hold that something is so. *Pain* is not that its insides are broken, but that *in here is that* they are. So a broken cup isn't in pain, and someone can be in pain without being broken.
 

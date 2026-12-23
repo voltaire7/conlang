@@ -30,6 +30,7 @@ SWAPS = {"equal", "distinct", "union", "disjoint", "and", "or"}  # the order of 
 class Problem(Exception):
     pass
 
+CALLED = ("successor", "predecessor")  # they undo each other, so they say nothing, and here they mark a name
 
 class Latis:
     def __init__(self, path=TABLE):
@@ -100,6 +101,8 @@ class Latis:
         given = [[atom for part in split(some, " ") for atom in self.piece(part)] for some in split(inside, ",")] if inside else []
         for some in given:
             self.parse(some)
+        if name == "called" and len(given) == 2:
+            return self.called(*given)
         if name in self.takes:
             row = [name, *(atom for some in given for atom in some)]
             self.parse(row)
@@ -111,6 +114,17 @@ class Latis:
         if missing := [slot for slot, _ in zip(("x", "y"), given) if slot not in self.words[name]]:
             raise Problem(f"'{name}' has no '{missing[0]}' to replace")
         return self.replace(self.words[name], given)
+
+    def called(self, who, idea):
+        """Someone's name, made from any idea: called(x, old). It doesn't say that they are old."""
+        self.parse(idea)
+        if who not in (["x"], ["y"]):
+            raise Problem("only x or y can be called something")
+        return ["equal", *who, *CALLED, *idea]
+
+    def unnamed(self, row):
+        """Who a row names and the idea in the name, or nothing if the row is an ordinary word."""
+        return (row[1], list(row[4:])) if row[0] == "equal" and row[1:2] in (["x"], ["y"]) and tuple(row[2:4]) == CALLED else None
 
     def replace(self, row, given):
         """A row about something else: what to put for "x", for "y", and for the pointers after that, -1, -2 and so on."""
@@ -847,23 +861,23 @@ def clash(latis, sentences):
 
     exact = definite(latis)
     for now, rows in enumerate(sentences):
-        trees, named = [latis.parse(row) for row in rows], {}
-        for i, tree in enumerate(trees):
+        trees, named = [(i, latis.parse(row)) for i, row in enumerate(rows) if not latis.unnamed(list(row))], {}  # a given name claims nothing
+        for i, tree in trees:
             # "equal x 2" says who it is, from now on
             if tree[0] == "equal" and tree[1][0] in who and (n := amount(tree[2])) is not None:
                 if named.setdefault(tree[1][0], (n, i))[0] != n:
                     return first() or [(now, named[tree[1][0]][1]), (now, i)]
-        for i, tree in enumerate(trees):  # without a number, who says or hears this is enough
+        for i, tree in trees:  # without a number, who says or hears this is enough
             for p in who:
                 for n, side in (("I", ("exterior", (p,))), ("you", ("successor", ("interior", (p,))))):
                     if tree[0] == "equal" and as_tuple(tree[1]) == side and value(tree[2]) == -1:
                         named.setdefault(p, (n, i))
         who |= {pointer: n for pointer, (n, _) in named.items()}
         names = {i for _, i in named.values()}
-        for i, tree in enumerate(trees):
+        for i, tree in trees:
             if tree[0] == "distinct" and tree[1][0] in who and value(tree) is None and value(tree[2]) == who[tree[1][0]] is not None:
                 return first() or [(now, j) for j in sorted({i, *(j for n, j in named.values() if n == who[tree[1][0]])})]
-        said += [((now, i), usual(facts(tree, who, now)) if tree[0] == "and" and tuple(rows[i]) not in exact else facts(tree, who, now)) for i, tree in enumerate(trees) if i not in names and not (tree[0] == "equal" and tree[1][0] in who and value(tree[2]) is not None)]
+        said += [((now, i), usual(facts(tree, who, now)) if tree[0] == "and" and tuple(rows[i]) not in exact else facts(tree, who, now)) for i, tree in trees if i not in names and not (tree[0] == "equal" and tree[1][0] in who and value(tree[2]) is not None)]
         ends.append(len(said))
     return first()
 

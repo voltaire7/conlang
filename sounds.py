@@ -138,12 +138,16 @@ def main(args):
         latis.find(name)
     sounds = Sounds(latis)
     if args[:1] == ["say"] and args[1:]:
-        for text in " ".join(args[1:]).split():
+        for text in grids.split(" ".join(args[1:]), " "):
             print(f"{text:16} {'-'.join(sounds.say(latis.piece(text)))}")
     elif args[:1] == ["hear"] and len(args) == 2:
         row = sounds.hear(args[1].replace("-", ""))
         latis.parse(row)
-        print(" ".join(row), *(f"\n{name}" for name, made in latis.words.items() if list(made) == row))
+        who, idea = latis.unnamed(row) or ("", row)
+        print(" ".join(row))
+        for name, made in latis.words.items():
+            if list(made) == idea:
+                print(f"{who} is called “{name}”" if who else name)
     elif args == ["record"]:
         record(sounds)
     elif not args:
