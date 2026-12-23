@@ -2,11 +2,12 @@
 """Fills the website in docs/ with the words, glyphs and drawings of Latis.
 
   website.py          write docs/data.json, docs/latis.zip and the drawings again
-  website.py serve    do that, and show the site at http://localhost:8080
+  website.py serve    do that, and open the site in the browser
 """
 import json
 import re
 import sys
+import webbrowser
 import zipfile
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -96,8 +97,23 @@ def build():
     print("wrote docs/")
 
 
+def serve():
+    """Shows the site in the browser, until Ctrl+C."""
+    show = partial(SimpleHTTPRequestHandler, directory=DOCS)
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", 8080), show)
+    except OSError:  # something else is there already
+        server = ThreadingHTTPServer(("127.0.0.1", 0), show)
+    url = f"http://localhost:{server.server_port}"
+    print(f"{url} (Ctrl+C stops it)", flush=True)
+    webbrowser.open(url)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print()
+
+
 if __name__ == "__main__":
     build()
     if sys.argv[1:] == ["serve"]:
-        print("http://localhost:8080")
-        ThreadingHTTPServer(("127.0.0.1", 8080), partial(SimpleHTTPRequestHandler, directory=DOCS)).serve_forever()
+        serve()
