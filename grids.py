@@ -7,7 +7,7 @@
   grids.py clash TEXT      whether a text contradicts itself: "young / stay old"
   grids.py count N         a number as a row of atoms
   grids.py read ATOMS...   whether a row of atoms can be read, and how
-  grids.py draw            draw all building blocks and the punctuation (grids.svg),
+  grids.py draw            draw all building blocks (grids.svg),
                            and the story (grids-story.svg)
 """
 import re
@@ -34,7 +34,8 @@ CALLED = ("successor", "predecessor")  # they undo each other, so they say nothi
 
 class Latis:
     def __init__(self, path=TABLE):
-        self.takes, self.turned, self.says, self.words, self.atoms, self.spelling = {}, {}, {}, {}, [], spellings()
+        self.takes, self.turned, self.says, self.words, self.atoms = {}, {}, {}, {}, []
+        self.spelling, self.usual = spellings()
         self.spelt = {}
         for number, line in enumerate(path.read_text().splitlines(), 1):
             line = line.split("#")[0].strip()
@@ -278,8 +279,7 @@ def primes():
 # other, so a block can always stand alone.
 #
 # Some pairs of halves can be drawn with more than one bar. The least one says
-# nothing more. At the end of a word, the next one adds "someone", and the last one
-# "part".
+# nothing more. At the end of a word, the next one adds "by", and the last one "around".
 
 BLOCKS = HERE / "blocks.txt"
 SPELLING = HERE / "spelling.txt"
@@ -402,9 +402,10 @@ EMPTY = ""
 
 @cache
 def spellings():
-    """The blocks of every word, from spelling.txt."""
-    lines = (line.split("#")[0].strip().partition(" = ") for line in SPELLING.read_text().splitlines())
-    return {name: tuple(some.split()) for name, _, some in lines if some}
+    """The blocks of every word, and what it is about if nothing is said, from spelling.txt."""
+    lines = [line.partition(" = ") for line in SPELLING.read_text().splitlines() if line and line[0] != "#"]
+    named = [(*name.partition(" "), tuple(some.split())) for name, _, some in lines]
+    return {name: some for name, _, _, some in named}, {name: shape for name, _, shape, _ in named if shape}
 
 
 class Blocks:
@@ -479,42 +480,26 @@ def blocks():
     return Blocks()
 
 
-# ---- Sentences: lines are for meaning, and points for how it hangs together ----
+# ---- Sentences: a space is an empty cell, and grammar is written in blocks like everything else ----
 #
-# A cell without lines is a space or punctuation, and up to nine points in it say
-# more. In the space before a word, each column says something else:
+# A word is built like this:
 #
-#   left     who the word is about, if not x: SLOTS
-#   middle   from top to bottom: before this, not, can be
-#   right    who the other one is, if not y: SLOTS again
+#   who it's about   what holds for all of it (not, can, before)   the word itself   by, around
 #
-# If there are several such cells in a row, only the last one belongs to the word.
-# The others are punctuation: who is who, a question, a command, speech, atoms that
-# are about a whole clause, or the end of clauses. A clause goes on until such an
-# end, or until the sentence ends.
+# Every word has a usual shape in spelling.txt: about x, about x and y, about x and a
+# clause, or about two clauses. Only what differs from that is written. One pointer is
+# who the word is about, and two are both. "Clause" or "nobody" alone is the other one.
+# "By" says that the word is about the other one, and "around" that it is about what is
+# around x: often a third thing or person.
+#
+# A clause is the next claim after its word. "And" makes one claim out of two.
 
-BAR = ["", "someone", "part"]  # what the bar can say, at the end of a word
-SLOTS = {(): "", (0,): "clause", (1,): "nobody said", (2,): "the other", (0, 1): "x-around", (1, 2): "y-around", (0, 2): "again", (0, 1, 2): "spelt out"}
-MIDDLE = ["predecessor", "not", "potential"]  # always in this order, the outer one first
-WHO = [(0,), (1,), (2,), (0, 1), (1, 2), (0, 2), (0, 1, 2)]  # the points for -2, -3 and so on
-QUESTION = frozenset([(0, 0), (2, 0), (1, 1), (0, 2), (2, 2)])
-COMMAND = frozenset([(1, 0), (0, 2), (2, 2)])
-SPEECH = frozenset([(0, 1), (1, 1), (2, 1)])
-SHORT = {"x": "x", "y": "y", "exterior x": "x-around", "exterior y": "y-around", "-2": "-2", "-3": "-3", "-4": "-4"}
+BAR = ["", "by", "around"]  # what the bar can say, at the end of a word
+SHORT = {"x": "x", "y": "y", "_": "nobody", "exterior x": "x-around", "exterior y": "y-around", "-2": "-2", "-3": "-3", "-4": "-4"}
 LONG = {short: text for text, short in SHORT.items()}
 ATOMS = {"equal": "same", "distinct": "different", "union": "connections", "disjoint": "without"}  # these have a word of their own
-
-
-def points(left=(), middle=(), right=()):
-    return frozenset((column, row) for column, rows in enumerate((left, middle, right)) for row in rows)
-
-
-def columns(cell):
-    return [tuple(sorted(row for column, row in cell or () if column == n)) for n in range(3)]
-
-
-def is_glyph(cell):
-    return bool(cell) and not isinstance(next(iter(cell))[0], int)
+X, Y, AROUND, NOBODY, CLAUSE = ("x",), ("y",), ("exterior", ("x",)), ("_",), ("#",)
+USUAL = {"": (X, Y), "_": (X, NOBODY), "#": (X, CLAUSE), "# #": (CLAUSE, CLAUSE), "# _": (CLAUSE, NOBODY)}
 
 
 def tree_of(latis, text):
@@ -556,6 +541,7 @@ def is_number(text):
     return re.fullmatch(r"-?\d+", text) is not None
 
 
+
 def names_something(latis, tree):
     """x, exterior y, -2 and so on: not a claim, but who or what a claim is about."""
     return tree[0] in ("x", "y") or is_number(tree[0]) or latis.takes.get(tree[0]) == 1 and len(tree) == 2 and names_something(latis, tree[1])
@@ -566,8 +552,23 @@ def is_two(latis, name):
     return "y" in latis.words.get(name, ("y",))
 
 
+def shape_of(latis, name):
+    """What a word is about if nothing is said."""
+    if name == "called":
+        return USUAL["#"]
+    name = ATOMS.get(name, name)  # they share their blocks with a word
+    return USUAL[latis.usual.get(name, "")] if is_two(latis, name) else (X if latis.usual.get(name) != "#" else CLAUSE,)
+
+
+def marked(shape, mark):
+    """What a word with a mark is about."""
+    if mark == "by":
+        return (Y, *(X if some == Y else some for some in shape[1:]))
+    return (AROUND, *shape[1:])
+
+
 class Writer:
-    """Turns the trees of a sentence into its parts: ("points", points), or ("word", points before it, blocks)."""
+    """Turns the trees of a sentence into words, which are rows of blocks."""
 
     def __init__(self, latis):
         self.latis, self.blocks, self.out = latis, blocks(), []
@@ -584,90 +585,73 @@ class Writer:
     @staticmethod
     def who(tree):
         """equal(x, -2) says that x is number -2."""
-        return tree[1][0] if tree[0] == "equal" and len(tree) == 3 and tree[1] in (("x",), ("y",)) and re.fullmatch("-[2-8]", tree[2][0]) else ""
+        return tree[1][0] if tree[0] == "equal" and len(tree) == 3 and tree[1] in (X, Y) and re.fullmatch(r"-[1-9]\d*", tree[2][0]) else ""
 
     def side_by_side(self, trees):
-        """The parts of claims that are all true, for each of them. Who x is and who y is go in one cell."""
+        """The claims, with who x is and who y is in one."""
         out = []
-        for i, tree in enumerate(trees):
-            self.out = []
-            if i and self.who(tree) == "y" and self.who(trees[i - 1]) == "x":
-                pass  # it's already in the cell before
-            elif self.who(tree):
-                both = [tree, trees[i + 1]] if self.who(tree) == "x" and i + 1 < len(trees) and self.who(trees[i + 1]) == "y" else [tree]
-                self.out.append(("points", points(**{{"x": "left", "y": "right"}[self.who(some)]: WHO[-2 - int(some[2][0])] for some in both})))
+        for tree in trees:
+            who = self.who(tree)
+            if who == "y" and out and out[-1][0] == "who" and out[-1][2] is None:
+                out[-1] = ("who", out[-1][1], tree[2])
+                out.append(None)  # it's in the claim before
+            elif who:
+                out.append(("who", *((tree[2], None) if who == "x" else (None, tree[2]))))
             else:
-                self.tree(tree)
-            out.append(self.out)
+                out.append(tree)
         return out
-
-    def clause(self, tree):
-        """Everything until the clause ends."""
-        before = self.out
-        inside = self.side_by_side(tree[1:] if tree[0] == "&" else [tree])
-        self.out = [*before, *(part for some in inside for part in some), ("end",)]
 
     def tree(self, tree, before=()):
         """One claim. What "before" says is about all of it, the outer one first."""
         head, inside, latis = tree[0], tree[1:], self.latis
-        if not before and head == "or" and len(inside) == 2 and inside[1] == ("not", inside[0]):
-            self.out.append(("points", QUESTION))
-            return self.clause(inside[0])
-        if not before and head == "want" and len(inside) == 2 and inside[0] == ("exterior", ("x",)) and not names_something(latis, inside[1]) and inside[1] != ("_",):
-            self.out.append(("points", COMMAND))
-            return self.clause(inside[1])
-        if not before and head == "declare" and len(inside) == 2 and inside[0] == ("x",) and not names_something(latis, inside[1]) and inside[1] != ("_",):
-            self.out.append(("points", SPEECH))
-            return self.clause(inside[1])
-        if names_something(latis, tree) and not before:
-            return self.out.append(("word", points(left=(0, 1, 2)), self.about(tree)))
-        if (head == "not" or latis.takes.get(head) == 1) and len(inside) == 1 and not names_something(latis, tree):
+        if head == "who":
+            x, y = inside
+            return self.out.append([*before, *self.about(x or y), *(self.about(y) if x and y else () if x else ["by"])])
+        if head == "&":
+            some = [one for one in self.side_by_side(inside) if one]
+            return self.first([*before, *["and"] * (len(some) - 1)], some)
+        if head == "or" and len(inside) == 2 and inside[1] == ("not", inside[0]):
+            return self.first([*before, "is-it-so"], inside[:1])
+        if head == "want" and len(inside) == 2 and inside[0] == AROUND and not names_something(latis, inside[1]) and inside[1] != NOBODY:
+            return self.first([*before, "do-this"], inside[1:])
+        if names_something(latis, tree):
+            some = self.about(tree)
+            return self.out.append([*before, *(["number-of"] if some[0][0] == "-" or some[0] == "below-0" else []), *some])  # or it would say who x is
+        if (head == "not" or latis.takes.get(head) == 1) and len(inside) == 1:
             return self.tree(inside[0], (*before, head))
-        n = len(before)  # the last ones can be points, if they come in the order of the middle column
-        while n and before[n - 1] in MIDDLE and (n == len(before) or MIDDLE.index(before[n - 1]) < MIDDLE.index(before[n])):
-            n -= 1
-        outer, middle = before[:n], tuple(MIDDLE.index(atom) for atom in before[n:])
-        if head == "&" or names_something(latis, tree) or self.who(tree):
-            if outer:
-                self.out.append(("word", points(left=(0,)), list(outer)))
-            if middle:
-                self.out.append(("points", points((0,), middle)))
-            self.clause(tree)
-            if outer and middle:
-                self.out.append(("end",))
-            return None
         name = head if head in latis.takes or head in ("called", "not") else latis.find(head)
         stem = [ATOMS.get(name, name)] if name in latis.takes or name == "called" else latis.spelling.get(name)
         if not stem:  # a word that was made up on the way: its definition instead
             return self.tree(self.instead(name, inside), before)
-        two, spelt, clauses, sides = is_two(latis, name), [], [], [(), ()]
-        if len(inside) > 2:
-            raise Problem(f"'{text_from(tree)}' says too much of one word")
-        for side, some in enumerate(inside[: 1 + two]):
-            plain, other, text = (("x",), ("y",)) if side == 0 else (("y",), ("x",)), None, text_from(some)
-            plain, other = plain
-            if some == plain:
-                continue
-            if some == other:
-                sides[side] = (2,)
-            elif some == ("_",):
-                sides[side] = (1,)
-            elif text in ("exterior(x)", "exterior(y)"):
-                sides[side] = (0, 1) if text == "exterior(x)" else (1, 2)
-            elif some == inside[0] and side == 1 and names_something(latis, some) or side == 0 and text == "successor(exterior(x))":
-                sides[side] = (0, 2)
-            elif names_something(latis, some):
-                sides[side] = (0, 1, 2)
-                spelt += self.about(some)
-            else:
-                sides[side] = (0,)
-                clauses.append(some)
-        if sides[1] == (0, 1) and inside[0] == ("exterior", ("x",)) or sides[1] == (1, 2) and inside[0] == ("exterior", ("y",)):
-            sides[1] = (0, 2)
-        self.out.append(("word", points(sides[0], middle, sides[1]), [*spelt, *outer, *stem]))
-        for some in clauses:
-            self.clause(some)
+        plain = shape_of(latis, name)
+        if len(inside) > len(plain):
+            if len(inside) > 2:
+                raise Problem(f"'{text_from(tree)}' says too much of one word")
+            inside = inside[:1]  # nothing in it is about the other one
+        said = tuple(some if some == NOBODY or names_something(latis, some) else CLAUSE for some in (inside + (X, Y)[len(inside):])[: len(plain)])
+        some, mark = [], []
+        if said != plain:
+            mark = next(([mark] for mark in BAR[1:] if marked(plain, mark) == said), [])
+            if not mark:
+                if len(said) == 2 and said[1] in (CLAUSE, NOBODY) and said[0] == plain[0]:
+                    short = said[1:]  # "clause" and "nobody" alone are about the other one
+                elif said[1:] == plain[1:] and (len(said) == 1 or said[0] not in (CLAUSE, NOBODY)):
+                    short = said[:1]
+                else:
+                    short = said
+                some = [block for one in short for block in (["clause"] if one == CLAUSE else self.about(one))]
+        self.out.append([*some, *before, *stem, *mark])
+        for one, what in zip(inside, said):
+            if what == CLAUSE:
+                self.tree(one)
         return None
+
+    def first(self, blocks_, trees):
+        """Claims, with blocks in front of the first one."""
+        at = len(self.out)
+        for tree in trees:
+            self.tree(tree)
+        self.out[at][:0] = blocks_
 
     def instead(self, name, inside):
         given = {"x": inside[0] if inside else ("x",), "y": inside[1] if len(inside) > 1 else ("y",)}
@@ -687,70 +671,46 @@ class Writer:
         return put(tree_of(self.latis, made) if made else folded(self.latis.parse(self.latis.words[name])))
 
 
-def in_parts(latis, texts):
-    """The parts of a sentence, for each of its texts. What ends at the end of the sentence needs no mark."""
-    writer = Writer(latis)
-    out = writer.side_by_side([tree_of(latis, text) if isinstance(text, str) else folded(latis.parse(text)) for text in texts])
-    for i, parts in enumerate(out):
-        new, ends = [], 0
-        for part in [*parts, None]:
-            if part == ("end",):
-                ends += 1
-                continue
-            if part or any(some != ("end",) for later in out[i + 1:] for some in later):
-                new += [("points", points(middle=range(min(3, n)))) for n in range(ends, 0, -3)]
-            ends = 0
-            new += [part] if part else []
-        out[i] = new
+
+def in_words(latis, texts):
+    """The words of a sentence as rows of blocks, for each of its texts."""
+    writer, out = Writer(latis), []
+    for tree in writer.side_by_side([tree_of(latis, text) if isinstance(text, str) else folded(latis.parse(text)) for text in texts]):
+        writer.out = []
+        if tree:
+            writer.tree(tree)
+        out.append(writer.out)
     return out
 
 
-def cells_of(part):
-    """A part as cells. The first one is the space before a word, and None if it's empty."""
-    if part[0] == "points":
-        return [part[1]]
-    return [part[1] or None, *(blocks().glyph(*some) for some in blocks().pack(part[2]))]
+def drawn(word):
+    """A row of blocks as glyphs."""
+    return [blocks().glyph(*some) for some in blocks().pack(word)]
 
 
 def write_each(latis, texts):
-    """A sentence as cells, for each of its texts."""
-    out = [[cell for part in parts for cell in cells_of(part)] for parts in in_parts(latis, texts)]
-    first = next((cells for cells in out if cells), [None])
-    if first[0] is None:  # no space before the first word
-        first.pop(0)
+    """A sentence as cells, for each of its texts. The space is in front of a word."""
+    out, first = [], True
+    for words in in_words(latis, texts):
+        out.append([])
+        for word in words:
+            out[-1] += [None] * (not first) + drawn(word)
+            first = False
     return out
 
 
 def write(latis, *texts):
-    """A sentence as cells: glyphs, points, or None for an empty space. A text can also be a row of atoms."""
+    """A sentence as cells: glyphs, or None for a space. A text can also be a row of atoms."""
     return [cell for cells in write_each(latis, texts) for cell in cells]
 
 
 def count_glyphs(cells):
-    return sum(map(is_glyph, cells))
+    return sum(cell is not None for cell in cells)
 
 
-def from_parts(latis, parts):
-    """The parts of a sentence back into texts."""
-    signs, parts = blocks(), list(parts)
-    stems = latis.stems()
-    ended = 0  # how many clauses end here
-
-    def ends():
-        nonlocal ended
-        while parts and parts[0][0] == "points" and set(columns(parts[0][1])[::2]) == {()}:
-            ended += len(parts.pop(0)[1])
-
-    def clause():
-        nonlocal ended
-        said = []
-        while parts and not ended:
-            said += claim()
-            ends()
-        ended -= bool(ended)
-        if not said:
-            raise Problem("a clause says nothing")
-        return said[0] if len(said) == 1 else ("&", *said)
+def from_words(latis, words):
+    """Rows of blocks back into texts."""
+    signs, stems, words = blocks(), latis.stems(), [list(word) for word in words]
 
     def number(some):
         n = ""
@@ -763,91 +723,98 @@ def from_parts(latis, parts):
             n += str(signs.digit[signs.partner[block]])
         raise Problem("a number doesn't end")
 
+    def is_pointer(some):
+        """Whether a row of blocks starts with who or what."""
+        at = 0
+        while at < len(some) and latis.takes.get(some[at]) == 1:
+            at += 1
+        return at < len(some) and (some[at] in LONG or some[at] in ("below-0", "number-of", "clause") and (at == 0 or some[at] != "clause"))
+
     def about(some):
-        if not some:
-            raise Problem("it doesn't say who or what")
         block = some.pop(0)
+        if block == "clause":
+            return CLAUSE
         if block in LONG:
             return tree_of(latis, LONG[block])
-        if block in ("below-0", "number-of"):
-            return ("-" * (block == "below-0") + number(some),)
-        if latis.takes.get(block) != 1:
-            raise Problem(f"“{block}” isn't who or what")
+        if block == "below-0":
+            return ("-" + number(some),)
+        if block == "number-of":
+            return ("raw", about(some)) if some and (some[0] == "below-0" or some[0][0] == "-") else (number(some),)
         return (block, about(some))
-
-    def claim():
-        """The next claims: one, or who x and y are."""
-        kind, cell, *some = parts.pop(0)
-        left, middle, right = columns(cell)
-        if kind == "points":
-            if cell == QUESTION:
-                said = clause()
-                return [("or", said, ("not", said))]
-            if cell == COMMAND:
-                return [("want", ("exterior", ("x",)), clause())]
-            if cell == SPEECH:
-                return [("declare", ("x",), clause())]
-            if not middle:
-                return [("equal", (name,), (str(-2 - WHO.index(side)),)) for name, side in (("x", left), ("y", right)) if side]
-            if left != (0,) or right:
-                raise Problem("no punctuation has these points")
-            return [over([MIDDLE[row] for row in middle], clause())]
-        some = list(some[0])
-        given = [about(some) if side == (0, 1, 2) else side for side in (left, right)]
-        before = []
-        while some and (some[0] == "not" or latis.takes.get(some[0]) == 1):
-            before.append(some.pop(0))
-        before += [MIDDLE[row] for row in middle]
-        if not some:
-            return [over(before, clause()) if left == (0,) else given[0]]
-        name = stems.get(tuple(some))
-        if name is None:
-            raise Problem(f"no word is spelled “{' '.join(some)}”")
-        if name in latis.spelling:
-            name = latis.find(name)
-        said = []
-        for i, side in enumerate(given):
-            plain, other = (("x",), ("y",)) if i == 0 else (("y",), ("x",))
-            if len(side) == 0:
-                said.append(plain)
-            elif not isinstance(side[0], int):
-                said.append(side)
-            else:
-                said.append({(0,): None, (1,): ("_",), (2,): other, (0, 1): ("exterior", ("x",)), (1, 2): ("exterior", ("y",)), (0, 2): said[0] if i else ("successor", ("exterior", ("x",)))}[side])
-        said = [clause() if one is None else one for one in said]
-        if name not in latis.takes and name != "called":
-            if said[1] == ("y",):
-                said.pop()
-            if said == [("x",)]:
-                said = []
-        return [over(before, (name, *said))]
 
     def over(before, tree):
         for atom in reversed(before):
             tree = (atom, tree)
         return tree
 
+    def claim():
+        """The next claim."""
+        if not words:
+            raise Problem("the text stops too early")
+        some = words[0]
+        if not some:
+            raise Problem("a word says nothing")
+        if some[0] == "is-it-so":
+            some.pop(0)
+            said = claim()
+            return ("or", said, ("not", said))
+        if some[0] == "do-this":
+            some.pop(0)
+            return ("want", AROUND, claim())
+        if some[0] == "and" and len(some) > 1:
+            some.pop(0)
+            both = claim(), claim()
+            return ("&", *(one for said in both for one in (said[1:] if said[0] == "&" else [said])))
+        if (some[0] == "not" or latis.takes.get(some[0]) == 1) and not is_pointer(some):
+            atom = some.pop(0)
+            return (atom, claim())
+        given = []
+        while is_pointer(some):
+            given.append(about(some))
+        if not some or some == ["by"]:  # who x and y are, or only who or what
+            words.pop(0)
+            if len(given) == 1 and not some and not given[0][0].startswith("-"):
+                return given[0][1] if given[0][0] == "raw" else given[0]
+            who = [("equal", (name,), one) for name, one in zip("y" if some else "xy", given)]
+            return who[0] if len(who) == 1 else ("&", *who)
+        before = []
+        while some[0] == "not" or latis.takes.get(some[0]) == 1:
+            before.append(some.pop(0))
+        mark = some.pop() if some[-1] in BAR[1:] else ""
+        name = stems.get(tuple(some))
+        if name is None:
+            raise Problem(f"no word is spelled “{' '.join(some)}”")
+        if name in latis.spelling:
+            name = latis.find(name)
+        words.pop(0)
+        plain = shape_of(latis, name)
+        if len(given) == 1 and len(plain) == 2 and given[0] in (CLAUSE, NOBODY):
+            given.insert(0, plain[0])
+        said = marked(plain, mark) if mark else (*given, *plain[len(given):])
+        said = [claim() if one == CLAUSE else one for one in said]
+        if name not in latis.takes and name != "called":
+            if said[1:] == [Y]:
+                said.pop()
+            if said == [X]:
+                said = []
+        return over(before, (name, *said))
+
     out = []
-    ends()
-    while parts:
-        out += claim()
-        ends()
-        ended = 0
+    while words:
+        said = claim()
+        out += said[1:] if said[0] == "&" else [said]
     return [text_from(tree) for tree in out]
 
 
 def from_cells(latis, cells):
-    """Cells back into texts, from nothing but their lines and points. Before a glyph, the last cell without lines belongs to its word."""
-    parts, waiting = [], []
-    for cell in [None, *cells, None]:
-        if is_glyph(cell):
-            if waiting:
-                parts += [("points", some) for some in waiting[:-1] if some] + [("word", waiting[-1] or frozenset(), [])]
-                waiting = []
-            parts[-1][2].extend(blocks().see(cell))
+    """Cells back into texts, from nothing but their lines."""
+    words = [[]]
+    for cell in cells:
+        if cell is None:
+            words.append([])
         else:
-            waiting.append(cell)
-    return from_parts(latis, [*parts, *(("points", some) for some in waiting if some)])
+            words[-1] += blocks().see(cell)
+    return from_words(latis, [word for word in words if word])
 
 
 def meant(latis, texts):
@@ -869,20 +836,18 @@ def reads_back(latis, *texts):
 
 
 def set_out(latis, sentences, width):
-    """Sentences on one big grid. Every cell has lines, points or nothing. An empty row ends a sentence.
-
-    A word never goes on in the next row. If nothing is said before it, it starts right at the side."""
+    """Sentences on one big grid. An empty cell is a space, and an empty row ends a sentence. A word never goes on in the next row."""
     page = []
     for texts in sentences:
         line = []
-        for part in (part for parts in in_parts(latis, texts) for part in parts):
-            cells = cells_of(part)
+        for word in (word for some in in_words(latis, texts) for word in some):
+            cells = drawn(word)
             if len(cells) > width:
                 raise Problem(f"a word needs {len(cells)} cells, and a row has {width}")
-            if len(line) + len(cells) > width:
+            if len(line) + bool(line) + len(cells) > width:
                 page.append(line)
                 line = []
-            line += cells if line or cells[0] else cells[1:]
+            line += [None] * bool(line) + cells
         page += [line, []]
     return [line + [None] * (width - len(line)) for line in page[:-1]]
 
@@ -890,11 +855,9 @@ def set_out(latis, sentences, width):
 def read_page(latis, page):
     """The page back into sentences, from nothing but its cells."""
     sentences, cells = [], []
-    for line in [*page, [None]]:
-        while line and not line[-1]:
-            line = line[:-1]
-        if line:
-            cells += [None] * is_glyph(line[0]) + line  # a row that starts with a word has a space before it
+    for line in [*page, []]:
+        if any(line):
+            cells += [*line, None]
         elif cells:
             sentences.append(from_cells(latis, cells))
             cells = []
@@ -956,14 +919,8 @@ def outline(shape, half=0.09):
     return [point for a, point in zip(out[-1:] + out[:-1], out) if hypot(a[0] - point[0], a[1] - point[1]) > 1e-6]
 
 
-DOT = 0.17  # how big a point is
-
-
 def pen(out):
     def put(x, y, step, shape, colour=INK, width=None):
-        if not is_glyph(shape):  # punctuation
-            out.extend(f'<circle cx="{x + a * step:.2f}" cy="{y + b * step:.2f}" r="{step * DOT:.2f}" fill="{colour}"/>' for a, b in sorted(shape))
-            return
         parts = [outline(shape)] if width is None else [outline([line], width / 2) for line in shape]  # a glyph, or lines that aren't one
         path = "".join("M" + "L".join(f"{x + a * step:.2f} {y + b * step:.2f}" for a, b in part) + "Z" for part in parts)
         out.append(f'<path d="{path}" fill="{colour}"/>')
@@ -998,7 +955,7 @@ def draw_story(latis):
 
 
 def legend(put, text, y):
-    """All building blocks, and what points say. Returns where it ends."""
+    """All building blocks. Returns where it ends."""
     signs, step = blocks(), 11
     text(48, y, "Building blocks: each is the upper half of a glyph, or the lower half upside down. Partners are mirror images", 20, INK)
     names = list(signs.half)
@@ -1006,17 +963,7 @@ def legend(put, text, y):
         x, top = 48 + i % 12 * 90, y + 34 + i // 12 * 76
         put(x, top, step, signs.half[name], INK, 0.2)
         text(x + step, top + 42, name, 12, anchor="middle")
-    y += 34 + (len(names) - 1) // 12 * 76 + 110
-    text(48, y, "Points before a word: on the left who it is about, on the right the other one, and in the middle what is true of it", 20, INK)
-    shown = [(points(rows), f"about {says}") for rows, says in (((), "the usual"), *(((rows), says) for rows, says in SLOTS.items() if rows))]
-    shown = shown[1:] + [(points(middle=(row,)), says) for row, says in enumerate(("before this", "not", "can be"))]
-    shown += [(QUESTION, "is it so?"), (COMMAND, "do this"), (SPEECH, "says:")]
-    for i, (cell, says) in enumerate(shown):
-        x, top = 78 + i % 7 * 154, y + 34 + i // 7 * 76
-        put(x, top, step, points((0, 1, 2), (0, 1, 2), (0, 1, 2)), "#123216")
-        put(x, top, step, cell)
-        text(x + step, top + 42, says.replace("clause", "a clause").replace("x-around", "around the first").replace("y-around", "around the other").replace("again", "the same").replace("spelt out", "a block"), 12, anchor="middle")
-    return y + 34 + (len(shown) - 1) // 7 * 76 + 70
+    return y + 34 + (len(names) - 1) // 12 * 76 + 80
 
 
 def draw(latis):
@@ -1362,13 +1309,13 @@ def check(latis):
         same[latis.meaning(row)].append(name)
         if latis.from_number(latis.number(row)) != row:
             wrong.append(f"{name} doesn't survive being a number")
-        wrong += [f"{name} {rule}" for shape in write(latis, name) if is_glyph(shape) for rule in broken(shape)]
+        wrong += [f"{name} {rule}" for shape in write(latis, name) if shape for rule in broken(shape)]
         for how in (name, row):  # as a word, and as its atoms
             if not reads_back(latis, how):
                 wrong.append(f"{name} can't be read back from its lines")
     lines = story(latis)
     for english, words, _, _ in lines:
-        wrong += [f"'{english}' {rule}" for shape in write(latis, *words) if is_glyph(shape) for rule in broken(shape)]
+        wrong += [f"'{english}' {rule}" for shape in write(latis, *words) if shape for rule in broken(shape)]
     text = [rows for _, _, rows, _ in lines]
     if [meant(latis, said) for said in read_page(latis, set_out(latis, [words for _, words, _, _ in lines], WIDTH))] != [meant(latis, rows) for rows in text]:
         wrong.append("the story can't be read back from its page")

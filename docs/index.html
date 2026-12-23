@@ -23,7 +23,7 @@
 <section class="hero" id="top">
   <div class="pitch">
     <h1>The meaning is <em>inside</em> the word.</h1>
-    <p>Latis is a constructed language. A glyph’s upper lines are one idea and its lower lines another: <i>house</i> over <i>light</i> is a window. An average sentence takes five glyphs.</p>
+    <p>Latis is a constructed language. A glyph’s upper lines are one idea and its lower lines another: <i>house</i> over <i>light</i> is a window. An average sentence takes eight glyphs.</p>
     <p class="actions"><a class="button" href="#write">Write something</a><a class="link" href="#words">Look up a word</a></p>
   </div>
   <figure class="field">
@@ -36,7 +36,7 @@
   <div><dt>building blocks</dt><dd>153</dd></div>
   <div><dt>glyphs</dt><dd>11,556</dd></div>
   <div><dt>words</dt><dd id="count">5,071</dd></div>
-  <div><dt>glyphs in a sentence</dt><dd>5</dd></div>
+  <div><dt>glyphs in a sentence</dt><dd>8</dd></div>
 </dl>
 
 <section id="write">
@@ -70,12 +70,9 @@
     <div class="glass"><svg id="glyph" role="img"></svg><p id="reading"></p><button type="button" id="say" class="listen"></button></div>
     <fieldset id="second"><legend>Lower half, turned over</legend><div></div></fieldset>
   </div>
-  <p class="aside">Opposites and other partners are mirror images: turn <i>good</i> around and it’s <i>bad</i>. The dark lines in the middle only hold the halves together. When there’s more of them than needed, they add <i>someone</i> or <i>part</i> to the end of a word.</p>
+  <p class="aside">Opposites and other partners are mirror images: turn <i>good</i> around and it’s <i>bad</i>. The dark lines in the middle only hold the halves together. When there’s more of them than needed, they add <i>by</i> or <i>around</i> to the end of a word: it’s about the other one, or about something around.</p>
   <p id="family-says" class="aside"></p>
   <div id="family" class="family"></div>
-  <h3 class="under">Lines are for meaning, points are for grammar</h3>
-  <p class="aside">A space is a cell without lines. Points in it say how the next word fits in. The left column is about “it”, the right one about “the other”, and the middle one about the word.</p>
-  <ul id="marks" class="marks"></ul>
 </section>
 
 <section id="words">
@@ -96,7 +93,7 @@
 <section id="story">
   <div class="head">
     <h2>Rex <em>and the snow</em></h2>
-    <p>A whole story. All words lie on one big grid. A cell without lines is a space, and points in it are punctuation. An empty row ends a sentence.</p>
+    <p>A whole story. All words lie on one big grid. An empty cell is a space, and an empty row ends a sentence.</p>
     <p><button type="button" id="tell" class="listen">Listen to the story</button></p>
   </div>
   <div id="tale" class="tale"></div>
@@ -108,17 +105,17 @@
     <p>The blocks tell you quickly what a word is about. What it means exactly is written in 16 atoms underneath, so that a program can reason with it.</p>
   </div>
   <div class="points">
-    <article><h3>One block, one syllable</h3><p>Mirror images sound alike: one has a voice where the other has none, like <i>pa</i> and <i>ba</i>. <i>Good</i> is <i>va</i>, and <i>bad</i> is <i>fa</i>. Points in front of a word are light syllables that end in <i>n</i>.</p></article>
-    <article><h3>There’s only one way to read it</h3><p>No two words are spelled the same, and points say where a clause starts and ends. So a program reads every sentence back exactly as it was written.</p></article>
+    <article><h3>One block, one syllable</h3><p>Mirror images sound alike: one has a voice where the other has none, like <i>pa</i> and <i>ba</i>. <i>Good</i> is <i>lu</i>, and <i>bad</i> is <i>ru</i>.</p></article>
+    <article><h3>There’s only one way to read it</h3><p>No two words are spelled the same, and every word says how many clauses follow it. So a program reads every sentence back exactly as it was written.</p></article>
     <article><h3>No nouns, no verbs</h3><p>Every word is a claim about <i>x</i> and <i>y</i>, “it” and “the other”. Words side by side are all true at once, so their order is mostly free.</p></article>
-    <article><h3>Points say who is who</h3><p>The first one in a text gets one point at the top, the next one a point in the middle. On the left it’s “it”, and on the right “the other”. A given name can be any idea, with a mark that says it’s a name.</p></article>
+    <article><h3>Every word has a usual shape</h3><p><i>Man</i> is about one thing, <i>see</i> is about two, and <i>want</i> waits for a clause. Only what’s different gets a block of its own, so many words need no grammar at all.</p></article>
     <article><h3>It notices contradictions</h3><p>Opposites are built into the atoms. So a program can tell that <i>young</i> and <i>old</i> don’t go together, but that one can follow the other.</p></article>
     <article><h3>It does mathematics</h3><p>Say the opposite of what you want to prove. If that contradicts the axioms, it’s proved. Sets, numbers and geometry work this way.</p></article>
     <article><h3>It’s still a hint, not a picture</h3><p>A language model that only knew the blocks guessed 32 of 50 common words from their spelling, and 24 of 50 rare ones, with three guesses for each.</p></article>
   </div>
   <ul class="files">
     <li><a href="grids-story.svg" download>The story as a drawing</a><span>SVG</span></li>
-    <li><a href="grids.svg" download>The building blocks and the punctuation</a><span>SVG</span></li>
+    <li><a href="grids.svg" download>The building blocks</a><span>SVG</span></li>
     <li><a href="data.json" download>The whole dictionary</a><span>JSON</span></li>
     <li><a href="latis.zip" download>The translator and its rules</a><span>Python, ZIP</span></li>
   </ul>

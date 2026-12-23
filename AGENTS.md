@@ -24,7 +24,7 @@ Anything that draws glyphs must check these rules for every glyph it makes.
 
 ## Text is a grid too
 
-Every glyph sits in its own 3×3 cell, and all cells lie on one big grid. A space between words is a cell without lines. It's empty, or it holds points: they are the punctuation, and say who a word is about. Lines are for meaning, and points for how a sentence hangs together. There is an empty row between sentences.
+Every glyph sits in its own 3×3 cell, and all cells lie on one big grid. A space between words is an empty 3×3 cell, and nothing else. There is no punctuation made of points: it was tried, and it didn't look good. Grammar is written in blocks, joined to the word it belongs to. There is an empty row between sentences.
 
 ## Commit and push yourself, as you see fit
 

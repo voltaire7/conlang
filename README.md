@@ -1,6 +1,6 @@
 # Latis
 
-Latis is a constructed language where the meaning of a word is inside the word itself. Every glyph is two building blocks, one above the other: *house* over *light* is a window. So it's dense, about five glyphs for a sentence, and you can still read what's in them.
+Latis is a constructed language where the meaning of a word is inside the word itself. Every glyph is two building blocks, one above the other: *house* over *light* is a window. So it's dense, about eight glyphs for a sentence, and you can still read what's in them.
 
 This is a whole story, *Rex and the snow*:
 
@@ -10,7 +10,7 @@ It has two layers. The **blocks** are what you read and write: 153 ideas and bit
 
 ## The script
 
-![Every building block, and the points](grids.svg)
+![Every building block](grids.svg)
 
 A glyph is a few lines on a grid of 3 by 3 points. The lines that touch the top row are one block. The lines that touch the bottom row are another, upside down. Partners are mirror images: turn *good* around and it's *bad*, and the same goes for *hot* and *cold* or *give* and *take*.
 
@@ -22,9 +22,9 @@ A glyph is a few lines on a grid of 3 by 3 points. The lines that touch the top 
 | telescope | far, see, tool |
 | hospital | pain, house |
 
-The last block often says what kind of thing it is. Between two halves there can be up to two lines along the middle that hold them together. If there are more than needed, they add *someone* or *part* to the end of the word.
+The last block often says what kind of thing it is. Between two halves there can be up to two lines along the middle that hold them together. If there are more than needed, they add *by* or *around* to the end of the word, which are explained below.
 
-A few pairs of halves don't fit together, and some words have an odd number of blocks. Then a glyph holds only one, and its lower half is one of two shapes that mean nothing. A dictionary word takes 1.9 glyphs on average.
+A few pairs of halves don't fit together, and some words have an odd number of blocks. Then a glyph holds only one, and its lower half is one of two shapes that mean nothing. A dictionary word takes 2 glyphs on average.
 
 No glyph is drawn by hand. A program finds every shape that follows these rules, 12,098 in all:
 
@@ -38,27 +38,29 @@ Every glyph is drawn to fill a square. Its outer lines lie flat along the sides,
 
 The rules come from [accelerando-8192](https://github.com/gillverd/accelerando-8192), an alien alphabet for ordinary text. It doesn't state them, so they are worked out from its shapes: all 8,192 follow these rules, and none of the simpler shapes that the rules allow is missing. In accelerando they stand for pieces of English text.
 
-### Points
+### Grammar in the lines
 
-Lines are for meaning, and points are for grammar. A text is one big grid, and a space is a cell without lines. Points in it say how the next word fits in:
+A text is one big grid. A space is an empty cell, and an empty row ends a sentence. There's nothing else on the page: grammar is written in blocks too, joined to the word it belongs to.
 
-| | Left column: who it's about | Middle column | Right column: the other one |
-|---|---|---|---|
-| **top** | the clause that follows | before this | the clause that follows |
-| **middle** | nobody said | not | nobody said |
-| **bottom** | the other one | can | the first one |
+Many words need none, because every word has a usual shape. *Man* is about one thing, *see* is about two, *want* is about someone and a clause, and *because* is about two clauses. Only what differs from that is written:
 
-So an empty space means the usual: the word is about *x* and *y*. More points in the outer columns say other things, such as "what is around it".
+| In front of the word | It says |
+|---|---|
+| one pointer, such as *-3* or *x-around* | the word is about that |
+| two pointers | that's the first one, and that's the other one |
+| *clause*, *nobody* | the other one is the next claim, or nobody said who |
+| *not*, *potential*, *predecessor* … | this holds for the whole claim: not, can, before |
+| *and* | the next two claims belong together |
+| *is-it-so*, *do-this* | a question, a command |
 
-If there are more cells without lines before a word, they are punctuation of their own:
+| After the word | It says |
+|---|---|
+| *by* | the word is about the other one: *old by* says that the other one is old, and *see by* is "is seen by" |
+| *around* | it's about something around the first one, often a third thing |
 
-- **Five points like on a die** ask whether what follows is so.
-- **Three in a triangle** want it to happen: a command.
-- **Three in a row** say that the first one tells it.
-- **Points in the outer columns** say who is who. One at the top is the first one in the text, one in the middle the second.
-- **Points in the middle column** end clauses, one for each point. At the end of a sentence that isn't needed.
+A word with only pointers says who is who: the glyph *-2* over *-3* starts a sentence about the first and the second one in the text.
 
-An empty row ends a sentence. A sentence takes about ten cells in all: five glyphs, and five spaces and marks. Before this script, when a glyph held atoms, it took 23.
+A sentence takes about eight glyphs, or twelve cells with the spaces. Before, when a glyph held atoms, it took 20 glyphs and 23 cells.
 
 **Can you guess the words?** A language model that had never seen Latis got the list of blocks and the spelling of 100 words, and three guesses for each. It named 32 of 50 common words and 24 of 50 rare ones. Others were close, such as *buy* for *sell* or *mirror* for *reflection*. I compared the guesses with the words myself.
 
@@ -128,7 +130,7 @@ The translator does this too. *Billy Butcher met Rose* becomes `equal(x, -2) equ
 
 A sentence is a few words side by side, all about the same *x* and *y*. `old slow` says that it's old and slow.
 
-- **Brackets** make a word about something else: `cold(exterior x)` means it's cold around it, and `because(leave, fear)` means the leaving led to the fear. You only need them when you type. In the script, points do that.
+- **Brackets** make a word about something else: `cold(exterior x)` means it's cold around it, and `because(leave, fear)` means the leaving led to the fear. You only need them when you type. In the script, blocks do that.
 - **A number below zero says who** *x* or *y* is, until a new one comes.
 - **Each sentence comes after the one before.** `find(predecessor x, predecessor y)` goes back in time.
 
@@ -209,11 +211,11 @@ In the 16th century, mathematicians fought duels with problems, and wrote their 
 
 ## The sound
 
-Every block is one syllable, and the shape says which. Mirror images sound alike: one has a voice where the other has none, like *p* and *b*. So *good* is *va* and *bad* is *fa*, *hot* is *rai* and *cold* is *lai*. A window, *house* and *light*, is *zasai*.
+Every block is one syllable, and the shape says which. Mirror images sound alike: one has a voice where the other has none, like *p* and *b*. So *good* is *lu* and *bad* is *ru*, *hot* is *zau* and *cold* is *sau*. A window, *house* and *light*, is *zigoin*.
 
 The consonant pairs are *p* / *b*, *t* / *d*, *k* / *g*, *s* / *z*, *f* / *v*, *ch* / *j*, *l* / *r* and *w* / *y*. The vowels are as in Italian, *ai* is as in *Thai* and *au* as in *Audi*. The nine blocks that have no partner end in a weak vowel, *ë*, like the *a* in *sofa*. Halves that mean nothing are silent.
 
-Points are light syllables that end in *n*, one for each column: *in*, *en* and *un* in front of a word, and *an*, *ain*, *aun* and *on* for punctuation. The first block of a word is stressed. A dictionary word has 2.7 syllables on average, and 5 at most.
+The first block of a word is stressed. A dictionary word has 2.7 syllables on average, and 5 at most.
 
 [`sounds.py`](sounds.py) turns any sentence into sound, and the sound back into words. The website says everything aloud.
 

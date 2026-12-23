@@ -37,17 +37,13 @@ SYLLABLES = {sound: chr(0x100 + i) for i, sound in enumerate(VOICE.all())}
 
 
 def code(latis, texts):
-    """A sentence, as one string for each text. Its parts have a slash between them, and each part is points:glyphs:blocks:syllables.
+    """A sentence, as one string for each text. Its words have a slash between them, and each is glyphs:blocks:syllables, as letters that stand for places in the data."""
+    return ["/".join(map(code_of, words)) for words in grids.in_words(latis, texts)]
 
-    Points are a number: 1 for the point at the top left, 2 for the one below it, and so on. The rest are letters that stand for places in the data."""
-    out = []
-    for parts in grids.in_parts(latis, texts):
-        some = []
-        for part in parts:
-            shapes = [grids.blocks().glyph(*two) for two in grids.blocks().pack(part[2])] if part[0] == "word" else []
-            some.append(":".join((str(sum(1 << 3 * column + row for column, row in part[1]) or ""), "".join(GLYPHS[shape] for shape in shapes), "".join(BLOCKS[block] for block in (part[2] if shapes else ())), "".join(SYLLABLES[sound] for sound in VOICE.part(part)[0]))))
-        out.append("/".join(some))
-    return out
+
+def code_of(word):
+    """The same for one row of blocks."""
+    return ":".join(("".join(map(GLYPHS.get, grids.drawn(word))), "".join(map(BLOCKS.get, word)), "".join(map(SYLLABLES.get, VOICE.word(word)))))
 
 
 def translated(it, text):
@@ -89,7 +85,7 @@ def data():
         if other != name:
             others.setdefault(name, []).append(other)
     number = {atom: f"{n:x}" for n, atom in enumerate([a for a, _ in latis.atoms] + [b for _, b in reversed(latis.atoms)])}
-    words = [[name, others.get(name, []), latis.says[name] if name in latis.core else latis.made[name], code(latis, [name])[0], latis.topic.get(name, "core"), "".join(number[atom] for atom in latis.words[latis.find(name)])]
+    words = [[name, others.get(name, []), latis.says[name] if name in latis.core else latis.made[name], code_of(latis.spelling[name]), latis.topic.get(name, "core"), "".join(number[atom] for atom in latis.words[latis.find(name)])]
              for name in sorted([*latis.core, *latis.made], key=str.lower) if latis.topic.get(name) != "families" and (name in latis.spelling)]
     points, glyphs = drawings()
     return {
@@ -107,11 +103,11 @@ def data():
 
 
 def logo():
-    return grids.write(translate.Dictionary(), "language")[0]
+    return grids.drawn(grids.spellings()[0]["window"])[0]
 
 
 def icon():
-    """The logo: the glyph for "language"."""
+    """The logo: the glyph for "window", house over light."""
     points = grids.outline(logo())
     path = "L".join(f"{5 + 11 * x:.2f} {5 + 11 * y:.2f}" for x, y in points)
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#000"/><path d="M{path}Z" fill="#5dff62"/></svg>\n'

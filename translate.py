@@ -2263,7 +2263,7 @@ class Translator:
             for k, words in enumerate(made):
                 rows = [self.latis.together(w) for w in words]
                 drawn = grids.write(self.latis, *words)
-                if any(rule for shape in drawn if grids.is_glyph(shape) for rule in grids.broken(shape)) or not grids.reads_back(self.latis, *words):  # the rules in AGENTS.md
+                if any(rule for shape in drawn if shape for rule in grids.broken(shape)) or not grids.reads_back(self.latis, *words):  # the rules in AGENTS.md
                     raise Problem(f"a glyph of '{shown}' breaks the rules")
                 out.append((shown if k == 0 else "", words, rows))
             if made and not self.sums[sums:] and (why := self.doubt.reasons(shown, " ".join(w for one in made for w in one), dict.fromkeys(self.prons), self.again)):
@@ -2455,7 +2455,7 @@ def words_of(line):
     """The words of a test sentence, as blocks."""
     global tester
     tester = tester or Translator()
-    return [tuple(part[2]) for _, words, _ in tester.text(line.partition(" = ")[0]) for parts in grids.in_parts(tester.latis, words) for part in parts if part[0] == "word"]
+    return [tuple(word) for _, words, _ in tester.text(line.partition(" = ")[0]) for some in grids.in_words(tester.latis, words) for word in some]
 
 
 def arrange(it):

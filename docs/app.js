@@ -29,12 +29,12 @@ const glyphOf = (key) => data.glyphs[key.charCodeAt(0) - 0x4e00];
 const linesOf = (key) => [...glyphOf(key)[2]].map((c) => data.lines[c.charCodeAt(0) - 97]);
 /** How many blocks a glyph holds. */
 const holds = (key) => { const [halves, bar] = glyphOf(key); return (halves[1] === " " ? 1 : 2) + (bar > 0); };
-/** A text is parts, and each part is points, glyphs, blocks and syllables. */
+/** A text is words, and each is glyphs, blocks and syllables. */
 const parts = new Map();
 function partsOf(code) {
   if (!parts.has(code)) parts.set(code, code ? code.split("/").map((some) => {
-    const [points, glyphs, blocks, sounds] = some.split(":");
-    return { points: +points, glyphs: [...glyphs], blocks: [...blocks], sounds: [...sounds] };
+    const [glyphs, blocks, sounds] = some.split(":");
+    return { glyphs: [...glyphs], blocks: [...blocks], sounds: [...sounds] };
   }) : []);
   return parts.get(code);
 }
@@ -45,13 +45,6 @@ function pathOf(key, x, y, step) {
   const points = [...glyphOf(key)[3]].map((c) => data.points[c.charCodeAt(0) - 0x100]).map(([a, b]) => `${(x + a * step).toFixed(2)} ${(y + b * step).toFixed(2)}`);
   return `M${points.join("L")}Z`;
 }
-/** A cell of points: bit 0 is the top left one, bit 1 the one below it. */
-function dotsOf(points, x, y, step) {
-  const r = step * 0.17, out = [];
-  for (let i = 0; i < 9; i++) if (points & (1 << i)) out.push(`M${(x + Math.floor(i / 3) * step - r).toFixed(2)} ${(y + (i % 3) * step).toFixed(2)}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`);
-  return out.join("");
-}
-
 function drawWord(node, code, step, wide = Infinity) {
   const cells = cellsOf(code), row = Math.max(1, Math.min(cells.length, wide));
   const w = (row * 3 - 1) * step, h = (Math.ceil(cells.length / row) * 3 - 1) * step;
@@ -60,18 +53,17 @@ function drawWord(node, code, step, wide = Infinity) {
   return [w + step / 2, h + step / 2];
 }
 
-/** Sentences on one big grid: a cell without lines is a space or punctuation, and an empty row ends a sentence. */
+/** Sentences on one big grid: an empty cell is a space, and an empty row ends a sentence. */
 function setOut(sentences, wide) {
   const cells = [];
   let row = 0;
   sentences.forEach((codes, s) => {
     let at = 0;
-    codes.forEach((code, w) => partsOf(code).forEach(({ points, glyphs }, p) => {
-      const some = [{ points }, ...glyphs.map((glyph) => ({ glyph }))];
-      if (at + some.length > wide) [row, at] = [row + 1, 0];
-      if (!at && !points) at = -1;
-      some.forEach((cell, i) => (cell.glyph || cell.points) && cells.push({ s, w, p, i, row, at: at + i, ...cell }));
-      at += some.length;
+    codes.forEach((code, w) => partsOf(code).forEach(({ glyphs }, p) => {
+      if (at && at + 1 + glyphs.length > wide) [row, at] = [row + 1, 0];
+      else if (at) at += 1;
+      glyphs.forEach((glyph, i) => cells.push({ s, w, p, i, row, at: at + i, glyph }));
+      at += glyphs.length;
     }));
     row += 2;
   });
@@ -80,12 +72,12 @@ function setOut(sentences, wide) {
 
 function drawText(box, sentences, best, over = () => {}, press = () => {}, least = 1) {
   const width = box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) - parseFloat(getComputedStyle(box).paddingRight);
-  const longest = Math.max(6, least, ...sentences.flat().flatMap((c) => partsOf(c).map((part) => part.glyphs.length + 1)));
+  const longest = Math.max(6, least, ...sentences.flat().flatMap((c) => partsOf(c).map((part) => part.glyphs.length)));
   const wide = Math.max(longest, Math.floor(width / (3 * best)));
   const step = Math.min(best, width / (3 * wide));
   const [cells, rows] = setOut(sentences, wide);
   const page = svg("svg", { width, height: Math.max(1, rows * 3 * step) }), groups = new Map();
-  for (const { s, w, p, i, row, at, points, glyph } of cells) {
+  for (const { s, w, p, i, row, at, glyph } of cells) {
     const key = `${s} ${w}`, x = at * 3 * step, y = row * 3 * step;
     if (!groups.has(key)) {
       const group = svg("g", { "data-at": key });
@@ -95,7 +87,7 @@ function drawText(box, sentences, best, over = () => {}, press = () => {}, least
       groups.set(key, group);
       page.append(group);
     }
-    groups.get(key).append(svg("rect", { "data-cell": `${p} ${i}`, x: x - step / 2, y: y - step / 2, width: 3 * step, height: 3 * step }), svg("path", { d: glyph ? pathOf(glyph, x, y, step) : dotsOf(points, x, y, step) }));
+    groups.get(key).append(svg("rect", { "data-cell": `${p} ${i}`, x: x - step / 2, y: y - step / 2, width: 3 * step, height: 3 * step }), svg("path", { d: pathOf(glyph, x, y, step) }));
   }
   box.replaceChildren(page);
   return page;
@@ -113,11 +105,11 @@ const linked = (text, press) => text.split(/([A-Za-z][A-Za-z'-]*)/).map((part, i
 
 const slotOf = (sound) => sound.charCodeAt(0) - 0x100;
 const syllable = (sound) => data.syllables[slotOf(sound)];
-/** The syllables of a text, and the part and cell that each one is in. Cell 0 is the points. */
+/** The syllables of a text, and the word and glyph that each one is in. */
 function syllablesOf(code) {
-  return partsOf(code).flatMap(({ glyphs, blocks, sounds }, p) => {
-    const cells = [...Array(sounds.length - blocks.length).fill(0), ...glyphs.flatMap((glyph, i) => Array(holds(glyph)).fill(i + 1))];
-    return sounds.map((sound, i) => ({ sound, p, cell: cells[i], first: i === sounds.length - blocks.length, ends: i === sounds.length - 1 }));
+  return partsOf(code).flatMap(({ glyphs, sounds }, p) => {
+    const cells = glyphs.flatMap((glyph, i) => Array(holds(glyph)).fill(i));
+    return sounds.map((sound, i) => ({ sound, p, cell: cells[i], first: i === 0, ends: i === sounds.length - 1 }));
   });
 }
 let audio, voice, playing;
@@ -455,29 +447,8 @@ function drawGlyph() {
 }
 $("#say").addEventListener("click", () => {
   const { first, second } = picked, one = pairs.get(first + second);
-  speak($("#say"), [[`:${one ?? pairs.get(first + " ") + pairs.get(second + " ")}:${first + second}:${blockOf(first).sound + blockOf(second).sound}`]]);
+  speak($("#say"), [[`${one ?? pairs.get(first + " ") + pairs.get(second + " ")}:${first + second}:${blockOf(first).sound + blockOf(second).sound}`]]);
 });
-
-// ---- Punctuation ----
-
-const bits = (left = [], middle = [], right = []) => [left, middle, right].reduce((sum, rows, c) => sum + rows.reduce((n, r) => n + (1 << (3 * c + r)), 0), 0);
-const MARKS = [
-  [bits([0, 2], [1], [0, 2]), "Is it so?", "Goes before what is asked."],
-  [bits([2], [0], [2]), "Do this!", "I want what comes next to happen."],
-  [bits([1], [1], [1]), "Says:", "What comes next is what the first one tells."],
-  [bits([], [0]), "End", "One point ends one clause, two points two."],
-  [bits([], [0]), "Before", "In the middle column, before a word: this came earlier."],
-  [bits([], [1]), "Not", "One row lower: it isn’t so."],
-  [bits([], [2]), "Can", "At the bottom: it could be so."],
-  [bits([0]), "A clause", "In the left column: the word is about all of the clause that follows. On the right, the other one is a clause."],
-  [bits([1]), "Nobody said", "One row lower: it doesn’t say who."],
-  [bits([2]), "The other", "At the bottom: the two trade places, so “I see you” becomes “you see me”."],
-];
-$("#marks").append(...MARKS.map(([points, name, says]) => {
-  const node = svg("svg", { viewBox: "-0.3 -0.3 2.6 2.6", "aria-hidden": "true" });
-  node.append(...[0, 1, 2].flatMap((x) => [0, 1, 2].map((y) => svg("circle", { cx: x, cy: y, r: 0.07 }))), svg("path", { d: dotsOf(points, 0, 0, 1) }));
-  return el("li", {}, node, el("b", { textContent: name }), el("span", { textContent: says }));
-}));
 
 // ---- The dictionary ----
 
@@ -528,7 +499,7 @@ $("#tell").addEventListener("click", () => {
 function drawTale() {
   if (playing?.button === $("#tell")) hush();
   $("#tale").replaceChildren(...data.story.map(([english, , , says]) => el("article", {}, el("div"), el("div", {}, el("h3", { textContent: english }), el("p", { textContent: says })))));
-  const longest = Math.max(...data.story.flatMap(([, , codes]) => codes.flatMap((c) => partsOf(c).map((part) => part.glyphs.length + 1))));
+  const longest = Math.max(...data.story.flatMap(([, , codes]) => codes.flatMap((c) => partsOf(c).map((part) => part.glyphs.length))));
   data.story.forEach(([, said, codes, says], i) => {
     const article = $("#tale").children[i], note = article.querySelector("p");
     const over = (s, w) => {
@@ -542,7 +513,7 @@ function drawTale() {
 
 // ---- Start ----
 
-drawWord($("#logo"), entry.get("language").code, 10);
+drawWord($("#logo"), entry.get("window").code, 10);
 $("#count").textContent = words.length.toLocaleString("en");
 $("#source").value = data.samples[0][0];
 const drawAll = () => { drawField(); tell(now); drawTale(); };
