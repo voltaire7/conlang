@@ -259,13 +259,12 @@ def draw_duel(number):
                 if shape:
                     put(48 + j * 3 * step, y + i * 3 * step, step, shape)
         y += len(page) * 3 * step + 50
-    grids.legend(grids.Latis(), put, text, y)
-    grids.page(f"duels/{number}/glyphs.svg", out, 1090, y + 258)
+    grids.page(f"duels/{number}/glyphs.svg", out, 1160, grids.legend(put, text, y))
 
 
 def draw(foundation):
     out, step = [], 9
-    width = max(len(grids.write(foundation.latis, row)) for name in foundation.known for row in foundation.rows(name))  # no word is ever split
+    width = max([20, *(len(grids.write(foundation.latis, row)) for name in foundation.known for row in foundation.rows(name))])
     put, text = grids.pen(out)
     y = 40
     for kind, title in (("axiom", "Axioms"), ("theorem", "Theorems")):

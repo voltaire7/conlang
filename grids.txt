@@ -1,6 +1,6 @@
-# Latis on grids. A program draws every word from its atoms (see grids.py), so
-# whoever knows the atoms can read every word there is. The order of the atoms
-# matters: it gives them their numbers, and those make the shapes.
+# Latis on grids. These are the atoms, and the core words that are made from them.
+# They say exactly what a word means. How it is written is in blocks.txt and
+# spelling.txt.
 #
 #   atom name / opposite  takes : what it says / what its opposite says
 #

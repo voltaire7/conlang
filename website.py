@@ -17,7 +17,7 @@ import sounds
 import translate
 
 DOCS = grids.HERE / "docs"
-SOURCES = ["grids.py", "grids.txt", "dictionary.py", "english.py", "english.txt", "idioms.txt", "families.txt", "compute.py", "doubt.py", "doubts.txt", "rewordings.txt", "sounds.py", "translate.py"]  # what the translator needs in the browser
+SOURCES = ["grids.py", "grids.txt", "blocks.txt", "spelling.txt", "dictionary.py", "english.py", "english.txt", "idioms.txt", "families.txt", "compute.py", "doubt.py", "doubts.txt", "rewordings.txt", "sounds.py", "translate.py"]  # what the translator needs in the browser
 SAMPLES = [
     "The old man heard a wolf. He was afraid, so he made a fire.",
     "2 is equal to 1 plus 1. If 3 times x minus 4 is 11, what is x? 1 plus 1 is 3.",
@@ -30,10 +30,24 @@ SAMPLES = [
 ]
 
 
-def code(latis, row):
-    """A row of atoms as letters 0 to f, one for each, with a dot between glyphs."""
-    number = grids.atom_numbers(latis)
-    return ".".join("".join(f"{n:x}" for n in part) for part in grids.cut(tuple(number[atom] for atom in row)))
+GLYPHS = {shape: chr(0x4E00 + i) for i, shape in enumerate(grids.shapes())}
+BLOCKS = {name: chr(0x100 + i) for i, name in enumerate(grids.blocks().half)}
+VOICE = sounds.Sounds()
+SYLLABLES = {sound: chr(0x100 + i) for i, sound in enumerate(VOICE.all())}
+
+
+def code(latis, texts):
+    """A sentence, as one string for each text. Its parts have a slash between them, and each part is points:glyphs:blocks:syllables.
+
+    Points are a number: 1 for the point at the top left, 2 for the one below it, and so on. The rest are letters that stand for places in the data."""
+    out = []
+    for parts in grids.in_parts(latis, texts):
+        some = []
+        for part in parts:
+            shapes = [grids.blocks().glyph(*two) for two in grids.blocks().pack(part[2])] if part[0] == "word" else []
+            some.append(":".join((str(sum(1 << 3 * column + row for column, row in part[1]) or ""), "".join(GLYPHS[shape] for shape in shapes), "".join(BLOCKS[block] for block in (part[2] if shapes else ())), "".join(SYLLABLES[sound] for sound in VOICE.part(part)[0]))))
+        out.append("/".join(some))
+    return out
 
 
 def translated(it, text):
@@ -41,7 +55,7 @@ def translated(it, text):
     lines = it.text(text)
     said = " ".join(w for _, words, _ in lines for w in words)
     return {
-        "lines": [[english, words, [code(it.latis, row) for row in rows]] for english, words, rows in lines],
+        "lines": [[english, words, code(it.latis, words)] for english, words, rows in lines],
         "made": [f"{word} = {how[1]}" for word, how in it.english.derived.items() if how and re.search(rf"\b{word}\b", said)],
         "unknown": list(dict.fromkeys(it.unknown)),
         "lost": list(dict.fromkeys(some for some in it.loose if some)),
@@ -52,46 +66,53 @@ def translated(it, text):
     }
 
 
+def edge(points, lines):
+    return "".join(chr(0x100 + points.setdefault(tuple(round(k, 3) for k in point), len(points))) for point in grids.outline(lines))
+
+
 def drawings():
-    """Every glyph: its atoms, its lines and its outline, as letters that stand for places in "lines" and "points"."""
-    points, out = {}, []
-    for lines, row in grids.meanings().items():
-        if wrong := grids.broken(lines):
-            raise grids.Problem(f"the glyph for {row} {', '.join(wrong)}")
-        edge = [points.setdefault(tuple(round(k, 3) for k in point), len(points)) for point in grids.outline(lines)]
-        out.append(["".join(f"{n:x}" for n in row), "".join(chr(97 + grids.LINES.index(line)) for line in sorted(lines)), "".join(chr(0x100 + n) for n in edge)])
+    """Every glyph as [upper block, lower block, which bar, its lines, its outline]. A space stands for a half without a meaning."""
+    points, out, signs = {}, [], grids.blocks()
+    for shape in GLYPHS:
+        if wrong := grids.broken(shape):
+            raise grids.Problem(f"a glyph {', '.join(wrong)}")
+        two = grids.halves(shape)
+        out.append(["".join(BLOCKS.get(signs.names.get(half), " " if half in signs.empty else "?") for half in two), grids.pairs()[two].index(shape), "".join(chr(97 + grids.LINES.index(line)) for line in sorted(shape)), edge(points, shape)])
     return list(points), out
 
 
 def data():
     it = translate.Translator()
-    latis = it.latis
+    latis, signs = it.latis, grids.blocks()
     others = {}
     for other, name in latis.same.items():
         if other != name:
             others.setdefault(name, []).append(other)
-    voice = sounds.Sounds(latis)
-    in_order = sorted(voice.number, key=voice.number.get)
-    words = [[name, others.get(name, []), latis.says[name] if name in latis.core else latis.made[name], code(latis, latis.words[latis.find(name)]), latis.topic.get(name, "core")]
-             for name in sorted([*latis.core, *latis.made], key=str.lower) if latis.topic.get(name) != "families"]
+    number = {atom: f"{n:x}" for n, atom in enumerate([a for a, _ in latis.atoms] + [b for _, b in reversed(latis.atoms)])}
+    words = [[name, others.get(name, []), latis.says[name] if name in latis.core else latis.made[name], code(latis, [name])[0], latis.topic.get(name, "core"), "".join(number[atom] for atom in latis.words[latis.find(name)])]
+             for name in sorted([*latis.core, *latis.made], key=str.lower) if latis.topic.get(name) != "families" and (name in latis.spelling)]
     points, glyphs = drawings()
     return {
         "lines": [[*a, *b] for a, b in grids.LINES],
         "atoms": [[*pair, latis.takes[pair[0]]] for pair in latis.atoms],
         "points": points,
         "glyphs": glyphs,
-        "single": ["".join(f"{n:x}" for n in grids.meanings()[grids.fill((a,))]) for a in range(16)],
-        "sounds": {"start": [voice.start[a] for a in in_order], "end": [voice.end[a] for a in in_order], "weak": sounds.WEAK, "slot": sounds.SLOT},
+        "blocks": [[name, re.sub(r" \(\d\)$", "", signs.says[name]), int(name in signs.ideas), SYLLABLES[VOICE.of[name]], signs.partner.get(name, "")] for name in signs.half],
+        "syllables": VOICE.all(),
+        "slot": sounds.SLOT,
         "words": words,
-        "story": [[english, names, [code(latis, row) for row in rows], says] for english, names, rows, says in grids.story(latis)],
+        "story": [[english, names, code(latis, names), says] for english, names, _, says in grids.story(latis)],
         "samples": [[text, translated(it, text)] for text in SAMPLES],
     }
 
 
+def logo():
+    return grids.write(translate.Dictionary(), "language")[0]
+
+
 def icon():
-    """The logo: the first glyph of "nothing"."""
-    latis = grids.Latis()
-    points = grids.outline(grids.write(latis, latis.words["nothing"])[0])
+    """The logo: the glyph for "language"."""
+    points = grids.outline(logo())
     path = "L".join(f"{5 + 11 * x:.2f} {5 + 11 * y:.2f}" for x, y in points)
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#000"/><path d="M{path}Z" fill="#5dff62"/></svg>\n'
 

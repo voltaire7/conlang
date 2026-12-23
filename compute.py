@@ -379,8 +379,7 @@ def check():
         said = made and reply(made[0], latis, made[1])
         if made:
             for word in made[0]:
-                row = latis.together(word)
-                if grids.from_grids(latis, grids.write(latis, row)) != row:
+                if not grids.reads_back(latis, word):
                     said = "can't be read back"
         if str(said) != hoped:
             wrong += 1

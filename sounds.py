@@ -1,37 +1,43 @@
 #!/usr/bin/env python3
-"""How Latis sounds: every two atoms of a word are one syllable.
+"""How Latis sounds: every building block is one syllable.
 
 sounds.py                check every syllable and every word
-sounds.py say WORDS...   how words sound: "old wolf"
-sounds.py hear SOUND     a sound back into atoms: "penfë"
+sounds.py say TEXT       how a sentence sounds: "I want(x, sleep)"
+sounds.py hear SOUND     a sound back into words
 sounds.py record         speak every syllable into docs/sounds.mp3, for the website
                          (needs espeak-ng and ffmpeg)
 
-The first atom is the consonant and the second is the vowel. The opposite of an
-atom has the same consonant with a voice, or the same vowel with an n after it.
-An atom that is left over at the end of a word has a short, weak vowel: ë.
-Every word starts with a stressed syllable.
+Partners have the same vowel, and one has a voice where the other has none: pa and
+ba. The nine blocks without a partner have a short, weak vowel: ë. So the shape of
+a half already says how it sounds. Halves that mean nothing are silent.
+
+Points are syllables that end in n. In front of a word they are light, and the first
+block of the word is stressed. Each column with points is one syllable: "in" for
+who the word is about, "en" for before, not and can, and "un" for the other one.
+Punctuation that isn't in front of a word is its own: "an", "ain" and "aun" for the
+three columns, and "on" for questions, commands, speech and the end of clauses.
 """
 import hashlib
 import re
 import subprocess
 import sys
 from array import array
+from collections import Counter
+from itertools import combinations
 
 import grids
 
-# atom: consonant, consonant of its opposite, vowel. The opposite's vowel ends in n.
-SOUNDS = {
-    "x": ("f", "v", "a"),
-    "equal": ("t", "d", "i"),
-    "union": ("l", "r", "u"),
-    "and": ("w", "y", "oi"),
-    "excess": ("p", "b", "ai"),
-    "successor": ("k", "g", "e"),
-    "interior": ("s", "z", "o"),
-    "potential": ("ch", "j", "au"),
-}
+# Without and with a voice.
+CONSONANTS = [("p", "b"), ("t", "d"), ("k", "g"), ("s", "z"), ("f", "v"), ("ch", "j"), ("l", "r"), ("w", "y")]
+VOWELS = ["a", "i", "u", "e", "o", "ai", "oi", "au", "oin"]  # the last one is for the last eight pairs
 WEAK = "ë"
+BEFORE = ("in", "en", "un")  # what the three columns end in, in front of a word
+ALONE = ("an", "ain", "aun")  # and when they stand alone
+MARKS = "on"
+PLAIN = [one for pair in CONSONANTS for one in pair]
+# The order of the recording.
+STARTS = ["f", "t", "p", "k", "l", "s", "ch", "w", "y", "j", "z", "r", "g", "b", "d", "v"]
+ENDS = ["a", "i", "ai", "e", "u", "o", "au", "oi", "oin", "aun", "on", "un", "en", "ain", "in", "an"]
 
 RECORDING = grids.HERE / "docs" / "sounds.mp3"
 SLOT = 0.7  # seconds for each syllable in the recording
@@ -42,37 +48,71 @@ WEAK_CODES = {"ch": "tS", "j": "dZ", "y": "j", "r": "R"}
 
 
 class Sounds:
-    def __init__(self, latis):
-        self.start, self.end, self.number = {}, {}, grids.atom_numbers(latis)
-        for one, other in latis.atoms:
-            soft, voiced, vowel = SOUNDS[one]
-            self.start[one], self.start[other] = soft, voiced
-            self.end[one], self.end[other] = vowel, vowel + "n"
-        starts = {sound: atom for atom, sound in self.start.items()}
-        ends = {sound: atom for atom, sound in self.end.items()}
-        self.back = {a + b: (starts[a], ends[b]) for a in starts for b in ends} | {a + WEAK: (starts[a],) for a in starts}
-        # no syllable starts with a vowel or an n, so it's always clear where the next one starts
-        self.syllable = re.compile("|".join(sorted(self.back, key=len, reverse=True)))
+    def __init__(self):
+        self.of = {}
+        for block, (place, second) in grids.blocks().place.items():
+            if place < 72:
+                self.of[block] = CONSONANTS[place % 8][second] + VOWELS[place // 8]
+            else:
+                self.of[block] = PLAIN[place - 72] + WEAK
+        self.block = {sound: block for block, sound in self.of.items()}
+        rows = [some for n in (1, 2, 3) for some in combinations(range(3), n)]
+        self.start = dict(zip(rows, PLAIN))
+        self.rows = {start: some for some, start in self.start.items()}
+        marks = [grids.QUESTION, grids.COMMAND, grids.SPEECH, *(grids.points(middle=range(n)) for n in (1, 2, 3))]
+        self.mark = dict(zip(marks, (start + MARKS for start in PLAIN)))
+        self.marked = {sound: cell for cell, sound in self.mark.items()}
+        self.syllable = re.compile("|".join(sorted((a + b for a in STARTS for b in [*ENDS, WEAK]), key=len, reverse=True)))
 
-    def say(self, row):
-        """The syllables of a row of atoms."""
-        return [self.start[row[i]] + (self.end[row[i + 1]] if i + 1 < len(row) else WEAK) for i in range(0, len(row), 2)]
+    def points(self, cell, ends):
+        return [self.start[rows] + end for rows, end in zip(grids.columns(cell), ends) if rows]
 
-    def hear(self, sound):
-        """A sound back into a row of atoms."""
-        row, at = [], 0
-        while at < len(sound):
-            if not (some := self.syllable.match(sound, at)):
-                raise grids.Problem(f"no syllable starts at “{sound[at:]}”")
-            row += self.back[some[0]]
-            at = some.end()
-        return row
+    def part(self, part):
+        """The syllables of a part of a sentence, and how many of them are points."""
+        if part[0] == "points":
+            some = [self.mark[part[1]]] if part[1] in self.mark else self.points(part[1], ALONE)
+            return some, len(some)
+        before = self.points(part[1], BEFORE)
+        return before + [self.of[block] for block in part[2]], len(before)
 
+    def say(self, latis, *texts):
+        """The syllables of a sentence: a row for each word or punctuation."""
+        return [self.part(part)[0] for parts in grids.in_parts(latis, texts) for part in parts]
+
+    def hear(self, latis, sound):
+        """A sound back into words. There is a space between words."""
+        parts = []
+        for word in sound.split():
+            some, at = [], 0
+            while at < len(word):
+                if not (one := self.syllable.match(word, at)):
+                    raise grids.Problem(f"no syllable starts at “{word[at:]}”")
+                some.append(one[0])
+                at = one.end()
+            cell, said, blocks_ = set(), [], []
+            for one in some:
+                ends = next((ends for ends in (BEFORE, ALONE) if self.split(one)[1] in ends), None)
+                if one in self.block and not said:
+                    blocks_.append(self.block[one])
+                elif one in self.marked:
+                    cell |= self.marked[one]
+                elif ends and self.split(one)[0] in self.rows:
+                    start, end = self.split(one)
+                    cell |= {(ends.index(end), row) for row in self.rows[start]}
+                else:
+                    raise grids.Problem(f"“{one}” means nothing")
+            parts.append(("word", frozenset(cell), blocks_) if blocks_ else ("points", frozenset(cell)))
+        return grids.from_parts(latis, parts)
+
+    @staticmethod
+    def split(syllable):
+        """Consonant and vowel."""
+        start = next(some for some in sorted(STARTS, key=len, reverse=True) if syllable.startswith(some))
+        return start, syllable[len(start):]
 
     def all(self):
-        """Every syllable, in the order of the recording: all pairs of atoms by number, then the single ones."""
-        atoms = sorted(self.start, key=self.number.get)
-        return [self.start[a] + self.end[b] for a in atoms for b in atoms] + [self.start[a] + WEAK for a in atoms]
+        """Every syllable, in the order of the recording. The language doesn't use all of them."""
+        return [a + b for a in STARTS for b in ENDS] + [a + WEAK for a in STARTS]
 
 
 def mark(sounds):
@@ -100,7 +140,7 @@ def spoken(start, end):
 
 def record(sounds):
     whole, slot = array("h"), round(SLOT * RATE)
-    parts = [(start, end) for some in sounds.all() for start, end in [(some[:-1], WEAK) if some.endswith(WEAK) else next((a, b) for a in sounds.start.values() for b in sounds.end.values() if a + b == some)]]
+    parts = [(start, end) for some in sounds.all() for start, end in [(some[:-1], WEAK) if some.endswith(WEAK) else next((a, b) for a in STARTS for b in ENDS if a + b == some)]]
     for start, end in parts:
         wave = spoken(start, end)
         before = round(0.08 * RATE)
@@ -116,16 +156,16 @@ def record(sounds):
 
 def check(latis):
     """What is wrong with the sounds, if anything."""
-    sounds, wrong = Sounds(latis), []
-    if len(sounds.back) != 16 * 16 + 16:
-        wrong.append("two pairs of atoms sound the same")
-    heard = {}
-    for name, row in latis.words.items():
-        sound = "".join(sounds.say(row))
-        if sounds.hear(sound) != list(row):
+    sounds, wrong, heard = Sounds(), [], {}
+    used = [*sounds.of.values(), *sounds.mark.values(), *(start + end for start in sounds.start.values() for end in (*BEFORE, *ALONE))]
+    wrong += [f"{sound} means two things" for sound, n in Counter(used).items() if n > 1]
+    wrong += [f"{sound} isn't in the recording" for sound in used if sound not in sounds.all()]
+    for name in latis.words:
+        sound = " ".join(map("".join, sounds.say(latis, name)))
+        if grids.meant(latis, sounds.hear(latis, sound)) != grids.meant(latis, [name]):
             wrong.append(f"{name} doesn't come back from “{sound}”")
-        if heard.setdefault(sound, tuple(row)) != tuple(row):
-            wrong.append(f"{name} sounds like another word")
+        if heard.setdefault(sound, name) != name:
+            wrong.append(f"{name} sounds like {heard[sound]}")
     if not RECORDING.exists() or mark(sounds).encode() not in RECORDING.read_bytes()[:4096]:
         wrong.append("docs/sounds.mp3 is missing or out of date: run ./sounds.py record")
     return wrong
@@ -136,25 +176,18 @@ def main(args):
     latis = dictionary.Dictionary()
     for name in latis.made:
         latis.find(name)
-    sounds = Sounds(latis)
+    sounds = Sounds()
     if args[:1] == ["say"] and args[1:]:
-        for text in grids.split(" ".join(args[1:]), " "):
-            print(f"{text:16} {'-'.join(sounds.say(latis.piece(text)))}")
-    elif args[:1] == ["hear"] and len(args) == 2:
-        row = sounds.hear(args[1].replace("-", ""))
-        latis.parse(row)
-        who, idea = latis.unnamed(row) or ("", row)
-        print(" ".join(row))
-        for name, made in latis.words.items():
-            if list(made) == idea:
-                print(f"{who} is called “{name}”" if who else name)
+        print(" ".join("-".join(some) for some in sounds.say(latis, *grids.split(" ".join(args[1:]), " "))))
+    elif args[:1] == ["hear"] and args[1:]:
+        print(" ".join(sounds.hear(latis, " ".join(args[1:]).replace("-", ""))))
     elif args == ["record"]:
         record(sounds)
     elif not args:
         wrong = check(latis)
-        long = sorted(len(sounds.say(row)) for row in latis.words.values())
-        print(*wrong, f"{len(sounds.back)} syllables, and {len(long)} words that all come back from their sound" if not wrong else f"{len(wrong)} problems", sep="\n")
-        print(f"Syllables in a word: {long[len(long) // 2]} in the middle, {long[-1]} at most")
+        long = sorted(sum(map(len, sounds.say(latis, name))) for name in latis.words)
+        print(*wrong, f"{len(sounds.of)} blocks, and {len(long)} words that all come back from their sound" if not wrong else f"{len(wrong)} problems", sep="\n")
+        print(f"Syllables in a word: {sum(long) / len(long):.1f} on average, {long[-1]} at most")
         return bool(wrong)
     else:
         print(__doc__)

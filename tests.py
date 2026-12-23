@@ -301,6 +301,8 @@ def test_website(failures):
 def test_sounds(failures):
     """Every word comes back from its sound, and the website's recording has the same sounds."""
     latis = translate.Translator().latis
+    for name in latis.made:
+        latis.find(name)
     failures.extend(f"sounds: {wrong}" for wrong in sounds.check(latis))
     return len(latis.words)
 
@@ -310,14 +312,15 @@ def test_names(failures):
     latis = translate.Translator().latis
     for name in latis.made:
         latis.find(name)
-    voice = sounds.Sounds(latis)
+    voice = sounds.Sounds()
     for name, row in latis.words.items():
         failures.expect(not latis.unnamed(list(row)), f"'{name}' looks like a name")
         for who in "xy":
-            named = latis.called([who], list(row))
+            text, named = f"called({who}, {name})", latis.called([who], list(row))
             latis.parse(named)
-            failures.expect(latis.unnamed(named) == (who, list(row)) and voice.hear("".join(voice.say(named))) == named, f"'{name}' doesn't come back as a name")
-            failures.expect(voice.say(named)[2:] == voice.say(row), f"'{name}' sounds different as a name")
+            heard = voice.hear(latis, " ".join(map("".join, voice.say(latis, text))))
+            failures.expect(latis.unnamed(named) == (who, list(row)) and grids.meant(latis, heard) == grids.meant(latis, [text]) and grids.reads_back(latis, text), f"'{name}' doesn't come back as a name")
+            failures.expect(voice.say(latis, text)[-1] == voice.say(latis, name)[-1], f"'{name}' sounds different as a name")
     for text, clash in (("called(x, old) young", False), ("called(x, old) called(x, young)", False), ("called(x, old) called(y, old)", False), ("called(x, 5) equal(x, 4)", False), ("old young", True)):
         failures.expect(bool(grids.clash(latis, [[latis.piece(part) for part in grids.split(text, " ")]])) == clash, f"names: '{text}' should {'' if clash else 'not '}be a contradiction")
     return len(latis.words)

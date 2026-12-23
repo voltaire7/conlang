@@ -5,7 +5,8 @@
   translate.py text.txt               the same for a file
   translate.py draw text.txt          draw it (translation.svg)
   translate.py test                   try the sentences in translate-tests.txt
-  translate.py weigh                  work out LIKELY in grids.py again: what atoms follow each other
+  translate.py arrange                give the building blocks their shapes again (blocks.txt), so that blocks
+                                      that often stand together fit into one glyph
 
 It works by rules, so it never makes anything up: what it doesn't know, it leaves
 out and says so. It also says where it could be wrong (doubt.py). First english.py reads a sentence, as a tree of who does what.
@@ -16,9 +17,10 @@ import re
 import sys
 import unicodedata
 from collections import Counter
-from math import log2
+from math import exp
 from multiprocessing import Pool
 from pathlib import Path
+from random import Random
 
 import compute
 import english
@@ -2260,10 +2262,9 @@ class Translator:
             shown = re.sub(r"\bnamed-([A-Z][A-Za-z-]*)", lambda m: f"called {m[1].replace('-', ' ')}", sentence if not quotes else quotes[1])
             for k, words in enumerate(made):
                 rows = [self.latis.together(w) for w in words]
-                for row in rows:  # the rules in AGENTS.md
-                    drawn = grids.write(self.latis, row)
-                    if any(rule for shape in drawn for rule in grids.broken(shape)) or grids.from_grids(self.latis, drawn) != row:
-                        raise Problem(f"a glyph of '{shown}' breaks the rules")
+                drawn = grids.write(self.latis, *words)
+                if any(rule for shape in drawn if grids.is_glyph(shape) for rule in grids.broken(shape)) or not grids.reads_back(self.latis, *words):  # the rules in AGENTS.md
+                    raise Problem(f"a glyph of '{shown}' breaks the rules")
                 out.append((shown if k == 0 else "", words, rows))
             if made and not self.sums[sums:] and (why := self.doubt.reasons(shown, " ".join(w for one in made for w in one), dict.fromkeys(self.prons), self.again)):
                 self.doubts.append((shown, why))
@@ -2404,8 +2405,8 @@ def main(args):
         print(__doc__.strip())
         return 1
     it = Translator()
-    if args == ["weigh"]:
-        return weigh(it)
+    if args == ["arrange"]:
+        return arrange(it)
     if args == ["test"]:
         return test(it)
     draw = args[0] == "draw" and len(args) > 1
@@ -2423,16 +2424,15 @@ def picture(it, lines):
     out, step, y = [], 12, 48
     put, text = grids.pen(out)
     wide = 48 + grids.WIDTH * 36
-    for english, words, rows in lines:
-        cells = []
-        for row in rows:
-            cells += [*grids.write(it.latis, row), None]
+    for english, words, _ in lines:
+        page = grids.set_out(it.latis, [words], grids.WIDTH)
         text(wide + 36, y + 14, english, 17, grids.INK)
         text(wide + 36, y + 34, " ".join(words), 12)
-        for j, shape in enumerate(cells[:-1]):
-            if shape is not None:
-                put(48 + j % grids.WIDTH * 36, y + j // grids.WIDTH * 36, step, shape)
-        y += (len(cells[:-1]) - 1) // grids.WIDTH * 36 + 72
+        for i, line in enumerate(page):
+            for j, shape in enumerate(line):
+                if shape:
+                    put(48 + j * 36, y + i * 36, step, shape)
+        y += (len(page) - 1) * 36 + 72
     grids.page("translation.svg", out, wide + 36 + max(640, max(len(" ".join(w)) for _, w, _ in lines) * 7), y)
 
 
@@ -2451,25 +2451,97 @@ def compare(line):
 tester = None
 
 
-def rows_of(line):
-    """The atoms of a test sentence."""
+def words_of(line):
+    """The words of a test sentence, as blocks."""
     global tester
     tester = tester or Translator()
-    return [row for _, _, rows in tester.text(line.partition(" = ")[0]) for row in rows]
+    return [tuple(part[2]) for _, words, _ in tester.text(line.partition(" = ")[0]) for parts in grids.in_parts(tester.latis, words) for part in parts if part[0] == "word"]
 
 
-def weigh(it):
-    """How surprising each atom is after each other one, in the dictionary and the test sentences."""
-    number, follows, seen = grids.atom_numbers(it.latis), Counter(), Counter()
+def arrange(it):
+    """Give the blocks the halves that make the test sentences and the dictionary shortest, and write blocks.txt in that order.
+
+    Blocks trade places at random. A trade is kept if it helps, and at first sometimes even if it doesn't."""
+    luck, signs = Random(1), grids.blocks()
     lines = [line for line in (line.split("#")[0].strip() for line in TESTS.read_text().splitlines()) if line]
+    count = Counter({tuple(some): 0.3 for some in it.latis.spelling.values()})
     with Pool() as pool:
-        rows = [row for some in pool.imap(rows_of, lines, 8) for row in some]
-    for row in [*(it.latis.about(word) for word in it.latis.made), *rows]:
-        for one, after in zip(row, row[1:]):
-            follows[number[one], number[after]] += 1
-            seen[number[one]] += 1
-    for one in range(16):
-        print("".join(str(max(1, min(9, round(-log2((follows[one, after] + 0.5) / (seen[one] + 8)))))) for after in range(16)))
+        for some in pool.imap(words_of, lines, 8):
+            count.update(some)
+    words, uses = list(count), {}
+    for i, word in enumerate(words):
+        for block in word:
+            uses.setdefault(block, set()).add(i)
+    fits, half = {key: min(map(len, some)) for key, some in grids.pairs().items()}, dict(signs.half)
+    bars = {key: len(some) for key, some in grids.pairs().items()}
+
+    def cost(i):
+        word = words[i]
+        best = [0.0] * (len(word) + 1)
+        for k in reversed(range(len(word))):
+            best[k] = best[k + 1] + 1 + 0.004 * len(half[word[k]])
+            if k + 1 < len(word) and (key := (half[word[k]], half[word[k + 1]])) in fits:
+                best[k] = min(best[k], best[k + 2] + 1 + 0.002 * fits[key])
+                if k + 3 == len(word) and word[-1] in grids.BAR and bars[key] > grids.BAR.index(word[-1]):
+                    best[k] = min(best[k], 1.02)
+        return best[0] * count[words[i]]
+
+    twos = [name for name in signs.partner if list(signs.partner).index(name) < list(signs.partner).index(signs.partner[name])]
+    alone = [name for name in half if name not in signs.partner]
+    _, free, single = grids.slots()
+    spare = [spots for spots in free if spots[0] not in half.values() and spots[1] not in half.values()]
+    now = [cost(i) for i in range(len(words))]
+    print(f"{sum(now):.0f} to begin with")
+    steps = 40000
+    for step in range(steps):
+        heat = 25 * (0.002 ** (step / steps))
+        one, other = luck.choice(twos), luck.choice(twos)
+        if luck.random() < 0.1:
+            one, other = luck.sample(alone, 2)
+            new = {one: half[other], other: half[one]}
+        elif spare and luck.random() < 0.05:
+            k = luck.randrange(len(spare))
+            new = {one: spare[k][0], signs.partner[one]: spare[k][1]}
+        elif one == other or luck.random() < 0.15:
+            new = {one: half[signs.partner[one]], signs.partner[one]: half[one]}
+        else:
+            a, b = signs.partner[one], signs.partner[other]
+            new = {one: half[other], a: half[b], other: half[one], b: half[a]}
+        old = {name: half[name] for name in new}
+        touched = set().union(*(uses.get(name, ()) for name in new))
+        half.update(new)
+        then = {i: cost(i) for i in touched}
+        worse = sum(then.values()) - sum(now[i] for i in touched)
+        if worse <= 0 or luck.random() < exp(-worse / heat):
+            for i, k in then.items():
+                now[i] = k
+            if gone := [spots for spots in spare if spots[0] in new.values()]:
+                spare.remove(gone[0])
+                spare.append((old[one], old[signs.partner[one]]))
+        else:
+            half.update(old)
+    print(f"{sum(now):.0f} in the end")
+    place = {spot: k for k, spots in enumerate([*free, *((spot,) for spot in single)]) for spot in spots}
+    text = grids.BLOCKS.read_text().splitlines()
+    entries = [line for line in text if " : " in line and not line.startswith("#")]
+    grammar = [name for name in half if name not in signs.ideas]
+    out = {}
+    for name in half:
+        k = place[half[name]]
+        if name not in signs.partner:
+            out[k] = (name,)
+        elif free[k][0] == half[name]:
+            out[k] = (name, signs.partner[name])
+    out = {k: f"{' / '.join(names)} : {' / '.join(signs.says[n] for n in names)}" for k, names in out.items()}
+    for k in range(len(free)):
+        out.setdefault(k, "-")
+    kinds = {True: [], False: []}
+    for k in sorted(out):
+        kinds[out[k] != "-" and out[k].split(" ")[0] in grammar].append(f"{k + 1} {out[k]}")
+    head = text[:next(i for i, line in enumerate(text) if line in entries)]
+    middle = [line for line in text[text.index(next(line for line in text if line.startswith("# Grammar"))):] if line.startswith("#")]
+    grids.BLOCKS.write_text("\n".join([*head, *(line for line in kinds[False] if not line.endswith(" -")), "", *middle, "", *kinds[True]]) + "\n")
+    return 0
 
 
 def test(it):

@@ -2,7 +2,7 @@
 """The big dictionary of Latis. Its words are made from other words, and all of them from the atoms.
 
   dictionary.py              check every word in dictionary/
-  dictionary.py show WORD    a word, what it is made of, and its atoms
+  dictionary.py show WORD    a word, its building blocks, what it means, and its atoms
   dictionary.py uses WORD    the words that are made from it
   dictionary.py draw WORD... draw some words (dictionary.svg)
 """
@@ -151,7 +151,7 @@ def counts(tree):
 
 
 def check(latis):
-    wrong, meanings, used = [], defaultdict(list), Counter()
+    wrong, meanings, used, glyphs = [], defaultdict(list), Counter(), 0
     for name in latis.made:
         try:
             latis.find(name)
@@ -171,14 +171,19 @@ def check(latis):
             continue
         if name != "nothing" and clash(latis, [[row]]) is not None:  # nothing is what contradicts itself
             wrong.append(f"{name} contradicts itself")
-        word = grids.write(latis, row)
-        wrong += [f"{name} {rule}" for shape in set(word) for rule in grids.broken(shape)]
-        if grids.from_grids(latis, word) != row:
+        if name in latis.made and name not in latis.spelling:
+            wrong.append(f"{name} has no spelling in {grids.SPELLING.name}")
+        word = grids.write(latis, name)
+        glyphs += grids.count_glyphs(word)
+        wrong += [f"{name} {rule}" for shape in set(word) if grids.is_glyph(shape) for rule in grids.broken(shape)]
+        if not grids.reads_back(latis, name):
             wrong.append(f"{name} can't be read back from its lines")
+    wrong += [f"{name} has a spelling, but it isn't a word" for name in latis.spelling if name not in latis.words]
     twins = [names for names in meanings.values() if len(names) > 1]
     wrong += [f"{' and '.join(names)} mean the same" for names in twins]
     sizes = sorted(len(row) for row in latis.words.values())
     print(f"{len(latis.words)} words, and {len(latis.same)} other names for them")
+    print(f"Glyphs in a word: {glyphs / len(latis.words):.2f} on average")
     print(f"Atoms in a word: {sizes[len(sizes) // 2]} in the middle, {sizes[-1]} at most ({max(latis.words, key=lambda n: len(latis.words[n]))})")
     print("How many words use each atom: " + ", ".join(f"{a} {used[a]}" for a in latis.takes))
     for problem, times in Counter(re.sub(r"^.* = .*?: (?=there is|goes|'|expected|I )", "", problem) for problem in wrong).most_common(60):
@@ -199,12 +204,12 @@ def main(args):
         if args[0] == "uses":
             print(", ".join(w for w in latis.made if name in latis.parts(w)) or "no other word")
             return 0
-        print(f"{name}{' (also ' + ', '.join(others) + ')' if others else ''}\n  made of: {latis.says[name]}\n  atoms:   {' '.join(latis.words[name])}")
+        print(f"{name}{' (also ' + ', '.join(others) + ')' if others else ''}\n  blocks:  {' '.join(latis.spelling.get(name, ['none of its own']))}\n  made of: {latis.says[name]}\n  atoms:   {' '.join(latis.words[name])}")
         return 0
     if args[0] == "draw" and len(args) > 1:
         out, step = [], 12
         put, text = grids.pen(out)
-        rows = [(n, grids.write(latis, latis.words[latis.find(n)])) for n in args[1:]]
+        rows = [(n, grids.write(latis, latis.find(n))) for n in args[1:]]
         wide = max(len(word) for _, word in rows) * 36 + 72
         for i, (name, word) in enumerate(rows):
             for j, shape in enumerate(word):

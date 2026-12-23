@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Latis on 3 by 3 grids: a glyph fills a grid and holds two to six atoms, and a word is a row of them.
+"""Latis on 3 by 3 grids: a glyph fills a grid and holds two building blocks, and a word is a row of them.
 
   grids.py                 check every word in grids.txt, and the story in grids-story.txt
   grids.py show WORD       a word, its number and its opposite
@@ -7,7 +7,7 @@
   grids.py clash TEXT      whether a text contradicts itself: "young / stay old"
   grids.py count N         a number as a row of atoms
   grids.py read ATOMS...   whether a row of atoms can be read, and how
-  grids.py draw            draw the atoms and all words (grids.svg),
+  grids.py draw            draw all building blocks and the punctuation (grids.svg),
                            and the story (grids-story.svg)
 """
 import re
@@ -15,9 +15,8 @@ import sys
 from collections import Counter, defaultdict
 from fractions import Fraction
 from functools import cache
-from heapq import heappop, heappush
 from itertools import combinations, count, product
-from math import atan2, hypot, inf
+from math import atan2, hypot
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -35,7 +34,8 @@ CALLED = ("successor", "predecessor")  # they undo each other, so they say nothi
 
 class Latis:
     def __init__(self, path=TABLE):
-        self.takes, self.turned, self.says, self.words, self.atoms = {}, {}, {}, {}, []
+        self.takes, self.turned, self.says, self.words, self.atoms, self.spelling = {}, {}, {}, {}, [], spellings()
+        self.spelt = {}
         for number, line in enumerate(path.read_text().splitlines(), 1):
             line = line.split("#")[0].strip()
             if not line:
@@ -83,6 +83,22 @@ class Latis:
             raise Problem(f"nothing takes '{' '.join(rest)}'")
         return tree
 
+    def together(self, text):
+        """The atoms of one or more words side by side."""
+        rows = [self.about(part) if part not in self.takes else [part] for part in split(text, " ")]
+        return [atom for i, row in enumerate(rows) for atom in ([] if i == len(rows) - 1 or text.split()[0] in self.takes else ["and"]) + row]
+
+    def find(self, name):
+        """The name that a word is kept under. The dictionary has more than one for some."""
+        return name
+
+    def stems(self):
+        """The word for each spelling."""
+        if not self.spelt:
+            self.spelt = {spelt: name for name, spelt in self.spelling.items()}
+            self.spelt |= {(ATOMS.get(name, name),): name for name in ("equal", "distinct", "union", "disjoint", "and", "or", "called")}
+        return self.spelt
+
     def meaning(self, row):
         """The tree, with whatever can swap places in a fixed order."""
         def settle(tree):
@@ -108,6 +124,8 @@ class Latis:
             row = [name, *(atom for some in given for atom in some)]
             self.parse(row)
             return row
+        if name not in self.words and is_number(name):
+            return list(counted(int(name)))
         if name not in self.words:
             raise Problem(f"I don't know the word '{name}'")
         if len(given) > 2 and not any(value(t) == -1 for t in subtrees(self.parse(self.words[name]))):
@@ -251,50 +269,25 @@ def primes():
 
 # ---- Glyphs: the rules in AGENTS.md make every shape, and nothing is drawn by hand ----
 #
-# A grid is 3 by 3 points, and holds two to six atoms. The first is in its level
-# lines and the second in its upright lines.
+# A grid is 3 by 3 points. Its upper half, with the lines that touch the top row,
+# is one block, and its lower half is another one, upside down. What is left is
+# the bar: up to two lines along the middle.
 #
-# Many shapes show the same two atoms, and what follows is in which of them it is.
-# The simplest shape means the two atoms and nothing more. The next simplest adds
-# the likeliest atoms after them, and so on, until every shape that the rules allow
-# has a meaning. LIKELY says how surprising each atom is after each other one.
+# There are 155 halves, and blocks.txt says what they mean. A half and its mirror
+# image are partners. Two halves mean nothing. One of the two fits under any
+# other, so a block can always stand alone.
 #
-# An atom is a number from 0 to 15, so it has two halves from 0 to 3, and each
-# half is seen in its own half of the grid. There are three places for a line
-# there, and what counts is the odd one out: the only one that is drawn, or the
-# only one that is missing.
-#
-#   level     left half, right half:  0 none, 1 bottom, 2 top, 3 middle
-#   upright   top half, bottom half:  0 none, 1 right, 2 left, 3 middle
-#
-# The number of an opposite is 15 minus its atom's: top is bottom, left is
-# right, and middle is none.
+# Some pairs of halves can be drawn with more than one bar. The least one says
+# nothing more. At the end of a word, the next one adds "someone", and the last one
+# "part".
 
-# How surprising one atom is after another, from 1 to 9: a row for each atom, a column for
-# what follows, both by number. "translate.py weigh" worked it out from the dictionary and
-# the test sentences. Changing it changes what the glyphs mean.
-LIKELY = """
-3344445376463665
-3783923999396964
-7623385799832867
-2547935699395633
-3944929999295994
-1796949899295992
-5481829499349945
-9137498989949459
-9267495599957819
-2398949599194893
-1695959799396892
-2995929998294993
-2738929699398923
-4256932699625866
-1894935899599994
-6344435286453665
-""".split()
+BLOCKS = HERE / "blocks.txt"
+SPELLING = HERE / "spelling.txt"
 WIDTH = 13  # cells in a row of text
 INK, SOFT, PAPER = "#5dff62", "#3f8f49", "#000000"
 POINTS = list(product(range(3), repeat=2))
 LINES = [(a, b) for a, b in combinations(POINTS, 2) if max(abs(a[0] - b[0]), abs(a[1] - b[1])) == 1]
+BARS = [((0, 1), (1, 1)), ((1, 1), (2, 1))]
 
 
 def meeting(shape):
@@ -322,10 +315,6 @@ def sharp(shape):
     return sum(a[0] * b[0] + a[1] * b[1] > 0 for ways in meeting(shape).values() for a, b in combinations(ways, 2))
 
 
-def effort(shape):
-    return 2 * len(shape) + 3 * sharp(shape)
-
-
 def broken(shape):
     """The rules in AGENTS.md that a shape breaks."""
     out, points = [], meeting(shape)
@@ -347,40 +336,17 @@ def broken(shape):
     return out
 
 
-def odd_one_out(first, second, third):
-    return 2 * (first ^ second) + (second ^ third)
-
-
-def level(shape, half):
-    return odd_one_out(*(((half, y), (half + 1, y)) in shape for y in range(3)))
-
-
-def upright(shape, half):
-    return odd_one_out(*(((x, half), (x, half + 1)) in shape for x in range(3)))
-
-
-def numbers(shape):
-    """The two atoms in a shape, as numbers."""
-    return tuple(4 * see(shape, 0) + see(shape, 1) for see in (level, upright))
-
-
-def beauty(shape):
-    """Which of the shapes with the same meaning to draw: the simplest, with the most loose ends."""
-    ends = sum(len(ways) == 1 for ways in meeting(shape).values())
-    return effort(shape), -ends, sorted(shape)
-
-
 @cache
-def glyphs():
-    """Every shape the rules allow, by the two atoms it shows, simplest first."""
-    found = defaultdict(list)
+def shapes():
+    """Every shape the rules allow."""
+    found = []
     crossed = {a: {b for b in LINES if b != a and all(a[0][k] + a[1][k] == b[0][k] + b[1][k] for k in (0, 1))} for a in LINES}
 
     def grow(start, lines, group):
         if len(lines) >= 3 and len({p for line in lines for p in line}) == len(lines) + 1:  # joined up
             shape = frozenset(lines)
             if not broken(shape):
-                found[numbers(shape)].append(shape)
+                found.append(shape)
         if len(lines) == 8:
             return
         for i in range(start, len(LINES)):
@@ -393,116 +359,545 @@ def glyphs():
             grow(i + 1, new, {p: group[a] if g == group[b] else g for p, g in group.items()})
 
     grow(0, [], {p: p for p in POINTS})
-    return {key: sorted(shapes, key=beauty) for key, shapes in found.items()}
+    return found
 
 
-def rows_after(pair):
-    """The rows of atoms that start with these two, likeliest first, without end."""
-    waiting = [(0, 2, pair)]
-    while True:
-        cost, size, row = heappop(waiting)
-        yield row
-        for n in range(16):
-            heappush(waiting, (cost + int(LIKELY[row[-1]][n]), size + 1, (*row, n)))
+def moved(half, move):
+    return frozenset(tuple(sorted(map(move, line))) for line in half)
 
 
-@cache
-def meanings():
-    """What each shape means, as numbers of atoms."""
-    return {shape: row for pair, shapes in glyphs().items() for shape, row in zip(shapes, rows_after(pair))}
+def mirrored(half):
+    return moved(half, lambda p: (2 - p[0], p[1]))
 
 
-@cache
-def shapes():
-    """The shape for each row of atoms that has one."""
-    return {row: shape for shape, row in meanings().items()}
-
-
-def atom_numbers(latis):
-    """An atom's number is its place in the table, and its opposite's is 15 minus that."""
-    if len(latis.atoms) > 8:
-        raise Problem("a grid has room for 8 atoms and their opposites, not more")
-    return {name: n for i, pair in enumerate(latis.atoms) for name, n in zip(pair, (i, 15 - i))}
+def halves(shape):
+    """The upper half, and the lower one turned up."""
+    upper, lower = (frozenset(line for line in shape if row in (line[0][1], line[1][1])) for row in (0, 2))
+    return upper, moved(lower, lambda p: (p[0], 2 - p[1]))
 
 
 @cache
-def fill(some):
-    """The shape for a row of atoms, or for a single one at the end of a word: then the second can be anything."""
-    return shapes()[some] if len(some) > 1 else min((shapes()[*some, n] for n in range(16)), key=beauty)
+def pairs():
+    """The shapes for each two halves, the one with the least bar first."""
+    found = defaultdict(list)
+    for shape in shapes():
+        found[halves(shape)].append(shape)
+    return {key: sorted(some, key=lambda shape: (len(shape), [bar not in shape for bar in BARS])) for key, some in found.items()}
 
 
 @cache
-def cut(row):
-    """A row of numbers in as few glyphs as possible, and then in the simplest."""
-    longest = max(map(len, shapes()))
-    best = [(0, 0, ())] * (len(row) + 1)  # for what is left from each place on: glyphs, effort, the parts
-    for i in reversed(range(len(row))):
-        ways = []
-        for end in range(i + 1, min(i + longest, len(row)) + 1):
-            part = row[i:end]
-            if part in shapes() or end == i + 1 == len(row):
-                needed, work, rest = best[end]
-                ways.append((needed + 1, work + effort(fill(part)), (part, *rest)))
-        best[i] = min(ways) if ways else (inf, 0, ())
-    return best[0][2]
+def slots():
+    """The halves in a fixed order: those that mean nothing, mirror images in twos, and those that are their own mirror image."""
+    partners = Counter(upper for upper, _ in pairs())
+    ways = {half: {lower for upper, lower in pairs() if upper == half} for half in partners}
+    order = sorted(partners, key=lambda half: (-partners[half], sorted(half)))
+    alone = [half for half in order if mirrored(half) == half]
+    empty = next(two for two in combinations(alone, 2) if ways[two[0]] | ways[two[1]] == set(order))
+    twos = [(half, mirrored(half)) for half in order if sorted(half) < sorted(mirrored(half))]
+    return empty, twos, [half for half in alone if half not in empty]
 
 
-def write(latis, row):
-    """A row of atoms as grids."""
-    number = atom_numbers(latis)
-    return [fill(part) for part in cut(tuple(number[atom] for atom in row))]
+EMPTY = ""
 
 
-def from_grids(latis, drawn):
-    """Lines back into atoms. A word is over when every atom has what it takes, and what comes after that says nothing."""
-    names, row, open_places = {n: a for a, n in atom_numbers(latis).items()}, [], 1
-    for n in (n for shape in drawn for n in meanings()[shape]):
-        if not open_places:
-            break
-        row.append(names[n])
-        open_places += latis.takes[names[n]] - 1
-    latis.parse(row)
-    return row
+@cache
+def spellings():
+    """The blocks of every word, from spelling.txt."""
+    lines = (line.split("#")[0].strip().partition(" = ") for line in SPELLING.read_text().splitlines())
+    return {name: tuple(some.split()) for name, _, some in lines if some}
+
+
+class Blocks:
+    """What the halves mean. Their places in blocks.txt give them their shapes."""
+
+    def __init__(self, path=BLOCKS):
+        self.half, self.says, self.partner, self.ideas, self.digit, self.place = {}, {}, {}, [], {}, {}
+        empty, twos, alone = slots()
+        spots, grammar = [*twos, *((half,) for half in alone)], False
+        for number, line in enumerate(path.read_text().splitlines(), 1):
+            grammar |= line.startswith("# Grammar")
+            if line.startswith("#") or not line.strip():
+                continue
+            place, _, rest = line.partition(" ")
+            names, _, says = rest.partition(" : ")
+            names, says = names.split(" / "), says.split(" / ")
+            if not place.isdecimal() or len(names) != len(says) or any(name in self.half for name in names):
+                raise Problem(f"{path.name} line {number}: expected 'place block / partner : meaning / meaning', and every block once")
+            if not 1 <= int(place) <= len(spots) or len(names) != len(spots[int(place) - 1]) or spots[int(place) - 1][0] in self.half.values():
+                raise Problem(f"{path.name} line {number}: place {place} doesn't fit")
+            for name, half, some in zip(names, spots[int(place) - 1], says):
+                self.half[name], self.says[name], self.place[name] = half, some, (int(place) - 1, half == spots[int(place) - 1][-1] and len(names) == 2)
+                if not grammar:
+                    self.ideas.append(name)
+                if match := re.search(r" \((\d)\)$", some):
+                    self.digit[name] = int(match[1])
+            if len(names) == 2:
+                self.partner |= {names[0]: names[1], names[1]: names[0]}
+        self.empty = empty
+        self.names = {half: name for name, half in self.half.items()} | {half: EMPTY for half in empty}
+        self.last = {n: name for name, n in self.digit.items()}  # a block that ends a number, and its partner goes before the end
+        if sorted(self.last) != list(range(10)):
+            raise Problem(f"{path.name}: ten blocks should say which digit they are")
+
+    def fits(self, upper, lower):
+        return (self.half[upper], self.half[lower]) in pairs()
+
+    def glyph(self, upper, lower=EMPTY, bar=0):
+        half = self.half[upper]
+        some = pairs()[half, self.half[lower]] if lower else next(pairs()[half, e] for e in self.empty if (half, e) in pairs())
+        return some[bar]
+
+    def bars(self, upper, lower):
+        """How many ways there are to draw two blocks."""
+        return len(pairs().get((self.half[upper], self.half[lower]), ()))
+
+    def pack(self, word):
+        """A word's blocks in as few glyphs as possible: each is two blocks, or one."""
+        best = [(0, ())] * (len(word) + 1)
+        for i in reversed(range(len(word))):
+            ways = [(best[i + 1][0] + 1, ((word[i], EMPTY, 0), *best[i + 1][1]))]
+            if i + 1 < len(word) and (n := self.bars(word[i], word[i + 1])):
+                ways.append((best[i + 2][0] + 1, ((word[i], word[i + 1], 0), *best[i + 2][1])))
+                if i + 3 == len(word) and word[-1] in BAR and n > BAR.index(word[-1]):
+                    ways.append((1, ((word[i], word[i + 1], BAR.index(word[-1])),)))
+            best[i] = min(ways, key=lambda way: way[0])
+        return best[0][1]
+
+    def see(self, shape):
+        """The blocks in a glyph."""
+        two = halves(shape)
+        bar = pairs()[two].index(shape)
+        return [self.names[half] for half in two if self.names.get(half)] + [BAR[bar]] * (bar > 0)
+
+    def number(self, n):
+        """A number above zero, or 0: its last digit is the partner of what it would be anywhere else."""
+        return [*(self.partner[self.last[int(digit)]] for digit in str(n)[:-1]), self.last[n % 10]]
+
+
+@cache
+def blocks():
+    return Blocks()
+
+
+# ---- Sentences: lines are for meaning, and points for how it hangs together ----
+#
+# A cell without lines is a space or punctuation, and up to nine points in it say
+# more. In the space before a word, each column says something else:
+#
+#   left     who the word is about, if not x: SLOTS
+#   middle   from top to bottom: before this, not, can be
+#   right    who the other one is, if not y: SLOTS again
+#
+# If there are several such cells in a row, only the last one belongs to the word.
+# The others are punctuation: who is who, a question, a command, speech, atoms that
+# are about a whole clause, or the end of clauses. A clause goes on until such an
+# end, or until the sentence ends.
+
+BAR = ["", "someone", "part"]  # what the bar can say, at the end of a word
+SLOTS = {(): "", (0,): "clause", (1,): "nobody said", (2,): "the other", (0, 1): "x-around", (1, 2): "y-around", (0, 2): "again", (0, 1, 2): "spelt out"}
+MIDDLE = ["predecessor", "not", "potential"]  # always in this order, the outer one first
+WHO = [(0,), (1,), (2,), (0, 1), (1, 2), (0, 2), (0, 1, 2)]  # the points for -2, -3 and so on
+QUESTION = frozenset([(0, 0), (2, 0), (1, 1), (0, 2), (2, 2)])
+COMMAND = frozenset([(1, 0), (0, 2), (2, 2)])
+SPEECH = frozenset([(0, 1), (1, 1), (2, 1)])
+SHORT = {"x": "x", "y": "y", "exterior x": "x-around", "exterior y": "y-around", "-2": "-2", "-3": "-3", "-4": "-4"}
+LONG = {short: text for text, short in SHORT.items()}
+ATOMS = {"equal": "same", "distinct": "different", "union": "connections", "disjoint": "without"}  # these have a word of their own
+
+
+def points(left=(), middle=(), right=()):
+    return frozenset((column, row) for column, rows in enumerate((left, middle, right)) for row in rows)
+
+
+def columns(cell):
+    return [tuple(sorted(row for column, row in cell or () if column == n)) for n in range(3)]
+
+
+def is_glyph(cell):
+    return bool(cell) and not isinstance(next(iter(cell))[0], int)
+
+
+def tree_of(latis, text):
+    """What a text says, as a tree: a word with what it is said of, an atom with what it takes, or "&" with words side by side."""
+    parts = split(text, " ")
+
+    def take():
+        if not parts:
+            raise Problem(f"'{text}' stops too early")
+        match = re.fullmatch(r"([^\s(),]+)(?:\((.+)\))?", parts.pop(0))
+        if not match:
+            raise Problem(f"can't read '{text}'")
+        name, inside = match.groups()
+        if inside:
+            return (name, *(tree_of(latis, some) for some in split(inside, ",")))
+        return (name, *(take() for _ in range(latis.takes.get(name, 0))))
+
+    out = []
+    while parts:
+        out.append(take())
+    return out[0] if len(out) == 1 else ("&", *out)
+
+
+def text_from(tree):
+    if tree[0] == "&":
+        return " ".join(map(text_from, tree[1:]))
+    return tree[0] + (f"({', '.join(map(text_from, tree[1:]))})" if len(tree) > 1 else "")
+
+
+def folded(tree):
+    """A row of atoms has its numbers in atoms too. This puts them back."""
+    n = value(tree)
+    if n is not None and n == int(n) and tuple(flat(tree)) == counted(int(n)):
+        return (str(int(n)),)
+    return (tree[0], *map(folded, tree[1:]))
+
+
+def is_number(text):
+    return re.fullmatch(r"-?\d+", text) is not None
+
+
+def names_something(latis, tree):
+    """x, exterior y, -2 and so on: not a claim, but who or what a claim is about."""
+    return tree[0] in ("x", "y") or is_number(tree[0]) or latis.takes.get(tree[0]) == 1 and len(tree) == 2 and names_something(latis, tree[1])
+
+
+def is_two(latis, name):
+    """Whether a word is about x and y, and not only about x."""
+    return "y" in latis.words.get(name, ("y",))
+
+
+class Writer:
+    """Turns the trees of a sentence into its parts: ("points", points), or ("word", points before it, blocks)."""
+
+    def __init__(self, latis):
+        self.latis, self.blocks, self.out = latis, blocks(), []
+
+    def about(self, tree):
+        """Who or what, in blocks."""
+        text = " ".join(flat(tree))
+        if text in SHORT:
+            return [SHORT[text]]
+        if is_number(text):
+            return ["below-0" if text[0] == "-" else "number-of", *self.blocks.number(abs(int(text)))]
+        return [tree[0], *self.about(tree[1])]
+
+    @staticmethod
+    def who(tree):
+        """equal(x, -2) says that x is number -2."""
+        return tree[1][0] if tree[0] == "equal" and len(tree) == 3 and tree[1] in (("x",), ("y",)) and re.fullmatch("-[2-8]", tree[2][0]) else ""
+
+    def side_by_side(self, trees):
+        """The parts of claims that are all true, for each of them. Who x is and who y is go in one cell."""
+        out = []
+        for i, tree in enumerate(trees):
+            self.out = []
+            if i and self.who(tree) == "y" and self.who(trees[i - 1]) == "x":
+                pass  # it's already in the cell before
+            elif self.who(tree):
+                both = [tree, trees[i + 1]] if self.who(tree) == "x" and i + 1 < len(trees) and self.who(trees[i + 1]) == "y" else [tree]
+                self.out.append(("points", points(**{{"x": "left", "y": "right"}[self.who(some)]: WHO[-2 - int(some[2][0])] for some in both})))
+            else:
+                self.tree(tree)
+            out.append(self.out)
+        return out
+
+    def clause(self, tree):
+        """Everything until the clause ends."""
+        before = self.out
+        inside = self.side_by_side(tree[1:] if tree[0] == "&" else [tree])
+        self.out = [*before, *(part for some in inside for part in some), ("end",)]
+
+    def tree(self, tree, before=()):
+        """One claim. What "before" says is about all of it, the outer one first."""
+        head, inside, latis = tree[0], tree[1:], self.latis
+        if not before and head == "or" and len(inside) == 2 and inside[1] == ("not", inside[0]):
+            self.out.append(("points", QUESTION))
+            return self.clause(inside[0])
+        if not before and head == "want" and len(inside) == 2 and inside[0] == ("exterior", ("x",)) and not names_something(latis, inside[1]) and inside[1] != ("_",):
+            self.out.append(("points", COMMAND))
+            return self.clause(inside[1])
+        if not before and head == "declare" and len(inside) == 2 and inside[0] == ("x",) and not names_something(latis, inside[1]) and inside[1] != ("_",):
+            self.out.append(("points", SPEECH))
+            return self.clause(inside[1])
+        if names_something(latis, tree) and not before:
+            return self.out.append(("word", points(left=(0, 1, 2)), self.about(tree)))
+        if (head == "not" or latis.takes.get(head) == 1) and len(inside) == 1 and not names_something(latis, tree):
+            return self.tree(inside[0], (*before, head))
+        n = len(before)  # the last ones can be points, if they come in the order of the middle column
+        while n and before[n - 1] in MIDDLE and (n == len(before) or MIDDLE.index(before[n - 1]) < MIDDLE.index(before[n])):
+            n -= 1
+        outer, middle = before[:n], tuple(MIDDLE.index(atom) for atom in before[n:])
+        if head == "&" or names_something(latis, tree) or self.who(tree):
+            if outer:
+                self.out.append(("word", points(left=(0,)), list(outer)))
+            if middle:
+                self.out.append(("points", points((0,), middle)))
+            self.clause(tree)
+            if outer and middle:
+                self.out.append(("end",))
+            return None
+        name = head if head in latis.takes or head in ("called", "not") else latis.find(head)
+        stem = [ATOMS.get(name, name)] if name in latis.takes or name == "called" else latis.spelling.get(name)
+        if not stem:  # a word that was made up on the way: its definition instead
+            return self.tree(self.instead(name, inside), before)
+        two, spelt, clauses, sides = is_two(latis, name), [], [], [(), ()]
+        if len(inside) > 2:
+            raise Problem(f"'{text_from(tree)}' says too much of one word")
+        for side, some in enumerate(inside[: 1 + two]):
+            plain, other, text = (("x",), ("y",)) if side == 0 else (("y",), ("x",)), None, text_from(some)
+            plain, other = plain
+            if some == plain:
+                continue
+            if some == other:
+                sides[side] = (2,)
+            elif some == ("_",):
+                sides[side] = (1,)
+            elif text in ("exterior(x)", "exterior(y)"):
+                sides[side] = (0, 1) if text == "exterior(x)" else (1, 2)
+            elif some == inside[0] and side == 1 and names_something(latis, some) or side == 0 and text == "successor(exterior(x))":
+                sides[side] = (0, 2)
+            elif names_something(latis, some):
+                sides[side] = (0, 1, 2)
+                spelt += self.about(some)
+            else:
+                sides[side] = (0,)
+                clauses.append(some)
+        if sides[1] == (0, 1) and inside[0] == ("exterior", ("x",)) or sides[1] == (1, 2) and inside[0] == ("exterior", ("y",)):
+            sides[1] = (0, 2)
+        self.out.append(("word", points(sides[0], middle, sides[1]), [*spelt, *outer, *stem]))
+        for some in clauses:
+            self.clause(some)
+        return None
+
+    def instead(self, name, inside):
+        given = {"x": inside[0] if inside else ("x",), "y": inside[1] if len(inside) > 1 else ("y",)}
+        if given["y"] == ("_",):
+            given["y"] = ("exterior", given["x"])
+
+        def put(tree):
+            if len(tree) > 1:
+                return (tree[0], *map(put, tree[1:]))
+            if tree[0] in given:
+                return given[tree[0]]
+            if inside and tree[0] != "_" and tree[0] not in self.latis.takes and not is_number(tree[0]):  # a word that is about x and y without saying so
+                return (tree[0], *list(given.values())[: 1 + is_two(self.latis, self.latis.find(tree[0]))])
+            return tree
+
+        made = getattr(self.latis, "made", {}).get(name)
+        return put(tree_of(self.latis, made) if made else folded(self.latis.parse(self.latis.words[name])))
+
+
+def in_parts(latis, texts):
+    """The parts of a sentence, for each of its texts. What ends at the end of the sentence needs no mark."""
+    writer = Writer(latis)
+    out = writer.side_by_side([tree_of(latis, text) if isinstance(text, str) else folded(latis.parse(text)) for text in texts])
+    for i, parts in enumerate(out):
+        new, ends = [], 0
+        for part in [*parts, None]:
+            if part == ("end",):
+                ends += 1
+                continue
+            if part or any(some != ("end",) for later in out[i + 1:] for some in later):
+                new += [("points", points(middle=range(min(3, n)))) for n in range(ends, 0, -3)]
+            ends = 0
+            new += [part] if part else []
+        out[i] = new
+    return out
+
+
+def cells_of(part):
+    """A part as cells. The first one is the space before a word, and None if it's empty."""
+    if part[0] == "points":
+        return [part[1]]
+    return [part[1] or None, *(blocks().glyph(*some) for some in blocks().pack(part[2]))]
+
+
+def write_each(latis, texts):
+    """A sentence as cells, for each of its texts."""
+    out = [[cell for part in parts for cell in cells_of(part)] for parts in in_parts(latis, texts)]
+    first = next((cells for cells in out if cells), [None])
+    if first[0] is None:  # no space before the first word
+        first.pop(0)
+    return out
+
+
+def write(latis, *texts):
+    """A sentence as cells: glyphs, points, or None for an empty space. A text can also be a row of atoms."""
+    return [cell for cells in write_each(latis, texts) for cell in cells]
+
+
+def count_glyphs(cells):
+    return sum(map(is_glyph, cells))
+
+
+def from_parts(latis, parts):
+    """The parts of a sentence back into texts."""
+    signs, parts = blocks(), list(parts)
+    stems = latis.stems()
+    ended = 0  # how many clauses end here
+
+    def ends():
+        nonlocal ended
+        while parts and parts[0][0] == "points" and set(columns(parts[0][1])[::2]) == {()}:
+            ended += len(parts.pop(0)[1])
+
+    def clause():
+        nonlocal ended
+        said = []
+        while parts and not ended:
+            said += claim()
+            ends()
+        ended -= bool(ended)
+        if not said:
+            raise Problem("a clause says nothing")
+        return said[0] if len(said) == 1 else ("&", *said)
+
+    def number(some):
+        n = ""
+        while some:
+            block = some.pop(0)
+            if block in signs.digit:
+                return n + str(signs.digit[block])
+            if signs.partner.get(block) not in signs.digit:
+                break
+            n += str(signs.digit[signs.partner[block]])
+        raise Problem("a number doesn't end")
+
+    def about(some):
+        if not some:
+            raise Problem("it doesn't say who or what")
+        block = some.pop(0)
+        if block in LONG:
+            return tree_of(latis, LONG[block])
+        if block in ("below-0", "number-of"):
+            return ("-" * (block == "below-0") + number(some),)
+        if latis.takes.get(block) != 1:
+            raise Problem(f"“{block}” isn't who or what")
+        return (block, about(some))
+
+    def claim():
+        """The next claims: one, or who x and y are."""
+        kind, cell, *some = parts.pop(0)
+        left, middle, right = columns(cell)
+        if kind == "points":
+            if cell == QUESTION:
+                said = clause()
+                return [("or", said, ("not", said))]
+            if cell == COMMAND:
+                return [("want", ("exterior", ("x",)), clause())]
+            if cell == SPEECH:
+                return [("declare", ("x",), clause())]
+            if not middle:
+                return [("equal", (name,), (str(-2 - WHO.index(side)),)) for name, side in (("x", left), ("y", right)) if side]
+            if left != (0,) or right:
+                raise Problem("no punctuation has these points")
+            return [over([MIDDLE[row] for row in middle], clause())]
+        some = list(some[0])
+        given = [about(some) if side == (0, 1, 2) else side for side in (left, right)]
+        before = []
+        while some and (some[0] == "not" or latis.takes.get(some[0]) == 1):
+            before.append(some.pop(0))
+        before += [MIDDLE[row] for row in middle]
+        if not some:
+            return [over(before, clause()) if left == (0,) else given[0]]
+        name = stems.get(tuple(some))
+        if name is None:
+            raise Problem(f"no word is spelled “{' '.join(some)}”")
+        if name in latis.spelling:
+            name = latis.find(name)
+        said = []
+        for i, side in enumerate(given):
+            plain, other = (("x",), ("y",)) if i == 0 else (("y",), ("x",))
+            if len(side) == 0:
+                said.append(plain)
+            elif not isinstance(side[0], int):
+                said.append(side)
+            else:
+                said.append({(0,): None, (1,): ("_",), (2,): other, (0, 1): ("exterior", ("x",)), (1, 2): ("exterior", ("y",)), (0, 2): said[0] if i else ("successor", ("exterior", ("x",)))}[side])
+        said = [clause() if one is None else one for one in said]
+        if name not in latis.takes and name != "called":
+            if said[1] == ("y",):
+                said.pop()
+            if said == [("x",)]:
+                said = []
+        return [over(before, (name, *said))]
+
+    def over(before, tree):
+        for atom in reversed(before):
+            tree = (atom, tree)
+        return tree
+
+    out = []
+    ends()
+    while parts:
+        out += claim()
+        ends()
+        ended = 0
+    return [text_from(tree) for tree in out]
+
+
+def from_cells(latis, cells):
+    """Cells back into texts, from nothing but their lines and points. Before a glyph, the last cell without lines belongs to its word."""
+    parts, waiting = [], []
+    for cell in [None, *cells, None]:
+        if is_glyph(cell):
+            if waiting:
+                parts += [("points", some) for some in waiting[:-1] if some] + [("word", waiting[-1] or frozenset(), [])]
+                waiting = []
+            parts[-1][2].extend(blocks().see(cell))
+        else:
+            waiting.append(cell)
+    return from_parts(latis, [*parts, *(("points", some) for some in waiting if some)])
+
+
+def meant(latis, texts):
+    """What texts say, without the order they say it in."""
+    said, rows = [], [latis.together(text) if isinstance(text, str) else list(text) for text in texts]
+    trees = [latis.parse(row) for row in rows]
+    while trees:
+        tree = trees.pop()
+        if tree[0] == "and" and amount(tree) is None:
+            trees += tree[1:]
+        else:
+            said.append(tree)
+    return set(said)
+
+
+def reads_back(latis, *texts):
+    """Whether cells still say the same when they are read."""
+    return meant(latis, from_cells(latis, write(latis, *texts))) == meant(latis, texts)
 
 
 def set_out(latis, sentences, width):
-    """Sentences on one big grid. Every cell is a glyph, or empty: that is a space. An empty row ends a sentence."""
+    """Sentences on one big grid. Every cell has lines, points or nothing. An empty row ends a sentence.
+
+    A word never goes on in the next row. If nothing is said before it, it starts right at the side."""
     page = []
-    for rows in sentences:
+    for texts in sentences:
         line = []
-        for row in rows:
-            word = write(latis, row)
-            if len(word) > width:
-                raise Problem(f"a word needs {len(word)} cells, and a row has {width}")
-            if len(line) + len(word) + bool(line) > width:
+        for part in (part for parts in in_parts(latis, texts) for part in parts):
+            cells = cells_of(part)
+            if len(cells) > width:
+                raise Problem(f"a word needs {len(cells)} cells, and a row has {width}")
+            if len(line) + len(cells) > width:
                 page.append(line)
                 line = []
-            line = [*line, *([None] if line else []), *word]
+            line += cells if line or cells[0] else cells[1:]
         page += [line, []]
     return [line + [None] * (width - len(line)) for line in page[:-1]]
 
 
 def read_page(latis, page):
     """The page back into sentences, from nothing but its cells."""
-    names, sentences, words = {n: a for a, n in atom_numbers(latis).items()}, [], []
+    sentences, cells = [], []
     for line in [*page, [None]]:
-        if not any(line):
-            sentences.append(words)
-            words = []
-            continue
-        row, open_places = [], 1
-        for cell in [*line, None]:
-            if cell is None:
-                if row:
-                    raise Problem("there is a space inside a word")
-                continue
-            for n in meanings()[cell]:
-                row.append(names[n])
-                open_places += latis.takes[names[n]] - 1
-                if not open_places:
-                    words.append(row)
-                    row, open_places = [], 1
-                    break
+        while line and not line[-1]:
+            line = line[:-1]
+        if line:
+            cells += [None] * is_glyph(line[0]) + line  # a row that starts with a word has a space before it
+        elif cells:
+            sentences.append(from_cells(latis, cells))
+            cells = []
     return sentences
 
 
@@ -561,8 +956,14 @@ def outline(shape, half=0.09):
     return [point for a, point in zip(out[-1:] + out[:-1], out) if hypot(a[0] - point[0], a[1] - point[1]) > 1e-6]
 
 
+DOT = 0.17  # how big a point is
+
+
 def pen(out):
     def put(x, y, step, shape, colour=INK, width=None):
+        if not is_glyph(shape):  # punctuation
+            out.extend(f'<circle cx="{x + a * step:.2f}" cy="{y + b * step:.2f}" r="{step * DOT:.2f}" fill="{colour}"/>' for a, b in sorted(shape))
+            return
         parts = [outline(shape)] if width is None else [outline([line], width / 2) for line in shape]  # a glyph, or lines that aren't one
         path = "".join("M" + "L".join(f"{x + a * step:.2f} {y + b * step:.2f}" for a, b in part) + "Z" for part in parts)
         out.append(f'<path d="{path}" fill="{colour}"/>')
@@ -582,7 +983,7 @@ def draw_story(latis):
     out, step, lines = [], 16, story(latis)
     put, text = pen(out)
     text(48, 56, "Rex and the snow", 24, INK)
-    page_ = set_out(latis, [rows for _, _, rows, _ in lines], WIDTH)
+    page_ = set_out(latis, [words for _, words, _, _ in lines], WIDTH)
     starts = [i for i in range(len(page_)) if i == 0 or not any(page_[i - 1])]
     for i, line in enumerate(page_):
         for j, shape in enumerate(line):
@@ -596,41 +997,32 @@ def draw_story(latis):
     page("grids-story.svg", out, 1300, 90 + len(page_) * 3 * step + 30)
 
 
-def legend(latis, put, text, y):
-    """All atoms, and how to see them in a grid."""
-    text(48, y, "Atoms: the 1st in a glyph is in its level lines, the 2nd in its upright lines. In each half, look for the odd one out", 20, INK)
-    level_at = {0: [], 1: [2], 2: [0], 3: [1]}
-    for i, (name, n) in enumerate(atom_numbers(latis).items()):
-        x, top = 48 + i // 2 * 124, y + 34 + i % 2 * 112
-        parts = [
-            [((h, k), (h + 1, k)) for h, v in enumerate(divmod(n, 4)) for k in level_at[v]],
-            [((k, h), (k, h + 1)) for h, v in enumerate(divmod(n, 4)) for k in level_at[v]],
-        ]
-        for j, part in enumerate(parts):
-            put(x + j * 44, top, 14, LINES, "#123216", 0.05)
-            put(x + j * 44, top, 14, part, INK, 0.22)
-        text(x + 36, top + 52, name, 14, anchor="middle")
+def legend(put, text, y):
+    """All building blocks, and what points say. Returns where it ends."""
+    signs, step = blocks(), 11
+    text(48, y, "Building blocks: each is the upper half of a glyph, or the lower half upside down. Partners are mirror images", 20, INK)
+    names = list(signs.half)
+    for i, name in enumerate(names):
+        x, top = 48 + i % 12 * 90, y + 34 + i // 12 * 76
+        put(x, top, step, signs.half[name], INK, 0.2)
+        text(x + step, top + 42, name, 12, anchor="middle")
+    y += 34 + (len(names) - 1) // 12 * 76 + 110
+    text(48, y, "Points before a word: on the left who it is about, on the right the other one, and in the middle what is true of it", 20, INK)
+    shown = [(points(rows), f"about {says}") for rows, says in (((), "the usual"), *(((rows), says) for rows, says in SLOTS.items() if rows))]
+    shown = shown[1:] + [(points(middle=(row,)), says) for row, says in enumerate(("before this", "not", "can be"))]
+    shown += [(QUESTION, "is it so?"), (COMMAND, "do this"), (SPEECH, "says:")]
+    for i, (cell, says) in enumerate(shown):
+        x, top = 78 + i % 7 * 154, y + 34 + i // 7 * 76
+        put(x, top, step, points((0, 1, 2), (0, 1, 2), (0, 1, 2)), "#123216")
+        put(x, top, step, cell)
+        text(x + step, top + 42, says.replace("clause", "a clause").replace("x-around", "around the first").replace("y-around", "around the other").replace("again", "the same").replace("spelt out", "a block"), 12, anchor="middle")
+    return y + 34 + (len(shown) - 1) // 7 * 76 + 70
 
 
 def draw(latis):
     out = []
     put, text = pen(out)
-    text(48, 56, "Words", 24, INK)
-    half = (len(latis.words) + 1) // 2
-    words, x = list(latis.words.items()), 48
-    for column in (words[:half], words[half:]):
-        beside = x + max(len(write(latis, row)) for _, row in column) * 36 + 24  # no word is under a caption
-        for i, (name, row) in enumerate(column):
-            y = 88 + i * 60
-            for j, shape in enumerate(write(latis, row)):
-                put(x + j * 36, y, 12, shape)
-            text(beside, y + 11, name, 17, INK)
-            text(beside, y + 29, latis.says[name], 12)
-        x = beside + max(len(latis.says[name]) for name, _ in column) * 6.4 + 40
-    y = 88 + half * 60 + 40
-    legend(latis, put, text, y)
-    height = y + 34 + 224
-    page("grids.svg", out, max(round(x), 1090), height)
+    page("grids.svg", out, 1160, legend(put, text, 56))
 
 
 # ---- Contradictions ----
@@ -948,36 +1340,37 @@ def text_of(latis, text):
 
 
 def check(latis):
-    wrong, same, drawn = [], defaultdict(list), defaultdict(list)
-    for key in product(range(16), repeat=2):
-        if fill(key) != glyphs()[key][0]:
-            wrong.append(f"the simplest shape for {key} means more than that")
-    if len(shapes()) != len(meanings()):
-        wrong.append("two shapes mean the same")
-    for shape, row in meanings().items():
-        wrong += [f"the shape for {row} {rule}" for rule in broken(shape)]
-        if numbers(shape) != row[:2]:
-            wrong.append(f"the shape for {row} reads as {numbers(shape)}")
+    wrong, same = [], defaultdict(list)
+    if set(shapes()) != {shape for some in pairs().values() for shape in some}:
+        wrong.append("a shape is missing")
+    for shape in shapes():
+        wrong += [f"a shape {rule}" for rule in broken(shape)]
         edge = outline(shape)
         for axis, side in product((0, 1), (-0.09, 2.09)):  # its square's four sides: something must lie flat along each
             if not any(abs(a[axis] - side) + abs(b[axis] - side) < 1e-6 for a, b in zip(edge, edge[1:] + edge[:1])):
-                wrong.append(f"the shape for {row} doesn't lie flat against its square")
-    grids_used = 0
+                wrong.append(f"the shape {sorted(shape)} doesn't lie flat against its square")
+    signs = blocks()
+    if missing := [name for name in signs.half if not any((signs.half[name], half) in pairs() for half in signs.empty)]:
+        wrong.append(f"these blocks can't stand alone: {', '.join(missing)}")
+    by = defaultdict(list)
+    for name, spelt in latis.spelling.items():
+        by[spelt].append(name)
+        if unknown := [block for block in spelt if block not in signs.ideas]:
+            wrong.append(f"{name} is spelled with {', '.join(unknown)}, which {'are' if unknown[1:] else 'is'} not in {BLOCKS.name}")
+    wrong += [f"{' and '.join(names)} are spelled the same" for names in by.values() if len(names) > 1]
     for name, row in latis.words.items():
         same[latis.meaning(row)].append(name)
         if latis.from_number(latis.number(row)) != row:
             wrong.append(f"{name} doesn't survive being a number")
-        word = write(latis, row)
-        grids_used += len(word)
-        drawn[tuple(word)].append(name)
-        wrong += [f"{name} {rule}" for shape in word for rule in broken(shape)]
-        if from_grids(latis, word) != row:
-            wrong.append(f"{name} can't be read back from its lines")
+        wrong += [f"{name} {rule}" for shape in write(latis, name) if is_glyph(shape) for rule in broken(shape)]
+        for how in (name, row):  # as a word, and as its atoms
+            if not reads_back(latis, how):
+                wrong.append(f"{name} can't be read back from its lines")
     lines = story(latis)
-    for english, _, rows, _ in lines:
-        wrong += [f"'{english}' {rule}" for row in rows for shape in write(latis, row) for rule in broken(shape)]
+    for english, words, _, _ in lines:
+        wrong += [f"'{english}' {rule}" for shape in write(latis, *words) if is_glyph(shape) for rule in broken(shape)]
     text = [rows for _, _, rows, _ in lines]
-    if read_page(latis, set_out(latis, text, WIDTH)) != text:
+    if [meant(latis, said) for said in read_page(latis, set_out(latis, [words for _, words, _, _ in lines], WIDTH))] != [meant(latis, rows) for rows in text]:
         wrong.append("the story can't be read back from its page")
     if places := clash(latis, text):
         wrong.append("the story contradicts itself: " + ", ".join(f"{lines[s][1][w]} (sentence {s + 1})" for s, w in places))
@@ -994,12 +1387,10 @@ def check(latis):
         if value(latis.parse(counted(n))) != n:
             wrong.append(f"{n} doesn't read back as a number")
     wrong += [f"{' and '.join(names)} mean the same" for names in same.values() if len(names) > 1]
-    wrong += [f"{' and '.join(names)} look the same" for names in drawn.values() if len(names) > 1]
-    print(f"The rules allow {len(meanings())} shapes. Every one of them means a row of {min(map(len, shapes()))} to {max(map(len, shapes()))} atoms, and reads back.")
-    print(f"Lines in a glyph: {sum(map(len, meanings())) / len(meanings()):.1f} on average")
-    print(f"{len(latis.words)} words from {len(latis.atoms)} atoms and their opposites, {grids_used / len(latis.words):.1f} glyphs long on average")
+    print(f"The rules allow {len(shapes())} shapes, made of {len(slots()[1]) * 2 + len(slots()[2]) + 2} halves. {len(signs.half)} halves mean something.")
+    print(f"{len(latis.words)} words from {len(latis.atoms)} atoms and their opposites")
     print(f"More than {LONGEST} atoms: {', '.join(n for n, row in latis.words.items() if len(row) > LONGEST) or 'none'}")
-    print(f"{len(lines)} sentences, {sum(len(write(latis, row)) for _, _, rows, _ in lines for row in rows) / len(lines):.1f} grids long on average")
+    print(f"{len(lines)} sentences, {sum(count_glyphs(write(latis, *words)) for _, words, _, _ in lines) / len(lines):.1f} glyphs long on average")
     print(f"The story doesn't contradict itself, and {tried} short texts get the right verdict" if not wrong else "Something is wrong, see below")
     used = {atom for rows in [latis.words.values(), *text] for row in rows for atom in row}
     print(f"Atoms that nothing uses: {', '.join(a for pair in latis.atoms for a in pair if a not in used) or 'none'}")
@@ -1016,6 +1407,7 @@ def show(latis, name):
     if name not in latis.words:
         return
     row = latis.words[name]
+    print(f"  blocks:      {' '.join(latis.spelling.get(name, ['none of its own']))}")
     print(f"  atoms:       {' '.join(row)}")
     print(f"  number:      {latis.number(row)}")
     opposite = latis.meaning([latis.turned[row[0]], *row[1:]])
@@ -1043,7 +1435,7 @@ def main(args):
         return draw_story(latis)
     if len(args) == 2 and args[0] == "count" and re.fullmatch(r"-?\d+", args[1]):
         row = counted(int(args[1]))
-        return print(f"{args[1]}: {' '.join(row)}  ({len(row)} atoms, {len(write(latis, row))} grids)")
+        return print(f"{args[1]}: {' '.join(row)}  ({len(row)} atoms, {count_glyphs(write(latis, args[1]))} glyphs)")
     if len(args) == 2 and args[0] == "clash":
         words, sentences = text_of(latis, args[1])
         places = clash(latis, sentences)

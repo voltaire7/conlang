@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Latis, a language with the meaning inside the word</title>
-<meta name="description" content="A constructed language where eight tiny ideas and their opposites make every word. Write in it, open its words, read its script.">
+<meta name="description" content="A constructed language where every glyph holds two building blocks of meaning. Write in it, open its words, read its script.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -23,7 +23,7 @@
 <section class="hero" id="top">
   <div class="pitch">
     <h1>The meaning is <em>inside</em> the word.</h1>
-    <p>Latis is a constructed language. Eight tiny ideas and their opposites make every word, and you can read them straight off its lines.</p>
+    <p>Latis is a constructed language. A glyph’s upper lines are one idea and its lower lines another: <i>house</i> over <i>light</i> is a window. An average sentence takes five glyphs.</p>
     <p class="actions"><a class="button" href="#write">Write something</a><a class="link" href="#words">Look up a word</a></p>
   </div>
   <figure class="field">
@@ -33,10 +33,10 @@
 </section>
 
 <dl class="counts">
-  <div><dt>atoms</dt><dd>16</dd></div>
-  <div><dt>glyphs</dt><dd>12,098</dd></div>
-  <div><dt>words</dt><dd id="count">4,820</dd></div>
-  <div><dt>syllables</dt><dd>272</dd></div>
+  <div><dt>building blocks</dt><dd>153</dd></div>
+  <div><dt>glyphs</dt><dd>11,556</dd></div>
+  <div><dt>words</dt><dd id="count">5,071</dd></div>
+  <div><dt>glyphs in a sentence</dt><dd>5</dd></div>
 </dl>
 
 <section id="write">
@@ -62,17 +62,20 @@
 
 <section id="script">
   <div class="head">
-    <h2>Two to six atoms <em>in every glyph</em></h2>
-    <p>The level lines are the first atom and the upright lines are the second. How the shape goes on says which atoms follow. Pick any two to start.</p>
+    <h2>Two ideas <em>in every glyph</em></h2>
+    <p>The lines at the top are one building block, and the lines at the bottom are another, upside down. Pick any two.</p>
   </div>
   <div class="reader">
-    <fieldset id="first"><legend>First atom, in the level lines</legend></fieldset>
+    <fieldset id="first"><legend>Upper half</legend><div></div></fieldset>
     <div class="glass"><svg id="glyph" role="img"></svg><p id="reading"></p><button type="button" id="say" class="listen"></button></div>
-    <fieldset id="second"><legend>Second atom, in the upright lines</legend></fieldset>
+    <fieldset id="second"><legend>Lower half, turned over</legend><div></div></fieldset>
   </div>
-  <p class="aside">To read a glyph, look at its left and right half for the level lines, and at its top and bottom half for the upright ones. Each half has three places for a line. What counts is the odd one out: the only one that’s drawn, or the only one that’s missing.</p>
+  <p class="aside">Opposites and other partners are mirror images: turn <i>good</i> around and it’s <i>bad</i>. The dark lines in the middle only hold the halves together. When there’s more of them than needed, they add <i>someone</i> or <i>part</i> to the end of a word.</p>
   <p id="family-says" class="aside"></p>
   <div id="family" class="family"></div>
+  <h3 class="under">Lines are for meaning, points are for grammar</h3>
+  <p class="aside">A space is a cell without lines. Points in it say how the next word fits in. The left column is about “it”, the right one about “the other”, and the middle one about the word.</p>
+  <ul id="marks" class="marks"></ul>
 </section>
 
 <section id="words">
@@ -93,7 +96,7 @@
 <section id="story">
   <div class="head">
     <h2>Rex <em>and the snow</em></h2>
-    <p>A whole story. All words lie on one big grid. An empty cell is a space, and an empty row ends a sentence.</p>
+    <p>A whole story. All words lie on one big grid. A cell without lines is a space, and points in it are punctuation. An empty row ends a sentence.</p>
     <p><button type="button" id="tell" class="listen">Listen to the story</button></p>
   </div>
   <div id="tale" class="tale"></div>
@@ -101,21 +104,21 @@
 
 <section id="how">
   <div class="head">
-    <h2>Cold <em>on purpose</em></h2>
-    <p>No atom stands for anything human. Feelings have to be described as what they are: things that change, come apart or become one.</p>
+    <h2>Short on top, <em>exact below</em></h2>
+    <p>The blocks tell you quickly what a word is about. What it means exactly is written in 16 atoms underneath, so that a program can reason with it.</p>
   </div>
   <div class="points">
-    <article><h3>Two atoms, one syllable</h3><p>The first atom is the consonant and the second is the vowel. Its opposite has the same sound with a voice, <i>p</i> and <i>b</i>, or with an <i>n</i> at the end. <i>Old</i> is <i>penfë</i>, and <i>young</i> is <i>benfë</i>.</p></article>
-    <article><h3>There’s only one way to read it</h3><p>An atom comes before what it takes, and always takes the same number of things. So a row of atoms needs no brackets.</p></article>
-    <article><h3>No nouns, no verbs</h3><p>Every word is a claim about <i>x</i> and <i>y</i>, “it” and “the other”. Words side by side are all true at once.</p></article>
-    <article><h3>Numbers say who is who</h3><p>−2 is the first one in a text, −3 the next. A given name can be any idea, behind four atoms that no word starts with. And −1 is what is being said right now. <i>I</i> give it off, and it will be in <i>you</i>.</p></article>
+    <article><h3>One block, one syllable</h3><p>Mirror images sound alike: one has a voice where the other has none, like <i>pa</i> and <i>ba</i>. <i>Good</i> is <i>va</i>, and <i>bad</i> is <i>fa</i>. Points in front of a word are light syllables that end in <i>n</i>.</p></article>
+    <article><h3>There’s only one way to read it</h3><p>No two words are spelled the same, and points say where a clause starts and ends. So a program reads every sentence back exactly as it was written.</p></article>
+    <article><h3>No nouns, no verbs</h3><p>Every word is a claim about <i>x</i> and <i>y</i>, “it” and “the other”. Words side by side are all true at once, so their order is mostly free.</p></article>
+    <article><h3>Points say who is who</h3><p>The first one in a text gets one point at the top, the next one a point in the middle. On the left it’s “it”, and on the right “the other”. A given name can be any idea, with a mark that says it’s a name.</p></article>
     <article><h3>It notices contradictions</h3><p>Opposites are built into the atoms. So a program can tell that <i>young</i> and <i>old</i> don’t go together, but that one can follow the other.</p></article>
     <article><h3>It does mathematics</h3><p>Say the opposite of what you want to prove. If that contradicts the axioms, it’s proved. Sets, numbers and geometry work this way.</p></article>
-    <article><h3>It’s still vague</h3><p>A language model that only saw a definition named the right word first 57% of the time, and within three guesses 76%.</p></article>
+    <article><h3>It’s still a hint, not a picture</h3><p>A language model that only knew the blocks guessed 32 of 50 common words from their spelling, and 24 of 50 rare ones, with three guesses for each.</p></article>
   </div>
   <ul class="files">
     <li><a href="grids-story.svg" download>The story as a drawing</a><span>SVG</span></li>
-    <li><a href="grids.svg" download>The core words and the script</a><span>SVG</span></li>
+    <li><a href="grids.svg" download>The building blocks and the punctuation</a><span>SVG</span></li>
     <li><a href="data.json" download>The whole dictionary</a><span>JSON</span></li>
     <li><a href="latis.zip" download>The translator and its rules</a><span>Python, ZIP</span></li>
   </ul>
@@ -123,7 +126,7 @@
 </main>
 
 <footer>
-  <p>The shapes follow the rules of <a href="https://gillverd.github.io/accelerando-8192/">accelerando-8192</a>, and this site was inspired by it. Latis has all of its 8,192 glyphs and 3,906 more, and they stand for other things.</p>
+  <p>The shapes follow the rules of <a href="https://gillverd.github.io/accelerando-8192/">accelerando-8192</a>, and this site was inspired by it. Latis has all of its 8,192 shapes and 3,906 more, and they stand for other things.</p>
   <p>What you write stays in your browser.</p>
 </footer>
 
@@ -133,6 +136,7 @@
   <h3 id="entry-name"></h3>
   <p id="entry-others"></p>
   <p id="entry-sound" class="sound"></p>
+  <ul id="entry-blocks" class="blocks"></ul>
   <div id="entry-tree" class="tree"></div>
   <p id="entry-atoms" class="atoms"></p>
   <p id="entry-uses" class="uses"></p>

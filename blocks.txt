@@ -1,0 +1,96 @@
+# The building blocks of Latis. Each is half a glyph: its upper half, or its lower
+# half upside down. Two of them in a line are partners, and each looks like the
+# other one in a mirror.
+#
+#   place block / partner : what it says / what its partner says
+#
+# A program puts all halves in a fixed order, simple ones first, and the place says
+# which one it is. "./translate.py arrange" chose the places, so that blocks that
+# often stand together fit into one glyph. Changing them changes every glyph.
+# A digit in brackets is what the block means at the end of a number. In front of
+# that, its partner stands for the same digit.
+
+1 take / give : take, get / give
+2 make / break : make, cause / break
+3 water / food : water, liquid / food
+4 road / house : road / house (4)
+5 bad / good : what does harm / what does good
+6 stay / go : stay / go
+7 day / time : day (7) / time
+8 land / air : land, ground / air, sky
+9 people / someone : people / someone
+12 different / same : different (2) / the same
+13 many / single : many / one, alone (1)
+14 thing / tool : thing / tool, what something is for
+15 end / begin : end, over (9) / begin
+16 without / connections : without, not, nothing (0) / with, joined, together
+17 child / parent : child (3) / parent
+18 big / small : big, very / small, a little
+20 soft / strong : soft / strong
+21 young / old : young, new / old, earlier
+22 part / everything : part, piece / everything, all
+23 near / far : near / far
+24 think / body : think, mind / body
+25 angry / love : angry / love
+26 machine / movement : machine / movement
+27 word / sound : word, text / sound
+28 play / learn : play / learn
+29 number / now : number / now
+30 goal / do : goal / do
+31 place / toward : place / toward, direction
+32 fear / want : fear / want
+33 round / flat : round (8) / flat
+34 sign / see : sign, picture / see
+35 long / short : long / short
+36 fast / wait : fast / wait
+37 pain / joy : pain / joy
+38 money / work : money / work
+39 law / true : law, rule, order / true
+40 hand / head : hand (5) / head
+41 unknown / know : unknown, which / know
+42 hear / say : hear / say
+43 animal / plant : animal (6) / plant
+44 light / dark : bright, light / dark
+45 have / in : has it in it / is in it
+46 below / above : below, under / above, over, more important
+47 cold / hot : cold / hot
+48 cloth / stone : cloth, clothes / stone, what is hard
+49 feel / sleep : feel / sleep
+50 closed / open : closed / open
+51 man / woman : man, male / woman, female
+53 colour / metal : colour / metal
+55 help / fight : help / fight
+56 sharp / line : sharp, a point / line, thread, row
+57 dead / alive : dead / alive
+58 leader / we : leader, power / us
+59 heal / sick : heal / sick
+60 I / you : me / you
+61 if / because : if / because
+63 less / more : less / more
+64 ear / eye : ear / eye
+65 wood / fire : wood / fire
+66 again / change : again / change
+69 fruit / meat : fruit / meat
+70 fish / bird : fish / bird
+71 declare / exist : tell that / there is
+73 pay : pay
+74 letter : letter
+76 city : city
+78 false : false
+79 down : fall, down
+80 ball : ball
+
+# Grammar. These don't stand for ideas. They are for what points alone can't say.
+
+10 deficit / excess : less of it than usual / more of it than usual
+11 exterior / interior : what is around it / what is within it
+19 successor / predecessor : what comes after it / what came before it
+52 x / y : the first one / the other one
+54 y-around / x-around : what is around the other one / what is around the first one, or someone else
+62 potential / actual : the ways it could be / the way it is
+67 -2 / -3 : who was first in the text / who was second
+68 below-0 / number-of : a number below 0 comes next: who it is / a number comes next
+72 and / or : both / at least one
+75 not : it isn't so
+77 -4 : who was third in the text
+81 called : someone's name, made from an idea
