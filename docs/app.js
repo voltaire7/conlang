@@ -55,27 +55,23 @@ function drawWord(node, code, step, wide = Infinity) {
   return [w + step / 2, h + step / 2];
 }
 
-/** Sentences on one big grid: an empty cell is a space, and an empty row ends a sentence. */
+/** Sentences on one big grid, from side to side. Words have no space between them, and an empty cell ends a sentence. */
 function setOut(sentences, wide) {
   const cells = [];
-  let row = 0;
+  let n = 0;
   sentences.forEach((codes, s) => {
-    let at = 0;
-    codes.forEach((code, w) => partsOf(code).forEach(({ glyphs }, p) => {
-      if (at && at + 1 + glyphs.length > wide) [row, at] = [row + 1, 0];
-      else if (at) at += 1;
-      glyphs.forEach((glyph, i) => cells.push({ s, w, p, i, row, at: at + i, glyph }));
-      at += glyphs.length;
-    }));
-    row += 2;
+    codes.forEach((code, w) => partsOf(code).forEach(({ glyphs }, p) => glyphs.forEach((glyph, i) => {
+      cells.push({ s, w, p, i, row: Math.floor(n / wide), at: n % wide, glyph });
+      n++;
+    })));
+    n++;
   });
-  return [cells, row - 1];
+  return [cells, Math.ceil((n - 1) / wide)];
 }
 
-function drawText(box, sentences, best, over = () => {}, press = () => {}, least = 1) {
+function drawText(box, sentences, best, over = () => {}, press = () => {}) {
   const width = box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) - parseFloat(getComputedStyle(box).paddingRight);
-  const longest = Math.max(6, least, ...sentences.flat().flatMap((c) => partsOf(c).map((part) => part.glyphs.length)));
-  const wide = Math.max(longest, Math.floor(width / (3 * best)));
+  const wide = Math.max(6, Math.floor((width + best) / (3 * best)));
   const step = Math.min(best, width / (3 * wide));
   const [cells, rows] = setOut(sentences, wide);
   const page = svg("svg", { width, height: Math.max(1, rows * 3 * step) }), groups = new Map();
@@ -247,21 +243,14 @@ const fieldWords = core.map((_, i) => core[(i * 23 + core.findIndex((w) => w.nam
 let lit;
 function drawField() {
   const box = $("#field"), { width, height } = box.getBoundingClientRect();
-  const step = width < 500 ? 11 : 15, wide = Math.ceil(width / (3 * step)), rows = Math.ceil(height / (3 * step));
+  const step = width < 500 ? 11 : 15, wide = Math.max(1, Math.floor(width / (3 * step))), rows = Math.ceil(height / (3 * step));
   const dots = [], shown = [];
-  let row = 0, at = 0, n = 0;
-  while (row < rows) {
-    const some = fieldWords[n++ % fieldWords.length], long = cellsOf(some.code).length;
-    if (at + long > wide - 1) {
-      [row, at] = [row + 1, 0];
-      if (long > wide - 1) continue;
-      if (row >= rows) break;
-    }
-    const y = row * 3 * step + step, x = at * 3 * step + step;
-    const path = svg("path", { d: cellsOf(some.code).map((c, i) => pathOf(c, x + i * 3 * step, y, step)).join("") });
-    if (y < height - 190) shown.push({ path, w: some });
+  for (let n = 0, at = 0; at < wide * rows; n++) {
+    const some = fieldWords[n % fieldWords.length], glyphs = cellsOf(some.code), spots = glyphs.map((_, i) => [(at + i) % wide, Math.floor((at + i) / wide)]);
+    const path = svg("path", { d: glyphs.map((c, i) => pathOf(c, spots[i][0] * 3 * step + step, spots[i][1] * 3 * step + step, step)).join("") });
+    if (spots[spots.length - 1][1] * 3 * step + step < height - 190) shown.push({ path, w: some });
     dots.push(path);
-    at += long + 1;
+    at += glyphs.length;
   }
   const points = [];
   for (let y = step; y < height; y += step) for (let x = step; x < width; x += step) points.push(`M${x} ${y}h0`);
@@ -501,7 +490,7 @@ $("#tell").addEventListener("click", () => {
 function drawTale() {
   if (playing?.button === $("#tell")) hush();
   $("#tale").replaceChildren(...data.story.map(([english, , , says]) => el("article", {}, el("div"), el("div", {}, el("h3", { textContent: english }), el("p", { textContent: says })))));
-  const longest = Math.max(...data.story.flatMap(([, , codes]) => codes.flatMap((c) => partsOf(c).map((part) => part.glyphs.length))));
+
   data.story.forEach(([, said, codes, says], i) => {
     const article = $("#tale").children[i], note = article.querySelector("p");
     const over = (s, w) => {
@@ -509,7 +498,7 @@ function drawTale() {
       note.textContent = s === undefined ? says : said[w];
       if (s !== undefined) article.querySelector(`[data-at="${s} ${w}"]`).classList.add("on");
     };
-    drawText(article.firstChild, [codes], 12, over, (s, w) => firstWord(said[w]) && show(firstWord(said[w])), longest);
+    drawText(article.firstChild, [codes], 12, over, (s, w) => firstWord(said[w]) && show(firstWord(said[w])));
   });
 }
 

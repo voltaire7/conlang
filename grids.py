@@ -275,8 +275,8 @@ def primes():
 # the bar: up to two lines along the middle.
 #
 # There are 155 halves, and blocks.txt says what they mean. A half and its mirror
-# image are partners. Two halves mean nothing. One of the two fits under any
-# other, so a block can always stand alone.
+# image are partners. Two halves mean nothing. One of the two fits any other half,
+# so a block can always stand alone.
 #
 # Some pairs of halves can be drawn with more than one bar. The least one says
 # nothing more. At the end of a word, the next one adds "by", and the last one "around".
@@ -440,29 +440,29 @@ class Blocks:
         if sorted(self.last) != list(range(10)):
             raise Problem(f"{path.name}: ten blocks should say which digit they are")
 
-    def fits(self, upper, lower):
-        return (self.half[upper], self.half[lower]) in pairs()
+    def some(self, upper, lower):
+        """The ways to draw two blocks, the one with the least bar first. Either can be empty."""
+        ways = (pairs().get(two, ()) for two in product(*([self.half[name]] if name else self.empty for name in (upper, lower))))
+        return max(ways, key=len)
 
     def glyph(self, upper, lower=EMPTY, bar=0):
-        half = self.half[upper]
-        some = pairs()[half, self.half[lower]] if lower else next(pairs()[half, e] for e in self.empty if (half, e) in pairs())
-        return some[bar]
+        return self.some(upper, lower)[bar]
 
     def bars(self, upper, lower):
         """How many ways there are to draw two blocks."""
-        return len(pairs().get((self.half[upper], self.half[lower]), ()))
+        return len(self.some(upper, lower))
 
     def pack(self, word):
-        """A word's blocks in as few glyphs as possible: each is two blocks, or one."""
-        best = [(0, ())] * (len(word) + 1)
-        for i in reversed(range(len(word))):
-            ways = [(best[i + 1][0] + 1, ((word[i], EMPTY, 0), *best[i + 1][1]))]
-            if i + 1 < len(word) and (n := self.bars(word[i], word[i + 1])):
-                ways.append((best[i + 2][0] + 1, ((word[i], word[i + 1], 0), *best[i + 2][1])))
-                if i + 3 == len(word) and word[-1] in BAR and n > BAR.index(word[-1]):
-                    ways.append((1, ((word[i], word[i + 1], BAR.index(word[-1])),)))
-            best[i] = min(ways, key=lambda way: way[0])
-        return best[0][1]
+        """A word's blocks as glyphs: upper block, lower block and bar.
+
+        Only the last glyph has an upper block. An empty top says that the word goes on."""
+        if word[-1] in BAR and len(word) > 1:
+            mark, before = BAR.index(word[-1]), word[-3:-1]
+            for last in (before, before[-1:]):
+                if self.bars(*last, *[EMPTY] * (2 - len(last))) > mark:
+                    return (*((EMPTY, block, 0) for block in word[:-1 - len(last)]), (*last, *[EMPTY] * (2 - len(last)), mark))
+        last = 2 if len(word) > 1 and self.bars(*word[-2:]) else 1
+        return (*((EMPTY, block, 0) for block in word[:-last]), (*word[-last:], *[EMPTY] * (2 - last), 0))
 
     def see(self, shape):
         """The blocks in a glyph."""
@@ -480,8 +480,12 @@ def blocks():
     return Blocks()
 
 
-# ---- Sentences: a space is an empty cell, and grammar is written in blocks like everything else ----
+# ---- Sentences: words stand right next to each other, and an empty cell ends a sentence ----
 #
+# The last glyph of a word has a block at the top. In all the glyphs before it, the top
+# is empty. So whoever sees a full top knows that the word ends there.
+#
+# Grammar is written in blocks like everything else.
 # A word is built like this:
 #
 #   who it's about   what holds for all of it (not, can, before)   the word itself   by, around
@@ -689,23 +693,13 @@ def drawn(word):
 
 
 def write_each(latis, texts):
-    """A sentence as cells, for each of its texts. The space is in front of a word."""
-    out, first = [], True
-    for words in in_words(latis, texts):
-        out.append([])
-        for word in words:
-            out[-1] += [None] * (not first) + drawn(word)
-            first = False
-    return out
+    """A sentence as glyphs, for each of its texts."""
+    return [[glyph for word in words for glyph in drawn(word)] for words in in_words(latis, texts)]
 
 
 def write(latis, *texts):
-    """A sentence as cells: glyphs, or None for a space. A text can also be a row of atoms."""
-    return [cell for cells in write_each(latis, texts) for cell in cells]
-
-
-def count_glyphs(cells):
-    return sum(cell is not None for cell in cells)
+    """A sentence as glyphs. A text can also be a row of atoms."""
+    return [glyph for some in write_each(latis, texts) for glyph in some]
 
 
 def from_words(latis, words):
@@ -806,15 +800,21 @@ def from_words(latis, words):
     return [text_from(tree) for tree in out]
 
 
+def goes_on(shape):
+    """Whether a word has more glyphs after this one: its top is empty."""
+    return halves(shape)[0] in blocks().empty
+
+
 def from_cells(latis, cells):
-    """Cells back into texts, from nothing but their lines."""
+    """The glyphs of a sentence back into texts, from nothing but their lines."""
     words = [[]]
-    for cell in cells:
-        if cell is None:
+    for shape in cells:
+        words[-1] += blocks().see(shape)
+        if not goes_on(shape):
             words.append([])
-        else:
-            words[-1] += blocks().see(cell)
-    return from_words(latis, [word for word in words if word])
+    if words.pop():
+        raise Problem("the last word doesn't end")
+    return from_words(latis, words)
 
 
 def meant(latis, texts):
@@ -836,31 +836,21 @@ def reads_back(latis, *texts):
 
 
 def set_out(latis, sentences, width):
-    """Sentences on one big grid. An empty cell is a space, and an empty row ends a sentence. A word never goes on in the next row."""
-    page = []
-    for texts in sentences:
-        line = []
-        for word in (word for some in in_words(latis, texts) for word in some):
-            cells = drawn(word)
-            if len(cells) > width:
-                raise Problem(f"a word needs {len(cells)} cells, and a row has {width}")
-            if len(line) + bool(line) + len(cells) > width:
-                page.append(line)
-                line = []
-            line += [None] * bool(line) + cells
-        page += [line, []]
-    return [line + [None] * (width - len(line)) for line in page[:-1]]
+    """Sentences on one big grid, from side to side. After each sentence there is one empty cell. A row can end anywhere."""
+    cells = [cell for texts in sentences for cell in (*write(latis, *texts), None)][:-1]
+    cells += [None] * (-len(cells) % width)
+    return [cells[i:i + width] for i in range(0, len(cells), width)]
 
 
 def read_page(latis, page):
     """The page back into sentences, from nothing but its cells."""
-    sentences, cells = [], []
-    for line in [*page, []]:
-        if any(line):
-            cells += [*line, None]
-        elif cells:
-            sentences.append(from_cells(latis, cells))
-            cells = []
+    sentences, glyphs = [], []
+    for cell in [*(cell for line in page for cell in line), None]:
+        if cell is not None:
+            glyphs.append(cell)
+        elif glyphs:
+            sentences.append(from_cells(latis, glyphs))
+            glyphs = []
     return sentences
 
 
@@ -936,22 +926,27 @@ def page(name, out, width, height):
     print(f"wrote {name}")
 
 
-def draw_story(latis):
-    out, step, lines = [], 16, story(latis)
-    put, text = pen(out)
-    text(48, 56, "Rex and the snow", 24, INK)
-    page_ = set_out(latis, [words for _, words, _, _ in lines], WIDTH)
-    starts = [i for i in range(len(page_)) if i == 0 or not any(page_[i - 1])]
-    for i, line in enumerate(page_):
+def draw_page(put, page, x, y, step):
+    """Puts a page into a drawing, and returns where it ends."""
+    for i, line in enumerate(page):
         for j, shape in enumerate(line):
             if shape:
-                put(48 + j * 3 * step, 90 + i * 3 * step, step, shape)
-    for i, (english, words, _, says) in zip(starts, lines):
-        x, y = 48 + WIDTH * 3 * step + 20, 90 + i * 3 * step
-        text(x, y + 12, english, 17, INK)
-        text(x, y + 32, says, 12)
-        text(x, y + 49, " ".join(words), 11)
-    page("grids-story.svg", out, 1300, 90 + len(page_) * 3 * step + 30)
+                put(x + j * 3 * step, y + i * 3 * step, step, shape)
+    return y + len(page) * 3 * step
+
+
+def draw_story(latis):
+    """The whole story as it is written, and then every sentence next to its English."""
+    out, lines = [], story(latis)
+    put, text = pen(out)
+    text(48, 56, "Rex and the snow", 24, INK)
+    y = draw_page(put, set_out(latis, [words for _, words, _, _ in lines], WIDTH * 2), 48, 90, 16) + 50
+    for english, words, _, says in lines:
+        text(48 + WIDTH * 36 + 20, y + 10, english, 17, INK)
+        text(48 + WIDTH * 36 + 20, y + 30, says, 12)
+        text(48 + WIDTH * 36 + 20, y + 47, " ".join(words), 11)
+        y = max(draw_page(put, set_out(latis, [words], WIDTH), 48, y, 12), y + 48) + 24
+    page("grids-story.svg", out, 1360, y)
 
 
 def legend(put, text, y):
@@ -1337,7 +1332,7 @@ def check(latis):
     print(f"The rules allow {len(shapes())} shapes, made of {len(slots()[1]) * 2 + len(slots()[2]) + 2} halves. {len(signs.half)} halves mean something.")
     print(f"{len(latis.words)} words from {len(latis.atoms)} atoms and their opposites")
     print(f"More than {LONGEST} atoms: {', '.join(n for n, row in latis.words.items() if len(row) > LONGEST) or 'none'}")
-    print(f"{len(lines)} sentences, {sum(count_glyphs(write(latis, *words)) for _, words, _, _ in lines) / len(lines):.1f} glyphs long on average")
+    print(f"{len(lines)} sentences, {sum(len(write(latis, *words)) for _, words, _, _ in lines) / len(lines):.1f} glyphs long on average")
     print(f"The story doesn't contradict itself, and {tried} short texts get the right verdict" if not wrong else "Something is wrong, see below")
     used = {atom for rows in [latis.words.values(), *text] for row in rows for atom in row}
     print(f"Atoms that nothing uses: {', '.join(a for pair in latis.atoms for a in pair if a not in used) or 'none'}")
@@ -1382,7 +1377,7 @@ def main(args):
         return draw_story(latis)
     if len(args) == 2 and args[0] == "count" and re.fullmatch(r"-?\d+", args[1]):
         row = counted(int(args[1]))
-        return print(f"{args[1]}: {' '.join(row)}  ({len(row)} atoms, {count_glyphs(write(latis, args[1]))} glyphs)")
+        return print(f"{args[1]}: {' '.join(row)}  ({len(row)} atoms, {len(write(latis, args[1]))} glyphs)")
     if len(args) == 2 and args[0] == "clash":
         words, sentences = text_of(latis, args[1])
         places = clash(latis, sentences)

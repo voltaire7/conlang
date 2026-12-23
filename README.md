@@ -1,6 +1,6 @@
 # Latis
 
-Latis is a constructed language where the meaning of a word is inside the word itself. Every glyph is two building blocks, one above the other: *house* over *light* is a window. So it's dense, about eight glyphs for a sentence, and you can still read what's in them.
+Latis is a constructed language where the meaning of a word is inside the word itself. A glyph holds up to two building blocks, one above the other: *house* over *light* is a window. So it's dense, about nine glyphs for a sentence, and you can still read what's in them.
 
 This is a whole story, *Rex and the snow*:
 
@@ -24,7 +24,7 @@ A glyph is a few lines on a grid of 3 by 3 points. The lines that touch the top 
 
 The last block often says what kind of thing it is. Between two halves there can be up to two lines along the middle that hold them together. If there are more than needed, they add *by* or *around* to the end of the word, which are explained below.
 
-A few pairs of halves don't fit together, and some words have an odd number of blocks. Then a glyph holds only one, and its lower half is one of two shapes that mean nothing. A dictionary word takes 2 glyphs on average.
+A word of one or two blocks usually fits into one glyph. In a longer word, each block before the last two gets a glyph of its own, with one of two shapes that mean nothing at the top. A few pairs of halves don't fit together, and then the last glyph holds only one block. A dictionary word takes 2.1 glyphs on average.
 
 No glyph is drawn by hand. A program finds every shape that follows these rules, 12,098 in all:
 
@@ -32,7 +32,7 @@ No glyph is drawn by hand. A program finds every shape that follows these rules,
 - no lines cross, and there are no closed loops
 - at most three lines meet at a point, and at most two corners are sharp
 
-They have 155 different halves. The program puts those in a fixed order, and [`blocks.txt`](blocks.txt) says which block has which place. The places were chosen by a program too, so that blocks that often stand together fit into one glyph. 11,556 of the shapes mean something. The other 542 have one of the two silent halves where it isn't needed.
+They have 155 different halves. The program puts those in a fixed order, and [`blocks.txt`](blocks.txt) says which block has which place. The places were chosen by a program too, so that blocks that often stand together fit into one glyph. 11,807 of the shapes mean something. The other 291 have one of the two silent halves where it isn't needed.
 
 Every glyph is drawn to fill a square. Its outer lines lie flat along the sides, and slanted lines are cut off flat where they reach one.
 
@@ -40,7 +40,14 @@ The rules come from [accelerando-8192](https://github.com/gillverd/accelerando-8
 
 ### Grammar in the lines
 
-A text is one big grid. A space is an empty cell, and an empty row ends a sentence. There's nothing else on the page: grammar is written in blocks too, joined to the word it belongs to.
+A text is one big grid, filled from side to side. Words have no space between them, and an empty cell ends a sentence. There's nothing else on the page: grammar is written in blocks too, joined to the word it belongs to.
+
+You can still see where a word ends. Its last glyph has a block at the top, and in all the glyphs before it, the top is empty:
+
+| Word | Blocks | Glyphs |
+|---|---|---|
+| window | house, light | *house* over *light* |
+| telescope | far, see, tool | nothing over *far*, then *see* over *tool* |
 
 Many words need none, because every word has a usual shape. *Man* is about one thing, *see* is about two, *want* is about someone and a clause, and *because* is about two clauses. Only what differs from that is written:
 
@@ -60,7 +67,7 @@ Many words need none, because every word has a usual shape. *Man* is about one t
 
 A word with only pointers says who is who: the glyph *-2* over *-3* starts a sentence about the first and the second one in the text.
 
-A sentence takes about eight glyphs, or twelve cells with the spaces. Before, when a glyph held atoms, it took 20 glyphs and 23 cells.
+A sentence takes about nine glyphs and the empty cell after it, so ten cells. Before, when a glyph held atoms, it took 20 glyphs and 23 cells.
 
 **Can you guess the words?** A language model that had never seen Latis got the list of blocks and the spelling of 100 words, and three guesses for each. It named 32 of 50 common words and 24 of 50 rare ones. Others were close, such as *buy* for *sell* or *mirror* for *reflection*. I compared the guesses with the words myself.
 
@@ -211,7 +218,7 @@ In the 16th century, mathematicians fought duels with problems, and wrote their 
 
 ## The sound
 
-Every block is one syllable, and the shape says which. Mirror images sound alike: one has a voice where the other has none, like *p* and *b*. So *good* is *lu* and *bad* is *ru*, *hot* is *zau* and *cold* is *sau*. A window, *house* and *light*, is *zigoin*.
+Every block is one syllable, and the shape says which. Mirror images sound alike: one has a voice where the other has none, like *p* and *b*. So *good* is *si* and *bad* is *zi*, *hot* is *doi* and *cold* is *toi*. A window, *house* and *light*, is *sakoi*.
 
 The consonant pairs are *p* / *b*, *t* / *d*, *k* / *g*, *s* / *z*, *f* / *v*, *ch* / *j*, *l* / *r* and *w* / *y*. The vowels are as in Italian, *ai* is as in *Thai* and *au* as in *Audi*. The nine blocks that have no partner end in a weak vowel, *ë*, like the *a* in *sofa*. Halves that mean nothing are silent.
 

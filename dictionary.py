@@ -174,7 +174,7 @@ def check(latis):
         if name in latis.made and name not in latis.spelling:
             wrong.append(f"{name} has no spelling in {grids.SPELLING.name}")
         word = grids.write(latis, name)
-        glyphs += len(grids.drawn(latis.spelling.get(name, ())))
+        glyphs += len(grids.drawn(latis.spelling[name])) if name in latis.spelling else 0
         wrong += [f"{name} {rule}" for shape in set(word) if shape for rule in grids.broken(shape)]
         if not grids.reads_back(latis, name):
             wrong.append(f"{name} can't be read back from its lines")

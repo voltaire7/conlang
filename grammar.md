@@ -23,7 +23,7 @@ What each part of grammar does in Latis, where the idea is also found, and where
 | **Every, no** | `if(dog, sleep)`: if it's a dog, it sleeps. In `if(dog, cat(exterior x) see(x, exterior x))` each dog can see a different cat. | logic |
 | **Begins, goes on, ends** | `begin(…)`, `stay(…)`, `end(…)` and `again(…)`, on any claim | [Ithkuil](https://ithkuil.net/newithkuil_03_morphology.htm) has a long list of phases |
 | **Habits** | `potential(…)`: a bat can fly in the dark. A sleeping bat is still a bat. | |
-| **Punctuation** | None. A question and a command start with a block of their own, and every word says how many clauses follow it. | Polish notation |
+| **Punctuation** | An empty cell ends a sentence, and that's all. A question and a command start with a block of their own, and every word says how many clauses follow it. | Polish notation |
 | **Questions** | All the answers: `or(old, not(old))` is "is it old?". The script has a block for that. For *who*, a pointer is `unknown`. | [questions as sets of answers](https://doi.org/10.1093/oso/9780198814788.003.0009) |
 | **Very, hardly** | `excess(…)` and `deficit(…)`, on any claim: `excess(fly)` is "flies a lot" | |
 | **Bigger than** | "This one is big, that one is small." | [one of the most common ways](https://doi.org/10.1111/lnc3.70016) in the world's languages |

@@ -10,87 +10,87 @@
 # A digit in brackets is what the block means at the end of a number. In front of
 # that, its partner stands for the same digit.
 
-1 water / food : water, liquid / food
-3 see / sign : see / sign, picture
-5 time / day : time / day (7)
-8 make / break : make, cause / break
-9 tool / thing : tool, what something is for / thing
-10 different / same : different (2) / the same
-12 road / house : road / house (4)
-13 animal / plant : animal (6) / plant
-14 air / land : air, sky / land, ground
-15 begin / end : begin / end, over (9)
-16 connections / without : with, joined, together / without, not, nothing (0)
-17 give / take : give / take, get
-18 sound / word : sound / word, text
-19 think / body : think, mind / body
-20 go / stay : go / stay
-21 above / below : above, over, more important / below, under
-22 people / someone : people / someone
-23 good / bad : what does good / what does harm
-24 parent / child : parent / child (3)
-25 machine / movement : machine / movement
-26 young / old : young, new / old, earlier
-28 far / near : far / near
-30 in / have : is in it / has it in it
-32 money / work : money / work
-33 soft / strong : soft / strong
-34 round / flat : round (8) / flat
-35 toward / place : toward, direction / place
-36 single / many : one, alone (1) / many
-37 open / closed : open / closed
-40 wait / fast : wait / fast
-41 again / change : again / change
-42 hand / head : hand (5) / head
-43 say / hear : say / hear
-44 know / unknown : know / unknown, which
-45 goal / do : goal / do
-46 part / everything : part, piece / everything, all
-47 small / big : small, a little / big, very
-48 man / woman : man, male / woman, female
-49 want / fear : want / fear
-50 cloth / stone : cloth, clothes / stone, what is hard
-53 true / law : true / law, rule, order
-54 alive / dead : alive / dead
-55 short / long : short / long
-56 sleep / feel : sleep / feel
-57 leader / we : leader, power / us
-58 sharp / line : sharp, a point / line, thread, row
-59 number / now : number / now
-60 cold / hot : cold / hot
-61 play / learn : play / learn
-62 I / you : me / you
-63 wood / fire : wood / fire
-64 colour / metal : colour / metal
-65 more / less : more / less
-66 declare / exist : tell that / there is
-67 dark / light : dark / bright, light
-68 love / angry : love / angry
-69 fight / help : fight / help
-70 joy / pain : joy / pain
-71 heal / sick : heal / sick
-72 because / if : because / if
+1 go / stay : go / stay
+3 place / toward : place / toward, direction
+4 house / road : house (4) / road
+5 animal / plant : animal (6) / plant
+6 tool / thing : tool, what something is for / thing
+8 someone / people : someone / people
+9 money / work : money / work
+11 food / water : food / water, liquid
+12 good / bad : what does good / what does harm
+13 begin / end : begin / end, over (9)
+14 hand / head : hand (5) / head
+15 day / time : day (7) / time
+16 make / break : make, cause / break
+17 round / flat : round (8) / flat
+18 word / sound : word, text / sound
+19 feel / sleep : feel / sleep
+20 parent / child : parent / child (3)
+21 in / have : is in it / has it in it
+22 air / land : air, sky / land, ground
+23 take / give : take, get / give
+24 single / many : one, alone (1) / many
+25 same / different : the same / different (2)
+26 without / connections : without, not, nothing (0) / with, joined, together
+27 far / near : far / near
+28 sign / see : sign, picture / see
+29 old / young : old, earlier / young, new
+30 do / goal : do / goal
+31 everything / part : everything, all / part, piece
+32 machine / movement : machine / movement
+33 want / fear : want / fear
+34 now / number : now / number
+35 below / above : below, under / above, over, more important
+36 body / think : body / think, mind
+37 say / hear : say / hear
+40 big / small : big, very / small, a little
+41 unknown / know : unknown, which / know
+42 cloth / stone : cloth, clothes / stone, what is hard
+43 angry / love : angry / love
+44 pain / joy : pain / joy
+45 open / closed : open / closed
+46 again / change : again / change
+47 learn / play : learn / play
+49 help / fight : help / fight
+50 cold / hot : cold / hot
+51 light / dark : bright, light / dark
+52 sick / heal : sick / heal
+53 man / woman : man, male / woman, female
+54 you / I : you / me
+57 less / more : less / more
+58 leader / we : leader, power / us
+59 true / law : true / law, rule, order
+60 dead / alive : dead / alive
+61 fast / wait : fast / wait
+62 sharp / line : sharp, a point / line, thread, row
+63 exist / declare : there is / tell that
+64 long / short : long / short
+65 colour / metal : colour / metal
+66 if / because : if / because
+67 fire / wood : fire / wood
+69 soft / strong : soft / strong
 74 pay : pay
-76 letter : letter
-77 city : city
-78 false : false
-79 down : fall, down
-81 ball : ball
+75 down : fall, down
+77 false : false
+78 city : city
+79 ball : ball
+81 letter : letter
 
 # Grammar. These don't stand for ideas. They say how a word fits into its sentence.
 
 2 around / by : after a word: it is about what is around the first one / after a word: it is about the other one
-4 deficit / excess : less of it than usual / more of it than usual
-6 y-around / x-around : what is around the other one / what is around the first one, or someone else
-7 x / y : the first one / the other one
-11 or / and : at least one / both
-27 below-0 / number-of : a number below 0 comes next: who it is / a number comes next
-29 nobody / clause : nobody said who / the next claim says what
-31 successor / predecessor : what comes after it / what came before it
-38 exterior / interior : what is around it / what is within it
-39 -2 / -3 : who was first in the text / who was second
-51 do-this / is-it-so : a command / a question
-52 actual / potential : the way it is / the ways it could be
+7 x-around / y-around : what is around the first one, or someone else / what is around the other one
+10 x / y : the first one / the other one
+38 and / or : both / at least one
+39 -3 / -2 : who was second / who was first in the text
+48 excess / deficit : more of it than usual / less of it than usual
+55 clause / nobody : the next claim says what / nobody said who
+56 number-of / below-0 : a number comes next / a number below 0 comes next: who it is
+68 successor / predecessor : what comes after it / what came before it
+70 actual / potential : the way it is / the ways it could be
+71 exterior / interior : what is around it / what is within it
+72 is-it-so / do-this : a question / a command
 73 not : it isn't so
-75 -4 : who was third in the text
+76 -4 : who was third in the text
 80 called : someone's name, made from an idea

@@ -264,7 +264,7 @@ def draw_duel(number):
 
 def draw(foundation):
     out, step = [], 9
-    width = max([20, *(len(grids.write(foundation.latis, row)) for name in foundation.known for row in foundation.rows(name))])
+    width = 24
     put, text = grids.pen(out)
     y = 40
     for kind, title in (("axiom", "Axioms"), ("theorem", "Theorems")):

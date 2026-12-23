@@ -12,7 +12,7 @@ This is a hard constraint. Every glyph is one 3×3 grid of points, and:
 6. At most 3 lines meet at a point.
 7. It has at most 2 sharp corners, narrower than a right angle.
 
-12,098 shapes follow these rules. 11,556 of them mean something, and the other 542 have a half that means nothing. It's fine if accelerando has the same glyph.
+12,098 shapes follow these rules. 11,807 of them mean something, and the other 291 have a half that means nothing. It's fine if accelerando has the same glyph.
 
 ## Glyphs are procedural
 
@@ -24,7 +24,7 @@ Anything that draws glyphs must check these rules for every glyph it makes.
 
 ## Text is a grid too
 
-Every glyph sits in its own 3×3 cell, and all cells lie on one big grid. A space between words is an empty 3×3 cell, and nothing else. There is no punctuation made of points: it was tried, and it didn't look good. Grammar is written in blocks, joined to the word it belongs to. There is an empty row between sentences.
+Every glyph sits in its own 3×3 cell, and all cells lie on one big grid. There is no space between words. The last glyph of a word has a block at the top, and in all the glyphs before it the top is empty, so a full top ends a word. An empty 3×3 cell ends a sentence, and it's never used for anything else. There is no punctuation made of points: it was tried, and it didn't look good. Grammar is written in blocks, joined to the word it belongs to.
 
 ## Commit and push yourself, as you see fit
 

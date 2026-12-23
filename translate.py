@@ -2472,19 +2472,21 @@ def arrange(it):
     for i, word in enumerate(words):
         for block in word:
             uses.setdefault(block, set()).add(i)
-    fits, half = {key: min(map(len, some)) for key, some in grids.pairs().items()}, dict(signs.half)
-    bars = {key: len(some) for key, some in grids.pairs().items()}
+    bars, half = {key: len(some) for key, some in grids.pairs().items()}, dict(signs.half)
+    ending = {one: max(bars.get((one, empty), 0) for empty in signs.empty) for one in half.values()}
 
     def cost(i):
-        word = words[i]
-        best = [0.0] * (len(word) + 1)
-        for k in reversed(range(len(word))):
-            best[k] = best[k + 1] + 1 + 0.004 * len(half[word[k]])
-            if k + 1 < len(word) and (key := (half[word[k]], half[word[k + 1]])) in fits:
-                best[k] = min(best[k], best[k + 2] + 1 + 0.002 * fits[key])
-                if k + 3 == len(word) and word[-1] in grids.BAR and bars[key] > grids.BAR.index(word[-1]):
-                    best[k] = min(best[k], 1.02)
-        return best[0] * count[words[i]]
+        """How many glyphs a word takes, as in grids.Blocks.pack."""
+        word = [half[block] for block in words[i]]
+        long = len(word)
+        if long > 1:
+            two = bars.get((word[-2], word[-1]), 0)
+            mark = grids.BAR.index(words[i][-1]) if words[i][-1] in grids.BAR else 9
+            if long > 2 and bars.get((word[-3], word[-2]), 0) > mark:
+                long -= 2
+            elif two or ending[word[-2]] > mark:
+                long -= 1
+        return long * count[words[i]]
 
     twos = [name for name in signs.partner if list(signs.partner).index(name) < list(signs.partner).index(signs.partner[name])]
     alone = [name for name in half if name not in signs.partner]
@@ -2492,7 +2494,7 @@ def arrange(it):
     spare = [spots for spots in free if spots[0] not in half.values() and spots[1] not in half.values()]
     now = [cost(i) for i in range(len(words))]
     print(f"{sum(now):.0f} to begin with")
-    steps = 40000
+    steps = 60000
     for step in range(steps):
         heat = 25 * (0.002 ** (step / steps))
         one, other = luck.choice(twos), luck.choice(twos)
