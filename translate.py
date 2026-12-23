@@ -1778,6 +1778,11 @@ class Translator:
 
     def where(self, way, np, sx, sy, verb=None):
         """Around, into, from: a place is what's around someone, and an atom says when."""
+        if way == "from" and np.name and verb in ("be", "exist", None, "come") and sx in ("x", "y"):
+            way = "origin"  # she is from Canada, and comes from there
+        if way in ("origin", "of-language"):  # a Canadian song, a French dictionary
+            p = self.place(np, sx)
+            return [*self.describe(np, p), self.put("come-from" if way == "origin" else "sign", sx, p)] if p else []
         if way == "with" and np.det == "no":  # with no experience
             return self.where("without", self.held_on(np.but(det="")), sx, sy, verb)
         if np.pron == "each-other":  # they write to each other
@@ -2202,6 +2207,21 @@ class Translator:
                     out.append([*self.names.values(), *self.said])
         return [list(dict.fromkeys(w for w in words if w)) for words in out if words]
 
+    def spoken_to(self, english):
+        """Tom, come here: you are Tom. Come here."""
+        named = set()
+
+        def turn(match):
+            name, rest = (match[1], match[2]) if match[1] else (match[4], match[3])
+            first = re.match(r"[A-Za-z]+", rest)[0]
+            you = re.search(r"\b(?:you|your|I|me|my|we|us|our|let's)\b", rest, re.I) or self.english.is_verb(first.lower()) or first in ("Don't", "Do", "What", "Where", "Who", "How", "Why", "When", "Is", "Are", "Can")
+            if not you or first.lower() in self.english.adjectives:
+                return match[0]
+            said = "" if name in named else f"You are {name}. "
+            named.add(name)
+            return said + rest[0].upper() + rest[1:] + (match[5] or "")
+        return re.sub(r"(?<![^.!?] )(?:([A-Z][a-z]+), ((?!(?:and|or|but|who|which|where|a|an|the|my|his|her|their|our|with|like|in|on|at) )[a-zI][^.!?,]*(?:, [^.!?A-Z,]+)?(?=[.!?]))|([A-Z][^.!?,]*[a-z]), ([A-Z][a-z]+)([.!?]))", turn, english)
+
     def text(self, english):
         """A whole text: (English, words, rows) for each sentence of Latis."""
         self.start()
@@ -2222,6 +2242,8 @@ class Translator:
         english = re.sub(r", or (?=(?:do|did|are|can|will) (?:I|you|he|she|it|we|they)\b[^.!?]*\?)(\w)", lambda m: "? " + m[1].upper(), english)
         english = re.sub(r", (?:so|and) please don't ", ". Don't ", english)  # it starts at nine, so please don't be late
         english = re.sub(r"(?<![^.!?] )\b(Yes|No), (?!no\b|yes\b)(\w)", lambda m: f"{m[1]}. {m[2].upper()}", english)
+        if '"' not in english:
+            english = self.spoken_to(english)
         out, words = [], re.findall(r"[a-z]+", re.sub(r'"[^"]*"', "", english).lower())
         verbs = [form for w in words for base, form in self.english.forms(w)[:1] if self.english.is_verb(base)]
         past = sum(w in ("was", "were", "had", "did") for w in words) + verbs.count("past")
@@ -2249,7 +2271,7 @@ class Translator:
             low = re.findall(r"[a-z']+", shown.lower())
             self.light += re.findall(r"\bat least\b|\bat most\b", shown.lower()) if "excess(" not in " ".join(w for one in made for w in one) else []
             said = " ".join(w for one in made for w in one)
-            self.light += [w for w in low if not (w == "yet" and re.search(r"\b(now|already)\b", said) or w == "just" and ("recent" in said or "exact" in said)) and w in ("even", "just", "yet", "however", "indeed") and not (w == "however" and "although(" in said) or w == "only" and "not only" not in shown.lower() and "single" not in said and "equal(interior" not in said]
+            self.light += [w for w in low if not (w == "yet" and re.search(r"\b(now|already)\b", said) or w == "just" and ("recent" in said or "exact" in said)) and w in ("even", "just", "yet", "however", "indeed", "actually", "quite", "absolutely") and not (w == "however" and "although(" in said) or w == "only" and "not only" not in shown.lower() and "single" not in said and "equal(interior" not in said]
             if not made and shown not in self.loose:
                 self.loose.append(shown)
         return out

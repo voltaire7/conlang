@@ -50,6 +50,7 @@ temporary = exist short(time)
 permanent = exist always
 eternity = without(x, end) time
 beginning, origin = in(x, begin)
+come-from, stem-from = begin in(x, y)
 middle = near(x, centre)
 first = without(x, predecessor x) one-of
 last-one, final = without(x, successor x) one-of

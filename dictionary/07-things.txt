@@ -1,7 +1,7 @@
 # Things people make.
 
 home = place(x, sleep) own(y, x)
-house, building = place(y, someone(x)) make(someone(x), y)
+house, building, dwelling = place(y, someone(x)) make(someone(x), y)
 hut, cabin, cottage = house small wood(interior x)
 palace, castle = house big king(y)
 tower, skyscraper = house excess(high)
@@ -13,7 +13,7 @@ fence, hedge = wall small
 roof = part house(y) top
 ceiling = part room(y) top
 floor = part room(y) bottom
-room, chamber, hall = part house(y) empty
+room, chamber, hall, auditorium = part house(y) empty
 door, gate = part wall(y) open-it(y, x)
 window = glass part house(y)
 corner = part room(y) edge
@@ -23,12 +23,12 @@ kitchen = room place(x, cook)
 bathroom = room place(x, clean)
 bedroom = room place(x, sleep)
 living-room = room someone(interior x) many
-toilet = place(x, excrement)
+toilet, restroom, loo = place(x, excrement)
 basement, cellar = room below
 attic, loft = room top
 garage = room place(x, vehicle)
 balcony, terrace = room outside high
-yard, courtyard = land house(y) near
+yard, courtyard, backyard = land house(y) near
 chimney = hole smoke(interior x)
 furniture = tool(x, home)
 table, desk = furniture flat
