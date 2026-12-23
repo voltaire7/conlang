@@ -73,7 +73,9 @@ adjectives and nouns:
   vegetarian violet virgin warm west white whole wild wrong young
 
 only verbs:
-  surprise amaze embarrass absorb abstain accept accomplish achieve adapt adopt adore agree aim-at allow amuse analyse appreciate approve
+  go come
+  surprise
+   amaze embarrass absorb abstain accept accomplish achieve adapt adopt adore agree aim-at allow amuse analyse appreciate approve
   arrive ask assign assure attend bake become beg begin begin-it believe betray bleed blush borrow breathe bring
   bring-along bring-up broadcast build bury buy call-out carry celebrate change-it choke choose clarify classify
   clean- close-it come come-back compute concern condemn confuse congratulate conquer conserve contaminate continue
@@ -85,7 +87,7 @@ only verbs:
   gather give glance go-on graduate grin grind grow grumble hand-over hang-out happen harvest-it haul have hear
   hesitate hike hold-on identify ignore illustrate imagine imply impose impress imprison improve include indicate
   infect injure innovate insert insist inspect inspire install interact interpret intervene introduce intrude invade
-  investigate involve isolate it join justify keep kidnap kill kneel know learn lend let lie lie-down lie-to like live
+  investigate involve isolate it join justify keep kidnap kill kneel know learn lend let  lie-down lie-to like live
   locate look-for lose lower maintain make marry meditate melt memorize milk-it mislead miss-it mix-it moan modify
   motivate mould-it mount mourn mutter name-it narrate navigate neglect negotiate obey oblige obtain occupy occur
   offend omit open-it operate oppose order-it originate overlook overtake participate pay peel perceive perform permit
@@ -94,9 +96,9 @@ only verbs:
   recognize reconcile recruit refresh refuse regret rehearse relate relieve rely remember remind renew repeat
   represent resemble resign resolve rest-up restore restrain restrict resume retire review revise revolt rinse
   rule-over sail satisfy scan scare scold scrape see seek sell send set-down settle sew shape-it shiver shorten shove
-  shrink shrug shudder simplify sing sink sit sleep-it smell-it soar speak speak-with speculate spend spoil spot-it
+  shrink shrug shudder simplify sing  sit sleep-it smell-it soar speak speak-with speculate spend spoil spot-it
   sprinkle stand startle starve steal steer stimulate stop-it stray strengthen stroll stumble stun submit subscribe
-  substitute suffocate summarize supply support suppress surrender survive suspect suspend sway swim take-in taste-it
+  substitute suffocate summarize supply support suppress surrender survive suspect suspend sway  take-in taste-it
   teach tear-up tease tell tempt tend terrify thank think throw-away tolerate transact transfer transform transmit
   turn-into underestimate undergo underline undermine understand undertake undo unveil upload vanish violate wake want
   water-it wave-at wear weave withdraw wither worry worship wrestle write yield
