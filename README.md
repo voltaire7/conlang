@@ -70,7 +70,7 @@ How that compares with other languages, and with Sanskrit most of all, is in [`g
 
 ## The dictionary
 
-The story needs 76 words. [`dictionary/`](dictionary) adds about 4,500 more, and 1,450 other names for them. They're made from each other, but never in a circle, so every one of them unfolds into atoms:
+The story needs 76 words. [`dictionary/`](dictionary) adds about 4,700 more, and 1,500 other names for them. They're made from each other, but never in a circle, so every one of them unfolds into atoms:
 
 | Word | Made of | So it says |
 |---|---|---|
@@ -196,7 +196,7 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 - **It has no senses.** *Red* can only be measured. What red looks like has no atoms.
 - **It can't say what is being counted.** *Dog* is 39 kinds of something in the core of its cells, but a chicken has 39 too.
 - **The big dictionary is coarse.** Many of its words say enough to be told apart, but not enough to be guessed. *Art* is something beautiful that was imagined and made, and so is a garden.
-- **The translator gets lost** in long sentences, with four people at once, and in words with two meanings. It says what it left out, but not when it misreads something: "we drink coffee in the morning and tea in the afternoon" comes out wrong.
+- **The translator gets lost** in long sentences, with four people at once, and in words with two meanings. It says what it left out, but not when it misreads something.
 - **"Neither true nor false" is a contradiction.** *True* and *false* leave no room between them.
 - **There's no room for more atoms.** The script holds eight and their opposites.
 - **It has no sound.**
@@ -211,7 +211,7 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 | `grids.py` | the tool |
 | `dictionary/`, `dictionary.py` | the big dictionary, and the tool for it |
 | `ideas.txt`, `ideas.py` | a draft of 60 ideas between the atoms and the words, and a tool that says words with them |
-| `translate.py`, `translate-tests.txt` | the translator, and 309 sentences with what they should become |
+| `translate.py`, `translate-tests.txt` | the translator, and about 1,000 sentences with what they should become |
 | `families.txt` | the rules that make *washable* from *wash* |
 | `english.py`, `english.txt` | what reads the English, and what kind of word each English word is |
 | `grammar.md` | the grammar, next to other languages |

@@ -35,8 +35,8 @@ PREPS = set("in at on inside by near beside under over behind around through acr
 SUBS = {"because": "because", "since": "since", "as": "when", "although": "although", "though": "although", "if": "if", "when": "when", "while": "when",
         "whenever": "if", "after": "after", "before": "before", "until": "before", "unless": "unless", "so-that": "so-that", "as-if": "as-if"}
 DEGREES = {"very": "excess", "really": "excess", "extremely": "excess", "so": "excess", "too": "excess", "quite": "excess", "hardly": "deficit", "barely": "deficit",
-           "slightly": "deficit", "rather": "excess", "a-bit": "deficit", "most": "excess", "more": "excess", "less": "deficit", "least": "deficit", "half": "deficit", "almost": "deficit", "nearly": "deficit"}
-OFTEN = {"often": "excess", "always": "excess", "usually": "excess", "a-lot": "excess", "much": "excess", "a-little": "deficit", "seldom": "deficit", "rarely": "deficit",
+           "slightly": "deficit", "rather": "excess", "a-bit": "deficit", "most": "most", "more": "excess", "less": "deficit", "least": "deficit", "half": "deficit", "almost": "deficit", "nearly": "deficit"}
+OFTEN = {"often": "+often", "always": "+always", "usually": "+often", "a-lot": "excess", "much": "excess", "a-little": "deficit", "seldom": "deficit", "rarely": "deficit",
          "sometimes": "can", "maybe": "can", "perhaps": "can", "probably": "can", "possibly": "can", "never": "never", "ever": "", "even": "", "just": "", "only": "", "also": "+also",
          "too": "+also", "still": "+stay", "already": "+already", "then": "", "indeed": "", "finally": "+eventually", "both": "", "yet": "", "at-last": "+eventually", "however": "", "therefore": "", "almost": "deficit", "nearly": "deficit", "along": ""}
 ADVERBS = set("upstairs downstairs straight again here there now today tomorrow yesterday tonight soon later early away together alone everywhere nowhere forever home outside inside "
@@ -77,18 +77,18 @@ read:read speak:spoke:spoken sing:sang:sung swim:swam:swum fly:flew:flown break:
 win:won lose:lost keep:kept hold:held meet:met pay:paid send:sent build:built grow:grew:grown throw:threw:thrown draw:drew:drawn forget:forgot:forgotten begin:began:begun
 become:became:become hide:hid:hidden steal:stole:stolen wake:woke:woken wear:wore:worn ride:rode:ridden drive:drove:driven shine:shone blow:blew:blown feed:fed sweep:swept
 weep:wept bend:bent seek:sought slide:slid spin:spun stick:stuck strike:struck tear:tore:torn weave:wove:woven ring:rang:rung flee:fled creep:crept dream:dreamt
-forgive:forgave:forgiven forbid:forbade:forbidden shake:shook:shaken breed:bred kneel:knelt sink:sank:sunk burn:burnt choose:chose:chosen bite:bit:bitten hit:hit cut:cut put:put
+forgive:forgave:forgiven forbid:forbade:forbidden shake:shook:shaken breed:bred kneel:knelt sink:sank:sunk burn:burnt choose:chose:chosen bite:bit:bitten hit:hit cut:cut put:put cost:cost
 get:got:gotten lead:led freeze:froze:frozen dig:dug shoot:shot hang:hung swear:swore:sworn lend:lent spend:spent understand:understood rise:rose:risen do:did:done let:let
 establish:founded ignite:lit:lit examine:examined set:set shut:shut hurt:hurt spread:spread split:split mean:meant learn:learnt have:had bet:bet cost:cost leap:leapt light:lit bind:bound grind:ground swing:swung sting:stung
 spit:spat steer:steered overcome:overcame:overcome awake:awoke:awoken arise:arose:arisen lay:laid deal:dealt beat:beat:beaten bear:bore:borne sew:sewed:sewn show:showed:shown
 sow:sowed:sown swell:swelled:swollen withdraw:withdrew:withdrawn hold-on:held-on"""
 ODD = {"dying": "die", "lying": "lie", "tying": "tie", "being": "be"}
 # Verbs that change their meaning with a small word: put off, give it back. Those in BARE stand without anything after them.
-PHRASES = {tuple(k.split()): v for k, v in (one.split(":") for one in """pick up:lift|put off:postpone|turn down:turn-down|turn up:turn-up|give back:give-back|bring back:bring-back|take back:take-back|put back:put-back
-throw away:throw-away|throw out:throw-away|look up:search|call off:cancel|hand in:give|hand out:distribute|give out:distribute|give away:give|write down:write|fill in:write|fill out:write|blow out:extinguish|put out:extinguish
+PHRASES = {tuple(k.split()): v for k, v in (one.split(":") for one in """pick up:lift|give up:give-up|put off:postpone|turn down:turn-down|turn up:turn-up|give back:give-back|bring back:bring-back|take back:take-back|put back:put-back
+throw away:throw-away|throw out:throw-away|look up:search|call off:cancel|hand in:give|hand out:distribute|give out:distribute|give away:give|write down:write|fill in:fill-in|fill out:fill-in|blow out:extinguish|put out:extinguish
 blow up:explode|set up:build|work out:solve|figure out:solve|calm down:calm-down|slow down:slow-down|speed up:speed-up|knock down:knock-down|knock over:knock-down|make up:create|try on:put-on|pay back:repay|clean up:clean-up
-point out:show|cheer up:encourage|put together:build|take over:rule-over|let in:let-in|let out:free-it|take out:remove|take away:remove|wake up:wake-it|bring up:raise-child|shut down:turn-off|carry out:do|tell off:scold
-turn on:turn-on|turn off:turn-off|switch on:turn-on|switch off:turn-off|put away:set-it|hold up:delay|set free:free-it|put down:put|take off:remove|run into:meet|come across:find|look into:examine|get into:enter|get onto:enter
+point out:show|cheer up:encourage|put together:build|take over:rule-over|let in:let-in|let out:free-it|take out:remove|take away:remove|wake up:wake|bring up:raise-child|shut down:turn-off|carry out:do|tell off:scold
+turn on:turn-on|turn off:turn-off|switch on:turn-on|switch off:turn-off|put away:set-it|hold up:delay|set free:free-it|put down:put|take off:remove|run into:meet|come across:find|invite in:let-in|look into:examine|get into:enter|get onto:enter
 get off:leave|ask for:ask-for|deal with:solve|get over:end-it|call on:visit""".replace("\n", "|").split("|"))}
 BARE = {tuple(k.split()): v for k, v in (one.split(":") for one in """go on:continue|carry on:continue|keep on:continue|come in:enter|sit down:sit|stand up:stand|lie down:lie-down|fall down:fall|fall over:fall|break down:break-down
 grow up:grow-up|show up:arrive|turn up:arrive|go away:leave|run away:escape|set off:leave|set out:leave|hurry up:hurry|get in:enter|get on:enter|get out:exit|get off:exit|get back:return|go back:return|give in:surrender
@@ -128,6 +128,12 @@ MULTI = [(rf"half past ({OCLOCK})", lambda m: clock(30, m[1])), (rf"(?:a )?quart
          (r"it (?:is|was) the first time(?: that)?(?= (?:I|you|he|she|it|we|they) (?:have|has|had)\b)", "for the first time"), (r"feel better(?=[.,!?]| soon| now)", "become healthier"), (r"feels better(?=[.,!?]| now)", "becomes healthier"), (r"felt better(?=[.,!?])", "became healthier"),
          (r"feeling better(?=[.,!?]| now)", "becoming healthier"), (r"(sing|dance|swim|cook|play|speak|drive|run|write|draw|paint|read|sings|dances|swims|cooks|plays|speaks|drives|runs|writes|draws|paints|reads|sang|danced|swam|cooked|played|drove|ran|wrote|sleep|sleeps|slept) as well as", r"\1 as skillfully as"),
          (r"how far is it to", "how far is"), (r"how far is it from ([^?]+?) to ([^?]+)", r"how far is \2 from \1"),
+         (r"(go|goes|went|gone|going) camping", lambda m: {"go": "camp", "goes": "camps", "went": "camped", "gone": "camped", "going": "camping"}[m[1].lower()]), (r"ever since(?=[.,!?]|$)", "since then"), (r"(?:since|from) then(?: on)?(?=[.,!?]|$)", "now"),
+         (r"(make|makes|made|making) a (?:phone )?call", lambda m: {"make": "call", "makes": "calls", "made": "called", "making": "calling"}[m[1].lower()] + " someone"),
+         (r"(them|us|you) all(?=[ .,!?])", r"\1"), (r"(that (?:[a-z]+ ){1,4})(?:myself|yourself|himself|herself|ourselves|themselves)(?=[.,!?])", lambda m: m[1] + "alone"), (r"(offer|offers|offered|give|gives|gave|given|need|needs|needed) ((?:[a-z]+ )?)a lift", r"\1 \2a ride"),
+         (r"with joy(?=[.,!?]|$)", "happily"), (r"at first", "at the beginning"), (r"since then", "after that"), (r"(name|names|named) ((?:[a-z]+ )?[a-z]+) after(?= (?:a|an|the|his|her|my|their|our) )", lambda m: {"name": "give", "names": "gives", "named": "gave"}[m[1].lower()] + f" {m[2]} the name of"), (r"there used to be", "in the past there was"), (r"any of(?= (?:them|us|you|these|those)\b)", ""),
+         (r"which of (?:these|those|the|my|your|his|her|our|their) ([a-z]+?)(?:(?<=[sxh])es|s) (is|was|did|do|does)", r"which \1 \2"),
+         (r"in the middle of nowhere", "very far away"),
          (r"lies(?= (?:are|were|can|will|do|hurt)\b)", "falsehoods"),
          (r"what time it (is|was)", r"the time"), (r"(am|is|are|was|were|be|been|get|got|gets|getting|become|became)( not)? used to", r"\1\2 accustomed to"),
          (r"(am|is|are|was|were|be|been|not|nor [a-z ]+? was) on time", r"\1 punctual"), (r"on time(?=[.,!?]| and\b|$)", "punctually"), (r"(told|asked|ordered) (him|her|me|us|them|you) to(?=[.,?!]|$)", r"ordered \2"),
@@ -239,9 +245,12 @@ class English:
             "migrate multiply need obtain perish persuade predict punish rain realize recognize recommend regret remain remember repeat reproduce reside "
             "respect rise roar sacrifice say seduce see seem set( shut sink sit-down sleep snow speak stand-up start stay storm suggest suppose swell "
             "take talk think thunder touch hurt translate trust turn upload use vanish vomit vote wake wake-up want worry wound | ").split())
-        self.verbs |= self.only_verbs | set("look-after address bargain charge dare exercise fade hire handle heap knot laugh load march match pack paste pause pile pin plug print promise react reflect "
+        self.verbs |= self.only_verbs | set("camp look-after address bargain charge dare exercise fade hire handle heap knot laugh load march match pack paste pause pile pin plug print promise react reflect "
                                          "request research reverse rub shave shelter shift shock sigh slice spell spread stain sting strip support swell threat treat twist urge venture voyage weigh whip whistle wreck bow-down perform offer slide pray".split())
         self.verbs |= GIVE | LINKS | CALL | ASKS | set(TOWARDS)
+        self.verbs |= set("""acknowledge acquire admire apply assume attract award bother calculate chop comment concentrate consist consult contain cough design dine dislike distract express fit flash forecast grate
+            inject itch mention overcome pat produce protest provide publish race recover recycle refer rent reward risk scrub sneeze sprint tour transport tug tumble whine wriggle zip""".split())
+        self.verbs |= {"cost", "sign", *PHRASES.values(), *BARE.values()}
         self.irregular = {}
         for entry in IRREGULAR.split():
             verb, past, *part = entry.split(":")
@@ -328,6 +337,8 @@ class English:
             add(ODD[w], "ing")
         if w in PLURAL:
             add(PLURAL[w], "s")
+        if w.endswith("men") and w not in PLURAL:  # fishermen
+            add(w[:-3] + "man", "s")
         if w in COMPARE:
             add(*COMPARE[w])
         add(w, "base")
@@ -402,6 +413,10 @@ class English:
         for phrase, one in MULTI:
             text = re.sub(rf"\b(?:{phrase})(?![\w'-])" if not phrase.startswith("a (?=") else rf"\b{phrase}", one, text, flags=re.I)
         text = re.sub(r"\b(looks?|looking|looked) forward to ([a-z]+ing)\b", lambda m: f"{'hoped' if m[1] == 'looked' else 'hopes' if m[1] == 'looks' else 'hoping' if m[1] == 'looking' else 'hope'} to {next((b for b, f in self.forms(m[2]) if f == 'ing'), m[2])}", text)
+        text = re.sub(r"\b(too [a-z]+) for ([a-z]+ing)\b", lambda m: next((f"{m[1]} to {b}" for b, f in self.forms(m[2]) if f == "ing" and m[2] not in self.known), m[0]), text)
+        text = re.sub(r"^((?:I|We) .*), please(?=[.!?]*$)", r"\1", text)
+        if (m := re.match(r"((?!If\b)[A-Z][a-z]+)( [^,.?!]*|), (or|and) (you|we|he|she|it|they)(?: will|'ll) (.+)", text)) and any(f == "base" and self.is_verb(b) and not self.is_noun(b) or m[1] in ("Hurry", "Stop", "Help", "Work", "Study", "Call", "Turn", "Walk", "Drink", "Water") for b, f in self.forms(m[1].lower())):
+            text = f"If you {'do not ' if m[3] == 'or' else ''}{m[1].lower()}{m[2]}, {m[4]} will {m[5]}"  # hurry up, or you'll be late
         text = re.sub(r"\b(?:would|do) you mind ([a-z]+ing)\b", lambda m: "please " + next((b for b, f in self.forms(m[1]) if f == "ing"), m[1]), text, flags=re.I)
         text = re.sub(r"\bsuch (an? )?(?=([a-z]+)\b)", lambda m: (m[1] or "") + ("very " if any(self.is_adjective(b) for b, f in self.forms(m[2])) else "similar "), text)
         text = re.sub(rf"\b(every|last|next|this|each) ({'|'.join(DAYS)})\b", lambda m: m[0].lower(), text, flags=re.I)
@@ -616,7 +631,9 @@ class English:
             elif w == "anearly":
                 np = np.but(words=[*(np.words or []), ("almost", "")])
             elif w == "only" and t[i + 1:i + 2] and (t[i + 1] in NUMBERS or t[i + 1].isdigit()):
-                pass
+                np = np.but(only=True)
+            elif w in ("first", "last", "next") and np.det == "the" and t[i + 1:i + 2] and t[i + 1] in NUMBERS and t[i + 1] != "one":  # the first two chapters
+                np = np.but(words=[*(np.words or []), (w, "")])
             elif w in OWNERS and t[i + 1:i + 2] and t[i + 1] in ("every", "each", "the", "a", "an", "this", "that", "his", "my", "your", "again", "to"):  # visited her every week
                 break
             elif w in OWNERS:
@@ -689,12 +706,12 @@ class English:
                     if form in ("base", "s") and self.is_noun(base):
                         yield from self.nominal(j + 1, Np(det="the", owner=np.but(words=[*words, (base, "")], number="many" if form == "s" and np.number is None else np.number)), cost)
             if words and not noun and not degree and t[j] in ("one", "ones"):  # the red one
-                yield j + 1, cost, np.but(words=words, number="many" if t[j] == "ones" and np.number is None else np.number)
+                yield j + 1, cost, np.but(words=words, ones=True, number="many" if t[j] == "ones" and np.number is None else np.number)
             for end, base, form, c in self.readings(j):
                 base = "single" if base == "only" else base
                 c += cost
                 if self.is_adjective(base) and form in ("base", "er", "est"):
-                    mark = "excess" if form != "base" else degree
+                    mark = "most" if form == "est" else "excess" if form != "base" else degree
                     bare = base in self.both
                     if not noun:
                         stack.append((end, [*words, (base, mark)], c, False))
@@ -727,7 +744,7 @@ class English:
                     if form == "base" or end - j > 1:
                         stack.append((end, [*words, (base, "")], c + 0.05, True))
             w = t[j] if j < len(t) else ","
-            if not self.closed(w) and not self.forms(w) and not degree and re.fullmatch(r"[a-z'-]+", w) and not w.endswith("'s"):
+            if w not in ("out", "up", "off") and not self.closed(w) and not self.forms(w) and not degree and re.fullmatch(r"[a-z'-]+", w) and not w.endswith("'s"):
                 self.strange.add(w)
                 yield j + 1, cost + 4, np.but(words=words, unknown=w, many=w.endswith("s"))
                 stack.append((j + 1, words, cost + 4.5, noun))
@@ -984,7 +1001,7 @@ class English:
             if base in self.both and not how:
                 c += 0.02
             if form in ("base", "er", "est", "part"):
-                degree = DEGREES.get(how, "excess" if form in ("er", "est") else "")
+                degree = DEGREES.get(how, "most" if form == "est" else "excess" if form == "er" else "")
                 yield end, c, ("is", base, degree, how or form, form == "part")
                 if (form == "er" or how in ("more", "less")) and t[end:end + 1] == ["than"]:
                     for end2, c2, who in self.than(end + 1):
@@ -1067,13 +1084,14 @@ class English:
             if who.pron == "who" and not gap:
                 c += 0.5
             c += 0 if self.folk(who) or who.pron or who.name else 0.02
+            c += 0.4 if w == "her" and who.owner and verb in ("tell", "teach", "show", "give", "offer", "send", "bring", "ask") and end == len(t) else 0  # he told her funny stories
             if end < len(t) and (verb, t[end]) in PHRASES and not (t[end] in ("on", "in", "over") and end + 1 < len(t) and t[end + 1] not in (",", "and", "but") and t[end + 1] not in SUBS):  # give it back
                 yield end + 1, c - 0.2, bare.but(verb=PHRASES[verb, t[end]], obj=who), gap
             c += 0.15 if verb in ("call", "name-it") and len(who.words or []) > 1 else 0  # called the light day
             c += 0.3 if self.is_time(who) and verb not in ("love", "hate", "like", "see", "remember", "forget", "spend", "waste", "need", "want", "have", "call") else 0
             yield end, c + (1 if verb in ("sleep", "come", "arrive", "die", "exist", "live") and (not who.words or who.words[-1][0] != "life") else 0), bare.but(obj=who), gap
             if verb in GIVE | {"take"} and end < len(t) and (who.pron or who.name or who.items or self.folk(who)):
-                yield from ((end2, c + c2 + 0.05, bare.but(to=who, obj=what), gap) for end2, c2, what in self.np(end) if not what.pron or what.pron in ("something", "nothing", "everything", "this"))
+                yield from ((end2, c + c2 + (0.05 if not (who.pron and what.many) else -0.1), bare.but(to=who, obj=what), gap) for end2, c2, what in self.np(end) if not what.pron or what.pron in ("something", "nothing", "everything", "this"))
                 if gap:
                     yield end, c, bare.but(to=who, obj=GAP), False
             if verb in BUY and end < len(t) and (who.pron or who.name or who.items or self.folk(who)):  # he bought her a ring
@@ -1197,13 +1215,15 @@ class English:
         if j < len(t):
             v = t[j]
             if v in PREPS and (v != "as" or t[j + 1:j + 2] != ["as"]):
-                found += [(end, c + extra + (0.5 if v == "of" else 0), claim.but(pps=[*(claim.pps or []), (v, np)]), gap) for end, c, np in self.np(j + 1)]
+                found += [(end, c + extra + (0.5 if v == "of" else 2 if v in ("outside", "inside", "up", "down", "off") and self.is_time(np) else 0), claim.but(pps=[*(claim.pps or []), (v, np)]), gap) for end, c, np in self.np(j + 1)]
                 if gap:
                     found.append((j + 1, 0.05, claim.but(pps=[*(claim.pps or []), (v, GAP)]), False))
                 if v in ("by", "for", "without", "after", "before", "from", "of", "about", "instead", "at", "in", "to", "with", "on"):
                     found += [(end, c + extra + (0.1 if v != "without" else -0.6), claim.but(deeds=[*(claim.deeds or []), (v, deed)]), gap) for end, c, deed in self.vps(j + 1, "ing", False) if v not in ("at", "in", "to", "with", "on") or claim.comp and claim.verb == "be"]
                 if v in ("up", "down", "outside", "inside", "over", "off", "through", "near", "past"):
                     found.append((j + 1, 0.4 + extra, claim.but(advs=[*(claim.advs or []), (v, "")] if self.word(v) else claim.advs), gap))
+            if v == "out" and t[j + 1:j + 2] != ["of"]:  # go out tonight
+                found.append((j + 1, 0.2 + extra, claim.but(advs=[*(claim.advs or []), ("outside", "")]), gap))
             if v in ("to", "not") and (v == "to" or t[j + 1:j + 2] == ["to"]) and not claim.aim:
                 k = j + 1 + (v == "not")
                 found += [(end, c + extra + 0.25, claim.but(aim=deed.but(neg=True) if v == "not" else deed), gap) for end, c, deed in self.vps(k, "base", False)]
@@ -1249,7 +1269,7 @@ class English:
                 if form == "ly" or form in ("er", "est") and claim.verb != "be" or base in ("fast", "hard", "loud", "slow", "quick", "high", "low", "deep", "alone", "far", "late", "early") and form == "base" and claim.verb != "be":
                     if t[end:end + 1] == ["than"] and (form == "er" or v in ("more", "less")):
                         found += [(end2, c + c2, claim.but(advs=[*(claim.advs or []), (base, "less" if v == "less" else "more", who)]), gap) for end2, c2, who in self.than(end + 1)]
-                    found.append((end, c + extra + 0.05, claim.but(advs=[*(claim.advs or []), (base, "excess" if form in ("er", "est") else degree)], overly=v == "too" or claim.overly), gap))
+                    found.append((end, c + extra + 0.05, claim.but(advs=[*(claim.advs or []), (base, "most" if form == "est" else "excess" if form == "er" else degree)], overly=v == "too" or claim.overly), gap))
                     if form == "ly" and t[end:end + 1] == ["and"]:  # slowly and clearly
                         found += [(end2, c + c2 + 0.05, claim.but(advs=[*(claim.advs or []), (base, degree), (base2, "")]), gap) for end2, base2, form2, c2 in self.readings(end + 1) if form2 == "ly"]
             for end, c, np in self.plain(j):
@@ -1365,7 +1385,7 @@ class English:
         yield i, {}, 0
         w, found = t[i], []
         if w in PREPS:
-            found += [(end, {"pps": [(w, np)]}, c + 0.1) for end, c, np in self.np(i + 1)]
+            found += [(end, {"pps": [(w, np)]}, c + 0.1 + (2 if w in ("outside", "inside", "up", "down", "off") and self.is_time(np) else 0)) for end, c, np in self.np(i + 1)]
             if w in ("by", "without", "after", "before", "about"):
                 found += [(end, {"deeds": [(w, deed)]}, c + 0.1) for end, c, deed in self.vps(i + 1, "ing", False)]
         for end, c, np in self.plain(i):
@@ -1373,6 +1393,8 @@ class English:
                 found.append((end + (t[end:end + 1] == ["ago"]), {"times": [np.but(ago=t[end:end + 1] == ["ago"] or None)]}, c + 0.1))
         if w == "long-ago":
             found.append((i + 1, {"times": [Np(ago=True)]}, 0))
+        if w == "out" and t[i + 1:i + 2] != ["of"]:  # go out tonight
+            found.append((i + 1, {"advs": [("outside", "")]}, 0.2))
         if w in ADVERBS and self.word(w) and w not in ("home", "back"):
             found.append((i + 1, {"advs": [(w, "")]}, 0.1))
         if w in OFTEN and w != "both":
@@ -1569,7 +1591,7 @@ class English:
             word = better[2].removeprefix("more ")
             if base := word if " " in better[2] else next((b for b, form in self.forms(word) if form == "er"), None):
                 text = f"{better[1]} {better[2]} to {better[3]}, and it is less {base} to {better[4]}{better[5]}"
-        if rather := re.fullmatch(r"(.*?\b(\w+)) (?:would|'d) rather (.+?)(?: than (.+?))?([.!?]*)", text):  # I would rather die than live
+        if rather := re.fullmatch(r"(.*?\b(\w+))(?: would|'d) rather (.+?)(?: than (.+?))?([.!?]*)", text):  # I would rather die than live
             text = f"{rather[1]} want to {rather[3]}" + (f", and {rather[2]} do not want to {rather[4]}" if rather[4] else "") + rather[5]
         if choice := re.fullmatch(r"(?:which|what|who)(?: one| of them)? ((?:do|does|did|would|will|can|should) .+?),? ((?:the |a |an |my |your )?[\w'-]+) or ((?:the |a |an |my |your )?[\w'-]+)\?", text, re.I):  # which do you prefer, tea or coffee?
             text = f"{choice[1]} {choice[2]} or {choice[3]}?"
@@ -1579,7 +1601,9 @@ class English:
         if match := re.fullmatch(r"the (more|less|\w+er) (.+) , the (more|less|\w+er) (.+)", " ".join(self.t)):  # the more you learn, the more you forget; the older he gets, the slower he walks
             halves = []
             for much, rest in (match.groups()[:2], match.groups()[2:]):
-                base = {"better": "well", "worse": "badly"}.get(much) or next((b for b, form in self.forms(much) if form == "er"), None)
+                last = rest.split()[-1]
+                kind = any(b in ("get", "become", "be", "feel", "grow", "look", "taste", "seem", "is", "are") for b in [last, *(b for b, _ in self.forms(last))])
+                base = {"better": "good" if kind else "well", "worse": "bad" if kind else "badly"}.get(much) or next((b for b, form in self.forms(much) if form == "er"), None)
                 some = rest.split()
                 if much in ("more", "less") and len(some) > 2 and (some[1] in PRONOUNS or some[1] in DETS or some[1] in OWNERS):  # the more stubborn he becomes
                     rest = " ".join([*some[1:], some[0]])
@@ -1615,9 +1639,17 @@ class English:
             some = sorted(((c + 3, np) for end, c, np in self.np(0) if end == len(self.t) and not np.asks and not np.deed), key=lambda s: s[0])
             if some and (best is None or some[0][0] < best[0]):
                 best = some[0][0], [("", Clause(verb="exist", subj=some[0][1], there=True))], []
+        if best is None and (ending := re.fullmatch(r"(.+), ([\w-]+)(?:,? (?:and|but) ([\w-]+))?[.!]*", text)) and all(any(self.is_adjective(b) and f == "base" or f == "part" for b, f in self.forms(w.lower())) for w in ending.groups()[1:] if w):  # they found him, tired but alive
+            tree, *more = self.read(ending[1] + ".")
+            states, *_ = self.read(f"He is {ending[2]}{f' and {ending[3]}' if ending[3] else ''}.")
+            if tree and states and isinstance(tree[-1][1], Clause) and isinstance(states[0][1], Clause):
+                main = tree[-1][1]
+                whom = main.obj if main.obj is not None and self.folk(main.obj) else main.subj
+                return [*tree, ("", states[0][1].but(subj=whom))], *more
+            return None, [], []
         if best is None:
             return None, [], []
         self.cost = best[0]
         if best[2] in (["could", "you"], ["can", "you"], ["would", "you"], ["will", "you"]):  # could you open the window, please
             best = best[0], best[1], []
-        return best[1], [w for w in best[2] if w not in SPOKEN and w != ","], sorted(w for w in self.strange if w not in ("out", "up", "off") and not w.startswith(("rank-", "clock-")) and not (w.endswith("'s") and self.forms(w[:-2])))
+        return best[1], [w for w in best[2] if w not in SPOKEN and w != ","], sorted(w for w in self.strange if not w.startswith(("rank-", "clock-")) and not (w.endswith("'s") and self.forms(w[:-2])))
