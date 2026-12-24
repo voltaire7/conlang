@@ -64,7 +64,6 @@ divorced = marry(predecessor x, y) end(marriage) single
 fatherless = father(y) without
 motherless = mother(y) without
 friendless = friend(y) without
-thriving = grow strong good
 opulent = rich expensive beautiful much
 overpriced = price excess(high)
 unpaid = pay(y) without

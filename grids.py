@@ -269,7 +269,7 @@ SIGNS = {  # an exact meaning can be written too: each atom has a sign, and what
 
 
 def signs_for(text, latis):
-    """A word in atoms as signs: cold(exterior x) is "cold [ around this ]"."""
+    """A word in atoms as signs: cold(exterior x) is "cold around this". Every sign takes a fixed number of things, so no brackets are needed."""
     def number(n):
         return [*(["less"] if n < 0 else []), *(glyphs.DIGITS[int(d)] for d in str(abs(n)))]
 
@@ -291,8 +291,7 @@ def signs_for(text, latis):
             out += atoms(latis.parse(latis.about(part)))
             continue
         for some in split(inside[:-1], ",") if inside else []:
-            row = signs_for(some, latis)
-            out += row if len(row) == 1 else ["[", *row, "]"]
+            out += signs_for(some, latis)
     return out
 
 

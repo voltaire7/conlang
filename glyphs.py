@@ -3,7 +3,7 @@
 
   glyphs.py               check every sign and every phrase
   glyphs.py show WORD     what the lines of a word say
-  glyphs.py read ROW      what a row of signs is made of: "old man : sea see"
+  glyphs.py read ROW      what a row of signs says: "man dead in> morning"
   glyphs.py try PATHS     whether a shape is free for a new sign: "B>O I>A"
   glyphs.py draw          draw all signs (glyphs.svg) and the texts (texts.svg)
 
@@ -190,10 +190,10 @@ def table(path):
 
 
 class Signs:
-    """What every glyph means, from glyphs.txt, and the words that are phrases, from phrases.txt."""
+    """What every glyph means, from glyphs.txt, and the words that are phrases or share a sign, from phrases.txt."""
 
     def __init__(self):
-        self.shape, self.kind, self.phrase, self.turned, self.says = {}, {}, {}, {}, {}
+        self.shape, self.kind, self.phrase, self.same, self.turned, self.says = {}, {}, {}, {}, {}, {}
         for title, name, code in table(SIGNS):
             if name in self.shape:
                 raise Problem(f"{SIGNS.name}: {name} is there twice")
@@ -204,18 +204,22 @@ class Signs:
             if turned != code and turned not in self.shape:
                 raise Problem(f"{SIGNS.name}: {name} is {turned} turned, but that comes later or not at all")
             if name.endswith(">"):
-                self.says[name] = self.says[name[:-1]] + ", said after the claim"
+                self.says[name], self.says[name[:-1]] = self.says[name[:-1]], self.says[name[:-1]] + ", pointing back"
             self.shape[name], self.kind[name] = half_turn(self.shape[turned]) if turned != code else shape_of(code), title
             if turned != code:
                 self.turned[name] = turned
         for _, name, some in table(PHRASES):
-            self.phrase[name] = tuple(some.split())
+            if " " in some:
+                self.phrase[name] = tuple(some.split())
+            else:
+                self.same[name] = some
         self.name = {shape: name for name, shape in self.shape.items()}
         self.meant = {some: name for name, some in self.phrase.items()}
 
     def row(self, name):
         """A word as signs: one, or the few that say it."""
         name = NAMES.get(name, name)
+        name = self.same.get(name, name)
         return (name,) if name in self.shape else self.phrase.get(name)
 
     def shapes(self, row):
@@ -253,46 +257,6 @@ def read_page(page):
         else:
             out[-1].append(signs().name[cell])
     return [row for row in out if row]
-
-
-def groups(row):
-    """What a row of signs is made of: who, the claim, what is said, and the links that follow it."""
-    who, claim, said, links, deep, at = [], [], [], [], 0, None
-    for sign in row:
-        if deep == 0 and sign.endswith(">"):
-            links.append([sign])
-            at = links[-1]
-        elif at is not None:
-            at.append(sign)
-        elif deep == 0 and (sign in CLAIM or sign == ":") and not said:
-            claim.append(sign)
-        else:
-            (said if claim else who).append(sign)
-        deep += (sign == "[") - (sign == "]")
-    if not claim and len(who) > 1:  # no claim sign: the last word is what is said, or all that follows a word like "I"
-        cut = 1 if who[0] in ALONE else last(who)
-        who, said = who[:cut], who[cut:]
-    return who, claim, said, links
-
-
-def last(row):
-    """Where the last word or pack of a row begins. What a deed says, "know [ ... ]", goes with the deed."""
-    deep, k = 0, len(row)
-    closed = row.count("[") - row.count("]")  # packs that end with the sentence
-    deep = closed
-    if closed:
-        k = next(i for i, sign in enumerate(row) if sign == "[")
-        return max(k - 1, 1)
-    while k:
-        k -= 1
-        deep += (row[k] == "]") - (row[k] == "[")
-        if deep == 0 and not (row[k] == "[" and k > 0 and row[k - 1] in ALONE):
-            return max(k, 1)
-    return 1
-
-
-CLAIM = ("is-it-so", "was", "is", "will-be", "not", "never", "can", "must", "want")
-ALONE = ("I", "you", "we", "this", "someone", "who", "none", "all")
 
 
 # ---- Drawing ----
@@ -380,8 +344,13 @@ def legend(put, text, y, kinds=None):
 
 
 def written(name):
-    """How a sign is shown to people: in> as in→."""
-    return name.replace(">", "→").replace("-", " ") if name.endswith(">") else name.replace("-", " ")
+    """How a sign is shown to people: "in>" as "in→", and "in" as "←in"."""
+    return ("←" + name if name + ">" in signs().shape else name.replace(">", "→")).replace("-", " ")
+
+
+def unwritten(text):
+    """The signs that a text like "man dead in→ morning" names."""
+    return [sign.replace("→", ">").removeprefix("←") for sign in text.split()]
 
 
 def draw():
@@ -422,19 +391,13 @@ def texts():
 
 
 def checked(row):
-    """What is wrong with a row of signs: only the brackets at its end may be left out."""
-    deep, out = 0, []
+    """What is wrong with a row of signs: a link needs something on the side that its arrow shows."""
+    kind, out = signs().kind, []
     for k, sign in enumerate(row):
-        deep += (sign == "[") - (sign == "]")
-        if deep < 0:
-            out.append("closes a pack that never began")
-            break
-        if sign == "[" and row[k + 1:k + 2] in ([], ["]"]):
-            out.append("has an empty pack")
-    if row and row[-1] == "]":
-        out.append("closes a pack at its end")
-    if row and row[-1].endswith(">"):
-        out.append(f"ends with {row[-1]}, which has to link something")
+        if sign.endswith(">") and k + 1 == len(row):
+            out.append(f"ends with {sign}, which has to link something")
+        if k == 0 and sign + ">" in kind:
+            out.append(f"begins with {sign}, which has to link something")
     return out
 
 
@@ -460,11 +423,17 @@ def check():
     for n, name in enumerate(DIGITS):
         if 3 <= n <= 8 and (len(every.shape[name]) != n or max(map(len, meeting(every.shape[name]).values())) > 2):
             wrong.append(f"{name} should be one line with {n} steps")
+    for name, other in every.same.items():
+        if name in every.shape or name in every.phrase:
+            wrong.append(f"{name} is {other}, so it needs no sign or phrase of its own")
+        if other not in every.shape and other not in every.phrase:
+            wrong.append(f"{name} is {other}, but that has no sign and no phrase")
     for name, row in every.phrase.items():
         if name in every.shape:
             wrong.append(f"{name} has a sign, so it needs no phrase")
         if unknown := [sign for sign in row if sign not in every.shape]:
             wrong.append(f"{name} is made of {', '.join(unknown)}, which {'have' if unknown[1:] else 'has'} no sign")
+        wrong += [f"the phrase for {name} {what}" for what in checked(row)]
         if not 2 <= len(row) <= LONGEST:
             wrong.append(f"{name} should be 2 to {LONGEST} words")
         if every.meant[row] != name:
@@ -474,7 +443,7 @@ def check():
         wrong += [f"'{' '.join(row)}' {what}" for what in checked(row)]
     if read_page(set_out(rows)) != rows:
         wrong.append("the texts can't be read back from their page")
-    print(f"The rules allow {len(allowed)} shapes. {len(every.shape)} of them are signs, and {len(every.phrase)} more words are phrases.")
+    print(f"The rules allow {len(allowed)} shapes. {len(every.shape)} of them are signs, and {len(every.phrase)} more words are phrases. {len(every.same)} share the sign or phrase of another word.")
     print(f"{len(every.turned)} signs are the opposite of another one, turned by half")
     print(f"{len(rows)} sentences in {TEXTS.name}, {sum(map(len, rows)) / len(rows):.1f} glyphs long on average")
     for problem in wrong[:20]:
@@ -514,13 +483,11 @@ def attempt(code):
 
 
 def explain(row):
-    signs().shapes(row)
-    who, claim, said, links = groups(row)
-    print(f"who:   {' '.join(who) or 'nobody says'}")
-    print(f"claim: {' '.join(claim) or 'it is so'}")
-    print(f"what:  {' '.join(said) or '-'}")
-    for link in links:
-        print(f"link:  {written(link[0])} {' '.join(link[1:])}")
+    """What each sign of a row does, or what its lines say."""
+    for sign, shape in zip(row, signs().shapes(row)):
+        print(f"{written(sign):12} {signs().says.get(sign) or caption(shape)}")
+    for problem in checked(row):
+        print(f"WRONG: this {problem}")
 
 
 def main(args):
@@ -533,7 +500,7 @@ def main(args):
     if args[0] == "try" and len(args) == 2:
         return attempt(args[1])
     if args[0] == "read" and len(args) > 1:
-        return explain(" ".join(args[1:]).replace("→", ">").split())
+        return explain(unwritten(" ".join(args[1:])))
     print(__doc__.strip(), file=sys.stderr)
     return 2
 

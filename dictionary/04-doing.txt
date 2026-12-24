@@ -424,7 +424,6 @@ propose = say potential(y) want
 prosecute = accuse law
 prosper = grow rich
 provoke = make(x, angry(y)) goal
-pursuit = chase long
 qualify, qualification = prove ability
 raid = attack sudden
 rally = many go together

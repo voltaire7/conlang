@@ -1369,6 +1369,8 @@ class English:
                         yield end, c + (0.3 if bare else 1), np.but(words=[*words, (base, mark)])
                     elif bare and form == "base" and not degree:
                         yield end, c + 0.4, np.but(words=[*words, (base, "")])
+                    elif form == "base" and not words and not degree and not any(vars(np).values()) and (t[end:end + 1] or [""])[0] in ("is", "was", "means"):  # fast is not slow
+                        yield end, c + 2, np.but(words=[(base, "")])
                     if bare and form == "base":
                         stack.append((end, [*words, (base, "")], c + 0.3, True))
                 if degree or form in ("er", "est", "ly", "past"):

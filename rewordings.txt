@@ -2,7 +2,7 @@
 # A word with "?" is said in too many ways to tell.
 
 accident = ?
-according = declare
+accord = declare
 across = ?
 admit = ?
 against = ?

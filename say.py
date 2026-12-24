@@ -1,13 +1,12 @@
 """Says in Latis what english.py has read: from a tree of who does what to a row of signs.
 
-  who  claim  what  links
+A sentence is a chain, and every sign holds on to its neighbours. What happens stands
+between who does it and what it's done to: "dog bite man". What stands before a thing
+narrows it, "old man", and what stands behind it says something of it, "man old". Links
+such as in> and to> stand between two things. The whole grammar is in grammar.md.
 
-"Who" and "what" are things and deeds, and each word narrows the next one down. The
-claim is ":" or can, not, must, want, is-it-so, was, is, will-be. It's left out when
-nothing can be misread. Links, such as "in" and "to", say more about all of it. The
-whole grammar is in grammar.md.
-
-It's vague unless you ask for more: "exact" also writes was, is and how many.
+It's vague unless you ask for more: "exact" also writes was, is and how many, and says
+again who it's about.
 """
 import re
 
@@ -18,8 +17,7 @@ import translate
 from english import NUMBERS, Clause, Group, Join, Node, Np
 
 HE = {"i": ["I"], "you": ["you"], "we": ["we"], "he": ["man"], "she": ["woman"], "it": ["this"], "this": ["this"], "someone": ["someone"], "something": ["thing"], "everyone": ["all", "people"], "everything": ["all"], "nobody": ["none"], "nothing": ["none"]}
-ALONE = {"I", "you", "we", "this", "someone", "who", "none", "all"}  # after one of these, all the rest is what is said of it
-CLAIMS = ("is-it-so", "was", "is", "will-be", "not", "can", "must", "want", "never")
+MODES = ("is-it-so", "was", "is", "will-be", "not", "can", "must", "want", "never")
 WAYS = {  # English prepositions, as links
     "in": "in", "at": "in", "on": "in", "inside": "in", "during": "in", "within": "in", "through": "in", "along": "in", "throughout": "in", "for": "to", "to": "to", "into": "to", "onto": "to", "toward": "to", "towards": "to", "until": "to",
     "from": "from", "out-of": "from", "off": "from", "since": "after", "after": "after", "before": "before", "because-of": "because", "with": "with", "without": "without", "about": "about", "of": "about", "around": "about", "by": "using", "using": "using", "as": "in",
@@ -31,21 +29,18 @@ SPOTS = {"here": ["this", "place"], "there": ["far", "place"], "outside": ["hous
 MUCH = {"excess": ["more"], "more": ["more"], "most": ["most"], "deficit": ["less"], "less": ["less"], "almost": ["almost"], "?": ["unknown"]}
 MANY = {"many": ["many"], "few": ["few"], "some": ["some"], "most": ["most"]}
 JOINS = {"because": "because", "if": "if", "when": "in", "while": "in", "as": "in", "after": "after", "although": "although", "as-if": "if", "since": "after", "unless": "if"}
-LINKS = {name for name, kind in glyphs.signs().kind.items() if kind == "Links"} | {"do-to"}
+TURNED = {"above": "below", "below": "above", "behind": "before>"}  # links that need another one to point back
+HOURS = {"past", "future", "day", "night", "morning", "evening", "year", "month", "week", "hour", "minute", "time", "yesterday", "tomorrow", "now", "today", "winter", "summer", "spring", "autumn", "always"}
+STOP = "/"  # here a sentence is cut in two
 SUMS = {"union": "and", "disjoint": "without", "and": "count", "or": "cut"}  # 2 + 2, 7 - 2, 5 * 3, and 6 / 2 as "two cut six"
 TIMES = {"how-long": ["unknown", "time"], "when": ["unknown", "time"], "how-often": ["unknown", "count", "time"], "where": ["unknown", "place"]}
 DEEDS = {  # words that mean something else as a deed
-    "do-so": "do", "miss": "wish", "get": "take", "die": "dead", "close": "closed make", "blow": "air push", "type": "machine write", "row": "boat pull", "wonder": "self ask",
-    "spell": "letter say", "sort": "order put", "suit": "pleasant make", "drop": "down let", "photograph": "photo make", "quit": "work end", "seem": "same look", "hold": "hand have",
+    "do-so": "do", "miss": "wish", "get": "take", "die": "dead", "close": "closed", "blow": "air push", "type": "machine write", "row": "boat pull", "wonder": "self ask",
+    "spell": "letter say", "sort": "order put", "suit": "pleasant make", "drop": "down", "photograph": "photo make", "quit": "work end", "matter": "importance", "seem": "same look", "hold": "hand have",
 }
 THINGS = {"boss": "work leader", "life": "alive", "world": "earth", "person": "someone"}
-HOW = {"next": "after one", "friendly": "friend same", "anxious": "worry", "nice": "pleasant", "kind-hearted": "kind", "skilled": "good", "skillful": "good", "well": "good", "stay": "still"}
+HOW = {"next": "future", "friendly": "friend same", "anxious": "worry", "nice": "pleasant", "kind-hearted": "kind", "skilled": "good", "skillful": "good", "well": "good", "stay": "still"}
 FELT = {"rain", "snow", "storm", "thunder", "hail"}
-NAMES = "one two three four five six seven eight nine".split()
-
-
-class Told(list):
-    """One word and what it tells: "know [ man must dead ]"."""
 
 
 class Say:
@@ -57,6 +52,7 @@ class Say:
 
     def start(self):
         self.names, self.missing, self.voice, self.doer, self.things = {}, [], None, None, False
+        self.last, self.crowd = None, False  # who the sentence before was about, and whether anyone else was in it
 
     # ---- Words ----
 
@@ -87,13 +83,9 @@ class Say:
         return self.words(DEEDS.get(name) or translate.DEEDS.get(name, name))
 
     @staticmethod
-    def pack(some):
-        return some if len(some) < 2 else ["[", *some, "]"]
-
-    def row(self, parts):
-        """Parts side by side. The first one can stand as it is, since each word narrows all that comes after it."""
-        parts = [part if len(part) < 2 or not set(CLAIMS) & set(part) or part[0] == "[" else self.pack(part) for part in parts if part]
-        return [sign for k, part in enumerate(parts) for sign in (part if k == 0 or all(s in glyphs.DIGITS for s in part) else self.pack(part))]
+    def row(parts):
+        """Parts side by side."""
+        return [sign for part in parts if part for sign in part]
 
     def number(self, n):
         return [glyphs.DIGITS[int(d)] for d in str(abs(int(n)))] if str(n).lstrip("-").isdigit() else self.word(str(n))
@@ -109,7 +101,7 @@ class Say:
     def name(self, name):
         """Someone called Wolf is "wolf called". A name that is no word is a number: "one called"."""
         if name not in self.names:
-            words = [w for w in self.it.idea(name).split() if w not in CLAIMS]
+            words = [w for w in self.it.idea(name).split() if w not in MODES]
             known = next((k for k in self.names if k.split()[0] == name.split()[0]), None)
             self.names[name] = self.names[known] if known else [*[s for w in words for s in self.word(w)], "called"] if words else [*self.number(1 + sum(v[0] in glyphs.DIGITS for v in self.names.values())), "called"]
         return self.names[name]
@@ -139,8 +131,11 @@ class Say:
             return ["this"]
         return HE.get(pron) or self.word(pron)
 
-    def thing(self, np):
-        """Someone or something: whose, where, which, how many, what kind, and then what it is."""
+    def thing(self, np, after=False):
+        """Someone or something: whose, which, how many, what kind, and then what it is.
+
+        Where it is, and what it does, stands before it if more follows. After what is
+        done to it, all that can stand behind it: "I eat bread by you make"."""
         if np is None or np.gap:
             return []
         if np.items:
@@ -148,7 +143,7 @@ class Say:
             return [sign for k, one in enumerate(some) for sign in ([] if k == 0 else [np.conj or "and"]) + one]
         if np.deed is not None:
             return self.clause(np.deed)
-        parts, head = [], []
+        parts, head, tail = [], [], []
         if np.name:
             head = self.name(np.name)
         elif np.words:
@@ -157,8 +152,15 @@ class Say:
             head = self.pronoun(np)
         if np.owner is not None and not np.gap:
             parts.append(["self"] if self.mine(np) else self.thing(np.owner))
-        parts += [self.near(way, where) for way, where in np.pps or []]
-        parts += [self.relative(rel) for rel in np.rels or []]
+        for way, where in np.pps or []:
+            if after and way != "of" and where is not None and not where.gap:
+                tail += [self.forward(self.way(way)), *self.thing(where, True)]
+            else:
+                parts.append(self.near(way, where))
+        for rel in np.rels or []:
+            before, behind = self.relative(rel, after)
+            parts.append(before)
+            tail += behind
         if np.here:
             parts.append(["this"])
         if np.asks and np.number != "?":
@@ -191,62 +193,83 @@ class Say:
         if np.title and not np.name:  # a man called Wolf: from now on he's only "wolf called"
             parts.append(self.name(np.title))
         parts.append(head)
-        return parts[0] if len(parts) == 1 else self.row(parts) or ["thing"]
+        return (self.row(parts) or ["thing"]) + tail
 
     def mine(self, np):
-        """Whether it belongs to the one who does it: she lost her key, "woman : self key lose"."""
+        """Whether it belongs to the one who does it: she lost her key, "woman lose self key"."""
         own, doer = np.owner, self.doer
         if own.items or own.words or own.name or np.notmine or own.notmine or doer is None or doer is np:
             return False
         return own.pron == doer.pron or own.pron in ("he", "she", "it") and not doer.pron and not doer.many and not doer.items or own.pron == "they" and not doer.pron and bool(doer.many or doer.items)
 
+    def way(self, way):
+        """An English preposition as a link between two things."""
+        return SIDES.get(way) or WAYS.get(way) or (way if way in self.signs.shape else "about")
+
+    def forward(self, link):
+        """The link that points at what comes after it."""
+        return link + ">" if link + ">" in self.signs.shape else link
+
     def near(self, way, where):
-        """A link before a thing: "the house by the sea" is "sea near house"."""
+        """A link that points back: "the house by the sea" is "sea near house"."""
         if where is None or where.gap:
             return []
         if way == "of":
             return self.thing(where)
-        link = SIDES.get(way) if way != "around" else "around"
-        link = link or WAYS.get(way) or (way if way in self.signs.shape else "about")
-        return [*self.thing(where), "with" if way == "with" else link]
+        link = self.way(way)
+        return [*self.thing(where), TURNED.get(link, link)]
 
-    def relative(self, rel):
-        """The dog that sleeps, and the dog that she fears: "sleep dog", "[woman fear] do-to dog"."""
+    def relative(self, rel, after):
+        """What goes before the thing, and what goes behind it."""
         if isinstance(rel, (Group, Join)):
-            some = rel.items if isinstance(rel, Group) else [rel.main]
-            return self.row([self.relative(one) for one in some])
+            some = [self.relative(one, after) for one in (rel.items if isinstance(rel, Group) else [rel.main])]
+            return [sign for one, _ in some for sign in one], [sign for _, one in some for sign in one]
         lost = rel.subj is not None and rel.subj.gap
         mods, core, links = self.about(rel, None if lost else rel.subj, whole=lost)
-        front = [sign for link in links for sign in self.pack([*link[1], link[0]])] if len(links) > 1 else [*links[0][1], links[0][0]] if links else []
+        rest = [sign for link in links for sign in self.linked(link)]
         if lost:
-            return self.row([front, [*mods, *core]] if not mods else [[*front, *mods, *core]])
+            if rel.passive or not (mods or rest or rel.obj is not None or rel.inner):  # the broken cup, the sleeping dog
+                return [*mods, *core, *rest], []
+            return ([], [*mods, *core, *rest]) if after else ([], [*mods, *core, *rest, STOP])
         who = self.thing(rel.subj)
-        said = [*self.joined(who, mods, core), *(["do-to"] if rel.obj is not None and rel.obj.gap else [])]
-        return self.row([said, front]) if front else said
+        if after:  # the bread that you made
+            return [], [*mods, *core, "by", *who, *rest]
+        return [*who, *mods, *core, *([links[-1][0]] if links and not links[-1][1] else [])], []
 
-    # ---- Claims ----
+    def linked(self, link):
+        way, np = link[:2]
+        if way == "in" and self.when(np) and not self.exact:  # a time needs no link: "two hour"
+            return np
+        return [self.forward(way), *np]
+
+    @staticmethod
+    def when(np):
+        """Whether a thing is a time."""
+        return bool(HOURS & set(np[-1:]))
+
+    # ---- What happens ----
 
     def link(self, way, where, verb=None):
-        """A link after the claim: "man dead in> morning". It takes what comes after it."""
+        """A link that points forward: "man dead in> morning"."""
         if where is None or where.gap:
             return None
-        np = ["self"] if where.pron == "each-other" else self.thing(where)
+        np = ["self"] if where.pron == "each-other" else self.thing(where, True)
         time = self.it.english.is_time(where) if where.words or where.number else False
         if way == "by" and time:
             return ("in", np) if where.number else ("before", np)
         if way == "for" and time and where.owner is None and where.det != "the" and where.rank is None and not (where.words and where.words[0][0] == "first"):  # for two hours: all of them
-            return "in", ["all", *np] if np[0] != "all" else np
+            return "in", np
         if way in SIDES and not time and not (way == "by" and (verb is None or verb in translate.MOTION or where.words and where.words[-1][0] in translate.RIDES)) and not (way == "around" and verb in translate.MOTION):
             if way == "on" and (verb is None or not where.words or where.words[-1][0] not in translate.PAINTED | {"table", "chair", "bed", "floor", "roof", "ground", "head", "sofa", "shelf", "desk"}):
                 return "in", np
-            return "in", [*np, SIDES[way], "place"]
+            return SIDES[way], np
         if way == "like" or way == "same-as":
             return "like", np
         return WAYS.get(way, "about"), np
 
     def said(self, c):
-        """A clause without who does it: what stands in the place of the claim, what is said, and its links."""
-        mods, links, how, before = [], [], [], []
+        """A clause without who does it: can, not and the like, what happens and what it is done to, and its links."""
+        mods, links, how, before, late = [], [], [], [], []
         verb, obj, comp = c.verb, c.obj, c.comp or []
         if c.asks == "whether" and c.degree != "?":
             mods.append("is-it-so")
@@ -272,15 +295,19 @@ class Say:
             elif word in PLACED:
                 links.append(("in", self.word(word)))
             else:
-                more = [*(self.thing(than[0]) if than and isinstance(than[0], Np) else []), *(["same"] if degree == "as" else ["than"] if than and degree == "more" else MUCH.get(degree, []))]
-                how.append([*more, *self.quality(word)])
+                if than and isinstance(than[0], Np) and degree in ("as", "more"):
+                    late = [*self.quality(word), "same" if degree == "as" else "than", *self.thing(than[0], True)]
+                else:
+                    how.append([*MUCH.get(degree, []), *self.quality(word)])
         for np in c.times or []:
-            links.append(("in", self.thing(np)))
+            links.append(("in", [*self.thing(np), "past"] if np.ago and np.words else ["far", "time"] if np.ago else self.thing(np)))
         way = {"where": "in", "when": "in", "how-long": "in", "how-often": "in", "why": "because", "how": "using"}.get(c.asks)
         if way:
             links.append((way, TIMES.get(c.asks, ["unknown"])))
         if c.fill is not None and obj is not None and obj.gap:
             obj = c.fill
+        elif c.fill is not None and verb == "be" and not any(where is not None and where.gap for _, where in c.pps or []):  # who you are
+            comp = [c.fill]
         elif c.fill is not None and not any(one == "like" for one, _ in c.pps or []):
             links.append(("in", self.thing(c.fill)))
         if c.degree:
@@ -292,22 +319,22 @@ class Say:
                 how.append(["unknown", "like"])
                 continue
             if one == "of" and comp and where is not None and not where.gap:  # afraid of death
-                links.append(("about", self.thing(where)))
+                late = self.thing(where, True)
             elif found := self.link(one, where, verb):
                 links.append(found)
         if c.to is not None and not c.to.gap:
-            links.append(("to", ["self"] if c.to.pron == "each-other" else self.thing(c.to)))
+            links.append(("to", ["self"] if c.to.pron == "each-other" else self.thing(c.to, True)))
         for one in comp:
             if not isinstance(one, Np) and one[0] == "at" and (found := self.link(one[1], one[4], verb)):
                 links.insert(0, found)
         for one, deed in c.deeds or []:
-            links.append((WAYS.get(one, "about"), self.packed(deed)))
+            links.append((WAYS.get(one, "about"), self.clause(deed)))
         if c.aim is not None:
-            links.append(("to", self.packed(c.aim)))
+            links.append(("to", self.clause(c.aim)))
         if c.also is not None:
-            links.append(("in", self.packed(c.also)))
+            links.append(("in", self.clause(c.also)))
         if c.than is not None:  # she prefers tea to coffee
-            how.append([*self.thing(c.than), "than", *(["less"] if c.fewer else [])])
+            late = [*(["less"] if c.fewer else []), "than", *self.thing(c.than)]
             if obj is not None and obj.more:
                 obj = obj.but(more=None)
                 if obj.pron == "those":  # she earns less than him
@@ -320,7 +347,7 @@ class Say:
         if c.best:
             how.append(["most"])
         if c.alike is not None:
-            how.append([*self.thing(c.alike), "same"])
+            late = ["same", *self.thing(c.alike)]
         if verb in ("need", "must") and obj is not None and not obj.gap and not c.inner:  # we need a car: we must have one
             mods, verb = [*mods, "must"], "have"
         inner = None
@@ -335,45 +362,45 @@ class Say:
             inner = kind, tree
             if kind == "to" and isinstance(tree, Clause) and (obj is None or obj.gap) and verb != "be":
                 more, some, others = self.said(tree)
-                if not more and not others and not tree.inner and "[" not in some and tree.subj is None:  # he stopped crying: "cry end"
+                if not more and not others and not tree.inner and tree.subj is None:  # he stopped crying: "cry end"
                     inner, before = None, some
         what = self.states(c, comp)
         if verb == "be" or verb is None:
-            core = self.row([*how, *what]) if what or how else []
+            core = self.row([*how, *what, late]) if what or how else []
             if not core:
                 core = [] if links else ["exist"]
         elif verb == "exist" and c.there:
             core = ["exist"]
         else:
-            name = before if before else ["self"] if self.is_self(c, obj) else [] if obj is None else self.thing(obj)
+            name = before if before else ["self"] if self.is_self(c, obj) else [] if obj is None else self.thing(obj, True)
             if verb in FELT and c.subj is not None and c.subj.pron == "it":
                 core = self.row([*how, self.deed(verb)])
             else:
                 deed = self.deed("become" if what and verb in ("get", "fall", "turn", "go", "grow") else verb)
-                core = self.row([name, *how, deed])
+                if name[-len(deed):] == deed or verb == "make" and not what and obj is not None and obj.words and self.it.latis.topic.get(obj.words[-1][0]) == "28-one-idea":  # to sing a song is one thing, and so is to make a choice
+                    deed = []
+                core = self.row([*how, deed, name, late])
+                late = []
             if what and (obj is None or c.passive):  # he became a doctor
-                core = self.row([*how, *what, deed])
+                core = self.row([*how, deed, *what])
             elif what:  # it made him happy
-                core = self.row([*how, deed]) + ["[", *self.joined(name, [], self.row(what)), "]"]
+                core = self.row([*how, deed, name, *what])
         if inner:
             kind, tree = inner
             if kind in ("too", "so", "enough") or verb == "be":
-                links.append(("to" if kind in ("too", "so", "enough") else "because" if kind == "to" else "about", self.packed(tree)))
+                links.append(("to" if kind in ("too", "so", "enough") else "because" if kind == "to" else "about", self.clause(tree)))
             else:
                 ask = ["is-it-so"] if kind == "whether" and getattr(tree, "degree", None) != "?" else []
                 tree_said = self.clause(tree, ask=kind if kind in ("where", "when", "why", "how") else None, mods=ask)
                 same = tree.subj if isinstance(tree, Node) and not isinstance(tree, (Group, Join)) else None
                 if kind == "does" and obj is not None and not obj.gap and same is not None and self.thing(same) == self.thing(obj):
-                    core = [*how_row(self, how, self.deed(verb))]
-                core = (Told if len(core) == 1 else list)([*core, "[", *tree_said, "]"])
+                    core = self.row([*how, self.deed(verb)])
+                core = [*core, *tree_said]
         return mods, core, links
 
     @staticmethod
     def is_self(c, obj):
         return obj is not None and (obj.pron == "each-other" or obj.own and c.subj is not None and obj.pron == c.subj.pron)
-
-    def packed(self, tree):
-        return ["[", *self.clause(tree), "]"]
 
     def states(self, c, comp):
         """What something is: old, a doctor, older than me."""
@@ -382,21 +409,21 @@ class Say:
             if not isinstance(one, Np) and one[0] == "at":  # that is a link
                 continue
             if isinstance(one, Np):
-                out.append(self.thing(one))
+                out.append(self.thing(one, True))
                 continue
             kind, word, degree, _, than = one
             if kind == "years-more":
-                out.append([*self.thing(than), "than", *self.amount(word), "year", "old"])
+                out.append([*self.amount(word), "year", "old", "than", *self.thing(than)])
                 continue
             than = self.thing(than) if isinstance(than, Np) else []
             if kind == "who":
-                out.append(than)
+                out.append(self.thing(one[4], True) if isinstance(one[4], Np) else than)
             elif kind == "more":
-                out.append([*than, "than", *self.quality(word)])
+                out.append([*self.quality(word), "than", *than])
             elif kind == "less":
-                out.append([*than, "than", "less", *self.quality(word)])
+                out.append(["less", *self.quality(word), "than", *than])
             elif kind == "as":
-                out.append([*than, "same", *self.quality(word)])
+                out.append([*self.quality(word), "same", *than])
             elif kind == "aged":
                 out.append([*self.amount(word), *self.noun(degree or "year"), "old"])
             elif kind == "count":
@@ -404,19 +431,6 @@ class Say:
             else:
                 out.append([*MUCH.get("?" if kind == "how-old" else degree, []), *self.quality(word)])
         return out
-
-    def joined(self, who, mods, core):
-        """Who, the claim and what is said. ":" goes where something else could be read."""
-        if mods:
-            return [*who, *mods, *core]
-        if not who:
-            return core
-        if not core:
-            return who
-        one = len(core) == 1 or type(core) is Told
-        if len(who) == 1 and who[0] in ALONE or one and not any(sign in LINKS or sign == "[" for sign in who + ["["] * ("called" in who)):
-            return [*who, *core]
-        return [*who, ":", *core]
 
     def about(self, c, doer, whole=False):
         """What a clause says, while it is known who does it."""
@@ -427,10 +441,10 @@ class Say:
             self.doer = before
 
     def clause(self, tree, ask=None, mods=(), top=False):
-        """A claim as a row of signs."""
+        """A clause as a row of signs."""
         if isinstance(tree, Group):
             some = [self.clause(one, ask, mods) for one in tree.items]
-            return [sign for k, one in enumerate(some) for sign in ([tree.conj or "and"] if k else []) + self.pack(one)]
+            return [sign for k, one in enumerate(some) for sign in ([tree.conj or "and"] if k else []) + one]
         if isinstance(tree, Join):
             return self.join(tree)
         if ask:
@@ -449,29 +463,72 @@ class Say:
             doer = next((np for way, np in tree.pps or [] if way == "by"), None)
             place = doer is not None and not self.it.english.is_time(doer)
             who = self.thing(doer) if place else []
-            core = self.row([theme, core]) if theme else core
-            said = self.joined(who, extra, core) if who else [*(extra or [":"]), *core]
+            core = [*theme, *extra, *core, "by"] if theme and not who else self.row([core, theme]) if theme else core
+            extra = [] if theme and not who else extra
+            if top:
+                self.last = tree.subj if theme and not who else None
+            said = [*who, *extra, *core]
         elif tree.verb in FELT and who is not None and who.pron == "it":
-            said = [*(extra or [":"]), *core]
+            said = [*extra, *core]
         else:
-            who = [] if who is None or who.gap else self.thing(who)
-            if not core:  # the knife is on the table
-                core = ["exist"] if links else []
-            said = self.joined(who, extra, core)
+            again = top and not self.crowd and self.again(tree, who)
+            if top:
+                self.last = who
+                self.crowd = self.others(tree, who)
+            who = [] if who is None or who.gap or again else self.thing(who)
+            said = [*who, *extra, *core]
+        early = [np for link, np in links if link == "in" and self.when(np) and not self.exact and "unknown" not in np] if top else []
         for link, np in links:
-            said += [link + ">", *np]
-        return said
+            if np not in early:
+                said += self.linked((link, np))
+        return [*[sign for np in early for sign in np], *said]
+
+    def others(self, tree, who):
+        """Whether anyone else is in a sentence: then the next one has to say who it's about."""
+        def look(some):
+            if isinstance(some, Np):
+                if some is not who and not some.gap and (some.name or some.pron in ("i", "you", "he", "she", "we", "they", "someone") and not (who is not None and who.pron == some.pron) or some.words and self.it.english.folk(some)):
+                    return True
+                if some is who:
+                    return any(look(one) for one in (some.items or [], some.rels or []))
+            return any(look(one) for one in (vars(some).values() if isinstance(some, Node) else some if isinstance(some, (list, tuple)) else ()))
+        return look(tree)
+
+    def again(self, tree, who):
+        """Whether it's still about the same one: then nobody has to say so."""
+        last = self.last
+        if self.exact or who is None:
+            return False
+        if tree.order and who.pron == "you":
+            return True
+        if last is not None and (who is last or not who.pron and not who.det == "a" and self.thing(who) == self.thing(last)):
+            return not tree.asks
+        if last is None or who.items or tree.asks:
+            return False
+        if who.pron and not who.words and who.pron == last.pron:
+            return who.pron in HE and who.pron not in ("this", "someone", "nobody", "everyone", "everything", "nothing", "something")
+        if last.pron:
+            return False
+        names = {last.name} | {w for w, _ in last.words or []}
+        people = bool(last.name) or self.it.english.folk(last)
+        if who.pron == "he":
+            return people and not last.many and not last.items and not names & translate.WOMEN and not names & {"woman", "girl", "mother", "sister", "wife", "aunt", "daughter", "queen", "grandmother"}
+        if who.pron == "she":
+            return people and not last.many and not last.items and not names & translate.MEN and not names & {"man", "boy", "father", "brother", "husband", "uncle", "son", "king", "grandfather"}
+        if who.pron == "they":
+            return bool(last.many or last.items)
+        return who.pron == "it" and not people and not last.many
 
     def join(self, tree):
-        """Two claims: "I happy because> [ you come"."""
+        """Two clauses: "I happy because> you come"."""
         main, sub, kind = tree.main, tree.sub, tree.kind
         if kind == "before":  # he ate before he left: he left after he ate
-            return [*self.clause(main), "before>", *self.packed(sub)]
+            return [*self.clause(main, top=True), "before>", *self.clause(sub)]
         if kind == "if" and isinstance(main, Node) and getattr(main, "modal", None) == "would":
             main = main.but(modal=None)
         if kind == "unless":
             sub = sub.but(neg=not sub.neg)
-        return [*self.clause(main), JOINS.get(kind, "in") + ">", *self.packed(sub)]
+        return [*self.clause(main, top=True), JOINS.get(kind, "in") + ">", *self.clause(sub)]
 
     # ---- Texts ----
 
@@ -481,7 +538,7 @@ class Say:
             out += self.each(tree)
             if many := self.many(tree):  # who "they" are in the next one
                 self.things = not self.it.english.folk(many[0])
-        return [self.closed(one) for one in out if one]
+        return [one for one in out if one]
 
     def many(self, tree):
         """The things in a sentence that there is more than one of: who it's about comes first."""
@@ -501,14 +558,7 @@ class Say:
             late = tree.so or tree.inner and tree.inner[0] == "so" and tree.inner[1]
             if late:  # he speaks so fast that I can't follow
                 return [self.clause(tree.but(so=None, inner=None if tree.inner and tree.inner[0] == "so" else tree.inner)), [*self.clause(late), "because>", "this"]]
-        return [self.clause(tree)]
-
-    @staticmethod
-    def closed(row):
-        """At the end of a sentence, nothing has to be closed."""
-        while row and row[-1] == "]":
-            row = row[:-1]
-        return row
+        return [self.clause(tree, top=True)]
 
     def text(self, english, exact=False):
         """A whole text: (English, [rows of signs]) for each English sentence."""
@@ -528,13 +578,23 @@ class Say:
                         self.meet(trees, sentence)
                         made = self.sentences(trees or [])
             except (KeyError, TypeError, AttributeError, ValueError, IndexError):
-                if DEBUG:
-                    raise
-            out.append((shown, made))
+                pass
+            out.append((shown, self.cut(made)))
+        return out
+
+    @staticmethod
+    def cut(rows):
+        """What stands behind a STOP is a sentence of its own, about the same one."""
+        out = []
+        for row in rows:
+            some = [[]]
+            for sign in row:
+                some.append([]) if sign == STOP else some[-1].append(sign)
+            out += [one for one in some if one]
         return out
 
     def sum(self, sentence):
-        """Two plus two is four: "two and two : four"."""
+        """Two plus two is four: "two and two same four"."""
         words, _ = compute.read(sentence, NUMBERS) or ([], None)
 
         def row(text):
@@ -546,26 +606,26 @@ class Say:
                 raise ValueError(name)
             if name == "or":
                 some = some[::-1]
-            return [sign for k, one in enumerate(some) for sign in ([SUMS[name]] if k else []) + (one if all(s in glyphs.DIGITS or s == "this" for s in one) else self.pack(one))]
+            return [sign for k, one in enumerate(some) for sign in ([SUMS[name]] if k else []) + one]
 
         out = []
         if len(words) == 4 and words[2:] == ["excess(x)", "deficit(y)"]:  # five is more than two
             more, less = (grids.split(word.partition("(")[2][:-1], ",")[1] for word in words[:2])
-            return [[*row(more), ":", *row(less), "than", "more"]]
+            return [[*row(more), "more", "than", *row(less)]]
         for word in words:
             name, _, inside = word.partition("(")
             both = grids.split(inside[:-1], ",")
             if name in ("equal", "distinct"):
                 both.sort(key=lambda one: "(" not in one)
-                out.append([*row(both[0]), ":" if name == "equal" else "not", *row(both[1])])
-            elif name == "unknown" and out and out[-1][-2:] == [":", "this"]:
+                out.append([*row(both[0]), "same" if name == "equal" else "not", *row(both[1])])
+            elif name == "unknown" and out and out[-1][-2:] == ["same", "this"]:
                 out[-1][-1] = "unknown"
             elif name == "unknown":
                 out.append(["this", "unknown"])
         return out
 
     def speech(self, frame, said):
-        """"I am cold," said the king: "king say [ I cold"."""
+        """"I am cold," said the king: "king say I cold"."""
         trees = self.it.read(frame)[0] if frame else None
         before = self.sentences(trees[:-1]) if trees else []
         first = trees[-1][1] if trees else None
@@ -579,12 +639,6 @@ class Say:
                 else:
                     inner = self.sentences(self.it.read(part.strip())[0] or [])
                 for one in inner:
-                    out.append([*(self.clause(first) if first is not None and not out else []), *(["["] if first is not None and not out else []), *one])
+                    out.append([*(self.clause(first) if first is not None and not out else []), *one])
         return [*before, *out]
 
-
-def how_row(self, how, deed):
-    return self.row([*how, deed])
-
-
-DEBUG = False

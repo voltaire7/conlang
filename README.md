@@ -1,6 +1,6 @@
 # Latis
 
-Latis is a constructed language where a glyph is a compass. In its centre is the thing itself, and every line is a step from there: around it, inside it, before it, after it. It's dense, about seven glyphs for a sentence, and still built from pieces that mean something.
+Latis is a constructed language where a glyph is a compass. In its centre is the thing itself, and every line is a step from there: around it, inside it, before it, after it. It's dense, about nine glyphs for every ten English words, and still built from pieces that mean something.
 
 This is a whole story, *The machine in the house*, and then some examples:
 
@@ -28,7 +28,7 @@ Every path starts at the centre, and steps add up. This is *house*:
 
 Nothing in it is about people, walls or a roof.
 
-**Half a turn makes the opposite**, because it turns every step around. *Hot* and *cold*, *day* and *night*, *begin* and *end*, *friend* and *stranger* are the same glyph, turned. 51 signs are made that way, and no other two signs are allowed to be each other's half turn.
+**Half a turn makes the opposite**, because it turns every step around. *Hot* and *cold*, *day* and *night*, *begin* and *end*, *friend* and *stranger* are the same glyph, turned. 50 signs are made that way, and no other two signs are allowed to be each other's half turn.
 
 The other rules for shapes:
 
@@ -37,7 +37,7 @@ The other rules for shapes:
 - at most three lines meet at a point, and at most two corners are sharp
 - two signs differ in at least two lines
 
-11,278 shapes follow the first three, and 920 of them are signs. The others can be read too, but nothing in the dictionary is called that. On the website you can draw one and see what it says.
+11,278 shapes follow the first three, and 911 of them are signs. The others can be read too, but nothing in the dictionary is called that. On the website you can draw one and see what it says.
 
 All signs are in [`glyphs.txt`](glyphs.txt), and [drawn here](glyphs.svg). Language models described each word by hand, mostly a few ways each. A program then chose among those descriptions, or changed one a little, so that no two signs look alike.
 
@@ -45,9 +45,9 @@ The rules come from [accelerando-8192](https://github.com/gillverd/accelerando-8
 
 ### Words
 
-**869 common words have a sign of their own.** Those you have to learn.
+**863 common words have a sign of their own.** Those you have to learn.
 
-**The other 7,737 are phrases** of two to four signs. Each one narrows the ones after it, and the last one says what it is:
+**The other 7,575 are phrases** of two to four signs. Each one narrows the ones after it, and the last one says what it is:
 
 | Word | Signs |
 |---|---|
@@ -58,16 +58,22 @@ The rules come from [accelerando-8192](https://github.com/gillverd/accelerando-8
 
 ### A sentence
 
-> who, claim, what, links
+A sentence is a chain, and every sign holds on to its neighbours:
 
 | Latis | It says |
 |---|---|
-| sea near house : old | the house near the sea is old |
-| man was sea see | the man saw the sea |
-| woman fear do to dog : man bite | the dog that the woman fears bites the man |
-| machine know [ man must dead | the machine knows that the man has to die |
+| dog bite man | the dog bites the man |
+| woman fear dog bite man | the dog that the woman fears bites the man |
+| machine know man must dead | the machine knows that the man has to die |
+| man in→ house | a man in a house |
+| house ←in man old | the man in the house is old |
+| man bite by | the man was bitten, by whoever |
 
-The order always counts: each word narrows the next. What a deed is done to stands before the deed. Time and number are left open unless you write them, and the claim sign **:** is left out where nothing can be misread. [`grammar.md`](grammar.md) teaches all of it.
+What happens stands between who does it and what it's done to. What stands before a thing narrows it (*old man*), and what stands after it says something about it (*man old*). A thing in the middle belongs to both sides. So there are no brackets, no colons and nothing else that only holds a sentence together.
+
+**There are no kinds of words.** Every sign names a thing or a happening: *movement* is also *to move*, and *sun* is also *sunny*. So *stone movement* is "the stone moves" or its movement, and *man movement stone* is "the man moves the stone".
+
+Whatever you leave out stays open: when it is, how many there are, who does it. The more you write, the more exact it gets. [`grammar.md`](grammar.md) teaches all of it.
 
 A text is one big grid, filled from side to side. There's no space between glyphs, and an empty cell ends a sentence.
 
@@ -79,11 +85,23 @@ Partly. Language models that had never seen Latis were tested, not people:
 |---|---|
 | a common word from its lines, one of five | 101 of 200 (luck would be 40) |
 | a rare word from its phrase, with nothing to choose from | 68 of 100, and 20 more were a close synonym or the second guess |
-| whole sentences, written with the names of the signs, after reading the grammar once | 69 of 80 kept their whole meaning, 4 lost a detail, and 7 were wrong |
+| whole sentences, written with the names of the signs, after a short explanation of the grammar | 61 or 62 of 80 kept their whole meaning, depending on the judge |
 
 So the lines are a hint and not a definition. In the version before this one, common words had glyphs whose lines were left over from other words, and only 27% were picked from five.
 
-The phrases and sentences were judged by the AI that built this version, so those two numbers are softer than the first. Five of the seven wrong sentences had lost something in the translator, such as *the fifth floor*. Those five are fixed, but they weren't tested again. *I'm sorry about the noise* and *we were about to eat when the phone rang* still go wrong. The readers also found *in→* too vague for time, and *more* too vague for *very* and *too*. That's still so.
+The phrases were judged by the AI that built this version, so that number is softer than the others. All tests were made before words like *move* and *movement* became one sign.
+
+**The chain is shorter, and a little harder to read.** Before it, Latis had a colon between who and what, and brackets around everything that belongs together. On the same 80 sentences:
+
+| | Signs | Whole meaning kept |
+|---|---|---|
+| with colons and brackets | 1,298 | 64 or 65 |
+| the chain | 1,037 | 61 or 62 |
+| no order at all, on 80 other sentences | | 53 to 61, against 67 for the chain |
+
+If it can be read both ways, like *dog bite man*, order is what saves it: the chain got 16 of 16 such sentences, and no order at all got 2 to 4. That's why the order stays.
+
+What readers found hardest is where a rare word made of several signs ends. *I'm sorry about the noise* and *we were about to eat when the phone rang* still go wrong. *More* is too vague for *very* and *too*.
 
 ## The atoms
 
@@ -114,7 +132,7 @@ An atom comes before what it takes, and always takes the same number of things. 
 | fear | equal interior x potential disjoint interior x interior x | what is in here is that its insides could come apart |
 | because | equal potential successor x actual y | everything that could come after it is that |
 
-There are no nouns or verbs. *x* is "it" and *y* is "the other". Turn the first atom around and you often get the opposite word: *old* and *young*, *learn* and *forget*, *because* and *although*.
+There are no nouns or verbs here either. *x* is "it" and *y* is "the other". Turn the first atom around and you often get the opposite word: *old* and *young*, *learn* and *forget*, *because* and *although*.
 
 **Not** isn't the opposite. *Not old* only says that nothing is so of "a lot came before it", and *young* says that little did. Something can be neither.
 
@@ -159,7 +177,7 @@ How that compares with other languages, and with Sanskrit most of all, is in [`e
 
 ## The dictionary
 
-The story needs 76 words. [`dictionary/`](dictionary) adds about 8,600 more, and 2,700 other names for them. They're made from each other, but never in a circle, so every one of them unfolds into atoms:
+The story needs 76 words. [`dictionary/`](dictionary) adds about 8,500 more, and 2,800 other names for them. They're made from each other, but never in a circle, so every one of them unfolds into atoms:
 
 | Word | Made of | So it says |
 |---|---|---|
@@ -252,9 +270,9 @@ You need Python 3.9 or newer, and nothing else.
 ./glyphs.py                     # check every sign and phrase
 ./glyphs.py show cold           # what its lines say
 ./glyphs.py try "B>O I>A"       # is this shape free for a new sign?
-./glyphs.py read "man dead in> morning"   # what is what in a sentence
+./glyphs.py read "man dead in> morning"   # what each sign does
 ./glyphs.py draw                # draw the signs and the texts again
-./sounds.py say "old man : sea see"       # how it sounds
+./sounds.py say "old man see sea"         # how it sounds
 ```
 
 ```bash

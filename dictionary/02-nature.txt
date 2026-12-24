@@ -170,7 +170,6 @@ ray-x, x-ray = light across
 laser = light straight strong
 flash = light sudden
 beam = light line
-reflection, mirror-image = light again opposite(x, y)
 transparent, clear = light(interior x)
 opaque = without(interior x, light)
 colour, color, hue = kind(light, x)
@@ -268,3 +267,4 @@ squeak = sound high small
 rot = food dead spreading
 
 meadowland = field grass
+mirror-image = light again opposite(x, y)

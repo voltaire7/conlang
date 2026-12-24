@@ -30,9 +30,17 @@ Only common words have a sign. All others are a phrase of two to four signs in `
 
 What a word means exactly is written in atoms, in `grids.txt` and `dictionary/`. The atoms and the lines are two layers, and `grammar.md` and `exact.md` explain them.
 
+## No word classes
+
+Every sign names a thing or a happening, and nothing asks which. If English has two words for one idea, Latis has one sign: *move* and *movement*, *happy* and *happiness*, *sun* and *sunny*. Such pairs are in `dictionary/28-one-idea.txt`, or under "The same thing" in `phrases.txt`. Only different things get different words, such as *teach* and *teacher*.
+
+## A sentence is a chain
+
+Every sign holds on to its neighbours. What happens stands between who does it and what it's done to, and a thing in the middle belongs to both sides: *woman fear dog bite man*. What stands before a thing narrows it, and what stands after it says something about it. No sign may only hold a sentence together, so there are no brackets and no claim sign. Repeat as few signs as you can.
+
 ## Vague by default
 
-The order of words always counts. What isn't said stays open, and whoever wants to be exact writes more. Leave out what nobody could misread, above all the claim sign `:`.
+The less you write, the vaguer it is, and the more you write, the more exact it is. What isn't said stays open. Leave out what nobody could misread. Order only has to decide where a sentence could be misread, but the translator always writes the same order. Latis has to stay denser than English: fewer signs than English has words.
 
 ## Text is a grid too
 

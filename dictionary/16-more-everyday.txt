@@ -202,7 +202,6 @@ altar = table god(y) church(exterior x) gift
 lunchtime = time lunch
 bookcase = furniture shelf(interior x) book(interior x)
 compartment = part train(y)
-productivity = work result many
 mentor = teacher old wise
 infidelity = betray marry
 expertise = know excess(skilled)

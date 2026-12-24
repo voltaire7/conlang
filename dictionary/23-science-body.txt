@@ -69,7 +69,6 @@ zit = skin(y) round small red
 dandruff = skin(y) dry hair(exterior y) fall(x)
 incision = cut(y) skin(y) surgeon
 suture = thread sew(x, y) wound(y) doctor
-amputation = surgery cut(x, y) limb(y) remove(x, y)
 laxative = medicine make(x, shit(y)) fast
 stimulant = drug make(x, awake(y)) make(x, active(y))
 opiate = drug flower(predecessor x) sleep(y)

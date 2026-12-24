@@ -24,7 +24,6 @@ besiege, blockade = army(x) surround(x, y) city(y) long
 infiltrate = enter(x, y) secret group(y) enemy
 overthrow, topple, oust = make(x, fall(y)) leader(y) people(x)
 overpower, subdue = win(x, y) fight strong more-than(x, y)
-retaliate, avenge = hurt(x, y) because(hurt(predecessor y, x), angry)
 degrade = humiliate
 ridicule, taunt = laugh(x) make(x, stupid(y)) say
 entice, lure = make(x, want(y)) promise(x, y) good

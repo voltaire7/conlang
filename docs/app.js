@@ -20,7 +20,7 @@ const names = data.atoms.flatMap(([a, b], i) => [[i, a, b], [15 - i, b, a]]).sor
 const words = data.words.map(([name, others, made, code, topic, atoms]) => ({ name, others, made, code, topic, atoms }));
 const entry = new Map(words.flatMap((w) => [w.name, ...w.others].map((n) => [n, w])));
 words.forEach((w) => entry.set(w.name, w));
-const byCode = new Map(words.map((w) => [w.code, w]));
+const byCode = new Map();
 
 // ---- Drawing ----
 
@@ -29,8 +29,9 @@ const glyphOf = (key) => data.glyphs[key.charCodeAt(0) - 0x4e00];
 const keyAt = new Map(data.glyphs.map(([, lines], i) => [lines, String.fromCharCode(0x4e00 + i)]));
 const signs = new Map(data.signs.map(([name, kind, says, key]) => [name, { name, kind, says, key }]));
 const SAYS = Object.fromEntries(data.steps.map(([step, , , says]) => [step, says]));
-/** How a sign is shown: in> as in→. */
-const written = (name) => name.replace(/>$/, "→").replace(/(?<=\w)-(?=\w)/g, " ");
+words.forEach((w) => { if (!byCode.has(w.code) || signs.has(w.name)) byCode.set(w.code, w); });  // "move" and "movement" share a sign
+/** How a sign is shown: "in>" as "in→", and "in" as "←in". */
+const written = (name) => ((signs.has(`${name}>`) ? "←" : "") + name.replace(/>$/, "→")).replace(/(?<=\w)-(?=\w)/g, " ");
 const capital = (some) => some[0].toUpperCase() + some.slice(1);
 const pathsOf = (key) => glyphOf(key)[4].split(" ");
 /** What the lines of a glyph say: "before, around; after". */
@@ -542,7 +543,7 @@ $("#random").addEventListener("click", () => show(words[Math.floor(Math.random()
 
 // ---- The story and the examples ----
 
-const [story, , details, times] = data.texts.map(([, lines]) => lines);
+const [story, , details, kinds, doers, times] = data.texts.map(([, lines]) => lines);
 $("#tell").addEventListener("click", () => {
   let told;
   speak($("#tell"), story.map(([, [code]]) => code), (here) => {
@@ -577,7 +578,7 @@ $("#count").textContent = words.length.toLocaleString("en");
 $("#many").textContent = signs.size;
 for (const name of ["hot", "cold"]) $(`#${name}`).append(el("i", { textContent: [...glyphOf(signs.get(name).key)[3]].map(syllable).join("") }));
 $("#source").value = data.samples[0][0];
-const drawAll = () => { drawField(); tell(now); drawTale($("#details"), details); drawTale($("#times"), times); if (playing?.button === $("#tell")) hush(); drawTale($("#tale"), story); };
+const drawAll = () => { drawField(); tell(now); drawTale($("#details"), details); drawTale($("#times"), times); drawTale($("#kinds"), kinds); drawTale($("#doers"), doers); if (playing?.button === $("#tell")) hush(); drawTale($("#tale"), story); };
 drawPad();
 search();
 drawAll();

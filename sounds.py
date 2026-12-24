@@ -2,7 +2,7 @@
 """How Latis sounds: every glyph is two syllables, for its upper and its lower half.
 
 sounds.py                check every syllable and every word
-sounds.py say TEXT       how a row of signs sounds: "man : sea see"
+sounds.py say TEXT       how a row of signs sounds: "man see sea"
 sounds.py hear SOUND     a sound back into words
 sounds.py record         speak every syllable into docs/sounds.mp3, for the website
                          (needs espeak-ng and ffmpeg)

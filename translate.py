@@ -2463,7 +2463,7 @@ tester = None
 
 
 def written(english):
-    """How the signs of a sentence are tested: "Dogs bark. = dog : loud"."""
+    """How the signs of a sentence are tested: "Dogs bark. = dog bark"."""
     global tester
     if tester is None:
         tester = Translator()

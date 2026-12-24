@@ -13,30 +13,28 @@
 ## Grammar
 # How a sentence is put together. What each one does is in grammar.md.
 
-: = M>B L>A | what follows is said of what comes before
 is-it-so = L C>B R>A | asks whether it is so
 was = I>B B M>B>B | it was so, and no longer has to be
 is = I>B I>A R | it is so right now
 will-be = turned was | it will be so
-not = A>O L R | none of what follows is so
+not = A>O L R | what follows isn’t so
 can = I>B M C | it could be so
 must = A>I A>R L | it can’t be otherwise
 want = M L C | whoever it’s about wants it
-[ = B>O>A>A B>I>A>A | opens a pack: all in it counts as one word
-] = turned [ | closes a pack, but never at the end of a sentence
 and = B>I>A M R>A | this one and that one
 or = O>B B>I B>C C | one of the two
-do-to = B>C A>O | what it’s done to: “woman fear do-to dog” is the dog that the woman fears
-than = B M L>A | compared with what comes before: “cat than old” is older than the cat
+by = B>C A>O | turns a happening around: “man bite by dog” is the man that the dog bites
+than = B M L>A | compared with what comes after it: “dog old than cat”
 self = I>B I>A R>I R>A | whoever does it, again: her own, himself, each other
 called = O>B>I>I O>A | makes a name: “wolf called” is someone called Wolf
 this = O I>A R | it, or the one here
-who = O>B O>A I>R C | someone who isn’t known, and in a question: who?
+who = O>B O>A I>R C | someone who isn’t known: who?
 none = O L>O C>O | not a single one
-unknown = O B>C C | what isn’t known, and in a question: what?
+unknown = O B>C C | what isn’t known: what?
 
 ## Links
-# "A in B" is a B that is in A. Turned by half, a link follows the claim: "man dead in> morning".
+# The arrow points at what it links to. "man in> house" is a man in a house. Turned by
+# half, it points back: "house in man" is the man in the house, and is shown as "house ←in man".
 
 in = O I>R A>I | in or at it
 in> = turned in
@@ -62,10 +60,10 @@ about = O>A O>L I | it’s the topic
 about> = turned about
 although = L>O C R>A | it doesn’t stop it
 although> = turned although
-near = O A>L L | close to it
-above = O>B I A | higher than it
-below = turned above | lower than it
-behind = I B>O B>I A | on its far side
+near = O A>L L | close to it: “sea near house” works both ways
+above = O>B I A | higher: “moon above sea”
+below = turned above | lower: “fish below ship”
+behind = I B>O B>I A | on the far side: “garden behind house”
 between = B>O B>I>A A | with some of it on both sides
 around = O>B>I M L>A | on all sides of it
 
@@ -218,7 +216,6 @@ across = I B>M>C
 add = O>A A>I L>A
 age = I B>M>B A
 agree = B>O>A B>I A
-agreement = I>B I>A B>O A>R
 allow = M L>O C>O
 almost = L C>O C>B R
 alone = B>O>A A L>A
@@ -373,7 +370,6 @@ cut = B A>O L>A>A
 dance = O>B O>A I>M>I
 danger = O L>A C>O
 daughter = I>A B>I M
-death = O B>I A>L>A
 decide = C>B>R R>A
 deep = O>B O>L I>B I>A A
 delicious = O B>O B>C M
@@ -605,9 +601,7 @@ measure = B>C A>I A>R>B
 meat = I B>I B>M A>I
 medicine = I>A A>O L>O
 meet = B>O A>I A>R
-meeting = B>O M>B C
 melt = A>L R>A
-memory = O I>B>O A>I
 message = O>A>I>I I>B
 middle = I>B I>A B A>O A>R
 milk = B>I M>I
@@ -785,7 +779,6 @@ shoulder = O>A B A>I A>L
 shy = O>L>I O>C C
 side = O>A I>A R>I
 silver = O>A>I B>O L
-sing = O>B I M
 sister = B>O B>I C
 sit = B>M A>I>B L
 size = M>B L>O
@@ -921,7 +914,6 @@ weather = O>B O>A B C>B
 wedding = I>A B>O A>O A>R
 week = I B>O>A>A B>I A
 weekend = A M>B>B L
-weigh = I>R A>I M
 weight = I>B>O M
 west = O>B A>I>B
 wet = O>B>I A>L L
