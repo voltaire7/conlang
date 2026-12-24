@@ -331,7 +331,7 @@ SAID = [  # what the website says about it: part of the error, or None
     ("The carrot is a fish.", "“carrot” and “fish”"),
     ("The book is a dog.", "contradicts itself"),
     ("The song is sad. The coat is wet. The soup is sour. The coin is foreign.", None),
-    ("The soldier shoots. The farmer locks the door. The dead phone is old.", None),
+    ("The soldier shoots. The farmer whips the horse. The man shovels snow. The woman pins the paper. The farmer locks the door. The dead phone is old.", None),
 ]
 
 

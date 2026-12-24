@@ -2007,7 +2007,8 @@ class English:
                 break
             extra = 0.35 if t[end:end + 1] == [","] else 0
             for end2, c2, vp in self.vps(end + bool(extra), "fin", False):
-                yield end2, c + c2 + extra + self.disagree(who, vp), vp.but(subj=who)
+                falls = not isinstance(vp, Group) and vp.verb in ("rain", "snow", "hail") and len(who.words or []) > 1  # the man shovels snow: not things that snow
+                yield end2, c + c2 + extra + self.disagree(who, vp) + falls, vp.but(subj=who)
         for end, c, what in self.one(j) if t[j] != "it" else ():  # the darkness he called night
             if end < len(t) and (what.words or what.pron in ("this", "something")):
                 for end2, c2, who in self.one(end + (t[end] == ",")):
