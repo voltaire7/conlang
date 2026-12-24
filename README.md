@@ -90,8 +90,8 @@ A sentence is always about two things, and at first those are *x* and *y*. Words
 
 | Signs | They say |
 |---|---|
-| *new-one*, *new-other*, *new-both* | someone new is here |
-| *that-one*, *that-other*, and a number | it's someone from before |
+| *another*, *another-y*, *another-both* | someone new is here |
+| *back-to*, *back-to-y*, and a number | it's someone from before |
 | *x-third*, *y-third*, *third-fourth* … | from here on, words are about these two. The third is what's around *x* |
 | *x*, *y*, *in-x*, *nobody* … | only the next word is about this |
 | *clause* | the other one is what the next claim says |

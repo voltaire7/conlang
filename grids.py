@@ -686,13 +686,13 @@ class Writer:
         """The shortest way to say one claim while a pair is talked about."""
         if item[0] == "who":
             if [one for one, _ in item[1:]] == list(PAIRS[pair]) and item[1][1] == known + 1:
-                return ["new-both"]
+                return ["another-both"]
             out = []
             for one, n in item[1:]:
                 if one not in PAIRS[pair]:
                     return None
-                place = "one" if one == PAIRS[pair][0] else "other"
-                out += [f"new-{place}"] if n == known + 1 else [f"that-{place}", *self.number(n)]
+                place = "" if one == PAIRS[pair][0] else "-y"
+                out += [f"another{place}"] if n == known + 1 else [f"back-to{place}", *self.number(n)]
                 known = max(known, n)
             return out
         _, name, plain, said, before = item
@@ -818,10 +818,10 @@ def from_signs(latis, some, known=1):
         while given and left and before_all(latis, left[0]):
             before.append(take())
         sign = take()
-        if sign in ("new-one", "new-other", "new-both", "that-one", "that-other"):
+        if sign in ("another", "another-y", "another-both", "back-to", "back-to-y"):
             out = []
-            for one in PAIRS[pair] if sign == "new-both" else PAIRS[pair][sign.endswith("other"):][:1]:
-                n = known + 1 if sign.startswith("new") else int(number())
+            for one in PAIRS[pair] if sign == "another-both" else PAIRS[pair][sign.endswith("-y"):][:1]:
+                n = known + 1 if sign.startswith("another") else int(number())
                 known = max(known, n)
                 out.append(("equal", pointer(one), (str(-n),)))
             return out[0] if len(out) == 1 else ("&", *out)
