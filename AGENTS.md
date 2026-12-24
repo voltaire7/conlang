@@ -2,6 +2,8 @@
 
 ## The language
 
+These six rules don't change unless the owner of the project explicitly says so. If one of them gets in the way, say so and ask, but don't bend it, reword it or add to it.
+
 1. **Glyphs follow accelerando's rules.** They're listed below.
 2. **The meaning of a word can be inferred from the parts of its glyph.**
 3. **Vague by default, and more exact the more you write.**
