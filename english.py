@@ -1509,23 +1509,23 @@ class English:
                 yield from self.helped(k, "base", gap, c0, {**told, **add})
             if form == "fin" and w in DO and (j + 1 == len(t) or t[j + 1:] == ["not"] or t[j + 1] in (",", "and", "but", "too", "also") or t[j + 1:j + 2] == ["not"] and (t[j + 2] in (",", "and", "but") or t[j + 2] in SUBS)):  # but my father did not
                 no = t[j + 1:j + 2] == ["not"]
-                yield j + 1 + no, c0 + 0.1, Clause(verb="do-so", neg=no or None, tense=DO[w], agree=ONE.get(w))
+                yield j + 1 + no, c0 + 0.1, Clause(verb="do-so", neg=no or None, tense=DO[w], agree=ONE.get(w), fin=w)
             if form == "fin" and w in DO:
-                yield from self.helped(j + 1, "base", gap, c0 + 0.1 * (t[j + 1:j + 2] != ["not"]), {**told, "tense": DO[w], "agree": ONE.get(w)})
+                yield from self.helped(j + 1, "base", gap, c0 + 0.1 * (t[j + 1:j + 2] != ["not"]), {**told, "tense": DO[w], "agree": ONE.get(w), "fin": w})
             if form == "fin" and w in HAVE or form == "base" and w == "have" or form == "ing" and w == "having":
                 tense = "before" if w == "had" else "past"
-                yield from self.helped(j + 1, "part", gap, c0, {**told, "tense": tense, "agree": ONE.get(w)})
+                yield from self.helped(j + 1, "part", gap, c0, {**told, "tense": tense, "agree": ONE.get(w), "fin": w})
                 if t[j + 1:j + 2] == ["to"]:
-                    yield from self.helped(j + 2, "base", gap, c0, {**told, "modal": "must", "agree": ONE.get(w), **({"free": True} if form == "base" else {})})
+                    yield from self.helped(j + 2, "base", gap, c0, {**told, "modal": "must", "agree": ONE.get(w), "fin": w, **({"free": True} if form == "base" else {})})
                 for end, c, claim in self.rest(j + 1, "have", gap):
-                    yield end, c0 + c, self.add(claim, {**told, "tense": HAVE.get(w, ""), "agree": ONE.get(w)})
+                    yield end, c0 + c, self.add(claim, {**told, "tense": HAVE.get(w, ""), "agree": ONE.get(w), "fin": w})
             if form == "part" and w == "had":  # he has had a car
                 for end, c, claim in self.rest(j + 1, "have", gap):
                     yield end, c0 + c, self.add(claim, told)
             if form == "fin" and w in BE or (form, w) in (("base", "be"), ("ing", "being"), ("part", "been")):
-                tell = {**told, "tense": BE.get(w, ""), "agree": ONE.get(w)}
+                tell = {**told, "tense": BE.get(w, ""), "agree": ONE.get(w), "fin": w}
                 if w in ("being", "been", "be"):
-                    tell.pop("tense"), tell.pop("agree")
+                    tell.pop("tense"), tell.pop("agree"), tell.pop("fin")
                 if t[j + 1:j + 2] == ["not"] and not gap:  # not fish, but mammals
                     for end, c, first in self.pred(j + 2, False):
                         k = end + (t[end:end + 1] == [","])
@@ -1550,7 +1550,7 @@ class English:
                 agree = {"base": "base", "s": "s"}.get(got) if form == "fin" else None
                 c += 0 if verb in self.verbs or self.is_adjective(verb) else 0.2 if got in ("past", "part", "ing") else 0.4
                 for end2, c2, claim in self.rest(end, verb, gap):
-                    yield end2, c0 + c + c2, self.add(claim, {**told, "tense": "past" if got == "past" else "", "agree": agree})
+                    yield end2, c0 + c + c2, self.add(claim, {**told, "tense": "past" if got == "past" else "", "agree": agree, "fin": t[end - 1] if agree and end == j + 1 else None, "base": verb})
 
     def helped(self, i, form, gap, cost, told):
         """The real verb after a helping one, with small words in between: "has never been"."""
@@ -1989,7 +1989,7 @@ class English:
             if t[k:k + 1] and t[k] in HAVE and t[k + 1:k + 2] == ["been"]:
                 told, k = {**told, "tense": "past"}, k + 1
             if t[k:k + 1] and (t[k] in BE or t[k] in ("be", "been") or t[k] in ("lived", "came", "stood", "lay", "remained", "exists", "exist")):
-                told = {"tense": BE.get(t[k], "past" if t[k] in ("lived", "came", "stood", "lay", "remained") else ""), **told}
+                told = {"tense": BE.get(t[k], "past" if t[k] in ("lived", "came", "stood", "lay", "remained") else ""), "fin": t[k] if t[k] in BE else None, **told}
                 verb = {"lived": "live", "stood": "stand", "lay": "lie", "came": "come"}.get(t[k], "exist")
                 for m, c1, more in self.little(k + 1):
                     for end, c, who in self.np(m):
@@ -2200,10 +2200,10 @@ class English:
             for end, item, c in self.how(i):
                 if t[end:end + 1] and t[end] in BE:
                     for end2, c2, who in self.np(end + 1):
-                        yield end2, c + c2, Clause(verb="be", subj=who, comp=[item], tense=BE[t[end]], asks="how-much")
+                        yield end2, c + c2, Clause(verb="be", subj=who, comp=[item], tense=BE[t[end]], fin=t[end], asks="how-much")
             if t[i + 1:i + 2] and t[i + 1] in BE:  # how was your trip: good or bad
                 for end, c, who in self.np(i + 2):
-                    yield end, c - 0.3, Clause(verb="be", subj=who, comp=[("is", "well" if who.pron in ("you", "he", "she", "they") or self.folk(who) else "good", "?", "", False)], tense=BE[t[i + 1]], asks="how-much")
+                    yield end, c - 0.3, Clause(verb="be", subj=who, comp=[("is", "well" if who.pron in ("you", "he", "she", "they") or self.folk(who) else "good", "?", "", False)], tense=BE[t[i + 1]], fin=t[i + 1], asks="how-much")
         start = i + 1 if w in PREPS and t[i + 1:i + 2] and t[i + 1] in ("who", "whom", "what", "which", "whose") else i
         if t[start] in ("who", "what", "which", "whose", "how-many", "whom"):
             for end, c, who in self.one(start):
@@ -2212,7 +2212,7 @@ class English:
                     yield from ((end2, c + c2, claim.but(fill=who, asks="who")) for end2, c2, claim in self.asked(end, True))
                     if t[end:end + 1] and t[end] in BE:  # who are you
                         for end2, c2, subject in self.np(end + 1):
-                            yield end2, c + c2 - 0.05, Clause(verb="be", subj=subject, comp=[("who", "", "", "", who)], tense=BE[t[end]], asks="who")
+                            yield end2, c + c2 - 0.05, Clause(verb="be", subj=subject, comp=[("who", "", "", "", who)], tense=BE[t[end]], fin=t[end], asks="who")
                     if t[end:end + 2] == ["about"]:
                         yield end, 9, Clause(verb="be", subj=who)
                 else:
@@ -2233,24 +2233,24 @@ class English:
                 if t[end:end + 1] == ["left"] and who.words:
                     end, who = end + 1, who.but(words=[("rest", ""), *who.words])
                 for end2, c2, claim in self.rounds(end, Clause(verb="exist", subj=who, there=True), False):
-                    yield end2, c + c2, claim.but(tense=BE[w], **told)
+                    yield end2, c + c2, claim.but(tense=BE[w], fin=w, **told)
         for end, c, who in self.np(j):
             if w in BE:
-                forms, tell = ("ing", "part", "pred"), {"tense": BE[w]}
+                forms, tell = ("ing", "part", "pred"), {"tense": BE[w], "agree": ONE.get(w), "fin": w}
             elif w in HAVE:
-                forms, tell = ("part",), {"tense": "past"}
+                forms, tell = ("part",), {"tense": "past", "agree": ONE.get(w), "fin": w}
             elif w in DO:
-                forms, tell = ("base",), {"tense": DO[w]}
+                forms, tell = ("base",), {"tense": DO[w], "agree": ONE.get(w), "fin": w}
             elif w in MODALS:
                 forms, tell = ("base",), {"modal": MODALS[w]}
             else:
                 return
             if w in BE and t[end:end + 2] in (["going", "to"], ["about", "to"]):  # what are you going to do
-                yield from ((end2, c2, vp.but(subj=who)) for end2, c2, vp in self.helped(end + 2, "base", gap, c, {**told, "tense": BE[w], "modal": "will"}))
+                yield from ((end2, c2, vp.but(subj=who)) for end2, c2, vp in self.helped(end + 2, "base", gap, c, {**told, "tense": BE[w], "agree": ONE.get(w), "fin": w, "modal": "will"}))
             if w in BE and gap and t[end + 1:end + 2] and t[end + 1] in PREPS and len(t) <= end + 2:  # what is he afraid of
                 for end2, base, form, c2 in self.readings(end):
                     if end2 == end + 1 and form == "base" and self.is_adjective(base):
-                        yield end + 2, c + c2, Clause(verb="be", subj=who, comp=[("is", base, "", "base", False)], pps=[(t[end + 1], GAP)], tense=BE[w], **told)
+                        yield end + 2, c + c2, Clause(verb="be", subj=who, comp=[("is", base, "", "base", False)], pps=[(t[end + 1], GAP)], tense=BE[w], fin=w, **told)
             for form in forms:
                 for end2, c2, vp in self.helped(end, form, gap, c, {**told, **tell, **({"passive": True} if form == "part" and w in BE else {})}):
                     yield end2, c2, self.weather(vp) if who.pron == "it" and vp.verb else vp.but(subj=who)

@@ -280,7 +280,7 @@ async function wake() {
 
 async function translate() {
   const text = $("#source").value.trim(), mine = ++asked;
-  if (!text) return tell({ lines: [], made: [], unknown: [], lost: [], light: [], doubts: [], sums: [], clash: [] });
+  if (!text) return tell({ lines: [], made: [], unknown: [], lost: [], light: [], doubts: [], sums: [], grammar: [], clash: [] });
   if (known.has(text)) return tell(known.get(text));
   try {
     python ??= wake();
@@ -326,6 +326,7 @@ function tell(result) {
   $("#listen").hidden = !glyphs;
   $("#state").textContent = glyphs ? `${glyphs} glyphs in ${result.lines.length} ${result.lines.length === 1 ? "sentence" : "sentences"}` : "Nothing to translate yet";
   $("#notes").replaceChildren(
+    ...result.grammar.map((error) => el("p", { className: "error" }, el("b", { textContent: "Grammar: " }), error)),
     ...result.clash.map(([error]) => el("p", { className: "error" }, el("b", { textContent: "Contradiction: " }), error)),
     ...(result.sums ?? []).map((said) => el("p", {}, el("b", { textContent: said }))),
     ...(result.made.length ? ["Made by rule: ", el("i", { textContent: result.made.join(", ") }), ". "] : []),

@@ -297,6 +297,32 @@ def test_contradictions(failures):
     return len(SAID)
 
 
+GRAMMAR = [  # what the translator says is wrong with the English, and what it should be
+    ("I am red. You am blue.", [("You am", "You are")]),
+    ("I am red. You are blue.", []),
+    ("He have a dog. They is happy.", [("He have", "He has"), ("They is", "They are")]),
+    ("She don't like it.", [("She don't", "She doesn't")]),
+    ("The dogs runs. The dog run.", [("runs", "run"), ("run", "runs")]),
+    ("The dogs in the garden is loud.", [("is", "are")]),
+    ("The man who live here is old.", [("live", "lives")]),
+    ("My brother and I am tired.", [("am", "are")]),
+    ("Is you happy? What do he want?", [("Is you", "Are you"), ("do he", "does he")]),
+    ("If I were you, I would go.", []),
+    ("Ten years is a long time. The police are here.", []),
+    ("He can run. He had a dog. Did she see him?", []),
+    ("Neither of them is here. Let him have it.", []),
+]
+
+
+def test_grammar(failures):
+    """Verbs that don't go with who they're about: you am."""
+    it = translate.Translator()
+    for text, wrong in GRAMMAR:
+        it.text(text)
+        failures.expect([(a, b) for _, a, b in it.mistakes] == wrong, f"'{text}': expected {wrong}, got {it.mistakes}")
+    return len(GRAMMAR)
+
+
 DOUBTS = [
     ("The music was very hard.", "“hard”"),
     ("The cup hit the plate, and it broke.", "“it”"),
@@ -385,6 +411,7 @@ def main():
         ("random texts read back", test_reading_back(grammar, failures)),
         ("random texts in different orders", test_order(grammar, failures)),
         ("English texts with a known verdict", test_english(failures)),
+        ("texts with right and wrong English verbs", test_grammar(failures)),
         ("texts that the website should or shouldn't call a contradiction", test_contradictions(failures)),
         ("English texts with a known doubt", test_doubts(failures)),
         ("website that works", test_website(failures)),

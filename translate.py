@@ -23,6 +23,7 @@ from multiprocessing import Pool
 from pathlib import Path
 
 import compute
+import agreement
 import contradictions
 import english
 import grids
@@ -121,6 +122,7 @@ class Translator:
     def start(self):
         self.people, self.seats, self.unknown, self.loose = {}, {"x": None, "y": None}, [], []
         self.light, self.than, self.plural = [], False, set()
+        self.source, self.mistakes = "", []  # verbs that don't go with who they're about
         self.doubts, self.prons, self.again = [], [], set()  # why each sentence could be wrong; who a pronoun could also be; what was named before
         self.hint = self.sought = self.everys = None
         self.count, self.kinds, self.last, self.story, self.told = 0, {}, [], False, {}
@@ -147,6 +149,7 @@ class Translator:
 
     def read(self, text):
         trees, skipped, strange = self.english.read(text)
+        self.mistakes += [(text, *found) for found in agreement.find(trees, text) if found[0].lower() in self.source]
         self.senses(trees)
         return trees, skipped, strange
 
@@ -2229,6 +2232,7 @@ class Translator:
     def text(self, english):
         """A whole text: (English, words, rows) for each sentence of Latis."""
         self.start()
+        self.source = " ".join(english.replace("’", "'").lower().split())
         if unit := re.search(r"\b(dollars|euros|pounds)\b", english):  # he offered it for thirty
             english = re.sub(r"\bfor (ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|\d+)(?=[.,!?])", rf"for \1 {unit[1]}", english[unit.end():]).join([english[:unit.end()], ""])
         there = r"((?:in|on|under|near|behind) (?:the|my|our|your|his|her|their) [a-z]+)"
@@ -2398,6 +2402,8 @@ def report(it, lines):
         print("Not sure about:")
         for english, why in it.doubts:
             print(f"  {english}\n    {'; '.join(why)}")
+    for _, wrong, should in dict.fromkeys(it.mistakes):
+        print(f"Grammar: “{wrong}” should be “{should}”.")
     for error, _ in contradictions.find(it, lines):
         print(f"Contradiction: {error}")
 

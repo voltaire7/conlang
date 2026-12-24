@@ -180,7 +180,7 @@ How that compares with other languages, and with Sanskrit most of all, is in [`g
 
 ## The dictionary
 
-The story needs 76 words. [`dictionary/`](dictionary) adds about 8,500 more, and 2,800 other names for them. They're made from each other, but never in a circle, so every one of them unfolds into atoms:
+The story needs 76 words. [`dictionary/`](dictionary) adds about 8,600 more, and 2,700 other names for them. They're made from each other, but never in a circle, so every one of them unfolds into atoms:
 
 | Word | Made of | So it says |
 |---|---|---|
@@ -302,7 +302,7 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 - **It only finds some contradictions.** The atoms show what's the opposite of what. That a cat isn't a stone, and that nothing is empty and full, stands in `contradictions.txt`, and that list is short. The translator takes sentences in the present to be about one moment, until something happens in them.
 - **It has no senses.** *Red* can only be measured. What red looks like has no atoms.
 - **It can't say what is being counted.** *Dog* is 39 kinds of something in the core of its cells, but a chicken has 39 too.
-- **The big dictionary is coarse.** When it was last measured, before 1,100 definitions were rewritten, about one in four wasn't enough to guess the word, even in three tries. Longer ones would help, but a basic word such as *sea* or *hand* is inside so many others that making it longer makes hundreds of others longer too. *Art* is something beautiful that was imagined and made, and so is a garden.
+- **The big dictionary is coarse.** When it was last measured, before 1,500 definitions were rewritten, about one in four wasn't enough to guess the word, even in three tries. Longer ones would help, but a basic word such as *sea* or *hand* is inside so many others that making it longer makes hundreds of others longer too. *Art* is something beautiful that was imagined and made, and so is a garden.
 - **The translator gets lost** in long sentences, with four people at once, and in words with two meanings. It says what it left out, and often where it could have misread something, but not always.
 - **"Neither true nor false" is a contradiction.** *True* and *false* leave no room between them.
 - **You have to learn the glyphs.** The lines say what kind of event a word is, but many events are alike. *Fire* and *light* could both have been something else.
@@ -325,6 +325,7 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 | `ideas.txt`, `ideas.py` | a draft of 60 ideas between the atoms and the words, and a tool that says words with them |
 | `translate.py`, `translate-tests.txt` | the translator, and about 2,500 sentences with what they should become |
 | `contradictions.py`, `contradictions.txt` | what finds that a text says something and its opposite, and the opposites that the atoms don't show |
+| `agreement.py` | what finds English verbs that don't go with who they're about, such as "you am" |
 | `doubt.py`, `doubts.txt`, `rewordings.txt` | what says where the translator could be wrong, the words with two meanings, and the usual rewordings |
 | `families.txt` | the rules that make *washable* from *wash* |
 | `english.py`, `english.txt` | what reads the English, and what kind of word each English word is |
