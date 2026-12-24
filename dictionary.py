@@ -14,7 +14,7 @@ import grids
 from grids import HERE, INK, Problem, clash, split
 
 FOLDER = HERE / "dictionary"
-MOST = 100  # atoms in a word
+MOST = 250  # atoms in a word
 
 
 class Dictionary(grids.Latis):

@@ -191,7 +191,7 @@ The story needs 76 words. [`dictionary/`](dictionary) adds about 8,500 more, and
 | bat | animal potential(fly dark hear) | it can fly in the dark, by hearing |
 | gene | equal x interior interior alive | it is the core of something alive |
 
-No two words mean the same, none contradicts itself, and none has more than 100 atoms.
+No two words mean the same, none contradicts itself, and none has more than 250 atoms.
 
 **Can you guess them?** A language model that had never seen the dictionary got 100 definitions, each with the right word and its four closest neighbours. It got 85 right from the words, and 65 when it saw only atoms. After I fixed the words it missed, it got 89 right on 100 other words. On 100 of the 1,350 words that I added after that, it got 92. Luck would give 20.
 
@@ -302,7 +302,7 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 - **It only finds some contradictions.** The atoms show what's the opposite of what. That a cat isn't a stone, and that nothing is empty and full, stands in `contradictions.txt`, and that list is short. The translator takes sentences in the present to be about one moment, until something happens in them.
 - **It has no senses.** *Red* can only be measured. What red looks like has no atoms.
 - **It can't say what is being counted.** *Dog* is 39 kinds of something in the core of its cells, but a chicken has 39 too.
-- **The big dictionary is coarse.** About one definition in four isn't enough to guess the word, even in three tries. Longer ones would help, but a basic word such as *sea* or *hand* is inside so many others that making it longer takes some of them past 100 atoms. *Art* is something beautiful that was imagined and made, and so is a garden.
+- **The big dictionary is coarse.** When it was last measured, before 1,100 definitions were rewritten, about one in four wasn't enough to guess the word, even in three tries. Longer ones would help, but a basic word such as *sea* or *hand* is inside so many others that making it longer makes hundreds of others longer too. *Art* is something beautiful that was imagined and made, and so is a garden.
 - **The translator gets lost** in long sentences, with four people at once, and in words with two meanings. It says what it left out, and often where it could have misread something, but not always.
 - **"Neither true nor false" is a contradiction.** *True* and *false* leave no room between them.
 - **You have to learn the glyphs.** The lines say what kind of event a word is, but many events are alike. *Fire* and *light* could both have been something else.
