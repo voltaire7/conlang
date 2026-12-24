@@ -12,7 +12,7 @@ someone : in it is that something is so
 people : many who are someone
 see : in it is light from the other
 hear : in it is what the other gives off
-know : what could be in it is how things are
+know : what could be in it is how things are, and more comes of it
 think : what is deep in it changes
 want : in it is that the other would make it whole
 feel : in it is that it changes inside
@@ -25,7 +25,7 @@ goal : the other is in it, and it goes there
 
 # What lives
 alive : in its core is that more of it comes, and it does
-dead : in its core is that more of it comes, but it hardly does
+dead : in its core is that more of it comes, but it hardly does, and it has no mind
 body : what lives, as one whole
 animal : what can feel
 plant : light is what it will be made of
@@ -55,7 +55,7 @@ ground : everything around it falls to it
 water : an 8, a 1 and a 1
 light : the fastest movement
 sound : a movement around it that comes back
-solid : its insides hardly move
+solid : its insides don't move
 soft : it changes easily
 hot : its insides could be many ways
 

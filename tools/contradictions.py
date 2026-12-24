@@ -68,14 +68,14 @@ class Opposites:
                 some.add(tree)
             for part in halves(tree):
                 if part[0] in ("excess", "deficit"):  # a horse is fast, but that is only usual
-                    if not loose or one in self.latis.core and part != tree:
+                    if not loose or one in self.latis.core and part != tree or part[1] == LATER_ON and one == word and "(successor x)" in self.latis.made.get(word, ""):  # whether anything still comes of it isn't a matter of what's usual, but a thief can be dead
                         (much if part[0] == "excess" else little).add(part[1])
                     continue
-                if loose and part[0] == "equal" and any(side[0] in ("excess", "deficit") for side in part[1:]):  # and so is it for butter to be yellow
+                if loose and part[0] == "equal" and any(part[k][0] in ("excess", "deficit") and (part[3 - k] == EVERYTHING or grids.value(part[3 - k])) for k in (1, 2)):  # and so is it for butter to be yellow
                     continue
                 some.add(part)
                 if part[0] == "disjoint" and ("x",) in part[1:]:  # it is without that
-                    none |= set(part[1:]) - {("x",)}
+                    none |= set(part[1:]) - {("x",), LATER_ON}  # apart from what it is next: that's only movement
                 elif part[0] == "equal" and NOTHING in part[1:]:
                     none |= set(part[1:]) - {NOTHING}
                 elif part[0] == "equal":  # its light is a 43, or all there is: so there is light
@@ -85,7 +85,11 @@ class Opposites:
                 elif part[0] == "distinct":
                     none.add(("equal", *part[1:]))
                     none |= {side for side in part[1:] if side[0] == "potential" and side[1] in part[1:]}  # impossible: it isn't what it could be
-        self.told[word] = [{tree for tree in trees if tree[0] == "equal" or not bare(tree) or trees in (much, little)} for trees in told]
+        none |= {tree[1] for tree in none if tree[0] == "potential" and "y" not in grids.flat(tree)}  # what can't be, isn't
+        none |= {same_order(("equal", part[k][1], part[3 - k])) for part in none if part[0] == "equal" for k in (1, 2) if part[k][0] == "potential" and grids.value(part[3 - k]) is None}  # and if it can't be that, it isn't
+        some |= {MIND for one in self.kinds(word) if one in self.latis.core for tree in [self.tree(one)] if (one == word or not loose or one == "feel") and tree[0] == "equal" and HERE in tree[1:] and tree[3 - tree.index(HERE)][1:] and grids.amount(tree[3 - tree.index(HERE)]) is None}  # "in here is that ..." is what makes a mind
+        none = {tree for tree in none if "x" in grids.flat(tree) and tree != ("equal", ("x",), ("x",))}  # the other can be another one each time
+        self.told[word] = [{tree for tree in trees if tree[0] == "equal" or not bare(tree) or tree == ("excess", LATER_ON) or trees in (much, little)} for trees in (some, much, little, none)]
         return self.told[word]
 
     def why(self, a, b):
@@ -97,6 +101,13 @@ class Opposites:
         for (some, much, little, _), (_, _, less, none) in ((self.says(a), self.says(b)), (self.says(b), self.says(a))):
             if found := (some | much | little) & none or much & less:
                 return found.pop()
+            for tree in none:  # all of it together: there's no alive, and the other says every part of that
+                if (tree[0] == "and" or tree == ("excess", LATER_ON)) and all(part in some or part[0] == "excess" and part[1] in much for part in halves(tree)):
+                    return tree
+
+    def over(self, *words):
+        """Whether one of them says that it's over: little comes after it."""
+        return any(LATER_ON in self.says(word)[2] for word in words)
 
     @staticmethod
     def other_number(some, others):
@@ -111,6 +122,8 @@ class Opposites:
         return len(rows[0]) == len(rows[1]) == 1 and self.signs.opposite(rows[0][0]) == rows[1][0]
 
 
+LATER_ON = ("successor", ("x",))
+HERE = ("interior", ("x",))
 NOTHING, EVERYTHING = ("distinct", ("x",), ("x",)), ("union", ("exterior", ("x",)), ("x",))
 
 
@@ -118,6 +131,9 @@ def same_order(tree):
     """A tree where the order of two equal sides doesn't count."""
     inside = [same_order(some) for some in tree[1:]]
     return (tree[0], *(sorted(inside, key=str) if tree[0] in ("equal", "distinct", "union", "disjoint") else inside))
+
+
+MIND = same_order(("equal", HERE, ("equal", HERE, ("equal", ("x",), ("x",)))))
 
 
 def halves(tree):
@@ -192,6 +208,12 @@ def claims(it, lines, times):
                         if s2 != s and times[s2] == when and subjects[s2][0] == x[0] and x[1] in (None, subjects[s2][1]) and parts and set(parts) <= set(lines[s2][1])]
 
 
+def was(it, english):
+    """Whether a sentence is about the past."""
+    words = re.findall(r"[a-z]+", english.lower())
+    return any(w in ("was", "were", "had", "did") or "past" in [form for base, form in it.english.forms(w)[:1] if it.english.is_verb(base)] for w in words)
+
+
 def find(it, lines):
     """Everything that is wrong, as (what to say about it, [(sentence, word)])."""
     if not hasattr(it.latis, "opposites"):
@@ -216,6 +238,8 @@ def find(it, lines):
             if not any(re.search(r"\b(interior|exterior|successor)\b", lines[s][1][w]) or lines[s][1][w] == "time" for s, w in places):  # one of its parts, or a time around it: it can have others
                 bare_ = [re.sub(r"\((?:x|I|-\d+)\)$", "", lines[s][1][w]) for s, w in places]
                 known = len(places) == 2 and all(re.fullmatch("[a-z'-]+", w) for w in bare_) and table.why(*bare_)
+                if known and table.over(*bare_) and len({s for s, _ in places}) == 1 and was(it, lines[places[0][0]][0]):  # the dead man worked here, when he lived
+                    continue
                 wrong(places, f"nothing can be “{bare_[0]}” and “{bare_[1]}” at once" if known else "")
     said, rules, none = claims(it, lines, times)
     for s, place, s2, places in none:
@@ -233,6 +257,8 @@ def find(it, lines):
                     continue
                 if when == when2 and name != name2 and (why := table.why(name, name2)):
                     if s == s2 and why == table.light and re.search(r"\b(also|too|and)\b", lines[s][0]):  # a black and white dog: each part of it has a light of its own
+                        continue
+                    if s == s2 and table.over(name, name2) and was(it, lines[s][0]):
                         continue
                     wrong([(s2, place2), (s, place)], f"nothing can be “{name2}” and “{name}” at once")
         for first, then, s, place in rules:  # every bird can fly, and this one can't

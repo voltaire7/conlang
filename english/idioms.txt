@@ -113,6 +113,7 @@ to look down on = to hate
 to look up to = to admire
 to put up with = to tolerate
 to get dressed = to dress
+to be dressed = to be clothed
 to get ready = to prepare
 to get in touch with = to contact
 to get to know = to meet

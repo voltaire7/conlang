@@ -299,6 +299,26 @@ SAID = [  # what the website says about it: part of the error, or None
     ("The banana is brown. The horse is slow. The room is full.", None),
     ("The woman is small but strong. The hero is afraid.", None),
     ("The circle is a square.", "contradicts itself"),
+    ("The dog is a tree.", "contradicts itself"),
+    ("The bird is a fish.", "contradicts itself"),
+    ("The bat is a bird. The whale is a fish.", "contradicts itself"),
+    ("The bat is a mammal. The whale is a mammal. The dog is an animal.", None),
+    ("The dead man works.", "“dead” and “work”"),
+    ("The dead man speaks.", "“dead” and “say”"),
+    ("The dead man thinks.", "“dead” and “think”"),
+    ("The king is dead. The king speaks.", "can't both be true"),
+    ("The dead man worked here.", None),  # when he lived
+    ("The dead thief lies on the ground. The computer is dead. The dead leaf falls.", None),
+    ("The machine works. The river runs. The robot walks.", None),
+    ("The stone thinks.", "contradicts itself"),
+    ("The stone sleeps.", "“stone” and “sleep”"),
+    ("The stone falls. The stone kills the man. The chair needs a leg.", None),
+    ("The man is asleep and awake.", "contradicts itself"),
+    ("The liquid is solid.", "contradicts itself"),
+    ("The gas is solid.", "contradicts itself"),
+    ("The ice melts. The soup is salty.", None),
+    ("The naked man wears a coat.", "“naked” and “wear”"),
+    ("The black dog is fast. The beach is fun.", None),
 ]
 
 

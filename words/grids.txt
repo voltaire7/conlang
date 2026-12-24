@@ -38,16 +38,16 @@ stay = equal x predecessor x : it is what it was
 entropy = equal potential x actual x : the ways it could be that are the same as the way it is
 # What lives has something written in the core of its insides. A fire doesn't.
 alive = and equal interior interior x excess successor x excess successor x : in the core of its insides is that more comes after it, and more does
-dead = and equal interior interior x excess successor x deficit successor x : in the core of its insides is that more comes after it, but little does
+dead = and equal interior interior x excess successor x and deficit successor x equal distinct x x equal interior x equal interior x equal x x : in the core of its insides is that more comes after it, but little does, and there is no mind in it
 pain = equal interior x disjoint interior x interior x : what is in here is that its insides are not one
 joy = equal interior x union interior x interior x : what is in here is that its insides are one
 
 # A mind holds that something is so. "In here is that ..." can be wrong, and a
 # broken cup is only broken: nothing in it holds that it is.
 feel = equal interior x distinct interior x predecessor interior x : what is in here is that its insides aren't what they were
-sleep = and deficit equal interior x distinct interior x predecessor interior x excess successor x : it feels less than usual, and more comes after it
+sleep = and deficit equal interior x distinct interior x predecessor interior x and equal interior interior x excess successor x excess successor x : it is alive, but it feels less than usual
 lie = equal interior x distinct interior x exterior x : what is in here is that what is in here isn't what shows
-know = equal potential interior x actual exterior x : what could be, in here, is what is, out there
+know = and equal potential interior x actual exterior x excess successor x : what could be, in here, is what is, out there, and more comes of it
 learn = equal potential interior successor x actual exterior successor x : after this, it knows
 forget = distinct potential interior successor x actual exterior successor x : after this, it no longer knows
 remember = equal interior x predecessor equal interior x exterior x : what is in here is how, before, what was in here was what was out there
@@ -119,10 +119,12 @@ water = equal interior x union 8 union 1 1 : an 8, a 1 and a 1, joined
 
 # What kind of living thing: how many kinds of chromosome are in the core of its
 # cells. That is the same for everyone of a kind, even with one too many or too few.
-person = equal interior interior x 23 : there are 23 kinds in the core of its insides
-chimp = equal interior interior x 24 : there are 24 kinds in the core of its insides
-dog = equal interior interior x 39 : there are 39 kinds in the core of its insides
-cat = equal interior interior x 19 : there are 19 kinds in the core of its insides
+# These four are mammals: they come out of their mother, and then drink her milk. So what
+# was around them goes into them.
+person = and equal potential interior x distinct interior x predecessor interior x and equal successor interior x predecessor exterior x equal interior interior x 23 : it can feel, what was around it goes into it, and there are 23 kinds in the core of its insides
+chimp = and equal potential interior x distinct interior x predecessor interior x and equal successor interior x predecessor exterior x equal interior interior x 24 : it can feel, what was around it goes into it, and there are 24 kinds in the core of its insides
+dog = and equal potential interior x distinct interior x predecessor interior x and equal successor interior x predecessor exterior x equal interior interior x 39 : it can feel, what was around it goes into it, and there are 39 kinds in the core of its insides
+cat = and equal potential interior x distinct interior x predecessor interior x and equal successor interior x predecessor exterior x equal interior interior x 19 : it can feel, what was around it goes into it, and there are 19 kinds in the core of its insides
 
 # Who is who: someone is a number below nothing. Those can't count anything, so
 # they can't be mistaken for how many there are. -1 is what is being said now, and

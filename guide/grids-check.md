@@ -27,9 +27,9 @@ nothing, change, stay, entropy, because, although, if, hydrogen, oxygen, part, s
 | old | the last one in a long row |
 | young | the first one in it |
 | flow | a river, but also a body or a city |
-| person | a few kinds of animal with the same count |
+| person | a few kinds of mammal with the same count |
 | chimp | a gorilla |
-| dog | a wolf, a chicken |
+| dog | a wolf |
 | cat | a tiger, a pig |
 | water | a box with an eight, a one and a one, unless you know that it counts cores |
 | alive | a seed, a virus |
@@ -102,10 +102,10 @@ The first round had 5 wrong words. Four of them were wrong because "excess" and 
 ## Found on the way
 
 - You can be in pain without being broken, and love someone who doesn't love you back. The old words didn't allow either.
-- Alive and dead are one atom apart, and so are old and young. Old and young are about what came before, alive and dead about what comes after.
+- Old and young are one atom apart. So were alive and dead, until dead also had to say that there is no mind in it. Otherwise nothing kept the dead from thinking. Old and young are about what came before, alive and dead about what comes after.
 - An animal is what *can* feel, so it still is one when it sleeps.
 - Mother and child are the same word, with x and y swapped.
-- sleep = deficit(feel)
+- Sleep is being alive and feeling less.
 - Some feelings are a shape with "in here is that" in front: joy is that and whole, fear is that and vulnerability, and love is that and sharing, without having to say that they are two.
 - Want used to be the exact opposite of know, so "she doesn't know" said "she wants". Now it is that something would make you whole, and you can want what you know.
 - Chaos is a lot of entropy, and structure is little of it.

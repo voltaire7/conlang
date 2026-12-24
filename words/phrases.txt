@@ -1243,7 +1243,6 @@ clockwise = clock turn same
 clog = water road fill
 clone = alive copy
 close = not far
-clothed = not naked
 clothesline = clothes dry rope
 clothespin = clothes to rope tool
 clove = dry small food flower
