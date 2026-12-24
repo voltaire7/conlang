@@ -12,7 +12,7 @@ This is a hard constraint. Every glyph is one 3×3 grid of points, and:
 6. At most 3 lines meet at a point.
 7. It has at most 2 sharp corners, narrower than a right angle.
 
-12,098 shapes follow these rules, and every one of them says something. 2,971 have a word or a sign of grammar. The others are events that no word in the dictionary is for. It's fine if accelerando has the same glyph.
+12,098 shapes follow these rules, and every one of them says something. 3,305 have a word or a sign of grammar. The others are events that no word in the dictionary is for. It's fine if accelerando has the same glyph.
 
 ## Glyphs are procedural
 

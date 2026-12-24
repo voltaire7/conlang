@@ -37,7 +37,7 @@ The rules for shapes are rules for events as well:
 - no lines cross, and there are no closed loops: it never goes around in a circle
 - at most three lines meet at a point, and at most two corners are sharp
 
-A program finds every shape that follows them, 12,098 in all, and each says something different. 2,971 of them have a word or a bit of grammar. The other 9,127 are events too, but no word in the dictionary is for them. On the website you can draw lines and see what you get.
+A program finds every shape that follows them, 12,098 in all, and each says something different. 3,305 of them have a word or a bit of grammar. The other 8,793 are events too, but no word in the dictionary is for them. On the website you can draw lines and see what you get.
 
 **Turn a glyph upside down**, and inside and outside trade places. In a sentence, that means that the word is about the other one: *see* becomes "is seen by". **In a mirror**, time runs backwards: *give* and *take*, *begin* and *end*, *make* and *break*, *hot* and *cold* are mirror images.
 
@@ -45,7 +45,7 @@ A program finds every shape that follows them, 12,098 in all, and each says some
 
 126 ideas are the beginning. I chose their lines by judgment, by asking what happens in each, and [`events.txt`](events.txt) has them with an explanation. All other words are made of these ideas, and there are two ways to write that.
 
-**About 1,460 common words are one glyph.** It's made only of lines that its ideas have:
+**About 1,630 common words are one glyph.** It's made only of lines that its ideas have:
 
 | Word | Ideas |
 |---|---|
@@ -55,7 +55,7 @@ A program finds every shape that follows them, 12,098 in all, and each says some
 
 Two or three ideas mostly have more lines than fit into one glyph, so some are left out. A program chooses which, so that the shape looks more like this word's ideas than like those of any other common word. That works for nine in ten.
 
-**The other 3,600 words are a row of whole ideas**, after a sign that says how many. You can read these without ever having seen the word:
+**The other 5,400 words are a row of whole ideas**, after a sign that says how many. You can read these without ever having seen the word:
 
 | Word | Glyphs |
 |---|---|
@@ -104,7 +104,7 @@ All of these stand in front. Many words need none, because every word has a usua
 
 Digits are ideas after *number-of*: *without* is 0, *single* is 1, *different* is 2. The last digit is upside down, so you can see where the number ends.
 
-A sentence takes 7.3 glyphs on average in the 2,510 test sentences of the translator, and an empty cell. Their words were all picked to be short, though. In 4,320 other sentences it's 8.1. When every word was one glyph, those took 7.7, so words that are easier to read cost about half a glyph.
+A sentence takes 7.3 glyphs on average in the 2,552 test sentences of the translator, and an empty cell. Their words were all picked to be short, though. In 4,337 other sentences it's 8.1. When every word was one glyph, those took 7.7, so words that are easier to read cost about half a glyph.
 
 ## The atoms
 
@@ -180,7 +180,7 @@ How that compares with other languages, and with Sanskrit most of all, is in [`g
 
 ## The dictionary
 
-The story needs 76 words. [`dictionary/`](dictionary) adds about 5,000 more, and 1,700 other names for them. They're made from each other, but never in a circle, so every one of them unfolds into atoms:
+The story needs 76 words. [`dictionary/`](dictionary) adds about 7,000 more, and 2,400 other names for them. They're made from each other, but never in a circle, so every one of them unfolds into atoms:
 
 | Word | Made of | So it says |
 |---|---|---|
@@ -191,7 +191,7 @@ The story needs 76 words. [`dictionary/`](dictionary) adds about 5,000 more, and
 | bat | animal potential(fly dark hear) | it can fly in the dark, by hearing |
 | gene | equal x interior interior alive | it is the core of something alive |
 
-No two words mean the same, none contradicts itself, and none has more than 60 atoms.
+No two words mean the same, none contradicts itself, and none has more than 100 atoms.
 
 **Can you guess them?** A language model that had never seen the dictionary got 100 definitions, each with the right word and its four closest neighbours. It got 85 right from the words, and 65 when it saw only atoms. After I fixed the words it missed, it got 89 right on 100 other words. On 100 of the 1,350 words that I added after that, it got 92. Luck would give 20.
 
@@ -299,10 +299,10 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 ## What it can't do yet
 
 - **Many words fit a little too much.** *Hear* also fits seeing, and *pain* fits an alarm that says something is broken. [`grids-check.md`](grids-check.md) goes through all of them.
-- **It only finds some contradictions.** It knows what's the opposite of what, but it doesn't know that a cat isn't a stone.
+- **It only finds some contradictions.** The atoms show what's the opposite of what. That a cat isn't a stone, and that nothing is empty and full, stands in `contradictions.txt`, and that list is short. The translator takes sentences in the present to be about one moment, until something happens in them.
 - **It has no senses.** *Red* can only be measured. What red looks like has no atoms.
 - **It can't say what is being counted.** *Dog* is 39 kinds of something in the core of its cells, but a chicken has 39 too.
-- **The big dictionary is coarse.** About one definition in four isn't enough to guess the word, even in three tries. Longer ones would help, but a basic word such as *sea* or *hand* is inside so many others that making it longer takes some of them past 60 atoms. *Art* is something beautiful that was imagined and made, and so is a garden.
+- **The big dictionary is coarse.** About one definition in four isn't enough to guess the word, even in three tries. Longer ones would help, but a basic word such as *sea* or *hand* is inside so many others that making it longer takes some of them past 100 atoms. *Art* is something beautiful that was imagined and made, and so is a garden.
 - **The translator gets lost** in long sentences, with four people at once, and in words with two meanings. It says what it left out, and often where it could have misread something, but not always.
 - **"Neither true nor false" is a contradiction.** *True* and *false* leave no room between them.
 - **You have to learn the glyphs.** The lines say what kind of event a word is, but many events are alike. *Fire* and *light* could both have been something else.
@@ -324,6 +324,7 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 | `dictionary/`, `dictionary.py` | the big dictionary, and the tool for it |
 | `ideas.txt`, `ideas.py` | a draft of 60 ideas between the atoms and the words, and a tool that says words with them |
 | `translate.py`, `translate-tests.txt` | the translator, and about 2,500 sentences with what they should become |
+| `contradictions.py`, `contradictions.txt` | what finds that a text says something and its opposite, and the opposites that the atoms don't show |
 | `doubt.py`, `doubts.txt`, `rewordings.txt` | what says where the translator could be wrong, the words with two meanings, and the usual rewordings |
 | `families.txt` | the rules that make *washable* from *wash* |
 | `english.py`, `english.txt` | what reads the English, and what kind of word each English word is |

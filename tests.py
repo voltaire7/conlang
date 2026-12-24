@@ -17,6 +17,7 @@ from xml.dom.minidom import parseString
 
 import atoms
 import compute
+import contradictions
 import doubt
 import grids
 import lang
@@ -262,6 +263,40 @@ def test_english(failures):
     return len(ENGLISH)
 
 
+SAID = [  # what the website says about it: part of the error, or None
+    ("The cat is alive. The cat is dead.", "“The cat is alive.” and “The cat is dead.”"),
+    ("The door is open. The door is closed.", "can't both be true"),
+    ("The door is open. He closes the door. The door is closed.", None),
+    ("The king was alive. The king was dead.", None),
+    ("I was young. I am old.", None),
+    ("Sometimes he is happy. Sometimes he is sad.", None),
+    ("He is happy. She is sad.", None),
+    ("The box is empty. The box is full.", "“empty” and “full”"),
+    ("He is my father. He is a woman.", "“male” and “female”"),
+    ("The king is dead. The king sleeps.", "“dead” and “sleep”"),
+    ("The dog is black. The dog is white.", "“black” and “white”"),
+    ("The dog is black and white.", None),
+    ("It is raining. It is not raining.", "can't both be true"),
+    ("She is taller than him. He is taller than her.", "can't both be true"),
+    ("All dogs are animals. My dog is not an animal.", "can't both be true"),
+    ("Every bird can fly. This bird cannot fly.", "can't both be true"),
+    ("The cat has a house. The cat does not have a house.", "can't both be true"),
+    ("The cat has a house. The cat does not have a car.", None),
+    ("I know everything. I know nothing.", "can't both be true"),
+    ("I love cake. I don't love you.", None),
+    ("The circle is a square.", "contradicts itself"),
+]
+
+
+def test_contradictions(failures):
+    """What the translator reports when a text says something and its opposite."""
+    it = translate.Translator()
+    for text, about in SAID:
+        found = " ".join(error for error, _ in contradictions.find(it, it.text(text)))
+        failures.expect(about in found if about else not found, f"'{text}': expected {about or 'no contradiction'}, got '{found}'")
+    return len(SAID)
+
+
 DOUBTS = [
     ("The music was very hard.", "“hard”"),
     ("The cup hit the plate, and it broke.", "“it”"),
@@ -350,6 +385,7 @@ def main():
         ("random texts read back", test_reading_back(grammar, failures)),
         ("random texts in different orders", test_order(grammar, failures)),
         ("English texts with a known verdict", test_english(failures)),
+        ("texts that the website should or shouldn't call a contradiction", test_contradictions(failures)),
         ("English texts with a known doubt", test_doubts(failures)),
         ("website that works", test_website(failures)),
         ("words that come back from their sound", test_sounds(failures)),

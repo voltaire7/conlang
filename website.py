@@ -13,12 +13,13 @@ import zipfile
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
+import contradictions
 import grids
 import sounds
 import translate
 
 DOCS = grids.HERE / "docs"
-SOURCES = ["grids.py", "grids.txt", "events.txt", "spelling.txt", "dictionary.py", "english.py", "english.txt", "idioms.txt", "families.txt", "compute.py", "doubt.py", "doubts.txt", "rewordings.txt", "sounds.py", "translate.py"]  # what the translator needs in the browser
+SOURCES = ["grids.py", "grids.txt", "events.txt", "spelling.txt", "dictionary.py", "english.py", "english.txt", "idioms.txt", "families.txt", "compute.py", "contradictions.py", "contradictions.txt", "doubt.py", "doubts.txt", "rewordings.txt", "sounds.py", "translate.py"]  # what the translator needs in the browser
 SAMPLES = [
     "The old man heard a wolf. He was afraid, so he made a fire.",
     "2 is equal to 1 plus 1. If 3 times x minus 4 is 11, what is x? 1 plus 1 is 3.",
@@ -58,7 +59,7 @@ def translated(it, text):
         "light": list(dict.fromkeys(it.light)),
         "doubts": [[english, "; ".join(why)] for english, why in it.doubts],
         "sums": [f"{english} {said}" for english, said in it.sums],
-        "clash": [[s, w] for s, w in grids.clash(it.latis, [rows for _, _, rows in lines]) or []],
+        "clash": [[error, places] for error, places in contradictions.find(it, lines)],
     }
 
 

@@ -14,7 +14,7 @@ import grids
 from grids import HERE, INK, Problem, clash, split
 
 FOLDER = HERE / "dictionary"
-MOST = 60  # atoms in a word
+MOST = 100  # atoms in a word
 
 
 class Dictionary(grids.Latis):
@@ -185,7 +185,7 @@ def check(latis):
     print(f"{len(grids.signs().shape)} words are one glyph, and {len(grids.signs().row)} are a row of ideas")
     print(f"Atoms in a word: {sizes[len(sizes) // 2]} in the middle, {sizes[-1]} at most ({max(latis.words, key=lambda n: len(latis.words[n]))})")
     print("How many words use each atom: " + ", ".join(f"{a} {used[a]}" for a in latis.takes))
-    for problem, times in Counter(re.sub(r"^.* = .*?: (?=there is|goes|'|expected|I )", "", problem) for problem in wrong).most_common(60):
+    for problem, times in Counter(re.sub(r"^.* = .*?: (?=there is|goes|'|expected|I )", "", problem) for problem in wrong).most_common(200):
         print(f"WRONG{f' ({times} times)' if times > 1 else ''}: {problem}")
     print("Every word unfolds into atoms without a circle, and every glyph follows the rules." if not wrong else f"{len(wrong)} problems")
     return 1 if wrong else 0

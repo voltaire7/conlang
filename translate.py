@@ -23,6 +23,7 @@ from multiprocessing import Pool
 from pathlib import Path
 
 import compute
+import contradictions
 import english
 import grids
 from dictionary import Dictionary
@@ -2397,8 +2398,8 @@ def report(it, lines):
         print("Not sure about:")
         for english, why in it.doubts:
             print(f"  {english}\n    {'; '.join(why)}")
-    if places := grids.clash(it.latis, [rows for _, _, rows in lines]):
-        print("The text contradicts itself: " + ", ".join(f"{lines[s][1][w]} (sentence {s + 1})" for s, w in places))
+    for error, _ in contradictions.find(it, lines):
+        print(f"Contradiction: {error}")
 
 
 def main(args):

@@ -3,6 +3,83 @@
 # the word classes that macOS has for English, and corrected by hand.)
 
 adjectives:
+  aboard aboriginal abysmal accountable acidic acoustic acute adaptable adept adjacent adjustable adorable
+  advantageous adverse aesthetic affectionate affordable aged agile airborne akin allied almighty aloof alphabetical
+  altruistic amateurish ambiguous ample antiquated antisocial apathetic appalling applicable appreciative apprehensive
+  arbitrary architectural arduous aromatic articulate assertive assorted asymmetrical atmospheric atrocious atypical
+  audacious authoritarian authorized automated automotive autonomous auxiliary avaricious backed bacterial barbaric
+  barren bashful bearded bedridden behavioral behavioural belated believable belligerent beloved benevolent benign
+  bereaved betrothed bewildered biblical biennial bigoted bilateral blameless bland blank blatant bleak blurred blurry
+  bogus bona-fide bottomless bottommost brand-new branded brawny breakable breathless breezy brisk brittle bulk bulky
+  bulletproof calamitous cancerous candid cardiac caring catastrophic cellular centered certified chaotic charitable
+  chatty chewy chic childish childless chronic circular civic classified cloudy clueless cluttered cognitive
+  collaborative colonial colorful colorless colossal colourless combustible comical commissioned comparative
+  compressed compulsory conceptual concurrent confidential confined congested congressional conical consecutive
+  considerable constitutional constructive continental contracted conventional cosmic countless covetous crafty
+  cramped cranky creamy credible crippled crunchy cumbersome curable curvy cylindrical damaging damned dapper
+  dazzling deafening deceased deceitful deceptive decisive decorative defeated defective defenceless defenseless
+  definitive dehydrated delectable delusional deluxe demanding demographic dental departed dependable deranged desired
+  destitute destructive determined detrimental devastated diagnostic dictatorial differential disastrous disloyal
+  dismal disobedient disorderly distinctive docile documented driven drought-stricken dual dusty easygoing ecological
+  economical ecstatic educated eerie effortless elated electoral elevated elliptical eloquent embedded emblematic
+  enclosed engaged erotic erratic esteemed everlasting evolutionary excessive exempt expectant experienced
+  experimental explicit exquisite extravagant extremist extroverted facial factual famished faraway fatherly faultless
+  faulty favored favoured fearless feasible feathered fervent fictional fictitious fidgety fireproof first-rate fiscal
+  flammable flawed flawless fleeting flimsy flourishing foamy foremost foreseeable forested forgetful forthcoming
+  fragrant frail frenzied frosty frothy furry futile generic geographic geographical geological geometric geothermal
+  glamorous gleeful gloomy glorious glossy goofy graphical grassy greasy grieving grim grimy grotesque groundbreaking
+  grown hairless hairy halfway handicapped handwritten haphazard harmonious haughty hazardous hazy headless headstrong
+  heartbreaking heavenly heterosexual hideous homogeneous hooded hooked hopeful horned horrid horrific hospitable
+  hot-tempered humane hurried hygienic hypocritical hypothetical hysterical iconic ideological ill-fated illegible
+  illicit illogical illustrious imaginative immaculate immature imminent immobile impartial impeccable impending
+  imperfect implausible implicit improbable impulsive inadequate inattentive inaudible inclusive incoming incompatible
+  incompetent incomplete inconsiderate inconsistent inconspicuous incorporated incurable indestructible indigenous
+  indistinguishable induced inefficient inept inexpensive inexperienced infamous infertile inflexible infuriated
+  ingenious inherent inhospitable inhumane innate innocuous innovative innumerable inordinate inquisitive insecure
+  insolvent instantaneous institutional instrumental insufficient intact intangible integral integrated intensive
+  interactive interchangeable intercontinental interim intermediate intermittent interstate intricate introverted
+  invalid invaluable inventive inverted ironic irrational irreplaceable irreversible irritable isolated jagged jittery
+  jolly joyous jubilant judicial juicy laborious laid-back lateral lavish leafy legible legislative lethargic
+  level-headed liable licensed lifeless lifelong literal living lonesome longtime lopsided lovable lowly lucrative
+  ludicrous luminous magical mainstream majestic malignant manly marginal maritime masculine masked maternal
+  mediocre melodic memorable merciful mere merry messy methodical metropolitan micro miniature minimal minuscule
+  miserly misty molecular momentary monetary monumental mouldy movable muddy muffled multilingual municipal muscular
+  mythical nameless narcissistic narrow-minded nationalist native-born naval navy-blue nearby needy neighbouring
+  neural nightly nocturnal nonviolent northeastern northwestern nostalgic numerical obligatory obscure observant
+  obsolete occasional occupational occupied offshore oily omnipotent onboard open-minded operational oppressive
+  optical optimal orderly organizational oriented ornate orphaned outdated outgoing outrageous outspoken overcast
+  overcooked overdue painless palpable panicked paradoxical paramount parched parental parliamentary partial paternal
+  patriotic penniless perilous peripheral permissible perpetual pertinent petrified pharmaceutical phenomenal
+  philosophical phony photographic picturesque piercing plausible plentiful pliable plump pocket-sized
+  pointless polar pompous portable postal potent powered powerless pragmatic preceding predictable prehistoric
+  prejudiced preliminary preposterous present-day prestigious prevailing prevalent priceless pricey printed pristine
+  privileged problematic processed productive proficient profound progressive projected prolonged promising prone
+  prospective provincial provisional psychiatric pulmonary quantitative quarterly quirky radiant radioactive ragged
+   readable rebellious recognizable recreational rectangular recurrent recurring refined relaxed reliable
+  remorseful repetitive replaceable reproductive repulsive reputable resentful residential resistant resolute
+  respectable respective respiratory retro reversible revolutionary righteous robust rocky roomy rounded rugged
+  run-of-the-mill rustic rusty salted sandy sanitary savory scaly scant scattered scenic scented scorching scrawny
+  seasoned seated seaward see-through selective self-assured self-conscious self-evident self-governing self-reliant
+  selfless sensual sentimental separated serial sexist shabby shattered sheepish shrill sickly sidelong sideways
+  sinister sizable sized slanted sleepless sluggish smashed smelly smug snowy soaked sodden soggy sonic sorrowful
+  soundless soundproof southeastern southwestern sparse spatial specialised specialized spherical spiky spoken spooky
+  sporadic sporting sporty spotless staged stark starving stationary statistical steadfast stellar stingy stinky
+  stocky stormy stout straightforward strategic strenuous stretchy structural structured stunning sturdy stylish
+  submerged submissive subordinate suburban successive supple surgical sweltering symbolic symmetrical synthetic
+  systematic systemic taboo tacit tactful tactical tactless tainted tangible tart tasteless tearful technological
+  tenacious tepid territorial textual thankless theological therapeutic thermal thoughtful thoughtless threefold
+  timely tireless titled tongue-tied toothless topmost totalitarian towering tracked traditionalist tranquil
+  transatlantic transgender translucent transmissible traumatic treacherous treatable trendy triangular tribal triple
+  triumphant trustworthy truthful tubular turbulent twisted twofold tyrannical ultra unaccountable unambiguous unarmed
+  unassuming unattainable unavoidable unbeaten unbelievable unborn unbreakable uncanny unclear uncommon uncomplicated
+  unconstitutional uncooked undefeated undercover underlying underway undressed undying uneasy unethical uneven
+  unfaithful unfamiliar unfinished unfriendly ungrateful unharmed unhealthy unified uninformed uninterested unjust
+  unlawful unlikely unmarried unmotivated unnamed unofficial unprecedented unpredictable unproductive unreadable
+  unreasonable unrelated unreliable unscathed unseen unskilled untrustworthy upcoming uppermost upright upside-down
+  valueless vanquished varied veiled vengeful venomous verbal versatile veterinary viable vigilant vile villainous
+  vindictive vintage viral virtuous volatile wary wasteful watertight watery weepy well-armed well-dressed
+  well-informed widowed windy winged withdrawn witty womanly wooded workable worn-down worn-out worthless
+  written youthful yummy zealous
   deserted gorgeous awesome terrific marvelous hilarious hesitant appropriate mysterious good-looking stressed puzzled baffled perplexed disoriented thrilled overjoyed harsh immense sheer drowsy groggy intoxicated tipsy outraged enraged livid pissed grumpy obstinate conceited bizarre renowned prominent well-known luxurious indispensable mandatory prudent dire lousy crude beneficial worthwhile superb sexy mischievous contented solitary secluded chubby spacious frightful dreadful legitimate lawful mistaken considerate attentive frantic foul vicious ruthless merciless industrious hardworking conscientious inclined unwell sophisticated comprehensive extensive continuous ongoing persistent dubious nosy superficial tolerant affluent impoverished blond
   scientific classical diplomatic ethnic regional digital electrical agricultural athletic environmental biological artistic linguistic genetic atomic coastal mathematical educational barefoot armed gay bilingual illiterate old-fashioned part-time full-time long-term homemade controversial biased unbiased passionate competitive supportive influential abusive sarcastic paranoid addictive ticklish gullible gifted realistic unrealistic psychological infectious protective vibrant secretive superstitious knowledgeable charismatic destined doomed secular ambidextrous claustrophobic nauseous widespread mountainous humanitarian stranded heartbroken self-confident notorious
   allergic second-hand fine pleased skillful accustomed spinal slippery sticky unemployed unable enough interesting surprising boring amazing embarrassing worrying confusing disappointing exciting frightening scary satisfying tiring exhausting annoying amusing entertaining depressing convincing only able able-bodied abrupt absent absent-minded absolute abstract absurd abundant academic accidental accurate active
@@ -67,6 +144,8 @@ adjectives:
   third-one
 
 adjectives and nouns:
+  analog analogue beige bisexual capitalist composite crimson diabetic fascist feminist homosexual median ninth
+  nonprofit partisan psychic queer scarlet teal tenth turquoise
   flat acid adult alien alternative amateur antique average bad black blue bottom brown centre chemical chief cold compact
   complete complex concrete constant content criminal dark dead divine east evil executive female fit fluid front fun
   future general gold good grave green half hollow human ideal individual instant intellectual jazz key kind last
@@ -77,6 +156,33 @@ adjectives and nouns:
   vegetarian violet virgin warm west white whole wild wrong young
 
 only verbs:
+  abbreviate abstain-from accumulate acquit activate administer affix align allocate allot allude amass amend annotate
+  appraise approximate arouse auction-off authenticate authorize automate avenge awaken babble befriend beg-for
+  begrudge behead besiege bestow blackmail blockade blow-up bolster boycott brainstorm breastfeed calibrate caress
+  carry-on categorize censor clasp clutch collaborate colonize commit-to compile condense condone confer confiscate
+  console consolidate contemplate copulate corrode crumple cuddle customize deactivate debug decapitate decelerate
+  decipher decode decompose decrypt deduce defer defraud defrost degrade denounce deplete deploy designate detach
+  detonate dig-up dilute diminish disassemble disclose disconnect discontinue dismantle dispense disperse disregard
+  dissuade dither divulge doze drench dress-up dunk duplicate dwindle eavesdrop economize elude embezzle emigrate
+  empathize empower emulate enact encode encrypt endorse engrave enlighten enlist enquire entangle entice entrust
+  enumerate envisage envision evade evaporate excavate excel exhale exonerate expand-on expedite extradite facilitate
+  falter fertilize finalize fine-tune fluctuate forsake fortify fundraise garnish germinate glide gloat gobble grieve
+  gush hack-into haggle hallucinate hamper hasten heighten herald hoist hover idolize immigrate impede impersonate
+  implore incarcerate incorporate indulge infer infiltrate inhale insinuate instigate insulate integrate intensify
+  interrogate intertwine invert irrigate itemize key-in launder lay-off leak-out legalize legislate litigate loathe
+  lug lurk make-up-with maltreat mediate memorise merge mince misinterpret misjudge mistreat modernize munch mutate
+  nibble nominate nurture obstruct offset oust outbid outdo outlast outlive outnumber outweigh overcharge overestimate
+  overload overpower overrate overrule oversee oversleep overstate overthink overthrow pamper paraphrase pass-out
+  persevere persist-on plagiarize plummet plunder populate pounce pour-out preen presume presuppose prioritize
+  proclaim prune puncture put-together put-up-with quantify quiver raise-money ratify reach-out rearrange reassure
+  reawaken rebuke recharge recount refill refrigerate refurbish reimburse reinforce reiterate rejoice rejuvenate
+  relapse relocate rent-out repeal rephrase replenish replicate reprimand reproach reschedule rescind resent reshuffle
+  restate resurrect retaliate retell revamp revere revoke savor scribble scroll-down scrutinize seep shatter shave-off
+  sign-up simmer slouch smear snuggle sort-out spy-on squander squat squint squirm stack-up stammer stretch-out stride
+  strip-off strut stutter subdue subscribe-to subsidize surmount surpass swindle swivel swoop sympathize sync
+  synchronize taunt tear-down televise terminate thwart tip-over topple transcribe trip-over trot twirl type-in
+  underpay underrate unearth unify unplug unravel untangle upholster use-up utilize vacate validate vandalize
+  visualize wilt wobble yearn zoom
   ache
   go come
   surprise
@@ -92,7 +198,7 @@ only verbs:
   gather give glance go-on graduate grin grind grow grumble hand-over hang-out happen harvest-it haul have hear
   hesitate hike hold-on identify ignore illustrate imagine imply impose impress imprison improve include indicate
   infect injure innovate insert insist inspect inspire install interact interpret intervene introduce intrude invade
-  investigate involve isolate it join justify keep kidnap kill kneel know learn lend let  lie-down lie-to like live
+  investigate involve isolate it join justify keep kidnap kill kneel know learn lend let lie-down lie-to like live
   locate look-for lose lower maintain make marry meditate melt memorize milk-it mislead miss-it mix-it moan modify
   motivate mould-it mount mourn mutter name-it narrate navigate neglect negotiate obey oblige obtain occupy occur
   offend omit open-it operate oppose order-it originate overlook overtake participate pay peel perceive perform permit
@@ -101,9 +207,9 @@ only verbs:
   recognize reconcile recruit refresh refuse regret rehearse relate relieve rely remember remind renew repeat
   represent resemble resign resolve rest-up restore restrain restrict resume retire review revise revolt rinse
   rule-over sail satisfy scan scare scold scrape see seek sell send set-down settle sew shape-it shiver shorten shove
-  shrink shrug shudder simplify sing  sit sleep-it smell-it soar speak speak-with speculate spend spoil spot-it
+  shrink shrug shudder simplify sing sit sleep-it smell-it soar speak speak-with speculate spend spoil spot-it
   sprinkle stand startle starve steal steer stimulate stop-it stray strengthen stroll stumble stun submit subscribe
-  substitute suffocate summarize supply support suppress surrender survive suspect suspend sway  take-in taste-it
+  substitute suffocate summarize supply support suppress surrender survive suspect suspend sway take-in taste-it
   teach tear-up tease tell tempt tend terrify thank think throw-away tolerate transact transfer transform transmit
   turn-into underestimate undergo underline undermine understand undertake undo unveil upload vanish violate wake want
   water-it wave-at wear weave withdraw wither worry worship wrestle write yield

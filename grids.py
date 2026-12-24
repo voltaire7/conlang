@@ -1281,8 +1281,10 @@ def definite(latis):
     return latis.definite
 
 
-def clash(latis, sentences):
-    """The first words that can't be true together, as (sentence, word) numbers, or None. Sentences are lists of rows."""
+def clash(latis, sentences, times=None):
+    """The first words that can't be true together, as (sentence, word) numbers, or None. Sentences are lists of rows.
+
+    Every sentence is a moment later than the one before, unless "times" says when each of them is."""
     who, said, ends = {"x": "x", "y": "y"}, [], [0]
 
     def fitting(some):
@@ -1312,13 +1314,14 @@ def clash(latis, sentences):
             step //= 2
 
     exact = definite(latis)
-    for now, rows in enumerate(sentences):
+    for here, rows in enumerate(sentences):
+        now = times[here] if times else here
         trees, named = [(i, latis.parse(row)) for i, row in enumerate(rows) if not latis.unnamed(list(row))], {}  # a given name claims nothing
         for i, tree in trees:
             # "equal x 2" says who it is, from now on
             if tree[0] == "equal" and tree[1][0] in who and (n := amount(tree[2])) is not None:
                 if named.setdefault(tree[1][0], (n, i))[0] != n:
-                    return first() or [(now, named[tree[1][0]][1]), (now, i)]
+                    return first() or [(here, named[tree[1][0]][1]), (here, i)]
         for i, tree in trees:  # without a number, who says or hears this is enough
             for p in who:
                 for n, side in (("I", ("exterior", (p,))), ("you", ("successor", ("interior", (p,))))):
@@ -1328,8 +1331,8 @@ def clash(latis, sentences):
         names = {i for _, i in named.values()}
         for i, tree in trees:
             if tree[0] == "distinct" and tree[1][0] in who and value(tree) is None and value(tree[2]) == who[tree[1][0]] is not None:
-                return first() or [(now, j) for j in sorted({i, *(j for n, j in named.values() if n == who[tree[1][0]])})]
-        said += [((now, i), usual(facts(tree, who, now)) if tree[0] == "and" and tuple(rows[i]) not in exact else facts(tree, who, now)) for i, tree in trees if i not in names and not (tree[0] == "equal" and tree[1][0] in who and value(tree[2]) is not None)]
+                return first() or [(here, j) for j in sorted({i, *(j for n, j in named.values() if n == who[tree[1][0]])})]
+        said += [((here, i), usual(facts(tree, who, now)) if tree[0] == "and" and tuple(rows[i]) not in exact else facts(tree, who, now)) for i, tree in trees if i not in names and not (tree[0] == "equal" and tree[1][0] in who and value(tree[2]) is not None)]
         ends.append(len(said))
     return first()
 

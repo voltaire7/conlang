@@ -310,7 +310,7 @@ function tell(result) {
     marks[s]?.[w]?.classList.add("on");
   };
   drawText($("#page"), result.lines.map(([, , codes]) => codes), 9, over, open);
-  result.clash.forEach(([s, w]) => $(`#page [data-at="${s} ${w}"]`)?.classList.add("wrong"));
+  result.clash.flatMap(([, places]) => places).forEach(([s, w]) => $(`#page [data-at="${s} ${w}"]`)?.classList.add("wrong"));
   let row;
   $("#gloss").replaceChildren(...result.lines.flatMap(([english, captions], s) => {
     marks[s] = captions.map((caption, w) => {
@@ -326,13 +326,13 @@ function tell(result) {
   $("#listen").hidden = !glyphs;
   $("#state").textContent = glyphs ? `${glyphs} glyphs in ${result.lines.length} ${result.lines.length === 1 ? "sentence" : "sentences"}` : "Nothing to translate yet";
   $("#notes").replaceChildren(
+    ...result.clash.map(([error]) => el("p", { className: "error" }, el("b", { textContent: "Contradiction: " }), error)),
     ...(result.sums ?? []).map((said) => el("p", {}, el("b", { textContent: said }))),
     ...(result.made.length ? ["Made by rule: ", el("i", { textContent: result.made.join(", ") }), ". "] : []),
     ...(result.unknown.length ? ["Words it doesn’t know, left out: ", el("b", { textContent: result.unknown.join(", ") }), ". "] : []),
     ...(result.lost.length ? ["Didn’t fit in: ", el("b", { textContent: result.lost.join(", ") }), ". "] : []),
     ...(result.light.length ? ["Left out, because it says little: ", el("b", { textContent: result.light.join(", ") }), ". "] : []),
-    ...((result.doubts ?? []).length ? ["Not sure about:", el("ul", {}, ...result.doubts.map(([english, why]) => el("li", {}, el("b", { textContent: english }), ` ${why}.`)))] : []),
-    ...(result.clash.length ? [el("b", { textContent: "This text contradicts itself, at the orange words." })] : []));
+    ...((result.doubts ?? []).length ? ["Not sure about:", el("ul", {}, ...result.doubts.map(([english, why]) => el("li", {}, el("b", { textContent: english }), ` ${why}.`)))] : []));
 }
 
 let wait;
