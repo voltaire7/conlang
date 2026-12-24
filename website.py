@@ -20,7 +20,7 @@ import sounds
 import translate
 
 DOCS = glyphs.HERE / "docs"
-SOURCES = ["agreement.py", "glyphs.py", "glyphs.txt", "phrases.txt", "say.py", "say-tests.txt", "grids.py", "grids.txt", "dictionary.py", "english.py", "english.txt", "idioms.txt", "families.txt", "compute.py", "contradictions.py", "contradictions.txt", "doubt.py", "doubts.txt", "rewordings.txt", "sounds.py", "translate.py", "translate-tests.txt"]  # what the translator needs in the browser
+SOURCES = ["agreement.py", "glyphs.py", "glyphs.txt", "phrases.txt", "say.py", "say-tests.txt", "grids.py", "grids.txt", "dictionary.py", "english.py", "english.txt", "idioms.txt", "families.txt", "compute.py", "contradictions.py", "doubt.py", "doubts.txt", "rewordings.txt", "sounds.py", "translate.py", "translate-tests.txt"]  # what the translator needs in the browser
 SAMPLES = [
     "The old man heard a wolf. He was afraid, so he made a fire.",
     "The house by the sea is cold in winter. Nobody lives there.",

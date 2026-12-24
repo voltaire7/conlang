@@ -79,6 +79,7 @@ quotation = quote
 reaction = react
 reality = true
 reflection = reflect
+respiration = breathe
 rehabilitation, rehab = rehabilitate
 replacement = replace
 resurrection = resurrect

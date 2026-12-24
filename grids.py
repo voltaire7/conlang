@@ -390,7 +390,7 @@ def facts(tree, who, now):
     if head in ("equal", "distinct") and value(tree[1]) == 0 and value(tree[2]) is None and tree[2][0] in ("excess", "deficit"):
         if head == "distinct":
             return facts(tree[2], who, now)
-        return [(f"not {tree[2][0]}", term(tree[2][1], who, now))]  # that there is more of it than usual, is nothing
+        return [(f"not {tree[2][0]}", term(tree[2], who, now)[1])]  # that there is more of it than usual, is nothing
     if head == "potential":
         return [("distinct", ("number", 0), term(tree, who, now))]
     if head in ("equal", "distinct") and "free" not in who:
@@ -550,6 +550,8 @@ def usual(some):
     for f in some:
         if f[0] in ("excess", "deficit", "not excess", "not deficit"):
             f = (f"usually {f[0]}", *f[1:])
+        elif f[0] == "equal" and any(p[0] in ("excess", "deficit") for p in f[1:]):  # a banana is yellow, but it can be brown too
+            f = ("usually equal", *f[1:])
         elif f[0] in ("equal", "distinct") and any(p[0] == "count" for p in f[1:]):
             f = (f[0], *(("usual count", *p[1:]) if p[0] == "count" else p for p in f[1:]))
         told.append(f)

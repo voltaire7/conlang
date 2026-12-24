@@ -45,7 +45,7 @@ joy = equal interior x union interior x interior x : what is in here is that its
 # A mind holds that something is so. "In here is that ..." can be wrong, and a
 # broken cup is only broken: nothing in it holds that it is.
 feel = equal interior x distinct interior x predecessor interior x : what is in here is that its insides aren't what they were
-sleep = deficit equal interior x distinct interior x predecessor interior x : it feels less than usual
+sleep = and deficit equal interior x distinct interior x predecessor interior x excess successor x : it feels less than usual, and more comes after it
 lie = equal interior x distinct interior x exterior x : what is in here is that what is in here isn't what shows
 know = equal potential interior x actual exterior x : what could be, in here, is what is, out there
 learn = equal potential interior successor x actual exterior successor x : after this, it knows
@@ -67,7 +67,7 @@ yesterday = predecessor deficit potential exterior exterior x : what came before
 hot = excess potential interior x : there are many ways its insides could be
 cold = deficit potential interior x : there are few ways its insides could be
 old = excess predecessor x : a lot came before it
-slow = deficit distinct x predecessor x : little changes
+slow = deficit disjoint x successor x : it goes on to little
 flow = equal x successor distinct interior x predecessor interior x : its insides change, and it is the same again
 go = disjoint exterior x predecessor exterior x : what is around it and what was around it are not one: it is another place
 fear = equal interior x potential disjoint interior x interior x : what is in here is that its insides could come apart

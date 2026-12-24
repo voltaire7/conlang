@@ -212,7 +212,18 @@ They're *a* set, not *the* set. The word vectors of a neural network partly agre
 
 ## Contradictions
 
-A program can check whether a text contradicts itself. No list of opposites is needed, because they're built into the atoms. Each sentence is one moment, so things can change from one to the next:
+A program can check whether a text contradicts itself. There is no list of opposites. It has two ways to find them:
+
+- **From the definitions.** Nothing can be two words at once if one is made of what the other has none of. *Dark* is little *light*, *black* is without *light*, and *safe* is little of what could be bad. A noun only says what's usual, so a slow horse and a brown banana are fine.
+- **From the glyphs.** A glyph turned by half is always the opposite, whether it's a word or not. So this also works for the 10,000 shapes without a word:
+
+```
+./contradictions.py "The invisible man is visible."
+./contradictions.py read "house old / house young"
+./contradictions.py read "house [B>O>I I>A] / house [A>I>O O>B]"
+```
+
+In the atoms, each sentence is one moment, so things can change from one to the next:
 
 | Text | Verdict |
 |---|---|
@@ -304,7 +315,7 @@ To add a word, put a line in one of the files in `dictionary/`, such as `telesco
 ## What it can't do yet
 
 - **Many words fit a little too much.** *Hear* also fits seeing, and *pain* fits an alarm that says something is broken. [`grids-check.md`](grids-check.md) goes through all of them.
-- **It only finds some contradictions.** The atoms show what's the opposite of what. That a cat isn't a stone, and that nothing is empty and full, stands in `contradictions.txt`, and that list is short. The translator takes sentences in the present to be about one moment, until something happens in them.
+- **It only finds some contradictions.** It knows that a dog isn't a cat, because it counts their kinds of chromosomes, but not that a dog isn't a tree, or that the dead don't work. Nothing in those definitions says so. In glyphs, it only compares short sentences that are alike. The translator takes sentences in the present to be about one moment, until something happens in them.
 - **It has no senses.** *Red* can only be measured. What red looks like has no atoms.
 - **It can't say what is being counted.** *Dog* is 39 kinds of something in the core of its cells, but a chicken has 39 too.
 - **The big dictionary is coarse.** When it was last measured, before 1,500 definitions were rewritten, about one in four wasn't enough to guess the word, even in three tries. Longer ones would help, but a basic word such as *sea* or *hand* is inside so many others that making it longer makes hundreds of others longer too. *Art* is something beautiful that was imagined and made, and so is a garden.
@@ -332,7 +343,7 @@ To add a word, put a line in one of the files in `dictionary/`, such as `telesco
 | `dictionary/`, `dictionary.py` | the big dictionary, and the tool for it |
 | `ideas.txt`, `ideas.py` | a draft of 60 ideas between the atoms and the words, and a tool that says words with them |
 | `translate.py`, `translate-tests.txt`, `say-tests.txt` | the translator, and 2,618 sentences with what they mean in atoms and how they're written |
-| `contradictions.py`, `contradictions.txt` | what finds that a text says something and its opposite, and the opposites that the atoms don't show |
+| `contradictions.py` | what finds that a text says something and its opposite, in English or in glyphs |
 | `agreement.py` | what finds English verbs that don't go with who they're about, such as "you am" |
 | `doubt.py`, `doubts.txt`, `rewordings.txt` | what says where the translator could be wrong, the words with two meanings, and the usual rewordings |
 | `families.txt` | the rules that make *washable* from *wash* |

@@ -30,6 +30,10 @@ Only common words have a sign. All others are a phrase of two to four signs in `
 
 What a word means exactly is written in atoms, in `grids.txt` and `dictionary/`. The atoms and the lines are two layers, and `grammar.md` and `exact.md` explain them.
 
+## Opposites are never listed
+
+What contradicts what follows from the definitions, or from half a turn. If the checker misses a pair, make the definition say it. Don't write the pair down.
+
 ## No word classes
 
 Every sign names a thing or a happening, and nothing asks which. If English has two words for one idea, Latis has one sign: *move* and *movement*, *happy* and *happiness*, *sun* and *sunny*. Such pairs are in `dictionary/28-one-idea.txt`, or under "The same thing" in `phrases.txt`. Only different things get different words, such as *teach* and *teacher*.

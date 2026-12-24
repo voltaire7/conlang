@@ -274,7 +274,7 @@ SAID = [  # what the website says about it: part of the error, or None
     ("Sometimes he is happy. Sometimes he is sad.", None),
     ("He is happy. She is sad.", None),
     ("The box is empty. The box is full.", "“empty” and “full”"),
-    ("He is my father. He is a woman.", "“male” and “female”"),
+    ("He is my father. He is a woman.", "“father” and “woman”"),
     ("The king is dead. The king sleeps.", "“dead” and “sleep”"),
     ("The dog is black. The dog is white.", "“black” and “white”"),
     ("The dog is black and white.", None),
@@ -286,7 +286,32 @@ SAID = [  # what the website says about it: part of the error, or None
     ("The cat has a house. The cat does not have a car.", None),
     ("I know everything. I know nothing.", "can't both be true"),
     ("I love cake. I don't love you.", None),
+    ("Fast is not slow.", None),
+    ("Fast is slow.", "“fast” and “slow”"),
+    ("The unmarried man is a husband.", "contradicts itself"),
+    ("The black snow is white.", "“black” and “white”"),
+    ("The safe road is dangerous.", "“safe” and “dangerous”"),
+    ("The invisible man is visible.", "“invisible” and “visible”"),
+    ("The horse is a cow.", "contradicts itself"),
+    ("The banana is brown. The horse is slow. The room is full.", None),
+    ("The woman is small but strong. The hero is afraid.", None),
     ("The circle is a square.", "contradicts itself"),
+]
+
+
+ALIEN = [  # the same, for glyphs, also those that aren't a word
+    ("hot cold", True),
+    ("hot water cold", True),
+    ("young teach old", False),
+    ("house old / house young", True),
+    ("house full / house empty", True),
+    ("house old / house cold", False),
+    ("man eat bread / man not eat bread", True),
+    ("man see man / man see woman", False),
+    ("king alive / king dead", True),
+    ("[B>O I>A] [A>I O>B]", True),
+    ("house [B>O>I I>A] / house [A>I>O O>B]", True),
+    ("house [B>O>I I>A] / house [B>O I>A]", False),
 ]
 
 
@@ -296,7 +321,13 @@ def test_contradictions(failures):
     for text, about in SAID:
         found = " ".join(error for error, _ in contradictions.find(it, it.text(text)))
         failures.expect(about in found if about else not found, f"'{text}': expected {about or 'no contradiction'}, got '{found}'")
-    return len(SAID)
+    opposites = it.latis.opposites
+    for text, wrong in ALIEN:
+        failures.expect(bool(contradictions.read(opposites, list(contradictions.spelled(text)))) == wrong, f"'{text}': expected {'a' if wrong else 'no'} contradiction")
+    pairs = [(a, b) for a, b in opposites.signs.turned.items() if opposites.signs.kind[a] in ("Ideas", "Words")]
+    for a, b in pairs:
+        failures.expect(opposites.why(a, b), f"{a} is {b} turned by half, so nothing can be both")
+    return len(SAID) + len(ALIEN) + len(pairs)
 
 
 GRAMMAR = [  # what the translator says is wrong with the English, and what it should be

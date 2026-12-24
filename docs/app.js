@@ -382,7 +382,14 @@ const turned = (key) => signs.get(glyphOf(halfTurn(key))[0]);
 const opposite = (sign) => {
   const button = el("button", { type: "button", className: "word", textContent: written(sign.name) });
   button.addEventListener("click", () => open(sign));
-  return el("p", {}, "Turned by half, it’s ", button, ".");
+  return el("p", {}, "Turned by half, it’s ", button, ". Nothing is both.");
+};
+/** The same for a shape whose opposite has no word either. */
+const unnamed = (key) => {
+  if (halfTurn(key) === key) return el("p", { textContent: "Turned by half, it’s the same, so it has no opposite." });
+  const button = el("button", { type: "button", className: "word", textContent: "Turned by half" });
+  button.addEventListener("click", () => load(halfTurn(key)));
+  return el("p", {}, button, ", it’s the opposite. Nothing is both, whether it’s a word or not.");
 };
 
 /** Which rules a row of lines breaks, and what that means. */
@@ -454,7 +461,7 @@ function drawPad() {
         if (name && !["Grammar", "Links"].includes(signs.get(name).kind)) near.set(name, k);
       }
     }
-    box.replaceChildren(el("h3", { className: "alien", textContent: "No word for this" }), el("p", { className: "gist", textContent: `${capital(caption(key))}.` }), ...(other ? [opposite(other)] : []),
+    box.replaceChildren(el("h3", { className: "alien", textContent: "No word for this" }), el("p", { className: "gist", textContent: `${capital(caption(key))}.` }), other ? opposite(other) : unnamed(key),
       ...(near.size ? [el("p", {}, "One line away: ", ...[...near].slice(0, 8).flatMap(([name, k], i) => { const button = el("button", { type: "button", className: "word", textContent: written(name) }); button.addEventListener("click", () => load(k)); return [i ? " · " : "", button]; }))] : []));
   }
   $("#lines").replaceChildren(...(key ? reading(key) : []));

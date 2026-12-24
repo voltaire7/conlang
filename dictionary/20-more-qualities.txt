@@ -217,7 +217,6 @@ stretchy = potential(stretch(y, x)) again
 pliable, supple = potential(turn) easy
 inflexible = not(potential(turn))
 portable, movable = potential(carry(y, x))
-stationary, immobile = without(x, movement)
 adjustable, adaptable, versatile = potential(change) easy fit(x)
 irreversible = not(potential(undo(y, x)))
 reversible = potential(undo(y, x))
