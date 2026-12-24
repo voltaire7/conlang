@@ -5,13 +5,13 @@ What each part of grammar does in Latis, where the idea is also found, and where
 | Feature | In Latis | Compare |
 |---|---|---|
 | **Kinds of words** | There's one kind. Every word is a claim, and can stand for a thing, a quality or an event. | Straits Salish and Mundari were said to be like this, but [that is disputed](https://doi.org/10.1515/lity.2005.9.3.351) |
-| **Order in a word** | Blocks go from the special to the general: *far, see, tool* is a telescope. In its definition, an atom comes before what it takes. | English compounds, and Polish notation |
+| **Order in a word** | A word is one glyph. Its ideas are listed from the special to the general: *far, see, tool* is a telescope. In its definition, an atom comes before what it takes. | English compounds, and Polish notation |
 | **Order in a sentence** | Free. All words of a sentence are true at once. | Sanskrit, where endings and not order say who does what |
-| **Who does what** | Two pointers, *x* and *y*. Every word has a usual shape: *man* is about one thing, *see* about two, *want* about someone and a clause. Blocks at the word say what differs from that. | the valency of verbs, in every language |
+| **Who does what** | Two pointers, *x* and *y*. Every word has a usual shape: *man* is about one thing, *see* about two, *want* about someone and a clause. Signs in front of the word say what differs from that. | the valency of verbs, in every language |
 | **Names, counts** | Numbers below zero name someone, numbers above it count. | [Lojban](https://lojban.org/publications/cll/) also keeps the two apart |
 | **I, you, here, now, this** | All made from −1, "what is being said now". *I* give it off, and it will be in *you*. | semantic metalanguage takes *I*, *you* and *this* as [three of its 65 basic ideas](https://nsm-approach.net/wp-content/uploads/2022/05/Chart-of-NSM-Semantic-Primes_English_v20_May-2022.pdf) |
 | **Everyone else** | An atom on a pointer: `exterior x` is where, `predecessor exterior x` is from where, `successor exterior x` is to where, `interior y` is what someone gets. | Pāṇini's six *kārakas*: doer, goal, means, receiver, source and place |
-| **Voice** | Swap the pointers: `find` is "it found the other" and `find(y, x)` is "it was found". `hear(x, x)` is "hears itself". | Sanskrit's active, passive and middle |
+| **Voice** | The script turns the glyph upside down. In captions, the pointers are swapped: `find` is "it found the other" and `find(y, x)` is "it was found". `hear(x, x)` is "hears itself". | Sanskrit's active, passive and middle |
 | **He, she and it** | A number says who a pointer is, until a new number comes. The one being talked about keeps its pointer, even when the other one acts. | the [near and far "he"](https://wikipedia.com/wiki/Obviative) of Algonquian languages, [places in the air](https://doi.org/10.1017/s0332586500002596) in sign languages, and *anuvṛtti*, where a word in one of Pāṇini's rules carries over to the next |
 | **Tense** | `predecessor(…)` and `successor(…)`, on any claim. In a story the past goes without saying, and only what came before that is marked. | [Chinese has no tense](https://doi.org/10.1093/jos/ffh033) |
 | **Can, may** | `potential(…)` | |
@@ -23,8 +23,8 @@ What each part of grammar does in Latis, where the idea is also found, and where
 | **Every, no** | `if(dog, sleep)`: if it's a dog, it sleeps. In `if(dog, cat(exterior x) see(x, exterior x))` each dog can see a different cat. | logic |
 | **Begins, goes on, ends** | `begin(…)`, `stay(…)`, `end(…)` and `again(…)`, on any claim | [Ithkuil](https://ithkuil.net/newithkuil_03_morphology.htm) has a long list of phases |
 | **Habits** | `potential(…)`: a bat can fly in the dark. A sleeping bat is still a bat. | |
-| **Punctuation** | An empty cell ends a sentence, and that's all. A question and a command start with a block of their own, and every word says how many clauses follow it. | Polish notation |
-| **Questions** | All the answers: `or(old, not(old))` is "is it old?". The script has a block for that. For *who*, a pointer is `unknown`. | [questions as sets of answers](https://doi.org/10.1093/oso/9780198814788.003.0009) |
+| **Punctuation** | An empty cell ends a sentence, and that's all. A question and a command start with a sign of their own, and every word says how many clauses follow it. | Polish notation |
+| **Questions** | All the answers: `or(old, not(old))` is "is it old?". The script has a sign for that. For *who*, a pointer is `unknown`. | [questions as sets of answers](https://doi.org/10.1093/oso/9780198814788.003.0009) |
 | **Very, hardly** | `excess(…)` and `deficit(…)`, on any claim: `excess(fly)` is "flies a lot" | |
 | **Bigger than** | "This one is big, that one is small." | [one of the most common ways](https://doi.org/10.1111/lnc3.70016) in the world's languages |
 | **One, two, many** | Only if it matters: `many`, or a number | Sanskrit has one, two and many, and always has to choose |

@@ -1,5 +1,5 @@
 # Latis on grids. These are the atoms, and the core words that are made from them.
-# They say exactly what a word means. How it is written is in blocks.txt and
+# They say exactly what a word means. How it is written is in events.txt and
 # spelling.txt.
 #
 #   atom name / opposite  takes : what it says / what its opposite says

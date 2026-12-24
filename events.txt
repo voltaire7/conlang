@@ -1,0 +1,196 @@
+# What Latis is made of. Every glyph is drawn from these lines, and each line is one event.
+#
+# A point is a place and a time. The places are outside (o), the edge (e) and inside (i).
+# The times are before (1), now (2) and after (3). So o1e2 is a line from "outside,
+# before" to "the edge, now": something crosses from outside to the edge.
+#
+#   o1o2   a level line: something stays where it is
+#   o2e2   an upright line: two places touch
+#   o1e2   a slanted line: something crosses over
+#
+#   idea = its lines : what they come to
+#
+# A word is made of one or more ideas, and its glyph is made of their lines: spelling.txt
+# says which. A digit in brackets is what an idea means after "number-of".
+
+house = o1e2 e2i2 i2i3 i2e3 : what comes in stays, and can get out again (4)
+road = o1e2 e2o3 e2i2 : what comes from outside goes on outside
+place = o1o2 o2o3 o2e2 e2i2 : everything around stays, and now something is in it
+toward = i1e2 e2o3 o3e3 : it goes out until it touches another edge
+animal = o1e1 e1i2 i2i3 i2e3 : what it takes in stays, and drives its edge (6)
+plant = i1i2 i2e2 e2o3 : what is inside stays below, and it goes up and out
+food = o1e1 e1i2 i2i3 : it was outside, and it stays inside
+water = o1e1 e1i2 i2e3 : it sinks in, and rises to the edge again
+tool = i1i2 i1e2 e2e3 e3o3 : it carries the edge on until that touches what is outside
+thing = o1e1 e1e2 e2e3 e3i3 : its edge holds the whole time, between outside and inside
+someone = i1i2 i2i3 i2e2 e2o3 : what is inside stays, and still something goes out
+people = i1i2 i2i3 i2e2 o1e2 e2o3 : insides that stay, and something passes between them
+money = i1e1 e1e2 e1o2 o2e3 : it leaves one edge, which goes on, and comes to another
+work = i1e1 i1i2 i2e3 e3o3 : it goes from inside to the outside, a little at every step
+good = o1e1 e1e2 e2i2 i2i3 : the outside touches, the edge holds, the inside stays
+bad = i1i2 i2e2 e2e3 e3o3 : the inside was there, now only an edge is
+begin = o1e2 e2e3 e2i2 : out of what was around, there is an edge and an inside
+end = e1e2 e2i2 e2o3 : the edge held an inside, and goes back into what is around (9)
+hand = i1e2 e2i2 e2o2 o2e3 : it reaches out, and brings something back to the edge (5)
+head = o1e1 o1o2 o2e2 e2i2 i2i3 : everything outside passes here before it is inside
+day = i1e1 e1o2 o2e3 e3i3 : it comes up over the edge, and goes down again (7)
+time = o1o2 o2e2 e2i2 i2i3 : what was all around goes past now, and is only inside after
+make = i1i2 i1e2 e2e3 o2e2 : the inside stays, and becomes an edge out there too
+break = e1e2 o2e2 e2i3 i2i3 : the edge held, and falls in on what is inside
+round = e1o2 o2e3 i2e3 : the edge goes out, comes back, and is where the inside is (8)
+flat = e1e2 e2e3 e2i2 e3o3 : the edge goes on, and nothing rises from it
+word = i1e2 e2e3 e2o2 o2o3 : what was inside is outside, and stays there
+sound = i1e1 e1o2 o2o3 o3e3 : it goes out, on and on, until it ends at an edge
+feel = o1e1 e1e2 e2i2 i2e3 : a touch goes through the edge, and the inside answers
+sleep = i1e2 o2e2 e2i2 i2i3 i3e3 : it goes from the edge back inside, until the edge is there again
+parent = i1i2 i2i3 i1e2 e2e3 e3o3 : it stays, and out of it comes another edge
+child = o1o2 o2o3 o1e2 e2e3 e2i2 : the other goes on, and out of it comes an edge with an inside (3)
+in = o1e1 e1i1 i1i2 i2i3 : it is inside, and stays inside
+have = o1o2 o2o3 o3e3 e3i3 : the other stays, and always ends at this edge
+air = o1o2 o2o3 o1e2 e2i3 : it is everywhere outside, and goes in anywhere
+land = i1i2 i2i3 i2e2 e2e3 e3o3 : it stays below, and carries the edge
+take = o1e2 e2i3 i2i3 : it comes in, and is added to what is inside
+give = i1i2 i1e2 e2o3 : what was inside goes out
+single = o1e2 e1e2 e2i3 : everything comes to one inside (1)
+many = i1e2 e2e3 e2o3 : out of one inside come several
+same = o1o2 o2o3 o3e3 e3i3 i2i3 : both go on, and come to the same
+different = o1o2 o2o3 o1e1 e1i1 i1i2 : they were together, and go on apart (2)
+without = i1e1 e1e2 e1o2 o2o3 : the edge goes on, and what it had stays outside (0)
+connections = o1o2 o2e3 e2e3 e3i3 : two were apart, and now share an edge
+far = i1e1 e1e2 e2o3 : a long edge lies between it and the outside
+near = o1e2 e2e3 e3i3 : it comes, and only an edge is between
+sign = i1i2 i2e2 e2o2 o2e3 : what is inside stays, and something out there leads to it
+see = o1o2 o2o3 o2e3 e3i3 : the other stays outside, and still gets in
+old = o1e1 e1i1 i1e2 e2e3 : a lot was before, and only the edge goes on
+young = e1e2 e2i3 e3i3 o3e3 : little was before, and a lot comes after
+do = i1i2 i2e3 e3o3 : it goes from inside to the outside
+goal = o1o2 o2o3 o3e3 i2e3 : it is out there, and the inside will get to it
+everything = i1e1 o1e1 o1o2 o2o3 o3e3 : what is around it, at all times
+part = o1e1 e1e2 e2e3 e2i3 : the edge goes on, and a piece of it falls away
+machine = o1e2 e2i2 i2e3 e3o3 : what goes in comes out again
+movement = e1o2 o2e3 e3i3 : the edge leaves its place, and is an edge elsewhere
+want = i1i2 i1e2 e2o2 o2o3 : it stays inside, and reaches for what stays outside
+fear = o1e2 e2i2 i1i2 i2e3 : something comes in, and the inside gets out
+now = e1o2 o2e2 e2i2 i2e3 : everything touches at once, before and after don't
+number = o1e1 e1i2 i2e2 e2o3 : one step, and the same step again
+below = o1e2 e2i2 i1i2 i2i3 : it stays, and everything comes down to it
+above = o1o2 o2o3 o1e2 e2i2 : it stays up there, and comes down to what is inside
+body = o1e1 e1e2 e2e3 e2i2 : an edge that goes on, around an inside
+think = o2e2 e2i2 i1i2 i2e3 : it touches the inside, and only the inside moves
+say = i1i2 i1e2 e2o2 o2e3 : it stays inside, and also goes out to another edge
+hear = o1o2 o2e2 e2i3 i2i3 : it goes on outside, and is added inside
+big = i1e1 o1e1 o1e2 e2i3 : it touches everything, from the inside to the outside
+small = i1e2 e2o3 o3e3 e3i3 : it has a long way to go until it touches everything
+unknown = o1o2 o2o3 o2e2 e1e2 e1i1 : it is out there, and comes no further than the edge
+know = o1o2 o2o3 o2e2 e2i2 i2i3 : what goes on outside goes on inside
+cloth = o1e2 e1e2 e1i1 e2e3 : an edge around the edge, against what comes
+stone = i1i2 i2i3 i2e2 e2o2 o1o2 : the outside touches it, and nothing goes in or out
+angry = i1i2 i1e2 e2o3 o3e3 : what is inside bursts out against the other
+love = o1e2 i1i2 i2e2 e2e3 : the other and the inside come to share one edge
+pain = o1e1 e1i2 i1i2 i2e3 : something gets in, and the inside is driven out
+joy = e1i2 i2i3 i2e3 e3o3 : the inside stays whole, and runs over
+open = i1e1 e1e2 e2o3 e2i3 : the edge held, and now lets things out and in
+closed = o1e2 i1e2 e2e3 e3i3 : what went out and in ends at an edge that holds
+again = o1e2 e2o2 o2e3 e3i3 : it goes back out, and comes once more
+change = i1i2 i2e2 e2i3 o2e2 : what was inside comes back inside, and was elsewhere
+learn = o1o2 o2e3 e3i3 i2i3 : what was only outside gets to what is inside
+play = e1o2 o2e2 e2i3 : it goes out and comes back, and nothing is left there
+help = o1e1 e1e2 e2e3 e3i3 i2i3 : the other holds the edge, and the inside stays
+fight = o1o2 o2e2 i1i2 i1e2 e2e3 : two press on one edge, and it is still there after
+hot = i1e2 i1i2 i2e3 o2e2 : the inside gets out in many ways
+cold = e1i2 i2i3 e2i3 o2e2 : everything ends inside, and stops there
+light = i1e2 e2o2 e2o3 : it goes out, and out, and out
+dark = o1e2 o2e2 e2i3 : everything goes in, and nothing comes back
+sick = o1e2 e2i2 i2i3 i3e3 : something came in, stays, and gets at the edge from within
+heal = e1i1 i1i2 i2e2 e2o3 : what was at the edge from within goes out
+man = i1e1 e1o2 e1e2 e2e3 : a piece goes out, and the edge goes on
+woman = o1e2 e2e3 e3i3 i2i3 : a piece comes in, and grows inside
+I = i1i2 i2i3 i2e2 o2e2 e2e3 : this comes from in here
+you = o1o2 o2e2 o2e3 e3i3 : this comes to you, and will be in there
+more = o1e2 e1e2 e2i2 i2i3 : something is added, and it stays
+less = i1i2 i2e2 e2e3 e2o3 : some of what was inside goes out
+leader = o1o2 o2o3 o2e2 e2i2 e2i3 : it stays above, and several insides do as it does
+we = o1e1 e1e2 e2e3 i1i2 i2e2 : several insides behind one edge
+true = o1o2 o2e2 e2i2 i1i2 i2e3 : what is outside and what is inside are the same now
+law = o1e1 e1i1 e1e2 e2e3 o3e3 : one edge for everything, before and after
+alive = i1e1 e1e2 o1e2 e2i3 : an edge with an inside, which takes in the outside
+dead = i1e2 e2o3 e2e3 e3i3 : what was inside goes out, and an edge is left
+fast = o1e1 o1e2 e2i3 : it goes through without stopping
+wait = i1i2 i1e1 e1e2 e2e3 e3o3 : nothing happens, until the outside touches it
+sharp = i1i2 i1e2 e2i3 o2e2 : everything narrows to one touch
+line = i1e1 i1e2 e2o3 o3e3 : it goes straight from one edge to another
+exist = o1o2 o2e2 e2e3 e2i2 : in what is around, there is an edge with an inside
+declare = i1i2 i2e2 e2o2 e2o3 : what stays inside is put outside, for all of it
+long = i1i2 i2i3 i3e3 e2e3 o2e2 : there is a lot of it before it ends
+short = e1e2 o2e2 e2i2 i2e3 : it starts, and has ended
+colour = o1e2 e2o2 o2o3 e2i2 : what comes to the edge goes back out changed
+metal = i1i2 i2e2 o1e2 e2o3 : the inside stays, and what comes is thrown back
+if = e1i1 i1e2 e2o2 e2e3 : the first may touch the other, or stop at the edge
+because = e1i1 i1e2 e2o2 o2e3 : the first gets out, and all that comes after is from that
+fire = o1e2 i1e2 e2o3 : what is inside and what is outside meet, and are gone
+wood = i1i2 i1e1 e1o2 o2o3 : it stays below, and stands outside
+soft = e1i2 i2e3 e2e3 e3o3 : the edge gives way inward, and comes back
+strong = o1o2 o2o3 o2e2 e1e2 e1i1 e2e3 : the outside never stops pressing, and the edge holds
+pay = i1i2 i2e2 e2o2 o2e3 e3i3 : something goes out so that something comes in
+down = o1e1 o1e2 e2i2 i2i3 : it goes from the outside in, and stays below
+false = i1i2 i1e2 o1e2 e2o3 : what goes out is one thing, and what stays inside another
+city = o1e2 e2i2 i2i3 i2e3 o3e3 : a house, and right outside it is another
+ball = e1o2 o2e3 i2e3 i1i2 : it goes up, comes down, and is round
+letter = i1e2 e2i2 e2o2 o2o3 : a mark that is left outside
+go = i1e1 e1e2 e2o2 o2e3 e3i3 : it leaves with its inside, and is the same elsewhere
+stay = o2e2 e1e2 e2e3 e3i3 i2i3 i1i2 : edge and inside are what they were
+
+# These are words with lines of their own. No other word is made of them.
+
+trap = o1e2 e2i2 i2i3 : what comes in stays
+visit = o1e2 e2i2 i2e3 : what comes in goes out again
+eat = o1e2 e2o3 e2i3 : of what comes, a part stays inside and the rest is gone
+grow = i1i2 i1e2 o1e2 e2i3 : the inside stays, and what comes is added to it
+
+# Grammar: shapes that are the same upside down. Inside and outside are alike in them, so
+# they aren't about any thing. There are 48 of these, and four don't mean anything yet.
+
+x-y = o2e2 e2i2 o1o2 i1i2 o2o3 i2i3 : two go on side by side and touch: the one and the other
+x-third = o1e2 i1e2 o1o2 i1i2 o2o3 i2i3 : now it's about the one and a third
+y-third = e2o3 e2i3 o1o2 i1i2 o2o3 i2i3 : now it's about the other and a third
+x-fourth = e1o2 e1i2 o1o2 i1i2 o2o3 i2i3 : now it's about the one and a fourth
+y-fourth = o1o2 i1i2 o2o3 i2i3 o2e3 i2e3 : now it's about the other and a fourth
+third-fourth = o1e1 e1i1 o1o2 i1i2 o2o3 i2i3 : now it's about the third and the fourth
+new-both = e1o2 e1i2 o2o3 i2i3 : out of nothing but an edge come two, and they stay: both are new here
+new-one = e1e2 e1o2 e1i2 o2o3 i2i3 : the first of the two is new here
+new-other = e1e2 e2o3 e2i3 o2o3 i2i3 : the second of the two is new here
+that-one = o1o2 i1i2 o2e3 i2e3 e2e3 : the first of the two was here before: a number says who
+that-other = o1e2 i1e2 o1o2 i1i2 e2e3 : the second of the two was here before: a number says who
+all-2 = o1e2 i1e2 e2e3 : two come together as one: the next two claims
+all-3 = o1e2 i1e2 e2e3 o3e3 e3i3 : the next three claims are one
+all-4 = o1e2 i1e2 o2e3 i2e3 e2e3 : the next four claims are one
+or = e1e2 e2o3 e2i3 : one way becomes two: at least one of the next two claims
+is-it-so = e1e2 e1o2 e1i2 e2o3 e2i3 : it opens and opens again: is it so?
+do-this = o1e1 e1i1 e1e2 e2o3 e2i3 : from what there is, something is to come: a command
+not = o2e2 e2i2 e1e2 o1o2 i1i2 o2o3 i2i3 : it isn't so
+cannot = o2e2 e2i2 e2e3 o1o2 i1i2 o2o3 i2i3 : it isn't so in any way it could be
+predecessor = o1e1 e1i1 e1e2 e2e3 : everything touched before: what came before it
+successor = e1e2 e2e3 o3e3 e3i3 : everything touches after: what comes after it
+potential = e1o2 e1i2 e1e2 e2e3 : all the ways are open: the ways it could be
+actual = e1e2 e2e3 o2e3 i2e3 : all the ways end in one: the way it is
+excess = e1o2 e1i2 e1e2 e2e3 o3e3 e3i3 : more of it than usual
+deficit = o1e1 e1i1 e1e2 e2e3 o2e3 i2e3 : less of it than usual
+interior = e1e2 e2e3 o1o2 i1i2 o2e3 i2e3 : what is within it
+exterior = e1e2 e2e3 e1o2 e1i2 o2o3 i2i3 : what is around it
+x = o1o2 i1i2 o2e2 e2i2 e2e3 : the next word is about the one
+y = e1e2 o2e2 e2i2 o2o3 i2i3 : the next word is about the other
+third = o1o2 i1i2 o1e1 e1i1 e1e2 e2e3 : the next word is about the third: what is around the one
+fourth = e1e2 e2e3 o3e3 e3i3 o2o3 i2i3 : the next word is about the fourth: what is around the other
+fifth = o1e1 e1i1 e1e2 e2e3 o3e3 e3i3 : the next word is about the fifth: what is around the third
+in-x = o1e1 e1i1 e1e2 o2e2 e2i2 o2o3 i2i3 : the next word is about what is within the one
+in-y = o1o2 i1i2 o2e2 e2i2 e2e3 o3e3 e3i3 : the next word is about what is within the other
+to-third = o1e1 e1i1 e1e2 o1o2 i1i2 e2o3 e2i3 : the next word is about what the third becomes: where to
+from-third = o1e2 i1e2 e2e3 o3e3 e3i3 o2o3 i2i3 : the next word is about what the third was: where from
+nobody = o1e1 e1i1 e1e2 o1o2 i1i2 o2o3 i2i3 : nobody said who the second one is
+clause = e2e3 o3e3 e3i3 o1o2 i1i2 o2o3 i2i3 : the second one is the next claim
+other = o1o2 i1i2 o2o3 i2i3 o3e3 e3i3 : the second one is the other after all
+number-of = o1e1 e1i1 e1e2 e2e3 o1o2 i1i2 o3e3 e3i3 : a number comes next
+below-0 = o1e1 e1i1 e1e2 e2e3 o3e3 e3i3 o2o3 i2i3 : a number below 0 comes next: who it is
+and = e1i1 i1i2 i2i3 o1e1 o1o2 o2o3 e1e2 e2e3 : the next two amounts, times each other
+called = o1e2 i1e2 o1o2 i1i2 o2o3 i2i3 e2e3 : a name, made from the next claim
+only = e1e2 e2o3 e2i3 o1o2 i1i2 o2o3 i2i3 : no claim, only who or what

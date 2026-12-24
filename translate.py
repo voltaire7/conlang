@@ -5,8 +5,7 @@
   translate.py text.txt               the same for a file
   translate.py draw text.txt          draw it (translation.svg)
   translate.py test                   try the sentences in translate-tests.txt
-  translate.py arrange                give the building blocks their shapes again (blocks.txt), so that blocks
-                                      that often stand together fit into one glyph
+  translate.py arrange                give every word its lines again, from the lines of its ideas
 
 It works by rules, so it never makes anything up: what it doesn't know, it leaves
 out and says so. It also says where it could be wrong (doubt.py). First english.py reads a sentence, as a tree of who does what.
@@ -17,10 +16,10 @@ import re
 import sys
 import unicodedata
 from collections import Counter
-from math import exp
+from heapq import heappop, heappush
+from math import log
 from multiprocessing import Pool
 from pathlib import Path
-from random import Random
 
 import compute
 import english
@@ -110,6 +109,7 @@ AMOUNTS = ("many", "few", "some", "most")
 
 class Translator:
     def __init__(self):
+        self.draws = True  # and checks every glyph
         self.latis = Dictionary()
         self.english = English(self.latis)
         self.english.people = MEN | WOMEN
@@ -2262,8 +2262,8 @@ class Translator:
             shown = re.sub(r"\bnamed-([A-Z][A-Za-z-]*)", lambda m: f"called {m[1].replace('-', ' ')}", sentence if not quotes else quotes[1])
             for k, words in enumerate(made):
                 rows = [self.latis.together(w) for w in words]
-                drawn = grids.write(self.latis, *words)
-                if any(rule for shape in drawn if shape for rule in grids.broken(shape)) or not grids.reads_back(self.latis, *words):  # the rules in AGENTS.md
+                drawn = grids.write(self.latis, *words) if self.draws else []
+                if self.draws and (any(rule for shape in drawn for rule in grids.broken(shape)) or not grids.reads_back(self.latis, *words)):  # the rules in AGENTS.md
                     raise Problem(f"a glyph of '{shown}' breaks the rules")
                 out.append((shown if k == 0 else "", words, rows))
             if made and not self.sums[sums:] and (why := self.doubt.reasons(shown, " ".join(w for one in made for w in one), dict.fromkeys(self.prons), self.again)):
@@ -2451,99 +2451,107 @@ def compare(line):
 tester = None
 
 
-def words_of(line):
-    """The words of a test sentence, as blocks."""
+def words_in(line):
+    """The words of a test sentence."""
     global tester
     tester = tester or Translator()
-    return [tuple(word) for _, words, _ in tester.text(line.partition(" = ")[0]) for some in grids.in_words(tester.latis, words) for word in some]
+    tester.draws = False  # there may be no lines yet
+    return [sign[0] for _, words, _ in tester.text(line.partition(" = ")[0]) for sign in grids.signs_of(tester.latis, words)[0] if type(sign) is tuple]
 
 
 def arrange(it):
-    """Give the blocks the halves that make the test sentences and the dictionary shortest, and write blocks.txt in that order.
+    """Give every word its lines, and write them into spelling.txt.
 
-    Blocks trade places at random. A trade is kept if it helps, and at first sometimes even if it doesn't."""
-    luck, signs = Random(1), grids.blocks()
+    A word can only have lines that its ideas have, and should have as many of them as it can, with some from every idea. No two
+    words can have the same shape, also not upside down. Of all ways to share out the shapes, this finds the one that fits best,
+    and words that are used a lot count more."""
+    made, usual, _ = grids.spellings()
     lines = [line for line in (line.split("#")[0].strip() for line in TESTS.read_text().splitlines()) if line]
-    count = Counter({tuple(some): 0.3 for some in it.latis.spelling.values()})
+    idea, used = grids.signs().idea, Counter()
     with Pool() as pool:
-        for some in pool.imap(words_of, lines, 8):
-            count.update(some)
-    words, uses = list(count), {}
-    for i, word in enumerate(words):
-        for block in word:
-            uses.setdefault(block, set()).add(i)
-    bars, half = {key: len(some) for key, some in grids.pairs().items()}, dict(signs.half)
-    ending = {one: max(bars.get((one, empty), 0) for empty in signs.empty) for one in half.values()}
+        for some in pool.imap(words_in, lines, 8):
+            used.update(some)
+    bit = {line: 1 << i for i, line in enumerate(grids.LINES)}
+    mask = lambda shape: sum(bit[line] for line in shape)
+    turned = {mask(shape): mask(grids.upside_down(shape)) for shape in grids.shapes()}
+    own = {name: idea[some[0]] for name, some in made.items() if some == (name,)}
+    taken = {mask(way) for shape in idea.values() for way in (shape, grids.upside_down(shape))}
+    free = [shape for shape, other in turned.items() if shape != other and shape not in taken]
+    rest = [name for name in made if name not in own]
 
-    def cost(i):
-        """How many glyphs a word takes, as in grids.Blocks.pack."""
-        word = [half[block] for block in words[i]]
-        long = len(word)
-        if long > 1:
-            two = bars.get((word[-2], word[-1]), 0)
-            mark = grids.BAR.index(words[i][-1]) if words[i][-1] in grids.BAR else 9
-            if long > 2 and bars.get((word[-3], word[-2]), 0) > mark:
-                long -= 2
-            elif two or ending[word[-2]] > mark:
-                long -= 1
-        return long * count[words[i]]
+    def shapes_for(name, strange):
+        """The shapes that a word could have, with some lines that no idea of it has, and what each costs."""
+        some = [mask(idea[one]) for one in made[name]]
+        every, found = 0, {}
+        for one in some:
+            every |= one
+        for shape in free:
+            if bin(shape & ~every).count("1") == strange:
+                missing = sum((bin(one & ~shape).count("1") / bin(one).count("1")) * (1.3 if one == some[-1] else 1) for one in some)
+                price = (missing + 4 * sum(not one & shape for one in some) + 4 * strange) * (1 + log(1 + used[name]))
+                place = min(shape, turned[shape])
+                if place not in found or price < found[place][0]:
+                    found[place] = price, shape
+        return found
 
-    twos = [name for name in signs.partner if list(signs.partner).index(name) < list(signs.partner).index(signs.partner[name])]
-    alone = [name for name in half if name not in signs.partner]
-    _, free, single = grids.slots()
-    spare = [spots for spots in free if spots[0] not in half.values() and spots[1] not in half.values()]
-    now = [cost(i) for i in range(len(words))]
-    print(f"{sum(now):.0f} to begin with")
-    steps = 60000
-    for step in range(steps):
-        heat = 25 * (0.002 ** (step / steps))
-        one, other = luck.choice(twos), luck.choice(twos)
-        if luck.random() < 0.1:
-            one, other = luck.sample(alone, 2)
-            new = {one: half[other], other: half[one]}
-        elif spare and luck.random() < 0.05:
-            k = luck.randrange(len(spare))
-            new = {one: spare[k][0], signs.partner[one]: spare[k][1]}
-        elif one == other or luck.random() < 0.15:
-            new = {one: half[signs.partner[one]], signs.partner[one]: half[one]}
-        else:
-            a, b = signs.partner[one], signs.partner[other]
-            new = {one: half[other], a: half[b], other: half[one], b: half[a]}
-        old = {name: half[name] for name in new}
-        touched = set().union(*(uses.get(name, ()) for name in new))
-        half.update(new)
-        then = {i: cost(i) for i in touched}
-        worse = sum(then.values()) - sum(now[i] for i in touched)
-        if worse <= 0 or luck.random() < exp(-worse / heat):
-            for i, k in then.items():
-                now[i] = k
-            if gone := [spots for spots in spare if spots[0] in new.values()]:
-                spare.remove(gone[0])
-                spare.append((old[one], old[signs.partner[one]]))
-        else:
-            half.update(old)
-    print(f"{sum(now):.0f} in the end")
-    place = {spot: k for k, spots in enumerate([*free, *((spot,) for spot in single)]) for spot in spots}
-    text = grids.BLOCKS.read_text().splitlines()
-    entries = [line for line in text if " : " in line and not line.startswith("#")]
-    grammar = [name for name in half if name not in signs.ideas]
-    out = {}
-    for name in half:
-        k = place[half[name]]
-        if name not in signs.partner:
-            out[k] = (name,)
-        elif free[k][0] == half[name]:
-            out[k] = (name, signs.partner[name])
-    out = {k: f"{' / '.join(names)} : {' / '.join(signs.says[n] for n in names)}" for k, names in out.items()}
-    for k in range(len(free)):
-        out.setdefault(k, "-")
-    kinds = {True: [], False: []}
-    for k in sorted(out):
-        kinds[out[k] != "-" and out[k].split(" ")[0] in grammar].append(f"{k + 1} {out[k]}")
-    head = text[:next(i for i, line in enumerate(text) if line in entries)]
-    middle = [line for line in text[text.index(next(line for line in text if line.startswith("# Grammar"))):] if line.startswith("#")]
-    grids.BLOCKS.write_text("\n".join([*head, *(line for line in kinds[False] if not line.endswith(" -")), "", *middle, "", *kinds[True]]) + "\n")
+    ways = {name: shapes_for(name, 0) for name in rest}
+    owner = matched(ways)
+    strange = [name for name in rest if name not in owner]
+    if strange:  # too many words have the same ideas: some can have one line of their own
+        for name in rest:
+            more = shapes_for(name, 1)
+            ways[name] |= more if name in strange else dict(sorted(more.items(), key=lambda one: one[1][0])[:30])
+    owner = matched(ways)
+    if lost := [name for name in rest if name not in owner]:
+        raise grids.Problem(f"no shape is left for {', '.join(lost)}: give {'them' if lost[1:] else 'it'} other ideas")
+    back = {mask(shape): shape for shape in grids.shapes()}
+    text = [line for line in grids.SPELLING.read_text().splitlines() if line.startswith("#")]
+    for name in sorted(made, key=lambda name: (name.lower(), name)):
+        shape = f" : {grids.code_of(back[ways[name][owner[name]][1]])}" if name in owner else ""
+        text.append(f"{name}{' ' + usual[name] if name in usual else ''} = {' '.join(made[name])}{shape}")
+    first = next(i for i, line in enumerate(text) if line[0] != "#")
+    grids.SPELLING.write_text("\n".join([*text[:first], "", *text[first:]]) + "\n")
+    whole = sum(all(not mask(idea[one]) & ~mask(back[ways[name][owner[name]][1]]) for one in made[name]) for name in rest)
+    odd = sum(any(all(not bit[line] & mask(idea[one]) for one in made[name]) for line in back[ways[name][owner[name]][1]]) for name in rest)
+    print(f"{len(rest)} words got their lines. {whole} of them have every line of all their ideas, and {odd} have one line that no idea of them has.")
     return 0
+
+
+def matched(ways):
+    """The cheapest way to give every name a place of its own. "ways" has the price of each place that a name can have."""
+    owner, place, worth, paid = {}, {}, Counter(), {name: 0.0 for name in ways}
+    for name in ways:
+        far, came, heap, done = {}, {}, [(0.0, 0, name)], set()  # the cheapest row of trades that ends at a free place
+        order, end, base = 0, None, {name: 0.0}
+        while heap:
+            long, _, spot = heappop(heap)
+            if spot in base and spot in ways and long <= base[spot] + 1e-9:
+                for one, (price, _) in ways[spot].items():
+                    cost = long + price - paid[spot] - worth[one]
+                    if one not in done and cost < far.get(one, 9e9) - 1e-12:
+                        far[one], came[one], order = cost, spot, order + 1
+                        heappush(heap, (cost, order, one))
+                continue
+            if spot in done or long > far.get(spot, 9e9) + 1e-9:
+                continue
+            done.add(spot)
+            if spot not in place:
+                end = spot
+                break
+            base[place[spot]], order = long, order + 1
+            heappush(heap, (long, order, place[spot]))
+        if end is None:
+            continue
+        last = far[end]
+        for spot in done:
+            worth[spot] += far[spot] - last
+        for one, long in base.items():
+            paid[one] += last - long
+        while end is not None:
+            one = came[end]
+            before = owner.get(one)
+            owner[one], place[end], end = end, one, before
+    return owner
 
 
 def test(it):

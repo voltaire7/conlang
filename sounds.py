@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""How Latis sounds: every building block is one syllable.
+"""How Latis sounds: every glyph is two syllables, for its upper and its lower half.
 
 sounds.py                check every syllable and every word
 sounds.py say TEXT       how a sentence sounds: "I want(x, sleep)"
@@ -7,24 +7,30 @@ sounds.py hear SOUND     a sound back into words
 sounds.py record         speak every syllable into docs/sounds.mp3, for the website
                          (needs espeak-ng and ffmpeg)
 
-Partners have the same vowel, and one has a voice where the other has none: pa and
-ba. The nine blocks without a partner have a short, weak vowel: ë. So the shape of
-a half already says how it sounds. Halves that mean nothing are silent.
+A half is the lines that touch the top row, or the bottom row. Mirror images have the
+same vowel, and one has a voice where the other has none: pa and ba. The 11 halves that
+are their own mirror image have a short, weak vowel: ë. So a word that is upside down
+has its syllables the other way round, and in a mirror p becomes b.
 
-Every word is stressed on its first block.
+Up to two more lines can lie in the middle. Mostly the halves say which they are. If
+there is more than one way, a weak syllable between the two says so.
+
+Every word is stressed on its first syllable.
 """
 import hashlib
 import re
 import subprocess
 import sys
 from array import array
-from collections import Counter
+from collections import Counter, defaultdict
+from functools import cache
 
 import grids
 
 # Without and with a voice.
 CONSONANTS = [("p", "b"), ("t", "d"), ("k", "g"), ("s", "z"), ("f", "v"), ("ch", "j"), ("l", "r"), ("w", "y")]
 VOWELS = ["a", "i", "u", "e", "o", "ai", "oi", "au", "oin"]  # the last one is for the last eight pairs
+MIDDLE = [((0, 1), (1, 1)), ((1, 1), (2, 1))]
 WEAK = "ë"
 PLAIN = [one for pair in CONSONANTS for one in pair]
 # The order of the recording.
@@ -39,36 +45,74 @@ SPELLING = {"ch": "ĉ", "j": "ĝ", "y": "j", "w": "ŭ", "ai": "aj", "oi": "oj", 
 WEAK_CODES = {"ch": "tS", "j": "dZ", "y": "j", "r": "R"}
 
 
+def moved(half, move):
+    return frozenset(tuple(sorted(map(move, line))) for line in half)
+
+
+def mirrored(half):
+    return moved(half, lambda p: (2 - p[0], p[1]))
+
+
+def halves(shape):
+    """The upper half, and the lower one turned up."""
+    upper, lower = (frozenset(line for line in shape if row in (line[0][1], line[1][1])) for row in (0, 2))
+    return upper, moved(lower, lambda p: (p[0], 2 - p[1]))
+
+
+@cache
+def pairs():
+    """The shapes for each two halves, the one with the fewest lines first."""
+    found = defaultdict(list)
+    for shape in grids.shapes():
+        found[halves(shape)].append(shape)
+    return {key: sorted(some, key=lambda shape: (len(shape), [line not in shape for line in MIDDLE])) for key, some in found.items()}
+
+
+@cache
+def slots():
+    """The halves in a fixed order: mirror images in twos, and those that are their own mirror image."""
+    partners = Counter(upper for upper, _ in pairs())
+    order = sorted(partners, key=lambda half: (-partners[half], sorted(half)))
+    alone = [half for half in order if mirrored(half) == half]
+    twos = [(half, mirrored(half)) for half in order if sorted(half) < sorted(mirrored(half))]
+    return twos, alone
+
+
 class Sounds:
     def __init__(self):
-        self.of = {}
-        for block, (place, second) in grids.blocks().place.items():
-            if place < 72:
-                self.of[block] = CONSONANTS[place % 8][second] + VOWELS[place // 8]
-            else:
-                self.of[block] = PLAIN[place - 72] + WEAK
-        self.block = {sound: block for block, sound in self.of.items()}
+        twos, alone = slots()
+        self.of = {one: CONSONANTS[place % 8][k] + VOWELS[place // 8] for place, two in enumerate(twos) for k, one in enumerate(two)}
+        self.of |= {one: PLAIN[place] + WEAK for place, one in enumerate(alone)}
+        self.half = {sound: one for one, sound in self.of.items()}
+        self.middle = [some + WEAK for some in PLAIN[len(alone):len(alone) + 2]]  # the second and the third way to join two halves
         self.syllable = re.compile("|".join(sorted((a + b for a in STARTS for b in [*ENDS, WEAK]), key=len, reverse=True)))
 
-    def word(self, blocks):
-        """The syllables of a row of blocks."""
-        return [self.of[block] for block in blocks]
+    def glyph(self, shape):
+        """The syllables of a glyph."""
+        two = halves(shape)
+        way = pairs()[two].index(shape)
+        return [self.of[two[0]], *self.middle[way - 1:way], self.of[two[1]]] if way else [self.of[one] for one in two]
 
     def say(self, latis, *texts):
-        """The syllables of a sentence: a row for each word."""
-        return [self.word(word) for some in grids.in_words(latis, texts) for word in some]
+        """The syllables of a sentence: a row for each glyph."""
+        return [self.glyph(shape) for shape in grids.write(latis, *texts)]
 
     def hear(self, latis, sound):
-        """A sound back into words. There is a space between words."""
-        words = []
+        """A sound back into words. There is a space between glyphs."""
+        shapes = []
         for word in sound.split():
-            words.append([])
+            some = []
             while word:
-                if not (one := self.syllable.match(word)) or one[0] not in self.block:
+                if not (one := self.syllable.match(word)):
                     raise grids.Problem(f"no syllable starts at “{word}”")
-                words[-1].append(self.block[one[0]])
+                some.append(one[0])
                 word = word[one.end():]
-        return grids.from_words(latis, words)
+            way = self.middle.index(some.pop(1)) + 1 if len(some) == 3 and some[1] in self.middle else 0
+            ways = pairs().get(tuple(map(self.half.get, some)), ())
+            if way >= len(ways):
+                raise grids.Problem(f"no glyph sounds like “{'-'.join(some)}”")
+            shapes.append(ways[way])
+        return grids.from_cells(latis, shapes)[0]
 
     def all(self):
         """Every syllable, in the order of the recording. The language doesn't use all of them."""
@@ -117,7 +161,7 @@ def record(sounds):
 def check(latis):
     """What is wrong with the sounds, if anything."""
     sounds, wrong, heard = Sounds(), [], {}
-    used = [*sounds.of.values()]
+    used = [*sounds.of.values(), *sounds.middle]
     wrong += [f"{sound} means two things" for sound, n in Counter(used).items() if n > 1]
     wrong += [f"{sound} isn't in the recording" for sound in used if sound not in sounds.all()]
     for name in latis.words:
@@ -140,7 +184,7 @@ def main(args):
     if args[:1] == ["say"] and args[1:]:
         texts = grids.split(" ".join(args[1:]), " ")
         names = [latis.find(text) for text in texts]
-        said = [sounds.word(latis.spelling[name]) for name in names] if all(name in latis.spelling for name in names) else sounds.say(latis, *texts)  # only words, or a sentence
+        said = [sounds.glyph(grids.signs().shape[name]) for name in names] if all(name in latis.spelling for name in names) else sounds.say(latis, *texts)  # only words, or a sentence
         print(" ".join(map("-".join, said)))
     elif args[:1] == ["hear"] and args[1:]:
         print(" ".join(sounds.hear(latis, " ".join(args[1:]).replace("-", ""))))
@@ -148,8 +192,8 @@ def main(args):
         record(sounds)
     elif not args:
         wrong = check(latis)
-        long = sorted(map(len, latis.spelling.values()))
-        print(*wrong, f"{len(sounds.of)} blocks, and {len(long)} words that all come back from their sound" if not wrong else f"{len(wrong)} problems", sep="\n")
+        long = sorted(len(sounds.glyph(shape)) for shape in grids.signs().shape.values())
+        print(*wrong, f"{len(sounds.of)} halves, and {len(long)} words that all come back from their sound" if not wrong else f"{len(wrong)} problems", sep="\n")
         print(f"Syllables in a word: {sum(long) / len(long):.1f} on average, {long[-1]} at most")
         return bool(wrong)
     else:

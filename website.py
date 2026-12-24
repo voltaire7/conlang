@@ -18,7 +18,7 @@ import sounds
 import translate
 
 DOCS = grids.HERE / "docs"
-SOURCES = ["grids.py", "grids.txt", "blocks.txt", "spelling.txt", "dictionary.py", "english.py", "english.txt", "idioms.txt", "families.txt", "compute.py", "doubt.py", "doubts.txt", "rewordings.txt", "sounds.py", "translate.py"]  # what the translator needs in the browser
+SOURCES = ["grids.py", "grids.txt", "events.txt", "spelling.txt", "dictionary.py", "english.py", "english.txt", "idioms.txt", "families.txt", "compute.py", "doubt.py", "doubts.txt", "rewordings.txt", "sounds.py", "translate.py"]  # what the translator needs in the browser
 SAMPLES = [
     "The old man heard a wolf. He was afraid, so he made a fire.",
     "2 is equal to 1 plus 1. If 3 times x minus 4 is 11, what is x? 1 plus 1 is 3.",
@@ -32,27 +32,26 @@ SAMPLES = [
 
 
 GLYPHS = {shape: chr(0x4E00 + i) for i, shape in enumerate(grids.shapes())}
-BLOCKS = {name: chr(0x100 + i) for i, name in enumerate(grids.blocks().half)}
 VOICE = sounds.Sounds()
 SYLLABLES = {sound: chr(0x100 + i) for i, sound in enumerate(VOICE.all())}
 
 
-def code(latis, texts):
-    """A sentence, as one string for each text. Its words have a slash between them, and each is glyphs:blocks:syllables, as letters that stand for places in the data."""
-    return ["/".join(map(code_of, words)) for words in grids.in_words(latis, texts)]
-
-
-def code_of(word):
-    """The same for one row of blocks."""
-    return ":".join(("".join(map(GLYPHS.get, grids.drawn(word))), "".join(map(BLOCKS.get, word)), "".join(map(SYLLABLES.get, VOICE.word(word)))))
+def code(latis, sentences):
+    """The glyphs of a page, as one string for each text of each sentence. Each letter stands for a shape."""
+    out, known = [], 1
+    for texts in sentences:
+        rows, known = grids.by_text(latis, texts, known)
+        out.append(["".join(GLYPHS[grids.signs().glyph(sign)] for sign in some) for some in rows])
+    return out
 
 
 def translated(it, text):
     """What the page shows for a text. It calls this too, inside the browser."""
     lines = it.text(text)
     said = " ".join(w for _, words, _ in lines for w in words)
+    codes = code(it.latis, [words for _, words, _ in lines])
     return {
-        "lines": [[english, words, code(it.latis, words)] for english, words, rows in lines],
+        "lines": [[english, words, some] for (english, words, _), some in zip(lines, codes)],
         "made": [f"{word} = {how[1]}" for word, how in it.english.derived.items() if how and re.search(rf"\b{word}\b", said)],
         "unknown": list(dict.fromkeys(it.unknown)),
         "lost": list(dict.fromkeys(some for some in it.loose if some)),
@@ -68,47 +67,51 @@ def edge(points, lines):
 
 
 def drawings():
-    """Every glyph as [upper block, lower block, which bar, its lines, its outline]. A space stands for a half without a meaning."""
-    points, out, signs = {}, [], grids.blocks()
+    """Every glyph as [its name, whether it's upside down, its lines, its outline, its syllables]. Without a word, the name is empty."""
+    points, out, names = {}, [], grids.signs().names
     for shape in GLYPHS:
         if wrong := grids.broken(shape):
             raise grids.Problem(f"a glyph {', '.join(wrong)}")
-        two = grids.halves(shape)
-        out.append(["".join(BLOCKS.get(signs.names.get(half), " " if half in signs.empty else "?") for half in two), grids.pairs()[two].index(shape), "".join(chr(97 + grids.LINES.index(line)) for line in sorted(shape)), edge(points, shape)])
+        name = names.get(shape, "")
+        name, turned = name if type(name) is tuple else (name, False)
+        out.append([name, int(turned), "".join(chr(97 + grids.LINES.index(line)) for line in grids.in_time(shape)), edge(points, shape), "".join(map(SYLLABLES.get, VOICE.glyph(shape)))])
     return list(points), out
 
 
 def data():
     it = translate.Translator()
-    latis, signs = it.latis, grids.blocks()
+    latis, signs = it.latis, grids.signs()
     others = {}
     for other, name in latis.same.items():
         if other != name:
             others.setdefault(name, []).append(other)
     number = {atom: f"{n:x}" for n, atom in enumerate([a for a, _ in latis.atoms] + [b for _, b in reversed(latis.atoms)])}
-    words = [[name, others.get(name, []), latis.says[name] if name in latis.core else latis.made[name], code_of(latis.spelling[name]), latis.topic.get(name, "core"), "".join(number[atom] for atom in latis.words[latis.find(name)])]
+    words = [[name, others.get(name, []), latis.says[name] if name in latis.core else latis.made[name], GLYPHS[signs.shape[name]], " ".join(latis.spelling[name]), latis.topic.get(name, "core"), "".join(number[atom] for atom in latis.words[latis.find(name)])]
              for name in sorted([*latis.core, *latis.made], key=str.lower) if latis.topic.get(name) != "families" and (name in latis.spelling)]
     points, glyphs = drawings()
+    story = grids.story(latis)
     return {
         "lines": [[*a, *b] for a, b in grids.LINES],
         "atoms": [[*pair, latis.takes[pair[0]]] for pair in latis.atoms],
         "points": points,
         "glyphs": glyphs,
-        "blocks": [[name, re.sub(r" \(\d\)$", "", signs.says[name]), int(name in signs.ideas), SYLLABLES[VOICE.of[name]], signs.partner.get(name, "")] for name in signs.half],
+        "events": [grids.event(line) for line in grids.LINES],
+        "ideas": [[name, re.sub(r" \(\d\)$", "", signs.says[name]), GLYPHS[shape]] for name, shape in signs.idea.items()],
+        "grammar": [[name, signs.says[name], GLYPHS[shape]] for name, shape in signs.grammar.items()],
         "syllables": VOICE.all(),
         "slot": sounds.SLOT,
         "words": words,
-        "story": [[english, names, code(latis, names), says] for english, names, _, says in grids.story(latis)],
+        "story": [[english, names, some, says] for (english, names, _, says), some in zip(story, code(latis, [names for _, names, _, _ in story]))],
         "samples": [[text, translated(it, text)] for text in SAMPLES],
     }
 
 
 def logo():
-    return grids.drawn(grids.spellings()[0]["window"])[0]
+    return grids.signs().shape["house"]
 
 
 def icon():
-    """The logo: the glyph for "window", house over light."""
+    """The logo: the glyph for "house"."""
     points = grids.outline(logo())
     path = "L".join(f"{5 + 11 * x:.2f} {5 + 11 * y:.2f}" for x, y in points)
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#000"/><path d="M{path}Z" fill="#5dff62"/></svg>\n'

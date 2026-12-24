@@ -1,75 +1,91 @@
 # Latis
 
-Latis is a constructed language where the meaning of a word is inside the word itself. A glyph holds up to two building blocks, one above the other: *house* over *light* is a window. So it's dense, about nine glyphs for a sentence, and you can still read what's in them.
+Latis is a constructed language where every line of a glyph is something that happens. A word is one glyph: a few lines between outside and inside, before and after. Take one line away, and it's another event. So it's dense, about seven glyphs for a sentence, and still built from pieces that mean something.
 
 This is a whole story, *Rex and the snow*:
 
 ![Rex and the snow, written in Latis](grids-story.svg)
 
-It has two layers. The **blocks** are what you read and write: 153 ideas and bits of grammar. The **atoms** are underneath: eight tiny ideas and their opposites, which say exactly what each word means, so that a program can reason with it. It's an experiment, and everything here can still change.
+It has two layers. The **lines** are what you read and write. The **atoms** are underneath: eight tiny ideas and their opposites, which say exactly what each word means, so that a program can reason with it. It's an experiment, and everything here can still change.
 
 ## The script
 
-![Every building block](grids.svg)
+![The ideas and the grammar](grids.svg)
 
-A glyph is a few lines on a grid of 3 by 3 points. The lines that touch the top row are one block. The lines that touch the bottom row are another, upside down. Partners are mirror images: turn *good* around and it's *bad*, and the same goes for *hot* and *cold* or *give* and *take*.
+A glyph is a few lines on a grid of 3 by 3 points, and each point is a place and a time:
 
-| Word | Blocks |
+| | before | now | after |
+|---|---|---|---|
+| **outside** | · | · | · |
+| **edge** | · | · | · |
+| **inside** | · | · | · |
+
+So every line is an event. A level line **stays**, an upright line **touches**, and a slanted line **crosses over**. This is *house*:
+
+| Line | It says | Without it |
+|---|---|---|
+| outside before, edge now | something comes from outside | nothing of it is before |
+| edge now, inside now | it goes in | it falls apart into two events |
+| inside now, inside after | it stays there | *visit*: what comes in goes out again |
+| inside now, edge after | it can get out again | *trap*: what comes in stays |
+
+Nothing in it is about people, walls or a roof. A house is what you can stay in and leave.
+
+The rules for shapes are rules for events as well:
+
+- it's joined up, fills the grid and has 3 to 8 lines: it's *one* event, from before to after and from outside to inside
+- no lines cross, and there are no closed loops: it never goes around in a circle
+- at most three lines meet at a point, and at most two corners are sharp
+
+A program finds every shape that follows them, 12,098 in all, and each says something different. 10,166 of them are used for words and grammar. The other 1,932 are events too, but no word in the dictionary is for them. On the website you can draw lines and see what you get.
+
+**Turn a glyph upside down**, and inside and outside trade places. In a sentence, that means that the word is about the other one: *see* becomes "is seen by". **In a mirror**, time runs backwards: *give* and *take*, *begin* and *end*, *make* and *break*, *hot* and *cold* are mirror images.
+
+### Words from ideas
+
+126 ideas got their lines by hand, by asking what happens in each. They're in [`events.txt`](events.txt). Every other word is made of ideas, and its glyph is made of their lines:
+
+| Word | Ideas |
 |---|---|
 | window | house, light |
 | night | dark, day |
 | cry | pain, water |
 | telescope | far, see, tool |
-| hospital | pain, house |
 
-The last block often says what kind of thing it is. Between two halves there can be up to two lines along the middle that hold them together. If there are more than needed, they add *by* or *around* to the end of the word, which are explained below.
+Two or three ideas mostly have more lines than fit into one glyph. So a program shares out the shapes: every word gets one of its own, with as many of its ideas' lines as possible. 4,260 of these 4,933 words have only lines from their ideas. The other 673 have one line that isn't from any of them, because too many words have similar ideas.
 
-A word of one or two blocks usually fits into one glyph. In a longer word, each block before the last two gets a glyph of its own, with one of two shapes that mean nothing at the top. A few pairs of halves don't fit together, and then the last glyph holds only one block. A dictionary word takes 2.1 glyphs on average.
+What the lines say always follows from where they are. That an event is called *house* was a choice, and another one may fit it just as well.
 
-No glyph is drawn by hand. A program finds every shape that follows these rules, 12,098 in all:
-
-- it's joined up, fills the grid and has 3 to 8 lines
-- no lines cross, and there are no closed loops
-- at most three lines meet at a point, and at most two corners are sharp
-
-They have 155 different halves. The program puts those in a fixed order, and [`blocks.txt`](blocks.txt) says which block has which place. The places were chosen by a program too, so that blocks that often stand together fit into one glyph. 11,807 of the shapes mean something. The other 291 have one of the two silent halves where it isn't needed.
+**Can you guess the words?** Partly. A language model that had never seen Latis got the ideas with their lines, and the bare lines of 80 words. With five words to choose from, it got 22 of 40 right, where luck would give 8. With nothing to choose from and three guesses, it only named 2 of 40, *floor* and *alone*, and once *teach* for *teacher*. When a glyph showed two whole blocks and the model got their names, it named 56 of 100. So a glyph says what kind of event a word is, but not which one: 126 ideas can be combined in far more ways than there are shapes.
 
 Every glyph is drawn to fill a square. Its outer lines lie flat along the sides, and slanted lines are cut off flat where they reach one.
 
 The rules come from [accelerando-8192](https://github.com/gillverd/accelerando-8192), an alien alphabet for ordinary text. It doesn't state them, so they are worked out from its shapes: all 8,192 follow these rules, and none of the simpler shapes that the rules allow is missing. In accelerando they stand for pieces of English text.
 
-### Grammar in the lines
+### A sentence
 
-A text is one big grid, filled from side to side. Words have no space between them, and an empty cell ends a sentence. There's nothing else on the page: grammar is written in blocks too, joined to the word it belongs to.
+A text is one big grid, filled from side to side. There's no space between glyphs, and an empty cell ends a sentence.
 
-You can still see where a word ends. Its last glyph has a block at the top, and in all the glyphs before it, the top is empty:
+A sentence is always about two things, and at first those are *x* and *y*. Words follow, in almost any order, and each is about the first one, or upside down about the other. So "it sees the other, and the other is old" is two glyphs: *see*, and *old* upside down.
 
-| Word | Blocks | Glyphs |
-|---|---|---|
-| window | house, light | *house* over *light* |
-| telescope | far, see, tool | nothing over *far*, then *see* over *tool* |
+48 shapes are the same upside down. Inside and outside are alike in them, so they can't be about one thing or the other, and they are the grammar. 44 are used:
 
-Many words need none, because every word has a usual shape. *Man* is about one thing, *see* is about two, *want* is about someone and a clause, and *because* is about two clauses. Only what differs from that is written:
-
-| In front of the word | It says |
+| Signs | They say |
 |---|---|
-| one pointer, such as *-3* or *x-around* | the word is about that |
-| two pointers | that's the first one, and that's the other one |
-| *clause*, *nobody* | the other one is the next claim, or nobody said who |
-| *not*, *potential*, *predecessor* … | this holds for the whole claim: not, can, before |
-| *and* | the next two claims belong together |
+| *new-one*, *new-other*, *new-both* | someone new is here |
+| *that-one*, *that-other*, and a number | it's someone from before |
+| *x-third*, *y-third*, *third-fourth* … | from here on, words are about these two. The third is what's around *x* |
+| *x*, *y*, *in-x*, *nobody* … | only the next word is about this |
+| *clause* | the other one is what the next claim says |
+| *not*, *potential*, *predecessor* … | this holds for the next claim: not, can, before |
+| *all-2*, *all-3*, *all-4* | the next two, three or four claims belong together |
 | *is-it-so*, *do-this* | a question, a command |
 
-| After the word | It says |
-|---|---|
-| *by* | the word is about the other one: *old by* says that the other one is old, and *see by* is "is seen by" |
-| *around* | it's about something around the first one, often a third thing |
+All of these stand in front. Many words need none, because every word has a usual shape: *man* is about one thing, *see* is about two, *want* is about someone and a clause, and *because* is about two clauses.
 
-A word with only pointers says who is who: the glyph *-2* over *-3* starts a sentence about the first and the second one in the text.
+Digits are ideas after *number-of*: *without* is 0, *single* is 1, *different* is 2. The last digit is upside down, so you can see where the number ends.
 
-A sentence takes about nine glyphs and the empty cell after it, so ten cells. Before, when a glyph held atoms, it took 20 glyphs and 23 cells.
-
-**Can you guess the words?** A language model that had never seen Latis got the list of blocks and the spelling of 100 words, and three guesses for each. It named 32 of 50 common words and 24 of 50 rare ones. Others were close, such as *buy* for *sell* or *mirror* for *reflection*. I compared the guesses with the words myself.
+A sentence takes 7.3 glyphs on average, over the 2,510 test sentences of the translator. With the empty cell, that's 8.3 cells. When a glyph held two half-blocks, it was 8.8 and 9.8. When it held atoms, it was 20 and 23.
 
 ## The atoms
 
@@ -119,7 +135,7 @@ So "2 is equal to 1 plus 1" is `equal(2, union(1, 1))`, and [`compute.py`](compu
 
 **Who is who** is told by numbers below zero, so nobody can be mistaken for a count. −2 is the first one in a text, −3 the next. And −1 is what is being said right now. That's all it takes for *I* (what gives it off), *you* (it will be in you), *here*, *now* and *this*.
 
-**Given names** can be any idea. Parents could call their child *Brave* or *Old Wolf*. The block *called* marks a name. Underneath it's four atoms that no word starts with, *equal x successor predecessor*: the last two undo each other, so they claim nothing.
+**Given names** can be any idea. Parents could call their child *Brave* or *Old Wolf*. The sign *called* marks a name. Underneath it's four atoms that no word starts with, *equal x successor predecessor*: the last two undo each other, so they claim nothing.
 
 | You type | It says |
 |---|---|
@@ -137,7 +153,7 @@ The translator does this too. *Billy Butcher met Rose* becomes `equal(x, -2) equ
 
 A sentence is a few words side by side, all about the same *x* and *y*. `old slow` says that it's old and slow.
 
-- **Brackets** make a word about something else: `cold(exterior x)` means it's cold around it, and `because(leave, fear)` means the leaving led to the fear. You only need them when you type. In the script, blocks do that.
+- **Brackets** make a word about something else: `cold(exterior x)` means it's cold around it, and `because(leave, fear)` means the leaving led to the fear. You only need them when you type. In the script, signs of grammar do that.
 - **A number below zero says who** *x* or *y* is, until a new one comes.
 - **Each sentence comes after the one before.** `find(predecessor x, predecessor y)` goes back in time.
 
@@ -218,11 +234,11 @@ In the 16th century, mathematicians fought duels with problems, and wrote their 
 
 ## The sound
 
-Every block is one syllable, and the shape says which. Mirror images sound alike: one has a voice where the other has none, like *p* and *b*. So *good* is *si* and *bad* is *zi*, *hot* is *doi* and *cold* is *toi*. A window, *house* and *light*, is *sakoi*.
+Every glyph is two syllables: its upper half, which is the lines that touch the top row, and then its lower half. Turn a glyph over, and the syllables trade places. Mirror images sound alike: one has a voice where the other has none, like *p* and *b*. *House* is *chaboi*.
 
-The consonant pairs are *p* / *b*, *t* / *d*, *k* / *g*, *s* / *z*, *f* / *v*, *ch* / *j*, *l* / *r* and *w* / *y*. The vowels are as in Italian, *ai* is as in *Thai* and *au* as in *Audi*. The nine blocks that have no partner end in a weak vowel, *ë*, like the *a* in *sofa*. Halves that mean nothing are silent.
+The consonant pairs are *p* / *b*, *t* / *d*, *k* / *g*, *s* / *z*, *f* / *v*, *ch* / *j*, *l* / *r* and *w* / *y*. The vowels are as in Italian, *ai* is as in *Thai* and *au* as in *Audi*. The 11 halves that are their own mirror image end in a weak vowel, *ë*, like the *a* in *sofa*. If two halves can be joined in more than one way, a weak syllable between them says which.
 
-The first block of a word is stressed. A dictionary word has 2.7 syllables on average, and 5 at most.
+The first syllable of a glyph is stressed. A word has 2.2 syllables on average, and 3 at most.
 
 [`sounds.py`](sounds.py) turns any sentence into sound, and the sound back into words. The website says everything aloud.
 
@@ -241,7 +257,7 @@ You need Python 3.9 or newer, and nothing else.
 ./grids.py read excess predecessor x  # find out what a row of atoms says
 ./grids.py count 2026           # a number as atoms
 ./grids.py clash "young / stay old"   # look for a contradiction, "/" ends a sentence
-./grids.py draw                 # draw the blocks and the story again
+./grids.py draw                 # draw the ideas and the story again
 ./compute.py 2 is equal to 1 plus 1   # is it true?
 ./compute.py "What is 2 plus 3?"      # work it out
 ./proofs.py                     # check every proof
@@ -259,7 +275,7 @@ You need Python 3.9 or newer, and nothing else.
 ./translate.py test             # try all the test sentences
 ```
 
-To add a word, put a line in one of the files in `dictionary/`, such as `seed = successor plant`, give it blocks in `spelling.txt`, such as `seed = begin plant`, and run `./dictionary.py`. To change the core, put a line in `grids.txt`, such as `old = excess predecessor x : a lot came before it`. To write a text, change `grids-story.txt`. Then run `./grids.py`.
+To add a word, put a line in one of the files in `dictionary/`, such as `seed = successor plant`, give it ideas in `spelling.txt`, such as `seed = begin plant`, and run `./translate.py arrange`, which finds lines for it, and `./dictionary.py`. To change the core, put a line in `grids.txt`, such as `old = excess predecessor x : a lot came before it`. To write a text, change `grids-story.txt`. Then run `./grids.py`.
 
 ## What it can't do yet
 
@@ -270,16 +286,16 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 - **The big dictionary is coarse.** About one definition in four isn't enough to guess the word, even in three tries. Longer ones would help, but a basic word such as *sea* or *hand* is inside so many others that making it longer takes some of them past 60 atoms. *Art* is something beautiful that was imagined and made, and so is a garden.
 - **The translator gets lost** in long sentences, with four people at once, and in words with two meanings. It says what it left out, and often where it could have misread something, but not always.
 - **"Neither true nor false" is a contradiction.** *True* and *false* leave no room between them.
-- **There's no room for more blocks.** 153 of the 155 halves are taken, and the other two have to stay silent.
-- **You have to learn the blocks.** They're simple shapes, but a hand and a head don't look like one. And a spelling is a hint: *fire* and *light* could be many things.
+- **You have to learn the glyphs.** The lines say what kind of event a word is, but many events are alike. *Fire* and *light* could both have been something else.
+- **There's little room left for grammar.** 44 of the 48 shapes that are the same upside down are taken.
 - **Nobody has read or heard it yet but a program.** The sounds were chosen to be easy to tell apart, but no one has tried to learn them.
 
 ## Files
 
 | File | What's in it |
 |---|---|
-| `blocks.txt` | the building blocks, and which half of a glyph each one is |
-| `spelling.txt` | the blocks of every word |
+| `events.txt` | the ideas and the grammar, and which lines each one has |
+| `spelling.txt` | the ideas and the lines of every word |
 | `grids.txt` | the atoms and the core words |
 | `sounds.py` | how words sound, and the voice for the website |
 | `grids-story.txt` | the story, with English |
