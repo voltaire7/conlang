@@ -1226,7 +1226,7 @@ class English:
         if w == "which" and t[i + 1:i + 2] == ["of"]:  # which of the two roads
             yield from ((end, c, Np(asks=True, words=[("one-of", "")], owner=who, of=True) if who.words else Np(pron="who")) for end, c, who in self.np(i + 2))
         if w in ("who", "what", "whom"):
-            yield i + 1, 0, Np(pron="who")
+            yield i + 1, 0, Np(pron="who", thing=w == "what")
             if w == "what":  # what music do you like
                 yield from ((end, c + (0.05 if i == 0 or self.t[i - 1] in PREPS else 0.5), np) for end, c, np in self.nominal(i + 1, Np(asks=True, det="the"), 0) if np.words)
             return

@@ -2,15 +2,16 @@
 """How Latis sounds: every glyph is two syllables, for its upper and its lower half.
 
 sounds.py                check every syllable and every word
-sounds.py say TEXT       how a sentence sounds: "I want(x, sleep)"
+sounds.py say TEXT       how a row of signs sounds: "man : sea see"
 sounds.py hear SOUND     a sound back into words
 sounds.py record         speak every syllable into docs/sounds.mp3, for the website
                          (needs espeak-ng and ffmpeg)
 
 A half is the lines that touch the top row, or the bottom row. Mirror images have the
 same vowel, and one has a voice where the other has none: pa and ba. The 11 halves that
-are their own mirror image have a short, weak vowel: ë. So a word that is upside down
-has its syllables the other way round, and in a mirror p becomes b.
+are their own mirror image have a short, weak vowel: ë. So after half a
+turn, a glyph has its syllables the other way round, and p becomes b: opposites sound
+like it.
 
 Up to two more lines can lie in the middle. Mostly the halves say which they are. If
 there is more than one way, a weak syllable between the two says so.
@@ -25,7 +26,7 @@ from array import array
 from collections import Counter, defaultdict
 from functools import cache
 
-import grids
+import glyphs
 
 # Without and with a voice.
 CONSONANTS = [("p", "b"), ("t", "d"), ("k", "g"), ("s", "z"), ("f", "v"), ("ch", "j"), ("l", "r"), ("w", "y")]
@@ -37,7 +38,7 @@ PLAIN = [one for pair in CONSONANTS for one in pair]
 STARTS = ["f", "t", "p", "k", "l", "s", "ch", "w", "y", "j", "z", "r", "g", "b", "d", "v"]
 ENDS = ["a", "i", "ai", "e", "u", "o", "au", "oi", "oin", "aun", "on", "un", "en", "ain", "in", "an"]
 
-RECORDING = grids.HERE / "docs" / "sounds.mp3"
+RECORDING = glyphs.HERE / "docs" / "sounds.mp3"
 SLOT = 0.7  # seconds for each syllable in the recording
 RATE = 22050
 # How the voice, which speaks Esperanto, spells our sounds.
@@ -63,7 +64,7 @@ def halves(shape):
 def pairs():
     """The shapes for each two halves, the one with the fewest lines first."""
     found = defaultdict(list)
-    for shape in grids.shapes():
+    for shape in glyphs.shapes():
         found[halves(shape)].append(shape)
     return {key: sorted(some, key=lambda shape: (len(shape), [line not in shape for line in MIDDLE])) for key, some in found.items()}
 
@@ -93,26 +94,26 @@ class Sounds:
         way = pairs()[two].index(shape)
         return [self.of[two[0]], *self.middle[way - 1:way], self.of[two[1]]] if way else [self.of[one] for one in two]
 
-    def say(self, latis, *texts):
-        """The syllables of a sentence: a row for each glyph."""
-        return [self.glyph(shape) for shape in grids.write(latis, *texts)]
+    def say(self, row):
+        """The syllables of a row of signs: a few for each glyph."""
+        return [self.glyph(shape) for shape in glyphs.signs().shapes(row)]
 
-    def hear(self, latis, sound):
+    def hear(self, sound):
         """A sound back into words. There is a space between glyphs."""
         shapes = []
         for word in sound.split():
             some = []
             while word:
                 if not (one := self.syllable.match(word)):
-                    raise grids.Problem(f"no syllable starts at “{word}”")
+                    raise glyphs.Problem(f"no syllable starts at “{word}”")
                 some.append(one[0])
                 word = word[one.end():]
             way = self.middle.index(some.pop(1)) + 1 if len(some) == 3 and some[1] in self.middle else 0
             ways = pairs().get(tuple(map(self.half.get, some)), ())
             if way >= len(ways):
-                raise grids.Problem(f"no glyph sounds like “{'-'.join(some)}”")
+                raise glyphs.Problem(f"no glyph sounds like “{'-'.join(some)}”")
             shapes.append(ways[way])
-        return grids.from_cells(latis, shapes)[0]
+        return glyphs.signs().read(shapes)
 
     def all(self):
         """Every syllable, in the order of the recording. The language doesn't use all of them."""
@@ -149,52 +150,46 @@ def record(sounds):
         wave = spoken(start, end)
         before = round(0.08 * RATE)
         if before + len(wave) > slot - before:
-            raise grids.Problem(f"“{start}{end}” is too long for its place in the recording")
+            raise glyphs.Problem(f"“{start}{end}” is too long for its place in the recording")
         whole.extend([0] * before)
         whole.extend(wave)
         whole.extend([0] * (slot - before - len(wave)))
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", "-",
                     "-metadata", f"title={mark(sounds)}", "-id3v2_version", "4", "-b:a", "40k", str(RECORDING)], input=whole.tobytes(), check=True)
-    print(f"wrote {RECORDING.relative_to(grids.HERE)}: {len(parts)} syllables")
+    print(f"wrote {RECORDING.relative_to(glyphs.HERE)}: {len(parts)} syllables")
 
 
-def check(latis):
+def check():
     """What is wrong with the sounds, if anything."""
     sounds, wrong, heard = Sounds(), [], {}
     used = [*sounds.of.values(), *sounds.middle]
     wrong += [f"{sound} means two things" for sound, n in Counter(used).items() if n > 1]
     wrong += [f"{sound} isn't in the recording" for sound in used if sound not in sounds.all()]
-    for name in latis.words:
-        sound = " ".join(map("".join, sounds.say(latis, name)))
-        if grids.meant(latis, sounds.hear(latis, sound)) != grids.meant(latis, [name]):
-            wrong.append(f"{name} doesn't come back from “{sound}”")
+    for name in glyphs.signs().shape:
+        sound = "".join(*sounds.say([name]))
         if heard.setdefault(sound, name) != name:
             wrong.append(f"{name} sounds like {heard[sound]}")
+        elif sounds.hear(sound) != [name]:
+            wrong.append(f"{name} doesn't come back from “{sound}”")
     if not RECORDING.exists() or mark(sounds).encode() not in RECORDING.read_bytes()[:4096]:
         wrong.append("docs/sounds.mp3 is missing or out of date: run ./sounds.py record")
     return wrong
 
 
 def main(args):
-    import dictionary
-    latis = dictionary.Dictionary()
-    for name in latis.made:
-        latis.find(name)
-    sounds = Sounds()
+    sounds, signs = Sounds(), glyphs.signs()
     if args[:1] == ["say"] and args[1:]:
-        texts = grids.split(" ".join(args[1:]), " ")
-        names = [latis.find(text) for text in texts]
-        said = [sounds.glyph(shape) for name in names for shape in grids.signs().glyphs((latis.find(name), False))] if all(name in latis.spelling for name in names) else sounds.say(latis, *texts)  # only words, or a sentence
-        print(" ".join(map("-".join, said)))
+        row = [sign for word in " ".join(args[1:]).replace("→", ">").split() for sign in signs.row(word) or [word]]
+        print(" ".join(map("-".join, sounds.say(row))))
     elif args[:1] == ["hear"] and args[1:]:
-        print(" ".join(sounds.hear(latis, " ".join(args[1:]).replace("-", ""))))
+        print(" ".join(sounds.hear(" ".join(args[1:]).replace("-", ""))))
     elif args == ["record"]:
         record(sounds)
     elif not args:
-        wrong = check(latis)
-        long = sorted(sum(len(sounds.glyph(shape)) for shape in grids.signs().glyphs((name, False))) for name in grids.signs().made)
-        print(*wrong, f"{len(sounds.of)} halves, and {len(long)} words that all come back from their sound" if not wrong else f"{len(wrong)} problems", sep="\n")
-        print(f"Syllables in a word: {sum(long) / len(long):.1f} on average, {long[-1]} at most")
+        wrong = check()
+        long = [len(sounds.glyph(shape)) for shape in signs.shape.values()]
+        print(*wrong, f"{len(sounds.of)} halves, and {len(long)} signs that all come back from their sound" if not wrong else f"{len(wrong)} problems", sep="\n")
+        print(f"{long.count(2)} signs have two syllables, and {long.count(3)} have three")
         return bool(wrong)
     else:
         print(__doc__)
@@ -203,5 +198,5 @@ def main(args):
 if __name__ == "__main__":
     try:
         sys.exit(main(sys.argv[1:]))
-    except grids.Problem as problem:
+    except glyphs.Problem as problem:
         sys.exit(f"Problem: {problem}")

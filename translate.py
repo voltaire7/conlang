@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Translates simple English into Latis.
 
-  translate.py "She heard the dog."   words, atoms and what they say
+  translate.py "She heard the dog."   how it's written, and exactly what it means
   translate.py text.txt               the same for a file
+  translate.py exact "She slept."     also write the time and the number
   translate.py draw text.txt          draw it (translation.svg)
-  translate.py test                   try the sentences in translate-tests.txt
-  translate.py arrange                give every word its lines again, from the lines of its ideas
+  translate.py test                   try the sentences in translate-tests.txt and say-tests.txt
+  translate.py learn                  write say-tests.txt again, after a change that you like
 
 It works by rules, so it never makes anything up: what it doesn't know, it leaves
 out and says so. It also says where it could be wrong (doubt.py). First english.py reads a sentence, as a tree of who does what.
@@ -15,10 +16,6 @@ in grammar.md.
 import re
 import sys
 import unicodedata
-from bisect import bisect_left
-from collections import Counter
-from heapq import heappop, heappush
-from math import log
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -26,13 +23,16 @@ import compute
 import agreement
 import contradictions
 import english
+import glyphs
 import grids
+import say
 from dictionary import Dictionary
 from doubt import Doubt, rivals
 from english import GAP, GIVE, TOWARDS, Clause, English, Group, Join, Node, Np
-from grids import HERE, Problem
+from glyphs import HERE, Problem
 
 TESTS = HERE / "translate-tests.txt"
+SAID = HERE / "say-tests.txt"
 
 GETS = {"give", "send", "lend", "sell", "pay", "offer", "hand-over", "bring", "tell", "teach", "show", "bring-along", "ask"}
 TAKE = {"take", "steal", "buy", "borrow", "receive", "get", "absorb", "earn", "seize"}
@@ -112,7 +112,6 @@ AMOUNTS = ("many", "few", "some", "most")
 
 class Translator:
     def __init__(self):
-        self.draws = True  # and checks every glyph
         self.latis = Dictionary()
         self.english = English(self.latis)
         self.english.people = MEN | WOMEN
@@ -1008,6 +1007,7 @@ class Translator:
         if isinstance(tree, Join) and tree.kind == "since":  # since the war ended, or since he is ill
             tree.kind = "after" if isinstance(tree.main, Clause) and (tree.main.tense == "before" or tree.main.tense == "past" and tree.main.agree) else "because"
         if isinstance(tree, Np) and tree.called:  # my brother Tom: from then on Tom is that brother
+            tree.title = tree.called
             if tree.called in self.people:
                 tree.ref = self.people[tree.called]
             else:
@@ -1018,6 +1018,7 @@ class Translator:
                 if isinstance(rel, Clause) and rel.verb in ("call", "name", "name-it") and rel.passive and rel.obj is not None and rel.obj.name and not rel.obj.words:
                     tree.rels = [one for one in tree.rels if one is not rel] or None
                     self.people.setdefault(rel.obj.name, self.number(tree))
+                    tree.title = rel.obj.name
                     break
         if isinstance(tree, Np) and tree.pron == "those" and tree.of and tree.owner is not None and tree.owner.pron == "they":  # one of them, and the other one
             self.several = next((self.nouns[n] for n in sorted(reversed(self.last), key=lambda n: -self.weight.get(n, 0)) if n in self.plural and n in self.nouns), self.several)
@@ -2229,8 +2230,8 @@ class Translator:
             return said + rest[0].upper() + rest[1:] + (match[5] or "")
         return re.sub(r"(?<![^.!?] )(?:([A-Z][a-z]+), ((?!(?:and|or|but|who|which|where|a|an|the|my|his|her|their|our|with|like|in|on|at) )[a-zI][^.!?,]*(?:, [^.!?A-Z,]+)?(?=[.!?]))|([A-Z][^.!?,]*[a-z]), ([A-Z][a-z]+)([.!?]))", turn, english)
 
-    def text(self, english):
-        """A whole text: (English, words, rows) for each sentence of Latis."""
+    def prepare(self, english):
+        """A text as (what it shows, what is quoted in it, what to read), for each sentence."""
         self.start()
         self.source = " ".join(english.replace("’", "'").lower().split())
         if unit := re.search(r"\b(dollars|euros|pounds)\b", english):  # he offered it for thirty
@@ -2252,12 +2253,17 @@ class Translator:
         english = re.sub(r"(?<![^.!?] )\b(Yes|No), (?!no\b|yes\b)(\w)", lambda m: f"{m[1]}. {m[2].upper()}", english)
         if '"' not in english:
             english = self.spoken_to(english)
-        out, words = [], re.findall(r"[a-z]+", re.sub(r'"[^"]*"', "", english).lower())
+        words = re.findall(r"[a-z]+", re.sub(r'"[^"]*"', "", english).lower())
         verbs = [form for w in words for base, form in self.english.forms(w)[:1] if self.english.is_verb(base)]
         past = sum(w in ("was", "were", "had", "did") for w in words) + verbs.count("past")
         here = sum(w in ("is", "are", "am", "has", "does", "do", "will", "can", "must") for w in words) + verbs.count("s")
         self.story = past > here  # in a story, the past goes without saying
-        for sentence, quotes in sentences(english):
+        return [(re.sub(r"\bnamed-([A-Z][A-Za-z-]*)", lambda m: f"called {m[1].replace('-', ' ')}", sentence if not quotes else quotes[1]), quotes, sentence) for sentence, quotes in sentences(english)]
+
+    def text(self, english):
+        """A whole text: (English, words, rows) for each sentence of Latis."""
+        out = []
+        for shown, quotes, sentence in self.prepare(english):
             saved = self.state()
             self.prons, sums = [], len(self.sums)
             try:
@@ -2265,12 +2271,8 @@ class Translator:
             except (KeyError, TypeError, AttributeError, ValueError, IndexError):  # a mistake in here: better to say so than to stop
                 self.restore(saved)
                 self.said, self.before, made = [], [], []
-            shown = re.sub(r"\bnamed-([A-Z][A-Za-z-]*)", lambda m: f"called {m[1].replace('-', ' ')}", sentence if not quotes else quotes[1])
             for k, words in enumerate(made):
                 rows = [self.latis.together(w) for w in words]
-                drawn = grids.write(self.latis, *words) if self.draws else []
-                if self.draws and (any(rule for shape in drawn for rule in grids.broken(shape)) or not grids.reads_back(self.latis, *words)):  # the rules in AGENTS.md
-                    raise Problem(f"a glyph of '{shown}' breaks the rules")
                 out.append((shown if k == 0 else "", words, rows))
             if made and not self.sums[sums:] and (why := self.doubt.reasons(shown, " ".join(w for one in made for w in one), dict.fromkeys(self.prons), self.again)):
                 self.doubts.append((shown, why))
@@ -2380,7 +2382,10 @@ def sentences(text):
         yield re.sub(r"\s+", " ", re.sub(r"[,:]\s*$", "", frame)), (some, shown.removesuffix('".') + '"' if shown.endswith('".') else shown)
 
 
-def report(it, lines):
+def report(it, lines, signs):
+    for english, rows in signs:
+        print(f"{english}\n  {' / '.join(' '.join(map(glyphs.written, row)) for row in rows)}")
+    print("\nExactly:")
     for english, words, rows in lines:
         if english:
             print(english)
@@ -2413,35 +2418,33 @@ def main(args):
         print(__doc__.strip())
         return 1
     it = Translator()
-    if args == ["arrange"]:
-        return arrange(it)
     if args == ["test"]:
-        return test(it)
-    draw = args[0] == "draw" and len(args) > 1
-    text = " ".join(args[draw:])
+        return test()
+    if args == ["learn"]:
+        return learn()
+    draw, exact = args[0] == "draw" and len(args) > 1, args[0] == "exact" and len(args) > 1
+    text = " ".join(args[draw or exact:])
     path = Path(text)
-    lines = it.text(path.read_text() if len(text) < 200 and path.is_file() else text)
-    report(it, lines)
+    text = path.read_text() if len(text) < 200 and path.is_file() else text
+    signs = say.Say(it).text(text, exact)
+    report(it, it.text(text), signs)
     if draw:
-        picture(it, lines)
+        picture(signs)
     return 0
 
 
-def picture(it, lines):
-    """The page of grids, and the same sentences with English beside them."""
-    out, step, y = [], 12, 48
-    put, text = grids.pen(out)
-    wide = 48 + grids.WIDTH * 36
-    for english, words, _ in lines:
-        page = grids.set_out(it.latis, [words], grids.WIDTH)
-        text(wide + 36, y + 14, english, 17, grids.INK)
-        text(wide + 36, y + 34, " ".join(words), 12)
-        for i, line in enumerate(page):
-            for j, shape in enumerate(line):
-                if shape:
-                    put(48 + j * 36, y + i * 36, step, shape)
-        y += (len(page) - 1) * 36 + 72
-    grids.page("translation.svg", out, wide + 36 + max(640, max(len(" ".join(w)) for _, w, _ in lines) * 7), y)
+def picture(lines):
+    """The signs of every sentence, with its English beside them."""
+    out, y = [], 48
+    put, text = glyphs.pen(out)
+    wide = 48 + glyphs.WIDTH * 36
+    for english, rows in lines:
+        for k, row in enumerate(rows):
+            if k == 0:
+                text(wide + 36, y + 14, english, 17, glyphs.INK)
+            text(wide + 36, y + 34, " ".join(map(glyphs.written, row)), 12)
+            y = max(glyphs.draw_page(put, glyphs.set_out([row]), 48, y, 12), y + 36) + 24
+    glyphs.page("translation.svg", out, wide + 36 + max(640, max(len(" ".join(row)) for _, rows in lines for row in rows) * 7), y)
 
 
 def compare(line):
@@ -2459,123 +2462,35 @@ def compare(line):
 tester = None
 
 
-def words_in(line):
-    """The words of a test sentence."""
+def written(english):
+    """How the signs of a sentence are tested: "Dogs bark. = dog : loud"."""
     global tester
-    tester = tester or Translator()
-    tester.draws = False  # there may be no lines yet
-    return [sign[0] for _, words, _ in tester.text(line.partition(" = ")[0]) for sign in grids.signs_of(tester.latis, words)[0] if type(sign) is tuple]
+    if tester is None:
+        tester = Translator()
+    return f"{english} = {' / '.join(' '.join(row) for _, rows in say.Say(tester).text(english) for row in rows)}"
 
 
-def unlike(shape, some):
-    """How little a shape looks like a word with these ideas: lines that none of them has, and lines of them that it hasn't."""
-    every, missing = 0, []
-    for one, long in some:
-        every |= one
-        missing.append(bin(one & ~shape).count("1") / long)
-    return 2 * bin(shape & ~every).count("1") / bin(shape).count("1") + sum(missing) / len(missing) + max(missing) / 2
+def examples(path):
+    return [line for line in (line.split("#")[0].strip() for line in path.read_text().splitlines()) if line]
 
 
-def compared(job):
-    """For one shape, the words that could have it, and what each costs: less if the shape looks like fewer other words."""
-    shape, words = job
-    far = [unlike(shape, some) for some in words]
-    order = sorted(far)
-    out = []
-    for place, some in enumerate(words):
-        every = 0
-        for one, _ in some:
-            every |= one
-        if not shape & ~every and all(one & shape for one, _ in some):
-            out.append((place, log(1 + bisect_left(order, far[place]), 2) + far[place]))
-    return shape, out
-
-
-def arrange(it):
-    """Choose which words are one glyph, give them their lines, and write them into spelling.txt.
-
-    These are the words of the test sentences and of common.txt. A word can only have lines that its ideas have, with some from every idea. No two
-    words can have the same shape, also not upside down. Whoever compares a shape with the ideas of all these words should find the
-    right one first, so a shape costs more if it looks more like other words. Of all ways to share out the shapes, this finds the
-    cheapest. A word that no shape fits is written as a row of ideas."""
-    made, usual, _ = grids.spellings()
-    lines = [line for line in (line.split("#")[0].strip() for line in TESTS.read_text().splitlines()) if line]
-    idea, used = grids.signs().idea, Counter()
-    bit = {line: 1 << i for i, line in enumerate(grids.LINES)}
-    mask = lambda shape: sum(bit[line] for line in shape)
-    turned = {mask(shape): mask(grids.upside_down(shape)) for shape in grids.shapes()}
-    taken = {mask(way) for shape in idea.values() for way in (shape, grids.upside_down(shape))}
-    free = sorted(shape for shape, other in turned.items() if shape != other and shape not in taken)
+def learn():
     with Pool() as pool:
-        for some in pool.imap(words_in, lines, 8):
-            used.update(some)
-        common = re.sub(r"#.*", "", (HERE / "common.txt").read_text()).split()
-        if unknown := [name for name in common if name not in made]:
-            raise grids.Problem(f"common.txt: no word is called {', '.join(unknown)}")
-        often = sorted(name for name in {*used, *common} if name in made and made[name] != (name,))
-        words = [sorted({(mask(idea[one]), len(idea[one])) for one in made[name]}) for name in often]
-        ways = {name: {} for name in often}
-        for shape, some in pool.imap(compared, [(shape, words) for shape in free], 64):
-            place = min(shape, turned[shape])
-            for n, price in some:
-                if place not in ways[often[n]] or price < ways[often[n]][place][0]:
-                    ways[often[n]][place] = price, shape
-    owner = matched({name: dict(sorted(some.items(), key=lambda way: way[1])[:300]) for name, some in ways.items()})
-    back = {mask(shape): shape for shape in grids.shapes()}
-    text = [line for line in grids.SPELLING.read_text().splitlines() if line.startswith("#")]
-    for name in sorted(made, key=lambda name: (name.lower(), name)):
-        shape = f" : {grids.code_of(back[ways[name][owner[name]][1]])}" if name in owner else ""
-        text.append(f"{name}{' ' + usual[name] if name in usual else ''} = {' '.join(made[name])}{shape}")
-    first = next(i for i, line in enumerate(text) if line[0] != "#")
-    grids.SPELLING.write_text("\n".join([*text[:first], "", *text[first:]]) + "\n")
-    clear = sum(ways[name][owner[name]][0] < 1 + unlike(ways[name][owner[name]][1], words[often.index(name)]) for name in owner)
-    print(f"{len(owner)} words got lines. For {clear} of them, no other of these words fits the lines better. Rows of ideas instead: {', '.join(name for name in often if name not in owner) or 'none'}")
+        said = pool.map(written, dict.fromkeys(line.partition(" = ")[0] for line in examples(TESTS)), 8)
+    SAID.write_text("# How the sentences of translate-tests.txt are written.\n# Made by ./translate.py learn: read what changed before you keep it.\n\n" + "\n".join(said) + "\n")
+    print(f"wrote {SAID.name}: {len(said)} sentences")
     return 0
 
 
-def matched(ways):
-    """The cheapest way to give every name a place of its own. "ways" has the price of each place that a name can have."""
-    owner, place, worth, paid = {}, {}, Counter(), {name: 0.0 for name in ways}
-    for name in ways:
-        far, came, heap, done = {}, {}, [(0.0, 0, name)], set()  # the cheapest row of trades that ends at a free place
-        order, end, base = 0, None, {name: 0.0}
-        while heap:
-            long, _, spot = heappop(heap)
-            if spot in base and spot in ways and long <= base[spot] + 1e-9:
-                for one, (price, _) in ways[spot].items():
-                    cost = long + price - paid[spot] - worth[one]
-                    if one not in done and cost < far.get(one, 9e9) - 1e-12:
-                        far[one], came[one], order = cost, spot, order + 1
-                        heappush(heap, (cost, order, one))
-                continue
-            if spot in done or long > far.get(spot, 9e9) + 1e-9:
-                continue
-            done.add(spot)
-            if spot not in place:
-                end = spot
-                break
-            base[place[spot]], order = long, order + 1
-            heappush(heap, (long, order, place[spot]))
-        if end is None:
-            continue
-        last = far[end]
-        for spot in done:
-            worth[spot] += far[spot] - last
-        for one, long in base.items():
-            paid[one] += last - long
-        while end is not None:
-            one = came[end]
-            before = owner.get(one)
-            owner[one], place[end], end = end, one, before
-    return owner
-
-
-def test(it):
-    lines = [line for line in (line.split("#")[0].strip() for line in TESTS.read_text().splitlines()) if line]
+def test():
+    lines, signs = examples(TESTS), examples(SAID)
     with Pool() as pool:
         wrong = [said for said in pool.imap(compare, lines, 8) if said]
+        now = pool.map(written, [line.partition(" = ")[0] for line in signs], 8)
+    wrong += [f"WRONG: {old}\n  now {new.partition(' = ')[2]}" for old, new in zip(signs, now) if old != new]
+    wrong += [f"WRONG: '{row}' {problem}" for new in now for row in new.partition(" = ")[2].split(" / ") for problem in glyphs.checked(row.split())]
     print(*wrong, sep="\n", end="\n" if wrong else "")
-    print(f"{len(lines) - len(wrong)} of {len(lines)} sentences come out as they should")
+    print(f"{len(lines)} sentences for the exact meaning and {len(signs)} for the signs: {len(wrong) or 'none'} wrong")
     return 1 if wrong else 0
 
 

@@ -19,8 +19,10 @@ import atoms
 import compute
 import contradictions
 import doubt
+import glyphs
 import grids
 import lang
+import say
 import script
 import sounds
 import translate
@@ -360,28 +362,78 @@ def test_website(failures):
 
 
 def test_sounds(failures):
-    """Every word comes back from its sound, and the website's recording has the same sounds."""
-    latis = translate.Translator().latis
-    for name in latis.made:
-        latis.find(name)
-    failures.extend(f"sounds: {wrong}" for wrong in sounds.check(latis))
-    return len(latis.words)
+    """Every sign comes back from its sound, and the website's recording has the same sounds."""
+    failures.extend(f"sounds: {wrong}" for wrong in sounds.check())
+    voice = sounds.Sounds()
+    for name, row in glyphs.signs().phrase.items():
+        failures.expect(voice.hear(" ".join(map("".join, voice.say(row)))) == list(row), f"sounds: '{name}' doesn't come back")
+    return len(glyphs.signs().shape) + len(glyphs.signs().phrase)
+
+
+BROKEN = [  # shapes that break one rule each
+    ("doesn't have 3 to 8 lines", "O B"), ("doesn't fill the grid", "O>A B>M A"), ("has more than 3 lines at a point", "O I B A"),
+]
+
+
+def test_glyphs(failures):
+    """The rules for shapes notice what breaks them, and every shape survives being read and turned."""
+    for shape in glyphs.shapes():
+        failures.expect(glyphs.shape_of(glyphs.code_of(shape)) == shape, f"glyphs: {glyphs.code_of(shape)} doesn't come back")
+        failures.expect(not glyphs.broken(glyphs.half_turn(shape)), f"glyphs: {glyphs.code_of(shape)} breaks a rule after half a turn")
+    for rule, code in BROKEN:
+        failures.expect(any(rule in one for one in glyphs.broken(glyphs.shape_of(code))), f"glyphs: '{code}' {rule}, but nothing says so")
+    known = set(glyphs.shapes())
+    for shape in random.sample(glyphs.shapes(), 300):  # one line changed: either it's a known shape, or a rule says why not
+        for line in glyphs.LINES:
+            other = shape ^ {line}
+            failures.expect((other in known) != bool(glyphs.broken(other)), f"glyphs: the rules disagree about {sorted(other)}")
+    return len(known)
+
+
+WRITTEN = [  # what each rule of the grammar gives
+    ("The house near the sea is old.", "sea near house : old"),
+    ("The man died in the morning.", "man dead in> morning"),
+    ("The dog that the woman fears bit the man.", "woman fear do-to dog : man bite"),
+    ("The machine knows that the man must die.", "machine know [ man must dead"),
+    ("I eat bread.", "I bread eat"),
+    ("She lost her key.", "woman : self key lose"),
+    ("The bridge was destroyed.", ": bridge destroy"),
+    ("It rained yesterday.", ": rain in> yesterday"),
+    ("The dog is older than the cat.", "dog : cat than old"),
+    ("Are you hungry?", "you is-it-so hungry"),
+    ("Who broke the window?", "who window break"),
+    ("Open the door!", "you must door open"),
+    ("You mustn't open the door.", "you must not door open"),
+    ("You don't have to open the door.", "you not must door open"),
+    ("Not all birds can fly.", "some bird not can fly"),
+    ("Two plus two is four.", "two and two : four"),
+    ("Five is more than two.", "five : two than more"),
+]
+
+
+def test_signs(failures):
+    """The grammar, one example for each rule, and what "exact" adds."""
+    it = say.Say()
+    for english, hoped in WRITTEN:
+        got = " / ".join(" ".join(row) for _, rows in it.text(english) for row in rows)
+        failures.expect(got == hoped, f"'{english}' should be '{hoped}', not '{got}'")
+    for english, hoped in (("The man laughed.", "man was laugh"), ("The man is laughing.", "man is laugh")):
+        got = " / ".join(" ".join(row) for _, rows in it.text(english, exact=True) for row in rows)
+        failures.expect(got == hoped, f"exactly, '{english}' should be '{hoped}', not '{got}'")
+    return len(WRITTEN) + 2
 
 
 def test_names(failures):
-    """Any word can be a name, it still sounds like itself, and nobody can take it for the word."""
+    """Any word can be a name, and nobody can take it for the word."""
     latis = translate.Translator().latis
     for name in latis.made:
         latis.find(name)
-    voice = sounds.Sounds()
     for name, row in latis.words.items():
         failures.expect(not latis.unnamed(list(row)), f"'{name}' looks like a name")
         for who in "xy":
-            text, named = f"called({who}, {name})", latis.called([who], list(row))
+            named = latis.called([who], list(row))
             latis.parse(named)
-            heard = voice.hear(latis, " ".join(map("".join, voice.say(latis, text))))
-            failures.expect(latis.unnamed(named) == (who, list(row)) and grids.meant(latis, heard) == grids.meant(latis, [text]) and grids.reads_back(latis, text), f"'{name}' doesn't come back as a name")
-            failures.expect(voice.say(latis, text)[-1] == voice.say(latis, name)[-1], f"'{name}' sounds different as a name")
+            failures.expect(latis.unnamed(named) == (who, list(row)), f"'{name}' doesn't come back as a name")
     for text, clash in (("called(x, old) young", False), ("called(x, old) called(x, young)", False), ("called(x, old) called(y, old)", False), ("called(x, 5) equal(x, 4)", False), ("old young", True)):
         failures.expect(bool(grids.clash(latis, [[latis.piece(part) for part in grids.split(text, " ")]])) == clash, f"names: '{text}' should {'' if clash else 'not '}be a contradiction")
     return len(latis.words)
@@ -415,6 +467,8 @@ def main():
         ("texts that the website should or shouldn't call a contradiction", test_contradictions(failures)),
         ("English texts with a known doubt", test_doubts(failures)),
         ("website that works", test_website(failures)),
+        ("shapes that the rules allow", test_glyphs(failures)),
+        ("examples of the grammar", test_signs(failures)),
         ("words that come back from their sound", test_sounds(failures)),
         ("words that can be names", test_names(failures)),
         ("README examples", test_readme(failures)),

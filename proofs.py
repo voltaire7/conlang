@@ -15,8 +15,10 @@ checks them, and it can only use what a proof names.
 import re
 import sys
 
+import glyphs
 import grids
-from grids import HERE, INK, SOFT, Problem, facts, fits, split
+from glyphs import HERE, INK, SOFT, Problem
+from grids import facts, fits, split
 
 FOLDER = HERE / "foundations"
 DUELS = HERE / "duels"
@@ -33,7 +35,7 @@ class Foundation:
     def __init__(self, path, *more):
         self.name, self.latis = path.stem, grids.Latis()
         self.latis.words = {"if": self.latis.words["if"]}  # a foundation only has the atoms, "if" and its own words
-        self.about, self.known, self.says, self.other = "sets", {}, {}, {}
+        self.about, self.known, self.says, self.other, self.texts = "sets", {}, {}, {}, {}
         self.kind, self.proofs, self.last = {}, {}, None
         self.written, self.steps = [], {}
         for file in (path, *more):
@@ -78,6 +80,7 @@ class Foundation:
             given, arrow, goal = text.rpartition("->") if kind == "theorem" else ("", "->", text)
             if not arrow:
                 raise Problem("expected 'theorem name = what is given -> what is proved : what it says'")
+            self.texts[name] = [split(given, " "), split(goal, " ")] if given.strip() else [split(goal, " ")]
             rows = [[self.latis.about(word) for word in split(part, " ")] for part in (given, goal)]
             if kind == "theorem":
                 self.proofs[name] = {}
@@ -244,44 +247,35 @@ def judge(number):
     return 0
 
 
+def draw_rows(put, latis, rows, x, y, step, width):
+    """Sentences in atoms, as signs. Returns how far down they go."""
+    return glyphs.draw_page(put, glyphs.set_out([[sign for text in row for sign in grids.signs_for(text, latis)] for row in rows], width), x, y, step)
+
+
 def draw_duel(number):
-    duel, out, step = open_duel(number), [], 14
-    put, text = grids.pen(out)
+    duel, out = open_duel(number), []
+    put, text = glyphs.pen(out)
     text(48, 56, f"Duel {number}", 26, INK)
     text(48, 82, "The first sentence is what is given, the second is what you have to prove.", 14)
     y = 124
     for name in (n for n in duel.kind if n.startswith("round-")):
         text(48, y, name.replace("-", " ").capitalize(), 18, INK)
-        y += 24
-        page = grids.set_out(duel.latis, duel.known[name], 20)
-        for i, line in enumerate(page):
-            for j, shape in enumerate(line):
-                if shape:
-                    put(48 + j * 3 * step, y + i * 3 * step, step, shape)
-        y += len(page) * 3 * step + 50
-    grids.page(f"duels/{number}/glyphs.svg", out, 1160, grids.legend(put, text, y))
+        y = draw_rows(put, duel.latis, duel.texts[name], 48, y + 24, 14, 20) + 50
+    glyphs.page(f"duels/{number}/glyphs.svg", out, 1160, glyphs.legend(put, text, y, ("Grammar", "Links", "Numbers", "Ideas")))
 
 
 def draw(foundation):
-    out, step = [], 9
-    width = 24
-    put, text = grids.pen(out)
-    y = 40
+    out, step, width, y = [], 9, 24, 40
+    put, text = glyphs.pen(out)
     for kind, title in (("axiom", "Axioms"), ("theorem", "Theorems")):
         text(48, y + 20, f"{title} of {foundation.name}", 24, INK)
         y += 52
         for name in (n for n, k in foundation.kind.items() if k == kind):
-            page = grids.set_out(foundation.latis, [foundation.rows(name)], width)
-            for i, line in enumerate(page):
-                for j, shape in enumerate(line):
-                    if shape:
-                        put(48 + j * 3 * step, y + i * 3 * step, step, shape)
             text(48 + width * 3 * step + 24, y + 12, name.replace("-", " "), 16, INK)
             text(48 + width * 3 * step + 24, y + 30, foundation.says[name], 12)
-            y += len(page) * 3 * step + 30
+            y = draw_rows(put, foundation.latis, foundation.texts[name], 48, y, step, width) + 30
         y += 20
-    height = y + 10
-    grids.page(f"foundations/{foundation.name}.svg", out, 48 + width * 3 * step + 700, height)
+    glyphs.page(f"foundations/{foundation.name}.svg", out, 48 + width * 3 * step + 700, y + 10)
 
 
 def main(args):

@@ -1,110 +1,89 @@
 # Latis
 
-Latis is a constructed language where every line of a glyph is something that happens. A common word is one glyph: a few lines between outside and inside, before and after. Take one line away, and it's another event. So it's dense, about seven glyphs for a sentence, and still built from pieces that mean something.
+Latis is a constructed language where a glyph is a compass. In its centre is the thing itself, and every line is a step from there: around it, inside it, before it, after it. It's dense, about seven glyphs for a sentence, and still built from pieces that mean something.
 
-This is a whole story, *Rex and the snow*:
+This is a whole story, *The machine in the house*, and then some examples:
 
-![Rex and the snow, written in Latis](grids-story.svg)
+![The machine in the house, written in Latis](texts.svg)
 
-It has two layers. The **lines** are what you read and write. The **atoms** are underneath: eight tiny ideas and their opposites, which say exactly what each word means, so that a program can reason with it. It's an experiment, and everything here can still change.
+It has two layers. The **glyphs** are what you read and write. They're vague unless you write more. The **atoms** are underneath: eight tiny ideas and their opposites, which say exactly what each word means, so that a program can reason with it. It's an experiment, and everything here can still change.
 
-## The script
+## The glyphs
 
-![The ideas and the grammar](grids.svg)
+Every glyph is a few lines on a grid of 3 by 3 points. Each line is one step, and only its direction counts:
 
-A glyph is a few lines on a grid of 3 by 3 points, and each point is a place and a time:
-
-| | before | now | after |
-|---|---|---|---|
-| **outside** | · | · | · |
-| **edge** | · | · | · |
-| **inside** | · | · | · |
-
-So every line is an event. A level line **stays**, an upright line **touches**, and a slanted line **crosses over**. This is *house*:
-
-| Line | It says | Without it |
+| | | |
 |---|---|---|
-| outside before, edge now | something comes from outside | nothing of it is before |
-| edge now, inside now | it goes in | it falls apart into two events |
-| inside now, inside after | it stays there | *visit*: what comes in goes out again |
-| inside now, edge after | it can get out again | *trap*: what comes in stays |
+| ↖ really is | ↑ around | ↗ more |
+| ← before | **it** | → after |
+| ↙ less | ↓ inside | ↘ could be |
 
-Nothing in it is about people, walls or a roof. A house is what you can stay in and leave.
+Every path starts at the centre, and steps add up. This is *house*:
 
-The rules for shapes are rules for events as well:
+| Path | It says |
+|---|---|
+| around, before | around it, and before that: where you come from |
+| inside, really is | inside it is what really is |
+| after, around | after it, you're around it again |
 
-- it's joined up, fills the grid and has 3 to 8 lines: it's *one* event, from before to after and from outside to inside
-- no lines cross, and there are no closed loops: it never goes around in a circle
+Nothing in it is about people, walls or a roof.
+
+**Half a turn makes the opposite**, because it turns every step around. *Hot* and *cold*, *day* and *night*, *begin* and *end*, *friend* and *stranger* are the same glyph, turned. 51 signs are made that way, and no other two signs are allowed to be each other's half turn.
+
+The other rules for shapes:
+
+- it's joined up, goes through the centre and touches all four sides
+- it has 3 to 8 lines, none of them cross, and there are no closed loops
 - at most three lines meet at a point, and at most two corners are sharp
+- two signs differ in at least two lines
 
-A program finds every shape that follows them, 12,098 in all, and each says something different. 3,605 of them have a word or a bit of grammar. The other 8,493 are events too, but no word in the dictionary is for them. On the website you can draw lines and see what you get.
+11,278 shapes follow the first three, and 920 of them are signs. The others can be read too, but nothing in the dictionary is called that. On the website you can draw one and see what it says.
 
-**Turn a glyph upside down**, and inside and outside trade places. In a sentence, that means that the word is about the other one: *see* becomes "is seen by". **In a mirror**, time runs backwards: *give* and *take*, *begin* and *end*, *make* and *break*, *hot* and *cold* are mirror images.
+All signs are in [`glyphs.txt`](glyphs.txt), and [drawn here](glyphs.svg). Language models described each word by hand, mostly a few ways each. A program then chose among those descriptions, or changed one a little, so that no two signs look alike.
 
-### Words from ideas
+The rules come from [accelerando-8192](https://github.com/gillverd/accelerando-8192), an alien alphabet for ordinary text, except that a glyph has to go through the centre. In accelerando the shapes stand for pieces of English text.
 
-126 ideas are the beginning. I chose their lines by judgment, by asking what happens in each, and [`events.txt`](events.txt) has them with an explanation. All other words are made of these ideas, and there are two ways to write that.
+### Words
 
-**About 1,780 common words are one glyph.** It's made only of lines that its ideas have:
+**869 common words have a sign of their own.** Those you have to learn.
 
-| Word | Ideas |
+**The other 7,737 are phrases** of two to four signs. Each one narrows the ones after it, and the last one says what it is:
+
+| Word | Signs |
 |---|---|
-| window | house, light |
-| night | dark, day |
-| teacher | give, learn, someone |
-
-Two or three ideas mostly have more lines than fit into one glyph, so some are left out. A program chooses which, so that the shape looks more like this word's ideas than like those of any other common word. That works for nine in ten.
-
-**The other 6,800 words are a row of whole ideas**, after a sign that says how many. You can read these without ever having seen the word:
-
-| Word | Glyphs |
-|---|---|
-| telescope | *joined-3*, *far*, *see*, *tool* |
-| nightclub | *joined-3*, *dark*, *play*, *house* |
-
-So the words that are used all the time are short and have to be learned, as in most languages, and the rare ones explain themselves.
-
-What the lines say always follows from where they are. That an event is called *house* was a choice, and another one may fit it just as well.
-
-**Can you guess the words?** Partly. A language model that had never seen Latis got the ideas with their lines, and then 120 words to guess:
-
-| | Named in three tries | Picked from five |
-|---|---|---|
-| common words, from their one glyph | 9 of 40 | 37 of 40 |
-| rare words, from their row of ideas | 16 of 40 | not tried |
-| before, when every word was one glyph | 2 of 40 | 22 of 40 |
-
-The numbers aren't quite comparable. The last reader was also told how to go about it: to think of the ideas that would describe each word, and compare their lines with the glyph. An earlier one without that advice got 5 of 40 and 22 of 40 on the common words of a draft. So the lines are enough to recognise a word if you know what it could be, but mostly not to name it out of nothing.
-
-Every glyph is drawn to fill a square. Its outer lines lie flat along the sides, and slanted lines are cut off flat where they reach one.
-
-The rules come from [accelerando-8192](https://github.com/gillverd/accelerando-8192), an alien alphabet for ordinary text. It doesn't state them, so they are worked out from its shapes: all 8,192 follow these rules, and none of the simpler shapes that the rules allow is missing. In accelerando they stand for pieces of English text.
+| telescope | *far see tool* |
+| volcano | *fire mountain* |
+| defendant | *court maybe guilty someone* |
+| triangle | *three corner shape* |
 
 ### A sentence
 
+> who, claim, what, links
+
+| Latis | It says |
+|---|---|
+| sea near house : old | the house near the sea is old |
+| man was sea see | the man saw the sea |
+| woman fear do to dog : man bite | the dog that the woman fears bites the man |
+| machine know [ man must dead | the machine knows that the man has to die |
+
+The order always counts: each word narrows the next. What a deed is done to stands before the deed. Time and number are left open unless you write them, and the claim sign **:** is left out where nothing can be misread. [`grammar.md`](grammar.md) teaches all of it.
+
 A text is one big grid, filled from side to side. There's no space between glyphs, and an empty cell ends a sentence.
 
-A sentence is always about two things, and at first those are *x* and *y*. Words follow, in almost any order, and each is about the first one, or upside down about the other. So "it sees the other, and the other is old" is two glyphs: *see*, and *old* upside down.
+### Can you read it without learning it?
 
-48 shapes are the same upside down. Inside and outside are alike in them, so they can't be about one thing or the other, and they are the grammar. 47 are used:
+Partly. Language models that had never seen Latis were tested, not people:
 
-| Signs | They say |
+| | Right |
 |---|---|
-| *another*, *another-y*, *another-both* | someone new is here |
-| *back-to*, *back-to-y*, and a number | it's someone from before |
-| *x-third*, *y-third*, *third-fourth* … | from here on, words are about these two. The third is what's around *x* |
-| *x*, *y*, *in-x*, *nobody* … | only the next word is about this |
-| *clause* | the other one is what the next claim says |
-| *not*, *potential*, *predecessor* … | this holds for the next claim: not, can, before |
-| *all-2*, *all-3*, *all-4* | the next two, three or four claims belong together |
-| *is-it-so*, *do-this* | a question, a command |
-| *joined-2*, *joined-3*, *joined-4* | the next two, three or four ideas are one word |
+| a common word from its lines, one of five | 101 of 200 (luck would be 40) |
+| a rare word from its phrase, with nothing to choose from | 68 of 100, and 20 more were a close synonym or the second guess |
+| whole sentences, written with the names of the signs, after reading the grammar once | 69 of 80 kept their whole meaning, 4 lost a detail, and 7 were wrong |
 
-All of these stand in front. Many words need none, because every word has a usual shape: *man* is about one thing, *see* is about two, *want* is about someone and a clause, and *because* is about two clauses.
+So the lines are a hint and not a definition. In the version before this one, common words had glyphs whose lines were left over from other words, and only 27% were picked from five.
 
-Digits are ideas after *number-of*: *without* is 0, *single* is 1, *different* is 2. The last digit is upside down, so you can see where the number ends.
-
-A sentence takes 7.2 glyphs on average in the 2,618 test sentences of the translator, and an empty cell. Their words were all picked to be short, though. In 4,351 other sentences it's 8.1. When every word was one glyph, those took 7.7, so words that are easier to read cost about half a glyph.
+The phrases and sentences were judged by the AI that built this version, so those two numbers are softer than the first. Five of the seven wrong sentences had lost something in the translator, such as *the fifth floor*. Those five are fixed, but they weren't tested again. *I'm sorry about the noise* and *we were about to eat when the phone rang* still go wrong. The readers also found *in→* too vague for time, and *more* too vague for *very* and *too*. That's still so.
 
 ## The atoms
 
@@ -123,7 +102,7 @@ There are eight, each with an opposite:
 
 You can think of them as **points** (*x*, *y*), **lines** between two things, and **vectors** that lead away from one.
 
-## Words
+### Words in atoms
 
 An atom comes before what it takes, and always takes the same number of things. So a row of atoms can only be read one way, without brackets.
 
@@ -135,7 +114,7 @@ An atom comes before what it takes, and always takes the same number of things. 
 | fear | equal interior x potential disjoint interior x interior x | what is in here is that its insides could come apart |
 | because | equal potential successor x actual y | everything that could come after it is that |
 
-There are no nouns or verbs. In the captions, *x* is "it" and *y* is "the other". Turn the first atom around and you often get the opposite word: *old* and *young*, *learn* and *forget*, *because* and *although*.
+There are no nouns or verbs. *x* is "it" and *y* is "the other". Turn the first atom around and you often get the opposite word: *old* and *young*, *learn* and *forget*, *because* and *although*.
 
 **Not** isn't the opposite. *Not old* only says that nothing is so of "a lot came before it", and *young* says that little did. Something can be neither.
 
@@ -168,15 +147,15 @@ The translator does this too. *Billy Butcher met Rose* becomes `equal(x, -2) equ
 
 **Minds** hold that something is so. *Pain* is not that its insides are broken, but that *in here is that* they are. So a broken cup isn't in pain, and someone can be in pain without being broken.
 
-## Sentences
+### Sentences in atoms
 
-A sentence is a few words side by side, all about the same *x* and *y*. `old slow` says that it's old and slow.
+Here a sentence is a few words side by side, all about the same *x* and *y*. `old slow` says that it's old and slow.
 
-- **Brackets** make a word about something else: `cold(exterior x)` means it's cold around it, and `because(leave, fear)` means the leaving led to the fear. You only need them when you type. In the script, signs of grammar do that.
+- **Brackets** make a word about something else: `cold(exterior x)` means it's cold around it, and `because(leave, fear)` means the leaving led to the fear.
 - **A number below zero says who** *x* or *y* is, until a new one comes.
 - **Each sentence comes after the one before.** `find(predecessor x, predecessor y)` goes back in time.
 
-How that compares with other languages, and with Sanskrit most of all, is in [`grammar.md`](grammar.md).
+How that compares with other languages, and with Sanskrit most of all, is in [`exact.md`](exact.md).
 
 ## The dictionary
 
@@ -199,15 +178,15 @@ Picking from five is easy, so later models had to name the word with nothing to 
 
 ## The translator
 
-[`translate.py`](translate.py) turns English into Latis:
+[`translate.py`](translate.py) turns English into Latis. It reads the English as a tree, and writes that twice: [`say.py`](say.py) as glyphs, and `translate.py` in atoms.
 
 ![A few sentences, translated](translation.svg)
 
-It works by rules, so it never makes anything up. Words that it doesn't know are left out, and it says so. To see how good it is, three language models that hadn't seen the tests each wrote 100 new sentences and judged the results: 242 of the 300 came out right, about four in five. The four rounds before that gave 241, 236, 226 and 249. Every round had new sentences and new judges, so a few points up or down mean little. Mistakes get fixed after each round, but the next one finds new ones: English has a great many of them.
+It works by rules, so it never makes anything up. Words that it doesn't know are left out, and it says so. To see how good it is, three language models that hadn't seen the tests each wrote 100 new sentences and judged the exact meaning: 242 of the 300 came out right, about four in five. The four rounds before that gave 241, 236, 226 and 249. Every round had new sentences and new judges, so a few points up or down mean little. Mistakes get fixed after each round, but the next one finds new ones: English has a great many of them.
 
 It also says where it isn't sure, and why: a word with two meanings, an "it" that could be someone else, a word that left no trace. In that same round it noticed 32 of the 58 mistakes. It also doubted or reported 35 of the 242 good sentences. So a sentence without a warning was right about 89% of the time, and one with a warning was wrong nearly half of the time.
 
-[`english.py`](english.py) reads the English, and `translate.py` says it in Latis. It can handle lists, questions, commands, quotes, and clauses such as "the bridge that the soldiers destroyed".
+[`english.py`](english.py) reads the English. It can handle lists, questions, commands, quotes, and clauses such as "the bridge that the soldiers destroyed".
 
 ## Are the atoms the real building blocks?
 
@@ -241,7 +220,7 @@ In set theory, *interior* is what a set holds, and *exterior* is the one thing a
 
 ![The axioms and theorems of geometry](foundations/geometry.svg)
 
-What's missing is the axiom of replacement, Peano's induction proved from sets, and a geometry with lines that go on forever, areas and angles other than right ones. The program only checks proofs. Finding them is up to you. In a drawn theorem, the last word is what's proved, and the words before it are what's given.
+What's missing is the axiom of replacement, Peano's induction proved from sets, and a geometry with lines that go on forever, areas and angles other than right ones. The program only checks proofs. Finding them is up to you. In the drawings, each atom is the sign for the word that's closest to it, such as *same* for `equal`. The last claim is what's proved, and the ones before it are what's given.
 
 ### Duels
 
@@ -253,13 +232,13 @@ In the 16th century, mathematicians fought duels with problems, and wrote their 
 
 ## The sound
 
-Every glyph is two syllables: its upper half, which is the lines that touch the top row, and then its lower half. Turn a glyph over, and the syllables trade places. Mirror images sound alike: one has a voice where the other has none, like *p* and *b*. *House* is *chaboi*.
+Every glyph is two syllables: its upper half, which is the lines that touch the top row, and then its lower half. After half a turn, the syllables trade places, and one that had a voice loses it: *hot* is *gavu* and *cold* is *fuka*. So opposites sound related.
 
-The consonant pairs are *p* / *b*, *t* / *d*, *k* / *g*, *s* / *z*, *f* / *v*, *ch* / *j*, *l* / *r* and *w* / *y*. The vowels are as in Italian, *ai* is as in *Thai* and *au* as in *Audi*. The 11 halves that are their own mirror image end in a weak vowel, *ë*, like the *a* in *sofa*. If two halves can be joined in more than one way, a weak syllable between them says which.
+The consonant pairs are *p* / *b*, *t* / *d*, *k* / *g*, *s* / *z*, *f* / *v*, *ch* / *j*, *l* / *r* and *w* / *y*. The vowels are as in Italian, *ai* is as in *Thai* and *au* as in *Audi*. The 11 halves that are their own mirror image end in a weak vowel, *ë*, like the *a* in *sofa*. If two halves can be joined in more than one way, a weak syllable between them says which. That happens in 1 of 9 signs.
 
-The first syllable of a glyph is stressed. A common word has two or three syllables, and one that is a row of ideas has more, up to 14.
+The first syllable of a glyph is stressed.
 
-[`sounds.py`](sounds.py) turns any sentence into sound, and the sound back into words. The website says everything aloud.
+[`sounds.py`](sounds.py) turns any sentence into sound, and the sound back into signs. The website says everything aloud.
 
 ## The website
 
@@ -270,13 +249,20 @@ The first syllable of a glyph is stressed. A common word has two or three syllab
 You need Python 3.9 or newer, and nothing else.
 
 ```bash
-./grids.py                      # check every word, every glyph and the story
-./sounds.py say "old wolf"      # how words sound
+./glyphs.py                     # check every sign and phrase
+./glyphs.py show cold           # what its lines say
+./glyphs.py try "B>O I>A"       # is this shape free for a new sign?
+./glyphs.py read "man dead in> morning"   # what is what in a sentence
+./glyphs.py draw                # draw the signs and the texts again
+./sounds.py say "old man : sea see"       # how it sounds
+```
+
+```bash
+./grids.py                      # check the atoms
 ./grids.py show fear            # take a word apart
 ./grids.py read excess predecessor x  # find out what a row of atoms says
 ./grids.py count 2026           # a number as atoms
 ./grids.py clash "young / stay old"   # look for a contradiction, "/" ends a sentence
-./grids.py draw                 # draw the ideas and the story again
 ./compute.py 2 is equal to 1 plus 1   # is it true?
 ./compute.py "What is 2 plus 3?"      # work it out
 ./proofs.py                     # check every proof
@@ -289,12 +275,13 @@ You need Python 3.9 or newer, and nothing else.
 ./dictionary.py show teacher    # take a word apart
 ./dictionary.py uses light      # find the words that are made from it
 ./translate.py "She heard the dog."   # translate
+./translate.py exact "She heard the dog."   # and say when
 ./translate.py text.txt         # translate a file
 ./translate.py draw text.txt    # translate a file and draw it
 ./translate.py test             # try all the test sentences
 ```
 
-To add a word, put a line in one of the files in `dictionary/`, such as `seed = successor plant`, give it ideas in `spelling.txt`, such as `seed = begin plant`, and run `./translate.py arrange`, which finds lines for it if it's a common word, and `./dictionary.py`. To change the core, put a line in `grids.txt`, such as `old = excess predecessor x : a lot came before it`. To write a text, change `grids-story.txt`. Then run `./grids.py`.
+To add a word, put a line in one of the files in `dictionary/`, such as `telescope = tool(x, see) far(x, y)`, and one in `phrases.txt`, such as `telescope = far see tool`, or one in `glyphs.txt` if it's common enough for a sign of its own. To change the core, put a line in `grids.txt`, such as `old = excess predecessor x : a lot came before it`. Then run `./glyphs.py`, `./dictionary.py` and `./website.py`. To write a text, change `texts.txt`.
 
 ## What it can't do yet
 
@@ -305,38 +292,42 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 - **The big dictionary is coarse.** When it was last measured, before 1,500 definitions were rewritten, about one in four wasn't enough to guess the word, even in three tries. Longer ones would help, but a basic word such as *sea* or *hand* is inside so many others that making it longer makes hundreds of others longer too. *Art* is something beautiful that was imagined and made, and so is a garden.
 - **The translator gets lost** in long sentences, with four people at once, and in words with two meanings. It says what it left out, and often where it could have misread something, but not always.
 - **"Neither true nor false" is a contradiction.** *True* and *false* leave no room between them.
-- **You have to learn the glyphs.** The lines say what kind of event a word is, but many events are alike. *Fire* and *light* could both have been something else.
-- **There's little room left for grammar.** 47 of the 48 shapes that are the same upside down are taken.
-- **Nobody has read or heard it yet but a program.** The sounds were chosen to be easy to tell apart, but no one has tried to learn them.
+- **You have to learn the glyphs.** The lines say what kind of thing a word is, but many things are alike. Half of the common words can't be picked from five by their lines.
+- **It's vague.** That's on purpose, but *man sleep* can be a sleeping man or a man's sleep, and *in→ two hour* can be within them or after them. You can always write more. The translator doesn't always know when it should.
+- **The two layers don't share their pieces.** The eight directions are close to eight of the sixteen atoms, but a glyph is only a hint of what its atoms say. They were too different to draw one with the other.
+- **No person has read or heard it yet.** All readers so far were language models.
 
 ## Files
 
 | File | What's in it |
 |---|---|
-| `events.txt` | the ideas and the grammar, and which lines each one has |
-| `spelling.txt` | the ideas of every word, and the lines of the common ones |
-| `common.txt` | everyday words that are one glyph, besides those in the test sentences |
+| `glyphs.txt` | every sign, and the paths that draw it |
+| `phrases.txt` | every other word, as a few signs |
+| `texts.txt` | the story and the examples, with English |
+| `glyphs.py` | the rules for shapes, the compass, and what draws and checks it all |
+| `say.py` | what writes sentences in signs, for the translator |
+| `sounds.py` | how signs sound, and the voice for the website |
 | `grids.txt` | the atoms and the core words |
-| `sounds.py` | how words sound, and the voice for the website |
-| `grids-story.txt` | the story, with English |
+| `grids.py` | the tool for atoms |
+| `grids-story.txt` | a story in atoms, with English |
 | `grids-clashes.txt` | short texts and proofs, with the verdict they should get |
-| `grids.py` | the tool |
 | `dictionary/`, `dictionary.py` | the big dictionary, and the tool for it |
 | `ideas.txt`, `ideas.py` | a draft of 60 ideas between the atoms and the words, and a tool that says words with them |
-| `translate.py`, `translate-tests.txt` | the translator, and about 2,500 sentences with what they should become |
+| `translate.py`, `translate-tests.txt`, `say-tests.txt` | the translator, and 2,618 sentences with what they mean in atoms and how they're written |
 | `contradictions.py`, `contradictions.txt` | what finds that a text says something and its opposite, and the opposites that the atoms don't show |
 | `agreement.py` | what finds English verbs that don't go with who they're about, such as "you am" |
 | `doubt.py`, `doubts.txt`, `rewordings.txt` | what says where the translator could be wrong, the words with two meanings, and the usual rewordings |
 | `families.txt` | the rules that make *washable* from *wash* |
 | `english.py`, `english.txt` | what reads the English, and what kind of word each English word is |
 | `idioms.txt` | English phrases that don't mean what their words say, in plain words |
-| `grammar.md` | the grammar, next to other languages |
+| `grammar.md` | the grammar |
+| `exact.md` | how the exact meaning works, next to other languages |
 | `vectors/` | the comparison with a neural network's word vectors |
 | `docs/`, `website.py`, `run-website.command` | the website, and what fills it with the words |
 | `foundations/` | axioms and theorems, one file for each foundation |
 | `duels/` | theorems to prove yourself |
 | `proofs.py` | the proof checker, and the judge in a duel |
-| `grids.svg`, `grids-story.svg`, `translation.svg` | the drawings |
+| `glyphs.svg`, `texts.svg`, `translation.svg` | the drawings |
 | `grids-check.md` | what else each word could mean |
 | `AGENTS.md` | the rules that anything working on Latis has to follow |
 

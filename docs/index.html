@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Latis, a language with the meaning inside the word</title>
-<meta name="description" content="A constructed language where every line of a glyph is an event. Draw one, and see what it means.">
+<meta name="description" content="A constructed language where a glyph is a compass: every line is a step around, inside, before or after the thing it means.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=aebb3fc5c9">
-<script type="module" src="app.js?v=aebb3fc5c9"></script>
+<link rel="stylesheet" href="style.css?v=bc7205cde0">
+<script type="module" src="app.js?v=bc7205cde0"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <a class="name" href="#top"><svg id="logo" aria-hidden="true"></svg>Latis</a>
   <nav aria-label="Main">
-    <a href="#write">Write</a><a href="#script">Script</a><a href="#words">Words</a><a href="#story">Story</a><a href="#how">How it works</a>
+    <a href="#write">Write</a><a href="#script">Glyphs</a><a href="#sentences">Sentences</a><a href="#words">Words</a><a href="#story">Story</a><a href="#how">How it works</a>
   </nav>
 </header>
 
@@ -23,7 +23,7 @@
 <section class="hero" id="top">
   <div class="pitch">
     <h1>The meaning is <em>inside</em> the word.</h1>
-    <p>Latis is a constructed language. Every line of a glyph is one event between outside and inside, before and after. A house is where what comes in stays, and can get out again. Take that last line away, and it’s a trap.</p>
+    <p>Latis is a constructed language. A glyph is a compass. In its centre is the thing itself, and every line is a step from there: around it, inside it, before it, after it. Half a turn makes the opposite, so <i>hot</i> becomes <i>cold</i>.</p>
     <p class="actions"><a class="button" href="#script">Draw a glyph</a><a class="link" href="#write">Write something</a></p>
   </div>
   <figure class="field">
@@ -33,16 +33,16 @@
 </section>
 
 <dl class="counts">
-  <div><dt>lines to draw with</dt><dd>20</dd></div>
-  <div><dt>possible glyphs</dt><dd>12,098</dd></div>
-  <div><dt>words</dt><dd id="count">8,620</dd></div>
-  <div><dt>glyphs in a sentence</dt><dd>8</dd></div>
+  <div><dt>directions</dt><dd>8</dd></div>
+  <div><dt>signs to learn</dt><dd id="many">920</dd></div>
+  <div><dt>words made from them</dt><dd id="count">8,620</dd></div>
+  <div><dt>glyphs in a sentence</dt><dd>7</dd></div>
 </dl>
 
 <section id="write">
   <div class="head">
     <h2>Write in <em>Latis</em></h2>
-    <p>Type English. The translator works by rules, so it never makes anything up, and it tells you what it had to leave out.</p>
+    <p>Type English. The translator works by rules, so it never makes anything up, and it tells you what it had to leave out. “Exact” also writes when it was and how many there were.</p>
   </div>
   <div class="studio">
     <div class="from">
@@ -51,28 +51,25 @@
       <p class="foot"><button type="button" id="sample">Try another text</button></p>
     </div>
     <div class="to">
-      <div class="bar"><span>Latis</span><span id="spot" aria-live="polite"></span></div>
+      <div class="bar"><span>Latis</span><span id="spot" aria-live="polite"></span><button type="button" id="exact" aria-pressed="false" title="Also write when, and how many">Exact</button></div>
       <div id="page" class="page"></div>
       <p class="foot"><span id="state" role="status"></span><span class="does"><button type="button" id="listen" class="listen">Listen</button><button type="button" id="save">Save as SVG</button></span></p>
     </div>
   </div>
   <ol id="gloss" class="gloss"></ol>
   <div id="notes" class="notes"></div>
+  <details id="exactly"><summary>What it means exactly</summary><p>The glyphs are vague on purpose. This is the same text with nothing left open, as the program reads it.</p><ol id="atoms" class="gloss"></ol></details>
 </section>
 
 <section id="script">
   <div class="head">
-    <h2>Every line <em>happens</em></h2>
-    <p>A level line stays. An upright line touches. A slanted line crosses over. Tap a line to take it away or put it back, or draw from point to point.</p>
+    <h2>Every line is <em>a step</em></h2>
+    <p>Only the direction of a step counts. Tap a line to take it away or put it back, or draw from the centre.</p>
   </div>
   <div class="reader">
     <div class="glass">
-      <div class="axes">
-        <span class="places" aria-hidden="true"><i>outside</i><i>edge</i><i>inside</i></span>
-        <svg id="pad" role="img" viewBox="-0.4 -0.4 2.8 2.8"></svg>
-        <span class="times" aria-hidden="true"><i>before</i><i>now</i><i>after</i></span>
-      </div>
-      <p class="tools"><button type="button" id="any">Any shape</button><button type="button" id="over">Upside down</button><button type="button" id="mirror">Mirror</button><button type="button" id="clear">Clear</button></p>
+      <svg id="pad" role="img" viewBox="-0.8 -0.55 3.6 3.1"></svg>
+      <p class="tools"><button type="button" id="any">Any shape</button><button type="button" id="over">Half a turn</button><button type="button" id="clear">Clear</button></p>
     </div>
     <div class="told">
       <div id="means" aria-live="polite"></div>
@@ -80,15 +77,27 @@
       <ul id="lines" class="lines"></ul>
     </div>
   </div>
-  <p class="aside">A glyph is one connected event. It reaches from before to after and from the outside to the inside, and never goes in a circle. Upside down, inside and outside trade places, so <i>see</i> becomes <i>is seen by</i>. In a mirror, time runs backwards.</p>
-  <details open><summary>126 ideas</summary><p>All other words are made of these. Someone had to choose which events make a house, so another shape might have fitted too. But what each line says never changes.</p><div id="ideas" class="family"></div></details>
-  <details><summary>47 signs of grammar</summary><p>These look the same upside down. Inside and outside are alike in them, so they can’t be about any thing.</p><div id="grammar" class="family"></div></details>
+  <p class="aside">A glyph always goes through the centre and reaches all four sides, never crosses itself and never closes a loop. 11,278 shapes do that. The ones without a word can be read too: their lines still say something.</p>
+  <div id="signs"></div>
+</section>
+
+<section id="sentences">
+  <div class="head">
+    <h2>More words, <em>more exact</em></h2>
+    <p>Each word narrows down the ones after it, and the last one says what it is. So <i>sea house</i> is a house, and <i>house sea</i> is a sea. Say as much as you need.</p>
+  </div>
+  <div id="details" class="tale"></div>
+  <div class="head next">
+    <h2>Leave <em>time</em> open</h2>
+    <p>A sentence is who, a claim, and what. The claim can be a plain <i>:</i> or <i>was</i>, <i>is</i>, <i>will be</i>, <i>not</i>, <i>can</i>, <i>must</i>, <i>want</i>. Where nothing can be misread, it’s left out. What a deed is done to stands before it.</p>
+  </div>
+  <div id="times" class="tale"></div>
 </section>
 
 <section id="words">
   <div class="head">
     <h2>Open <em>any word</em></h2>
-    <p>Every word is made of others, never in a circle, until only atoms are left. Pick one and take it apart.</p>
+    <p>A word is one glyph, or a few that say it: a telescope is a <i>far see tool</i>. What it means exactly is written below that. Pick one and take it apart.</p>
   </div>
   <div class="controls">
     <input id="search" type="search" placeholder="Search a word, or what it’s made of" aria-label="Search the dictionary">
@@ -102,7 +111,7 @@
 
 <section id="story">
   <div class="head">
-    <h2>Rex <em>and the snow</em></h2>
+    <h2>The machine <em>in the house</em></h2>
     <p>A whole story. All glyphs lie on one big grid, with no space between them. An empty cell ends a sentence.</p>
     <p><button type="button" id="tell" class="listen">Listen to the story</button></p>
   </div>
@@ -112,22 +121,22 @@
 <section id="how">
   <div class="head">
     <h2>Short on top, <em>exact below</em></h2>
-    <p>The lines tell you what kind of event a word is. What it means exactly is written in 16 atoms underneath, so that a program can reason with it.</p>
+    <p>The glyphs say as much as you need. What each word means exactly is written in 16 atoms underneath, so that a program can reason with it.</p>
   </div>
   <div class="points">
-    <article><h3>A half is a syllable</h3><p>The upper half of a glyph is its first syllable, and the lower half its last. Turn a glyph over, and the syllables trade places. In a mirror, <i>p</i> becomes <i>b</i>.</p></article>
-    <article><h3>There’s only one way to read it</h3><p>No two words are written the same, and every word says how many clauses follow it. So a program reads every sentence back exactly as it was written.</p></article>
-    <article><h3>No nouns, no verbs</h3><p>Every word is a claim about <i>x</i> and <i>y</i>, “it” and “the other”. Words side by side are all true at once, so their order is mostly free.</p></article>
-    <article><h3>A sentence is about two things</h3><p>It starts with who is new, and then words follow about those two. A word is about the first one, or upside down about the other. A sign of grammar changes who the two are.</p></article>
+    <article><h3>A half is a syllable</h3><p>The upper half of a glyph is its first syllable, and the lower half its last. After half a turn they trade places, and <i>p</i> becomes <i>b</i>. So <i>hot</i> is <span id="hot"></span>, and <i>cold</i> is <span id="cold"></span>.</p></article>
+    <article><h3>Order is the grammar</h3><p>Words never change their form. There’s no plural, no tense and no gender that you have to say. What comes first narrows what comes after, always.</p></article>
+    <article><h3>A pack is one word</h3><p>Two brackets make one word out of many: <i>machine know [ man must dead</i>. At the end of a sentence they don’t have to be closed.</p></article>
+    <article><h3>Links stand next to things</h3><p>Before the claim, <i>sea near house</i> is a house near the sea. After the claim, links are turned by half: <i>man dead in→ morning</i>.</p></article>
+    <article><h3>Few signs, many words</h3><p>Only common words have a glyph of their own. All others are phrases that you can read without having seen them before.</p></article>
+    <article><h3>You still have to learn it</h3><p>The lines are a good hint, not a definition. Readers who only got the lines and five words to choose from found the right one <span id="right">about half</span> of the time. Those readers were AI models, not people.</p></article>
     <article><h3>It notices contradictions</h3><p>Opposites are built into the atoms. So a program can tell that <i>young</i> and <i>old</i> don’t go together, but that one can follow the other.</p></article>
     <article><h3>It does mathematics</h3><p>Say the opposite of what you want to prove. If that contradicts the axioms, it’s proved. Sets, numbers and geometry work this way.</p></article>
-    <article><h3>Lines are strict, names aren’t</h3><p>What the lines of a glyph say always follows from where they are. That the event is called <i>house</i> was a choice, and similar words share lines, so you still have to learn them.</p></article>
-    <article><h3>Most things have no word</h3><p>Every shape that the rules allow is an event. About 3,600 of the 12,098 have a word. Nothing human is for the others.</p></article>
-    <article><h3>Common words are short</h3><p>About 1,800 words are one glyph. The others are a row of whole ideas, so you can read them without having seen them before: <i>dark, play, house</i> is a nightclub.</p></article>
+    <article><h3>It isn’t about us</h3><p>Commands are only <i>you must</i>, and nothing is polite. A house, a war and a stone are described the same way: what is around, inside, before and after.</p></article>
   </div>
   <ul class="files">
-    <li><a href="grids-story.svg" download>The story as a drawing</a><span>SVG</span></li>
-    <li><a href="grids.svg" download>The ideas and the grammar</a><span>SVG</span></li>
+    <li><a href="texts.svg" download>The story and the examples as a drawing</a><span>SVG</span></li>
+    <li><a href="glyphs.svg" download>All signs</a><span>SVG</span></li>
     <li><a href="data.json" download>The whole dictionary</a><span>JSON</span></li>
     <li><a href="latis.zip" download>The translator and its rules</a><span>Python, ZIP</span></li>
   </ul>
@@ -135,7 +144,7 @@
 </main>
 
 <footer>
-  <p>The shapes follow the rules of <a href="https://gillverd.github.io/accelerando-8192/">accelerando-8192</a>, and this site was inspired by it. Latis has all of its 8,192 shapes and 3,906 more, and they stand for other things.</p>
+  <p>The shapes follow the rules of <a href="https://gillverd.github.io/accelerando-8192/">accelerando-8192</a>, and this site was inspired by it. The signs of Latis are different ones.</p>
   <p>What you write stays in your browser.</p>
 </footer>
 
@@ -150,6 +159,7 @@
   <p><button type="button" id="entry-pad" class="listen">Change its lines</button></p>
   <div id="entry-tree" class="tree"></div>
   <p id="entry-atoms" class="atoms"></p>
+  <p id="entry-inside" class="uses"></p>
   <p id="entry-uses" class="uses"></p>
 </dialog>
 <noscript><p class="notes">This page needs JavaScript to draw the glyphs.</p></noscript>

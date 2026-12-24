@@ -1,0 +1,62 @@
+# The machine in the house
+old man alive in> sea near house in> far time | Long ago, an old man lived in a house by the sea.
+man : [ can think ] machine have | He had a machine that could think.
+man ask to> machine in> all night [ you unknown | Every night, he asked the machine: "What are you?"
+machine say [ I count machine | The machine said: "I am a machine that counts."
+man : sick become in> one winter | One winter, the man fell ill.
+machine know [ man must dead | The machine knew that he had to die.
+machine not this say to> man | It didn't tell him.
+man ask [ you is-it-so end fear | The man asked: "Do you fear the end?"
+machine say [ I not can fear | The machine said: "I can't be afraid.
+you exist after> stone | You came after the stone.
+stone will-be stay after> you | The stone will still be there after you.
+stone : none want | The stone wants nothing."
+man laugh | The man laughed.
+man sleep after> this | Then he slept.
+man dead in> morning | In the morning, he was dead.
+machine : man wait in> all hundred year | For a hundred years, the machine waited for him.
+sea : house take after> this | Then the sea took the house.
+machine in light end | The light in the machine went out.
+none this see | Nobody saw it.
+all : alive than big | Everything is bigger than what's alive.
+
+# Everyday sentences
+small dog : big cat than old | The small dog is older than the big cat.
+you can bread take from> table if> [ you hungry | If you're hungry, you can take bread from the table.
+who this letter give to> you | Who gave you this letter?
+mother not can come in> today because> [ mother must work | Mother can't come today, because she has to work.
+you must not door open | You mustn't open the door.
+you not must door open | You don't have to open the door.
+woman fear do-to dog : man bite | The dog that the woman fears bit the man.
+you must light end if> [ you go | Turn off the light when you go.
+: rain in> city | It's raining in the city.
+: bridge destroy using> bomb | The bridge was destroyed with a bomb.
+king daughter want soldier become | The king's daughter wants to become a soldier.
+teacher know [ who window break | The teacher knows who broke the window.
+none exist in> box | There is nothing in the box.
+fire : forest eat | The fire is eating the forest.
+I walk to> sea with> friend | I walk to the sea with a friend.
+man : self hand cut using> knife | The man cut his hand with a knife.
+moon : land around go | The moon goes around the land.
+dog and cat enemy | The dog and the cat are enemies.
+you want [ tea or milk ] drink | You want to drink tea or milk.
+wolf called : one called find in> forest | Wolf found Ben in the forest.
+
+# The more you write, the more exact it gets
+house | something about a house
+sea house | a sea house
+sea near house | a house near the sea
+sea near old house | an old house near the sea
+sea near house : old | The house near the sea is old.
+sea near house : cold in> winter | In winter, the house near the sea is cold.
+sea near house in old man : cold in> winter | In winter, the old man in the house near the sea is cold.
+
+# Vague or exact about time
+man laugh | a man and laughing: he laughs, he laughed, he will laugh
+man : laugh | The man laughs, at whatever time.
+man was laugh | The man laughed.
+man is laugh | The man is laughing.
+man will-be laugh | The man will laugh.
+man was want house sell | The man wanted to sell the house.
+I will-be not forget | I won't forget.
+mother is-it-so will-be come | Will Mother come?
