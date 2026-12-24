@@ -108,6 +108,7 @@ The first round had 5 wrong words. Four of them were wrong because "excess" and 
 - Sleep is being alive and feeling less.
 - Some feelings are a shape with "in here is that" in front: joy is that and whole, fear is that and vulnerability, and love is that and sharing, without having to say that they are two.
 - Want used to be the exact opposite of know, so "she doesn't know" said "she wants". Now it is that something would make you whole, and you can want what you know.
+- Need is want without the mind: after the other, its insides are one, whether it knows that or not. So a stone can need water, but it can't want any.
 - Chaos is a lot of entropy, and structure is little of it.
 
 The atoms of person are the atoms of chimp with one *predecessor* added, because 23 comes before 24.

@@ -79,7 +79,7 @@ class Opposites:
                 elif part[0] == "equal" and NOTHING in part[1:]:
                     none |= set(part[1:]) - {NOTHING}
                 elif part[0] == "equal":  # its light is a 43, or all there is: so there is light
-                    some |= {part[k] for k in (1, 2) if part[3 - k] == EVERYTHING or grids.value(part[3 - k]) is not None}
+                    some |= {part[k] for k in (1, 2) if part[3 - k] == EVERYTHING or grids.value(part[3 - k]) is not None} - {CORE}
                 elif part[0] == "or":  # that not all of it is so
                     none.add(denied(part))
                 elif part[0] == "distinct":
@@ -88,8 +88,12 @@ class Opposites:
         none |= {tree[1] for tree in none if tree[0] == "potential" and "y" not in grids.flat(tree)}  # what can't be, isn't
         none |= {same_order(("equal", part[k][1], part[3 - k])) for part in none if part[0] == "equal" for k in (1, 2) if part[k][0] == "potential" and grids.value(part[3 - k]) is None}  # and if it can't be that, it isn't
         some |= {MIND for one in self.kinds(word) if one in self.latis.core for tree in [self.tree(one)] if (one == word or not loose or one == "feel") and tree[0] == "equal" and HERE in tree[1:] and tree[3 - tree.index(HERE)][1:] and grids.amount(tree[3 - tree.index(HERE)]) is None}  # "in here is that ..." is what makes a mind
+        if any(part in some | much | little for part in (MIND, SOMEONE, FEELING, CANFEEL)):
+            some.add(SELF)  # what can feel or want something can also hold that it is itself
+        some |= {CORE for part in some if part[0] == "equal" and CORE in part[1:] for other in [part[3 - part.index(CORE)]] if other == ("excess", LATER_ON) or other[0] == "equal" or grids.value(other) and any(CANFEEL in (p, *p[1:]) for p in some)}  # something is written there
+        none -= {tree for tree in none if re.search(r"^equal equal ((?:in|ex)terior .*x) \1 ", " ".join(grids.flat(tree)))}  # what's inside it without a self isn't all that is inside it: a city has hills and people
         none = {tree for tree in none if "x" in grids.flat(tree) and tree != ("equal", ("x",), ("x",))}  # the other can be another one each time
-        self.told[word] = [{tree for tree in trees if tree[0] == "equal" or not bare(tree) or tree == ("excess", LATER_ON) or trees in (much, little)} for trees in (some, much, little, none)]
+        self.told[word] = [{tree for tree in trees if tree[0] == "equal" or not bare(tree) or tree in (("excess", LATER_ON), CORE) or trees in (much, little)} for trees in (some, much, little, none)]
         return self.told[word]
 
     def why(self, a, b):
@@ -113,7 +117,7 @@ class Opposites:
     def other_number(some, others):
         """Whether two words count the same thing, but not to the same number: a dog has 39 kinds in its core, and a cat 19."""
         def counted(there):
-            return {(part[3 - k], EVERYTHING if part[k] == EVERYTHING else grids.value(part[k])) for part in there if part[0] == "equal" for k in (1, 2) if (part[k] == EVERYTHING or grids.value(part[k]) is not None) and grids.value(part[3 - k]) is None}
+            return {(part[3 - k], EVERYTHING if part[k] == EVERYTHING else grids.value(part[k])) for part in there if part[0] == "equal" for k in (1, 2) if (part[k] == EVERYTHING or grids.value(part[k])) and grids.value(part[3 - k]) is None}  # nothing is no count: says() knows it
         return next((what for what, n in counted(some) for that, m in counted(others) if what == that and n != m), None)
 
     def turned(self, a, b):
@@ -124,6 +128,7 @@ class Opposites:
 
 LATER_ON = ("successor", ("x",))
 HERE = ("interior", ("x",))
+CORE = ("interior", HERE)
 NOTHING, EVERYTHING = ("distinct", ("x",), ("x",)), ("union", ("exterior", ("x",)), ("x",))
 
 
@@ -134,6 +139,8 @@ def same_order(tree):
 
 
 MIND = same_order(("equal", HERE, ("equal", HERE, ("equal", ("x",), ("x",)))))
+SOMEONE, FEELING, CANFEEL = same_order(("equal", HERE, ("equal", ("x",), ("x",)))), same_order(("equal", HERE, same_order(("distinct", HERE, ("predecessor", HERE))))), same_order(("equal", ("potential", HERE), same_order(("distinct", HERE, ("predecessor", HERE)))))
+SELF = same_order(("equal", ("potential", HERE), ("equal", ("x",), ("x",))))
 
 
 def halves(tree):
@@ -147,7 +154,7 @@ def denied(tree):
         return ("and", denied(tree[1]), denied(tree[2]))
     if tree[0] == "equal" and NOTHING in tree[1:]:
         return tree[2] if tree[1] == NOTHING else tree[1]
-    return ("equal", *tree[1:]) if tree[0] == "distinct" else ("equal", NOTHING, tree)
+    return same_order(("equal" if tree[0] == "distinct" else "distinct", *tree[1:])) if tree[0] in ("equal", "distinct") else ("equal", NOTHING, tree)
 
 
 def bare(tree):
@@ -189,6 +196,8 @@ def claims(it, lines, times):
                 so, word = not so, m[1]
             if len(parts := grids.split(word, " ")) > 1 and not so:
                 none.append((times[s], [p for p in parts if not p.startswith("exist(")], (who["x"], who["y"] if not any(re.fullmatch(r"[a-z'-]+\(y(, _)?\)|exist\(y\)", p) for p in parts) else None), s, place))  # not(house(y, _) have)
+            if so and re.match(r"want\b", word):  # what it wants needn't be so, but it wants something
+                out.append((times[s], "want", (who.get(m[1], m[1]) if (m := re.match(r"want\((\w+(?: \w)*),", word)) else who["x"], word), so, s, place))
             if len(parts) > 1 or re.match(r"(equal|or|predecessor|successor|and|called|want)\b", word):
                 continue
             name, whom = word, ()

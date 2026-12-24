@@ -58,7 +58,7 @@ want = equal interior x equal successor y union interior x interior x : what is 
 love = equal interior x equal interior x interior y : what is in here is that the same thing is inside both
 child = equal interior interior x equal predecessor x predecessor interior y : in the core of its insides is that what it was, was inside the other
 mother = equal interior interior y equal predecessor y predecessor interior x : in the core of the other is that what it was, was inside this one
-animal = equal potential interior x distinct interior x predecessor interior x : what can be in here is that its insides aren't what they were: it can feel
+animal = and equal interior interior x excess successor x equal potential interior x distinct interior x predecessor interior x : in the core of its insides is that more comes after it, and what can be in here is that its insides aren't what they were: it can feel
 # The sky is what is around all that is around it.
 day = equal successor deficit potential exterior exterior x exterior exterior x : after a few of the ways the sky can be, it is all the same again
 yesterday = predecessor deficit potential exterior exterior x : what came before those few ways of the sky

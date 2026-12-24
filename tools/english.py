@@ -114,7 +114,7 @@ PLURAL = {"men": "man", "women": "woman", "children": "child", "grandchildren": 
 MANY = {"people", "clothes", "police", "cattle"}
 SAMES = {"sheep", "fish", "deer"}
 COMPARE = {"better": ("good", "er"), "best": ("good", "est"), "worse": ("bad", "er"), "worst": ("bad", "est"), "farther": ("far", "er"), "further": ("far", "er"), "elder": ("old", "er"), "eldest": ("old", "est")}
-SAME = {"fine": "good", "pleased": "satisfied", "live": "alive", "die": "death", "remain": "stay", "need": "want", "require": "want", "seem": "appearance", "appear": "emerge", "die-out": "extinct", "warm-up": "heat", "woods": "forest", "lie-on": "lie-down",
+SAME = {"fine": "good", "pleased": "satisfied", "live": "alive", "die": "death", "remain": "stay", "need": "need-of", "require": "need-of", "seem": "appearance", "appear": "emerge", "die-out": "extinct", "warm-up": "heat", "woods": "forest", "lie-on": "lie-down",
         "lay": "put", "heal": "cure", "start": "begin", "shut": "close", "wonder": "ask", "prefer": "like", "intend": "goal", "attempt": "try", "tear": "tear-up", "bonnet": "car-hood", "cooker": "oven", "sweets": "candy", "yoghurt": "yogurt", "asleep": "sleep",
         "force": "force-it", "order": "order-it", "find-out": "discover", "god": "god", "wish": "want", "wooden": "wood", "merry": "happy", "beneath": "below", "earthen": "earth", "own": "own", "mum": "mother", "dad": "father",
         "speak": "say", "talk": "say", "wake-up": "wake", "awaken": "wake", "sit-down": "sit", "stand-up": "stand", "perish": "death", "gaze": "look", "clothe": "dress", "till": "until", "alike": "same", "bring": "bring-along", "warmth": "heat", "look-after": "care",  "equal": "same", "traveler": "traveller", "left": "left",

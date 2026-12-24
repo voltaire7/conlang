@@ -47,7 +47,7 @@ The rules come from [accelerando-8192](https://github.com/gillverd/accelerando-8
 
 **863 common words have a sign of their own.** Those you have to learn.
 
-**The other 7,572 are phrases** of two to four signs. Each one narrows the ones after it, and the last one says what it is:
+**The other 7,574 are phrases** of two to four signs. Each one narrows the ones after it, and the last one says what it is:
 
 | Word | Signs |
 |---|---|
@@ -214,7 +214,7 @@ They're *a* set, not *the* set. The word vectors of a neural network partly agre
 
 A program can check whether a text contradicts itself. There is no list of opposites. It has two ways to find them:
 
-- **From the definitions.** Nothing can be two words at once if one is made of what the other has none of. *Dark* is little *light*, *black* is without *light*, and *safe* is little of what could be bad. The dead man can't work, because more comes after work, and hardly anything after death. A bird isn't a dog, because it doesn't drink its mother's milk. A noun only says what's usual, so a slow horse and a brown banana are fine.
+- **From the definitions.** Nothing can be two words at once if one is made of what the other has none of. *Dark* is little *light*, *black* is without *light*, and *safe* is little of what could be bad. The dead man can't work, because more comes after work, and hardly anything after death. A bird isn't a dog, because it doesn't drink its mother's milk. In the core of a knife nothing is written, so it isn't alive, and there can't be a self in it, so it wants nothing. A noun only says what's usual, so a slow horse and a brown banana are fine.
 - **From the glyphs.** A glyph turned by half is always the opposite, whether it's a word or not. So this also works for the 10,000 shapes without a word:
 
 ```
@@ -310,12 +310,12 @@ tools/translate.py draw text.txt    # translate a file and draw it
 tools/translate.py test             # try all the test sentences
 ```
 
-To add a word, put a line in one of the files in `words/dictionary/`, such as `telescope = tool(x, see) far(x, y)`, and one in `words/phrases.txt`, such as `telescope = far see tool`, or one in `words/glyphs.txt` if it's common enough for a sign of its own. To change the core, put a line in `words/grids.txt`, such as `old = excess predecessor x : a lot came before it`. Then run `tools/glyphs.py`, `tools/dictionary.py` and `tools/website.py`. To write a text, change `texts/texts.txt`.
+To add a word, put a line in one of the files in `words/dictionary/`, such as `telescope = tool(x, see) far(x, y)`, and one in `words/phrases.txt`, such as `telescope = far see tool`, or one in `words/glyphs.txt` if it's common enough for a sign of its own. A bare word in a definition says that it *is* that, so a thing that it's only about gets a `(y)`: `foreign = far country` would make a foreign coin a country. To change the core, put a line in `words/grids.txt`, such as `old = excess predecessor x : a lot came before it`. Then run `tools/glyphs.py`, `tools/dictionary.py` and `tools/website.py`. To write a text, change `texts/texts.txt`.
 
 ## What it can't do yet
 
 - **Many words fit a little too much.** *Hear* also fits seeing, and *pain* fits an alarm that says something is broken. [`guide/grids-check.md`](guide/grids-check.md) goes through all of them.
-- **It only finds some contradictions**, those that the definitions say. It knows that a dog isn't a tree, but not that a farmer isn't one, because *someone* can be anything with a mind of its own. It also takes everything literally, so it objects to *The car eats money*, *The statue is a man* and *The friend is a stranger*. In glyphs, it only compares short sentences that are alike. The translator takes sentences in the present to be about one moment, until something happens in them.
+- **It only finds some contradictions**, those that the definitions say. A teacher can still be a horse, because *someone* is whatever has a self, and Latis doesn't say that this takes a human. It also takes everything literally, so it objects to *The car eats money*, *The flower wants sun* and *The friend is a stranger*. In glyphs, it only compares short sentences that are alike. The translator takes sentences in the present to be about one moment, until something happens in them.
 - **It has no senses.** *Red* can only be measured. What red looks like has no atoms.
 - **It can't say what is being counted.** *Dog* is 39 kinds of something in the core of its cells, but a chicken has 39 too.
 - **The big dictionary is coarse.** When it was last measured, before 1,500 definitions were rewritten, about one in four wasn't enough to guess the word, even in three tries. Longer ones would help, but a basic word such as *sea* or *hand* is inside so many others that making it longer makes hundreds of others longer too. *Art* is something beautiful that was imagined and made, and so is a garden.

@@ -319,6 +319,19 @@ SAID = [  # what the website says about it: part of the error, or None
     ("The ice melts. The soup is salty.", None),
     ("The naked man wears a coat.", "“naked” and “wear”"),
     ("The black dog is fast. The beach is fun.", None),
+    ("The dead man wants bread.", "“dead” and “want”"),
+    ("The dead man hates you.", "“dead” and “hate”"),
+    ("The stone wants water.", "“stone” and “want”"),
+    ("The stone needs water. The dead plants need water.", None),  # what it needs, it needn't want
+    ("My bike is old. I want to buy another one.", None),
+    ("The farmer is a tree.", "“farmer” and “tree”"),
+    ("The nurse is a stone.", "contradicts itself"),
+    ("The robot is a teacher. The dog is a hero. The farmer is dead.", None),
+    ("The knife is alive.", "“knife” and “alive”"),
+    ("The carrot is a fish.", "“carrot” and “fish”"),
+    ("The book is a dog.", "contradicts itself"),
+    ("The song is sad. The coat is wet. The soup is sour. The coin is foreign.", None),
+    ("The soldier shoots. The farmer locks the door. The dead phone is old.", None),
 ]
 
 
