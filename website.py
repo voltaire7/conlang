@@ -18,7 +18,7 @@ import sounds
 import translate
 
 DOCS = grids.HERE / "docs"
-SOURCES = ["grids.py", "grids.txt", "events.txt", "spelling.txt", "dictionary.py", "english.py", "english.txt", "idioms.txt", "families.txt", "compute.py", "contractions.py", "doubt.py", "doubts.txt", "rewordings.txt", "sounds.py", "translate.py"]  # what the translator needs in the browser
+SOURCES = ["grids.py", "grids.txt", "events.txt", "spelling.txt", "dictionary.py", "english.py", "english.txt", "idioms.txt", "families.txt", "compute.py", "doubt.py", "doubts.txt", "rewordings.txt", "sounds.py", "translate.py"]  # what the translator needs in the browser
 SAMPLES = [
     "The old man heard a wolf. He was afraid, so he made a fire.",
     "2 is equal to 1 plus 1. If 3 times x minus 4 is 11, what is x? 1 plus 1 is 3.",
@@ -51,7 +51,6 @@ def translated(it, text):
     said = " ".join(w for _, words, _ in lines for w in words)
     codes = code(it.latis, [words for _, words, _ in lines])
     return {
-        "errors": it.errors,
         "lines": [[english, words, some] for (english, words, _), some in zip(lines, codes)],
         "made": [f"{word} = {how[1]}" for word, how in it.english.derived.items() if how and re.search(rf"\b{word}\b", said)],
         "unknown": list(dict.fromkeys(it.unknown)),

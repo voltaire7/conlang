@@ -324,7 +324,6 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 | `dictionary/`, `dictionary.py` | the big dictionary, and the tool for it |
 | `ideas.txt`, `ideas.py` | a draft of 60 ideas between the atoms and the words, and a tool that says words with them |
 | `translate.py`, `translate-tests.txt` | the translator, and about 2,500 sentences with what they should become |
-| `contractions.py` | what corrects contractions that are spelt wrong, and says so |
 | `doubt.py`, `doubts.txt`, `rewordings.txt` | what says where the translator could be wrong, the words with two meanings, and the usual rewordings |
 | `families.txt` | the rules that make *washable* from *wash* |
 | `english.py`, `english.txt` | what reads the English, and what kind of word each English word is |
