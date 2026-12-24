@@ -1,0 +1,360 @@
+Here are the rules of a small written language.
+
+Every sign is a noun; nothing changes form: run is also running, old also age. A, the, plural and tense stay open unless a sign says them. An empty cell ends a sentence. Signs stand in one row. What happens stands between who does it and what it's done to. What stands before a sign narrows it; what stands after it says something about it. A sign in the middle belongs to both sides, so clauses join with nothing between. Links stand between two things, and their arrow > points at what they link to; with < in front, it points back. BY turns a happening around: bite by dog. NOT, CAN, MUST, WANT, WAS, WILL-BE, IS and IS-IT-SO stand before what happens. WHO and UNKNOWN stand where the answer would be.
+
+Examples:
+An old king sees a big ship.
+| old | king | see | big | ship |
+The horse that the king sold bit a soldier.
+| king | sell | horse | bite | soldier |
+No horse runs.
+| none | horse | run |
+Every horse runs.
+| all | horse | run |
+The king laughs because the ship burns.
+| king | laugh | because> | ship | burn |
+A ship is bigger than a horse.
+| ship | big | than | horse |
+Who stole the horse?
+| who | steal | horse |
+Is the king singing?
+| king | is-it-so | sing |
+The ship might burn tomorrow.
+| tomorrow | ship | can | burn |
+
+Grammar signs and links: in> to> from> after> before> because> if> with> without> using> about> although> (all also as <in, <to, …) near above below behind between around, by than and or not can must want was is will-be is-it-so self called who
+
+Below are texts in it, one per number, unrelated to each other. Say what each means, as one natural English sentence (or two, if there is an empty cell). Give the one meaning you find most likely by the rules. Don't add anything that isn't there and don't leave anything out.
+Format: one line each, "number: English". No comments.
+
+1:
+| many | different | bird | alive | in> | this | place |
+
+2:
+| road | will-be | closed | if> | rain |
+
+3:
+| king | was | leave | without> | king | sword |
+
+4:
+| none | more | come |
+
+5:
+| mouse | was | safe | arrive | mouse | hole |
+
+6:
+| none | I   | parent | was | study | in> | university |
+
+7:
+| man | is  | patience | man |
+
+8:
+| fresh | bread | smell | good |
+
+9:
+| tired | travel | people | arrive | village | before> | evening |
+
+10:
+| father | cry | because> | man | lose |     | father | decide | kill | snake |
+
+11:
+| I   | parent | not | allow | I   | late | stay | not | inside |
+
+12:
+| we  | was | not | have | enough | chair | to> | all | guest |
+
+13:
+| snake | turn | bite | black | bird | with> | dead | wound |
+
+14:
+| who | have | this | bag |
+
+15:
+| man | called | wolf |
+
+16:
+| someone | is-it-so | home |
+
+17:
+| old | man | was | leave |
+
+18:
+| none | can | alive | without> | water |
+
+19:
+| man | is  | old |
+
+20:
+| woman | have | two | cat |     | one | from> | cat | is  | black |
+
+21:
+| man | was | already | visit | there |
+
+22:
+| horse | was | agree | allow | man | ride | horse |
+
+23:
+| young | woman | say | three | language |
+
+24:
+| cat | is  | below | table |
+
+25:
+| strong | long | ear | horse | have | wound | and | lose | bag | cry | about> | bad | chance |
+
+26:
+| all | people | laugh | greet | woman | when | woman | show | woman | son |
+
+27:
+| we  | thank | you | because> | you | help |
+
+28:
+| bridge | was | break | because> | river | grow |
+
+29:
+| we  | was | already | meet |
+
+30:
+| dry | grass | is  | not | half | enough | to> | people | lie-down |
+
+31:
+| I   | is  | not | guilty |
+
+32:
+| woman | fear | dog | bite | man |
+
+33:
+| long | ear | horse | carry | many | heavy | bag | slow | walk | from> | road |
+
+34:
+| less | hope | man | expect | rain |
+
+35:
+| now | man | declare | I   | is  | heal |
+
+36:
+| complain | god | jealous | about> | each | hand | make | thing | find | mistake | in> | all |
+
+37:
+| then | man | ask | fox | help | man | make | share |
+
+38:
+| this | people | win | sport |
+
+39:
+| not | all | child | was | sleep |
+
+40:
+| country | leave |
+
+41:
+| doctor | is-it-so | awake |
+
+42:
+| lion | alone | call-up | man | to> | fight |
+
+43:
+| man | was | make | mistake |
+
+44:
+| boy | run | follow | wolf |
+
+45:
+| weather | change | more | fast | than | all | past |
+
+46:
+| man | must | pay | I   | five | ten | money |
+
+47:
+| many | people | was | wait | not | inside |
+
+48:
+| we  | will-be | eat | soon | after> | man | come |
+
+49:
+| wolf | run | follow | boy |
+
+50:
+| man | was | make | woman | fear | using> | false | gun |
+
+51:
+| none | remember | I   | birth | day |
+
+52:
+| I   | was | cook | dinner | when | light | disappear |
+
+53:
+| woman | was | soldier | and | will-be | king |
+
+54:
+| girl | was | lose | sport | with> | three | less | point |
+
+55:
+| child | build | snow | house |
+
+56:
+| you | can | stay | with> | we  | all | time | you | like |
+
+57:
+| when | morning | begin | man | chicken | normal | was | big | loud | sound | many | time |
+
+58:
+| long | small | hunt | animal | was | always | win |
+
+59:
+| so  | woman | get | head | hair |     | many | people | say | head | hair | is  | woman | father | grave | hill |
+
+60:
+| all | animal | without> | fox | come | visit | animal | king |
+
+61:
+| river | old | than | city |
+
+62:
+| this | woman | hear | self |
+
+63:
+| insect | not | danger |
+
+64:
+| none | child | was | sleep |
+
+65:
+| horse | have | wound | go  | down | dead | in> | war | field |
+
+66:
+| soon | people | arrive | near | old | man | group | serious | discuss |
+
+67:
+| farmer | want | catch | man | was | close | farm | door |
+
+68:
+| water | fix | man | was | say | man | will-be | come | between | two | and | four | hour |
+
+69:
+| snake | was | strong | than | bird |     | snake | almost | kill | bird | using> | neck | press |
+
+70:
+| tomorrow | this | man | leave |
+
+Next, each text below stands for one English word, written with signs by the same rules. Guess the word (one or two English words). Format: "W1: word".
+
+W1:
+| resemble | god |
+
+W2:
+| all | mind | one |
+
+W3:
+| between | big | land |
+
+W4:
+| below | water | breath | tool |
+
+W5:
+| can | hear |
+
+W6:
+| god | book | about> |
+
+W7:
+| wing | wide |
+
+W8:
+| flat | garden | floor |
+
+W9:
+| radio | send | all |
+
+W10:
+| help | all | people |
+
+W11:
+| government | false | message |
+
+W12:
+| gun | road | thief |
+
+W13:
+| make | angry |
+
+W14:
+| become | less |
+
+W15:
+| many | island | group |
+
+W16:
+| number | five | atom |
+
+W17:
+| full | energy |
+
+W18:
+| few | earth | metal |
+
+W19:
+| want | do  | good |
+
+W20:
+| east | side |
+
+W21:
+| strong | wine |
+
+W22:
+| god | travel |
+
+W23:
+| free | time |
+
+W24:
+| god | water | wash |
+
+W25:
+| skin | line |
+
+W26:
+| naked | love | picture |
+
+W27:
+| rich | old | big | house |
+
+W28:
+| steal | mind |
+
+W29:
+| cook | smell | leaf |
+
+W30:
+| small | wave |
+
+W31:
+| cook | gas |
+
+W32:
+| block | wall |
+
+W33:
+| first | thing |
+
+W34:
+| angry | walk | people |
+
+W35:
+| police | hard | ask |
+
+W36:
+| law | allow |
+
+W37:
+| not | obey |
+
+W38:
+| around | earth | air |
+
+W39:
+| flat | high | floor |
+
+W40:
+| make | easy | understand |

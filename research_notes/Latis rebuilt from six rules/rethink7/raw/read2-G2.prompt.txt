@@ -1,0 +1,232 @@
+Here are the rules of a small written language.
+
+Every sign is a noun; nothing changes form: run is also running, old also age. A, the, plural and tense stay open unless a sign says them. An empty cell ends a sentence. Down and right mean different things. Signs in one column, one under the other, are one and the same thing, said more exactly. Right goes on to the next thing: what happens stands between who does it and what it's done to. What stands after a sign says something about it. A sign in the middle belongs to both sides, and each side is so by itself. Some nouns open a side of what's before them, and what follows fills it: cause, effect, condition, goal, source, place, top, bottom, side, time, tool, company, lack, topic, owner, name, more, less. Ship name star: the ship's name is Star. None, all, could, must, past, future and now stand before what they're about, and what stands first covers what follows. Unknown stands where the answer would be; before what happens, it asks whether it's so.
+
+Examples:
+An old king sees a big ship.
+| king | see | ship |
+| old  |     | big  |
+The horse that the king sold bit a soldier.
+| king | sell | horse | bite | soldier |
+No horse runs.
+| none | horse | run |
+Every horse runs.
+| all | horse | run |
+The king laughs because the ship burns.
+| king | laugh | cause | ship | burn |
+A ship is bigger than a horse.
+| ship | big | more | horse |
+Who stole the horse?
+| unknown | steal | horse |
+Is the king singing?
+| king | unknown | sing |
+The ship might burn tomorrow.
+| tomorrow | ship | could | burn |
+
+Below are texts in it, one per number, unrelated to each other. Say what each means, as one natural English sentence (or two, if there is an empty cell). Give the one meaning you find most likely by the rules. Don't add anything that isn't there and don't leave anything out.
+Format: one line each, "number: English". No comments.
+
+1:
+| past | lion   | come | then | cry   | cause | baby | die |
+|      | mother |      |      | heavy |       | lion |     |
+
+2:
+| past | baby | begin | cry | time | baby | see | dog |
+
+3:
+| past | so  | man | roll | inside | wheat | then | lie-down | place | corner |
+|      |     |     |      |        | dust  |      |          |       | dark   |
+
+4:
+| past | man | leave | work | cause | man | tired | cause | travel |
+
+5:
+| past | there | fox | eat  | animal | time | eagle | see |
+|      |       |     | fast |        |      |       |     |
+
+6:
+| past | baby | end | cry | time | mother | come | home |
+
+7:
+| past | people | agree | trade | food | source | sport | time | one | day |
+|      |        | fast  |       |      |        |       |      |     |     |
+
+8:
+| past | man | see | people | stupid | then | man | throw | wood | goal | lake |
+|      |     |     |        |        |      |     |       | big  |      |      |
+
+9:
+| past | we  | stay | hotel |     | hotel | have | bath |
+|      |     |      |       |     |       |      | swim |
+
+10:
+| past | friend | follow | walk  |
+|      |        |        | quiet |
+|      |        |        | easy  |
+
+11:
+| past | man | ask | unknown | man | could | borrow | bicycle | owner | I   |
+
+12:
+| past | someone | give | sick | medicine |
+|      |         |      |      | mistake  |
+
+13:
+| I   | none | know | you | unknown |
+
+14:
+| past | after | day | winter | come  | with | ice | also | cold |
+|      |       | few |        | again |      |     |      |      |
+
+15:
+| past | man | make | woman | fear | tool | gun   |
+|      |     |      |       |      |      | false |
+
+16:
+| past | none | child | sleep |
+
+17:
+| you | unknown | want | bag | goal | apple |
+|     |         |      |     |      | this  |
+
+18:
+| past | wolf | follow | boy |
+|      |      | fast   |     |
+
+19:
+| past | bridge | go  | down | cause | river | go  | up  |
+
+20:
+| spider | have | leg      |
+|        |      | how-many |
+
+21:
+| woman | fear | dog | past | bite | man |
+
+22:
+| unknown | none | grass | stay |
+|         |      | young |      |
+
+23:
+| past | now | woman | learn | drive | time | six | month |
+
+24:
+| past | man       | fight | goal | reward |
+|      | show      |       |      |        |
+|      | crowd     |       |      |        |
+|      | different |       |      |        |
+
+25:
+| past | wolf | come |
+|      |      | true |
+|      |      | late |
+
+26:
+| I   | none | already | have | size |
+|     |      |         |      | full |
+
+27:
+| yesterday | I   | make | someone | cut | hair | owner | I   |
+
+28:
+| past | cat | decide | destroy | village  |
+|      |     | smart  |         | accident |
+
+29:
+| past | none | all | child | sleep |
+
+30:
+| past | people | kill | goat | so  | heal | horse |
+|      |        | fast |      |     |      | small |
+|      |        |      |      |     |      | ear   |
+|      |        |      |      |     |      | long  |
+
+31:
+| man | name | wolf |
+
+32:
+| you | unknown | could | tell | I   | hour |
+
+33:
+| man | drive | goal | work |     | wife | use | bus |
+
+34:
+| past | man  | see | woman | then | man | shoot   | wound | woman |
+|      | boat |     |       |      |     | succeed | kill  |       |
+|      | sail |     |       |      |     |         |       |       |
+
+35:
+| river | old | more | city |
+
+36:
+| past | rabbit | fear | cause | sound | then | awake | then | run  |
+|      |        |      |       | loud  |      |       |      | fast |
+
+37:
+| past | boy | follow | wolf |
+|      |     | fast   |      |
+
+38:
+| past | woman | soldier |     | future | woman | king |
+
+39:
+| past | man | come | lose | hope | then | say   | dog | owner | man |
+|      |     | fast |      | big  |      | angry |     |       |     |
+|      |     |      |      |      |      | cruel |     |       |     |
+
+40:
+| past | people | sell | car | then | buy | bicycle |
+
+41:
+| past | now | people | almost | arrive | town |
+
+42:
+| man | old |
+
+43:
+| you | turn | right-side | place | light | then | go  | straight |
+|     |      |            |       | road  |      |     |          |
+
+44:
+| winter | dark | come | early |
+
+45:
+| past | man | leave |
+|      | old |       |
+
+46:
+| past | king | leave | lack | sword | owner | king |
+
+47:
+| past | people | promise | give | man | reward | cause | help | people | ask |
+|      |        |         |      |     | big    |       |      |        |     |
+
+48:
+| woman | work | source | hour | goal | hour |
+|       |      |        | nine |      | five |
+
+49:
+| doctor | unknown | awake |
+
+50:
+| past | all | man | do  | work    | follow | nature | also | power | owner | man |
+|      |     |     |     | correct |        |        |      |       |       |     |
+
+51:
+| you | want | pay | tool | unknown | coin | unknown | card |
+
+52:
+| past | then | goat   | enter | land | owner | man | then | eat | grass | with | man |
+|      |      | forest |       |      |       |     |      |     |       |      |     |
+|      |      | big    |       |      |       |     |      |     |       |      |     |
+
+53:
+| future | road | closed | condition | rain |
+
+54:
+| past | rain | time | all | night |     | now | room  | full | water |
+|      |      |      |     |       |     |     | low   |      |       |
+|      |      |      |     |       |     |     | house |      |       |
+
+55:
+| past | child | write | letter |

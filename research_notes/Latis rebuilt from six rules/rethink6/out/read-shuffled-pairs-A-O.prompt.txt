@@ -1,0 +1,86 @@
+You read glyphs of a cold, spare written language that you have never seen before. You know nothing about it but what you are told. You answer only with the lines asked for.
+
+=====
+
+In this language a word is one glyph, made of 3 to 8 lines. This is how a glyph gets its meaning:
+
+There are twelve basic meanings, in six pairs of opposites:
+- in: holds something, or is inside | out: is around, or goes outward
+- go: changes or moves | stay: holds still, keeps as it is
+- order: has a pattern | mess: has no pattern, is scattered
+- full: there is stuff, nothing is missing | empty: a gap, something is missing
+- strong: much force or heat | weak: little force or heat
+- mark: stands for something else, carries its pattern | thing: is only itself, matter
+
+Each of the twelve upright and level lines of the glyph is one of these meanings. If the line is there, the meaning is true of the idea.
+
+Slanted lines mean nothing. They only join the others up.
+
+Read all upright and level lines, in any order. They are all true together, of one and the same thing. What has no line is left open: it isn't denied, only not said. Several meanings narrow each other: something that is both strong and empty is a strong gap, a pull.
+
+Turning a single line by half a turn around the centre gives its opposite.
+
+Every word names a thing and a happening alike, coldly seen, as if no human were watching. What a glyph says is only a rough outline of the idea.
+
+Below is what the lines of 60 glyphs say, and five words for each. Which word is the glyph? Answer every number with one of its five words, like "12: river", and nothing else.
+
+1. in, stay, empty, weak, mark -> blade, metal, element, rusty, glass
+2. out, stay, order, strong, mark -> naked, proper, blood, jealous, recognize
+3. in, go, order, full, strong, thing -> field, farm, camp, ball, garden
+4. out, stay, mess, empty, weak, thing -> stop, still, intend, again, continue
+5. in, stay, order, full, weak, mark -> watch, drive, keep, evil, field
+6. in, go, mess, full, strong -> judge, law, commissioner, bench, prosecutor
+7. out, go, order, full, strong, thing -> defense, pretend, mystery, live, square
+8. out, stay, full, strong, thing -> tiny, nose, trial, assume, insurance
+9. in, order, full, strong -> elevator, level, rise, slightly, spike
+10. go, mess, empty, weak, thing -> angry, bottle, allow, kitchen, murder
+11. out, go, order, empty, strong, thing -> happen, consider, familiar, black, create
+12. in, stay, order, empty, mark -> lovely, quit, door, trick, date
+13. out, go, order, full, mark -> midnight, noon, night, nap, shortly
+14. out, go, order, full -> camera, power, fish, bottle, sure
+15. out, go, order, full, weak, thing -> cost, expensive, ridiculous, complex, annoying
+16. in, go, mess, empty, strong -> happen, slip, may, fall, crush
+17. out, go, full, thing -> wine, coffee, liquor, beer, pizza
+18. out, go, order, empty, thing -> fake, trick, conspiracy, passport, dummy
+19. stay, order, full, strong, thing -> confused, invite, become, decision, health
+20. out, stay, order, empty, weak, thing -> bird, divorce, clothes, power, pride
+21. out, go, order, full, mark -> tough, glad, truck, difficult, hair
+22. in, go, order, full, strong, thing -> situation, fact, case, tense, crisis
+23. in, stay, order, empty, mark -> mere, property, supposed, absolute, real
+24. in, go, order, weak, mark -> body, lamb, lung, liver, bone
+25. stay, order, full, weak, thing -> needle, knee, fist, finger, neck
+26. in, go, mess, full, weak, thing -> dare, grateful, restaurant, fish, prove
+27. out, order, empty, mark -> bang, shake, operation, victory, fair
+28. in, stay, full, strong, thing -> stand, million, understand, stupid, warm
+29. in, order, full, weak, mark -> hope, think, imagine, guess, expect
+30. out, go, empty, strong, mark -> base, knife, cash, career, swim
+31. in, stay, order, full, thing -> hill, valley, rock, temple, high
+32. in, go, order, weak, mark -> safety, military, pocket, hour, piece
+33. out, stay, mess, full, weak, thing -> ship, afraid, fish, base, memory
+34. in, go, mess, weak, thing -> fill, push, young, remain, nervous
+35. out, go, order, full, weak, thing -> fake, opportunity, hour, sweet, emergency
+36. in, go, mess, full, strong -> awful, roof, weird, sleep, bring
+37. out, stay, order, empty, strong -> upstairs, groom, storm, shower, bed
+38. in, stay, order, full, thing -> dare, risk, hear, deep, final
+39. stay, order, full, strong, mark -> technique, practice, exam, concentrate, gym
+40. out, stay, full, strong, thing -> quiet, dumb, young, create, tape
+41. in, go, full, strong, thing -> arms, leg, hand, military, army
+42. out, go, order, full, weak, thing -> coughing, medical, virus, disease, skin
+43. in, order, full, weak, thing -> collect, peace, finally, settle, agree
+44. out, go, order, full, mark -> enter, castle, ticket, palace, gate
+45. out, stay, full, strong, thing -> past, dinner, blame, silver, science
+46. out, go, order, empty, thing -> stop, bored, busy, dedicated, hours
+47. out, go, order, full, strong, thing -> house, floor, desk, suite, carpet
+48. out, go, order, strong, thing -> shake, calm, prove, horn, tiny
+49. go, mess, full, strong -> valley, mountain, cave, bear, lake
+50. out, stay, mess, full, thing -> weather, deserve, divorce, regret, smile
+51. out, go, mess, full, thing -> distance, flower, silly, jealous, prime
+52. in, stay, order, weak, thing -> damn, arrive, appreciate, milk, vote
+53. out, stay, order, full, strong, thing -> different, familiar, uncomfortable, interesting, closest
+54. out, stay, order, empty, mark -> grace, grant, aid, accept, immunity
+55. out, go, order, full, strong -> stupid, nose, station, jerk, stop
+56. out, go, mess, empty, strong, mark -> nation, sea, gravity, ocean, earth
+57. out, stay, order, full, strong, thing -> property, tax, own, territory, private
+58. out, stay, order, empty, weak -> borrow, press, prepare, wash, ball
+59. in, stay, order, full, mark -> difficult, find, send, deal, stop
+60. in, go, mess, empty, strong -> defeat, earn, title, victory, win

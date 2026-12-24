@@ -1,0 +1,9 @@
+{
+ "label": "read-words-pairs-B-S",
+ "model": "model-S",
+ "result": "1: blood\n2: send\n3: assume\n4: million\n5: grant\n6: afraid\n7: create\n8: ball\n9: rise\n10: watch\n11: storm\n12: practice\n13: create\n14: lung\n15: cash\n16: peace\n17: expect\n18: health\n19: law\n20: gate\n21: horn\n22: field\n23: disease\n24: fact\n25: beer\n26: night\n27: house\n28: continue\n29: metal\n30: nose\n31: door\n32: finger\n33: familiar\n34: property\n35: bang\n36: busy\n37: square\n38: roof\n39: bird\n40: truck\n41: cost\n42: slip\n43: silver\n44: grateful\n45: remain\n46: mountain\n47: army\n48: earth\n49: hill\n50: real\n51: angry\n52: sweet\n53: divorce\n54: piece\n55: deep\n56: milk\n57: camera\n58: jealous\n59: dummy\n60: victory",
+ "cost": 0.035851999999999995,
+ "models": [
+  "model-S"
+ ]
+}

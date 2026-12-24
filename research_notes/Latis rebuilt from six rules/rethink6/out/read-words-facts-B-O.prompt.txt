@@ -1,0 +1,94 @@
+You read glyphs of a cold, spare written language that you have never seen before. You know nothing about it but what you are told. You answer only with the lines asked for.
+
+=====
+
+In this language a word is one glyph, made of 3 to 8 lines. This is how a glyph gets its meaning:
+
+Each of the twenty possible lines of the glyph is one plain fact. If the line is there, the fact is true of the idea.
+
+Four pairs are opposites, and their lines would cross, so a glyph never has both:
+- long: lasts long | short: is over soon
+- large: is large, or much | small: is small, or little
+- matter: is made of matter | no matter: isn't matter: a relation, rule or idea
+- joins: brings or holds things together | separates: takes or keeps things apart
+
+The other twelve stand alone:
+- shaped: has a set shape
+- alive: is alive, or moves like it
+- complex: has many parts
+- coloured: has a set colour or look
+- fixed: has a fixed place
+- sounds: makes a sound
+- moves: moves or changes
+- caused: results from something else
+- amount: is about number or degree
+- timed: has its own time or turn
+- path: goes from one place or state to another
+- heat: is about heat or energy
+
+Read all lines, in any order, and add them up. They are all true together, of one and the same thing. What has no line is left open: it isn't denied, only not said.
+
+Every word names a thing and a happening alike, coldly seen, as if no human were watching. What a glyph says is only a rough outline of the idea.
+
+Below is what the lines of 60 glyphs say, and five words for each. Which word is the glyph? Answer every number with one of its five words, like "12: river", and nothing else.
+
+1. long, large, matter, shaped, coloured, fixed -> valley, mountain, cave, bear, lake
+2. long, matter, shaped, coloured, sounds, heat -> blade, metal, element, rusty, glass
+3. long, no matter, joins, alive, heat -> confused, invite, become, decision, health
+4. long, joins, moves, timed, path, heat -> stop, still, intend, again, continue
+5. long, alive, moves, caused, amount, timed, path -> technique, practice, exam, concentrate, gym
+6. small, matter, shaped, complex, moves, amount, timed -> watch, drive, keep, evil, field
+7. matter, joins, moves -> enter, castle, ticket, palace, gate
+8. long, fixed, moves, caused, timed, path -> collect, peace, finally, settle, agree
+9. no matter, joins, shaped, fixed, amount -> defense, pretend, mystery, live, square
+10. long, matter, shaped, coloured, sounds, path -> shake, calm, prove, horn, tiny
+11. matter, joins, alive, complex, coloured, moves, heat -> naked, proper, blood, jealous, recognize
+12. joins, shaped, alive, complex, moves, caused, path -> quiet, dumb, young, create, tape
+13. short, separates, alive, sounds, moves, caused -> bang, shake, operation, victory, fair
+14. small, matter, separates, shaped, caused -> safety, military, pocket, hour, piece
+15. matter, separates, shaped, coloured, moves, caused -> fake, trick, conspiracy, passport, dummy
+16. short, no matter, moves, caused, timed, path -> happen, consider, familiar, black, create
+17. large, alive, complex, moves, amount, timed, heat -> stop, bored, busy, dedicated, hours
+18. short, separates, alive, sounds, moves, caused, path, heat -> ship, afraid, fish, base, memory
+19. small, matter, joins, shaped, alive, moves -> needle, knee, fist, finger, neck
+20. long, no matter, joins, alive, fixed, caused -> different, familiar, uncomfortable, interesting, closest
+21. large, moves, caused, amount, path, heat -> elevator, level, rise, slightly, spike
+22. long, no matter, moves, caused, timed, path -> hope, think, imagine, guess, expect
+23. long, matter, shaped, coloured, amount, heat -> past, dinner, blame, silver, science
+24. short, no matter, complex, moves, caused, timed -> situation, fact, case, tense, crisis
+25. large, no matter, amount -> stand, million, understand, stupid, warm
+26. matter, separates, shaped, moves, heat -> arms, leg, hand, military, army
+27. no matter, separates, alive, complex, moves, caused, path, heat -> coughing, medical, virus, disease, skin
+28. short, matter, joins, fixed, moves, caused, heat -> borrow, press, prepare, wash, ball
+29. no matter, separates, alive, complex, moves, caused, path, heat -> distance, flower, silly, jealous, prime
+30. no matter, joins, complex, fixed, caused, amount -> difficult, find, send, deal, stop
+31. long, no matter, moves, caused, timed, path -> base, knife, cash, career, swim
+32. large, matter, separates, shaped, complex, fixed -> awful, roof, weird, sleep, bring
+33. matter, joins, complex, coloured, moves, caused, heat -> wine, coffee, liquor, beer, pizza
+34. long, large, matter, joins, moves, path -> tough, glad, truck, difficult, hair
+35. small, matter, joins, alive, coloured, heat -> damn, arrive, appreciate, milk, vote
+36. long, matter, joins, shaped, alive -> body, lamb, lung, liver, bone
+37. small, matter, shaped, complex, coloured, caused, timed -> camera, power, fish, bottle, sure
+38. no matter, separates, sounds, moves, caused, heat -> defeat, earn, title, victory, win
+39. small, matter, shaped, alive, complex, fixed, path -> stupid, nose, station, jerk, stop
+40. large, no matter, joins, caused, amount -> grace, grant, aid, accept, immunity
+41. separates, alive, coloured, sounds, moves, caused, path, heat -> angry, bottle, allow, kitchen, murder
+42. long, large, matter, shaped, coloured, fixed -> house, floor, desk, suite, carpet
+43. short, separates, sounds, moves, caused, path -> happen, slip, may, fall, crush
+44. long, no matter, separates, complex, moves, caused, path -> weather, deserve, divorce, regret, smile
+45. large, matter, shaped, alive, coloured, fixed, amount -> field, farm, camp, ball, garden
+46. small, no matter, joins, alive, complex, caused, heat -> fake, opportunity, hour, sweet, emergency
+47. long, no matter, joins, alive, caused, heat -> dare, grateful, restaurant, fish, prove
+48. long, no matter, fixed, caused, timed -> dare, risk, hear, deep, final
+49. large, no matter, caused, amount -> cost, expensive, ridiculous, complex, annoying
+50. short, matter, separates, sounds, moves, heat -> upstairs, groom, storm, shower, bed
+51. matter, shaped, alive, complex, coloured, sounds, moves, heat -> bird, divorce, clothes, power, pride
+52. long, large, matter, shaped, coloured, moves, heat -> nation, sea, gravity, ocean, earth
+53. long, no matter, fixed, caused, timed -> fill, push, young, remain, nervous
+54. long, small, matter, shaped, fixed -> hill, valley, rock, temple, high
+55. long, no matter, joins, fixed, caused -> property, tax, own, territory, private
+56. short, no matter, joins, alive, fixed, caused -> tiny, nose, trial, assume, insurance
+57. short, no matter, timed, path -> midnight, noon, night, nap, shortly
+58. matter, separates, shaped, fixed, moves, path -> lovely, quit, door, trick, date
+59. no matter, separates, alive, complex, sounds, moves, caused -> judge, law, commissioner, bench, prosecutor
+60. long, matter, shaped, fixed, caused, timed -> mere, property, supposed, absolute, real

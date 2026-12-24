@@ -1,0 +1,9 @@
+{
+ "label": "read-words-path-B-O",
+ "model": "model-O",
+ "result": "1: understand\n2: nap\n3: practice\n4: smile\n5: milk\n6: passport\n7: press\n8: absolute\n9: hill\n10: finger\n11: risk\n12: science\n13: virus\n14: expensive\n15: imagine\n16: memory\n17: fact\n18: nose\n19: hand\n20: pocket\n21: prove\n22: hair\n23: settle\n24: door\n25: floor\n26: health\n27: enter\n28: mountain\n29: lung\n30: send\n31: gravity\n32: field\n33: nose\n34: garden\n35: grant\n36: judge\n37: happen\n38: fall\n39: flower\n40: continue\n41: pride\n42: busy\n43: operation\n44: roof\n45: familiar\n46: push\n47: create\n48: camera\n49: coffee\n50: shower\n51: career\n52: blood\n53: earn\n54: rise\n55: mystery\n56: territory\n57: angry\n58: restaurant\n59: opportunity\n60: metal",
+ "cost": 0.0507,
+ "models": [
+  "model-O"
+ ]
+}

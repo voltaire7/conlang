@@ -1,0 +1,84 @@
+You read glyphs of a cold, spare written language that you have never seen before. You know nothing about it but what you are told. You answer only with the lines asked for.
+
+=====
+
+In this language a word is one glyph, made of 3 to 8 lines. This is how a glyph gets its meaning:
+
+The centre of the glyph is the thing itself. Every line is one step, and only the direction of the step counts:
+- up: around it | down: inside it
+- left: before it | right: after it
+- up right: more | down left: less
+- down right: could be | up left: really is
+
+Start at the centre and follow the lines outwards. Steps add up along a path, and each step is seen from where the last one ended. So left and then up, "before, around", is what was around it before. Down and then up left, "inside, really is", is what is really inside it.
+
+Where a path forks, both branches go on from the fork. A path that ends says no more.
+
+All branches are true together, of one and the same thing. What has no line is left open: it isn't denied, only not said.
+
+Half a turn of the whole glyph turns every step around, and so makes the opposite.
+
+Every word names a thing and a happening alike, coldly seen, as if no human were watching. What a glyph says is only a rough outline of the idea.
+
+Below is what the lines of 60 glyphs say, and five words for each. Which word is the glyph? Answer every number with one of its five words, like "12: river", and nothing else.
+
+1. around, less; inside; more -> hill, valley, rock, temple, high
+2. before, around; before, could be; after, inside; more -> defeat, earn, title, victory, win
+3. around; inside, really is; after, inside -> confused, invite, become, decision, health
+4. before, around; before, could be; after, inside; after, really is -> quiet, dumb, young, create, tape
+5. around, before; around, after; before, inside; could be, before -> enter, castle, ticket, palace, gate
+6. around, less; more; less -> field, farm, camp, ball, garden
+7. inside, after; before, around; more, before -> shake, calm, prove, horn, tiny
+8. inside, after; inside, more; before; more -> stop, bored, busy, dedicated, hours
+9. before, around; after, less; more -> cost, expensive, ridiculous, complex, annoying
+10. inside; before, around; before, more; after, inside -> dare, grateful, restaurant, fish, prove
+11. before, around; after, around; less, after -> weather, deserve, divorce, regret, smile
+12. inside, after; before, inside; after, around -> naked, proper, blood, jealous, recognize
+13. around, before; around, could be; inside, before; before -> situation, fact, case, tense, crisis
+14. inside, more; before, more; more -> stand, million, understand, stupid, warm
+15. around, could be; inside; less -> past, dinner, blame, silver, science
+16. around; before, around; before, could be; after, around; after, inside -> difficult, find, send, deal, stop
+17. around, before; inside, after; more, inside -> borrow, press, prepare, wash, ball
+18. inside, more; before, around; before, inside; more -> tough, glad, truck, difficult, hair
+19. around; inside, after; inside, more; before, around -> coughing, medical, virus, disease, skin
+20. before, inside; after, inside; after, really is; really is -> stop, still, intend, again, continue
+21. around; inside, before; after, around; after, inside -> wine, coffee, liquor, beer, pizza
+22. around, less; inside, after; less -> body, lamb, lung, liver, bone
+23. around, could be; inside; less -> distance, flower, silly, jealous, prime
+24. around, before; inside, after; less -> watch, drive, keep, evil, field
+25. around, before; around, after; inside, before; inside, really is; after -> defense, pretend, mystery, live, square
+26. inside, after; before; after, really is -> hope, think, imagine, guess, expect
+27. before, could be; after; really is -> happen, consider, familiar, black, create
+28. before, inside; after, less; really is -> dare, risk, hear, deep, final
+29. around; before; after, around; after, inside -> base, knife, cash, career, swim
+30. inside, more; before, around; before, inside; more -> angry, bottle, allow, kitchen, murder
+31. around, could be; inside, after; less -> ship, afraid, fish, base, memory
+32. after; more; less -> needle, knee, fist, finger, neck
+33. around, before; inside, before; after, around; after, inside -> camera, power, fish, bottle, sure
+34. around, before; before, could be; after, around; after, inside -> grace, grant, aid, accept, immunity
+35. inside, really is; after, really is; really is -> mere, property, supposed, absolute, real
+36. inside; before, around; after, inside; after, really is -> fake, opportunity, hour, sweet, emergency
+37. before, around; after, around; after, inside; less -> midnight, noon, night, nap, shortly
+38. around, before; inside, really is; after, around -> property, tax, own, territory, private
+39. before, inside; before, more; after, around; could be -> technique, practice, exam, concentrate, gym
+40. around, less; inside, before; more -> awful, roof, weird, sleep, bring
+41. before, around; after, inside; less, after -> happen, slip, may, fall, crush
+42. around, before; around, after; inside, before; could be -> lovely, quit, door, trick, date
+43. inside; before, around; before, inside; after, really is -> different, familiar, uncomfortable, interesting, closest
+44. before, around; before, inside; after; more, before -> elevator, level, rise, slightly, spike
+45. around, before; around, after; after, inside; after, less; less -> arms, leg, hand, military, army
+46. around, before; around, after; before, inside; after, inside -> bang, shake, operation, victory, fair
+47. around, could be; inside, really is -> fake, trick, conspiracy, passport, dummy
+48. around, before; around, after; after, inside; less, around -> house, floor, desk, suite, carpet
+49. around, less; inside, before; more -> stupid, nose, station, jerk, stop
+50. before, around; after, less; after, really is -> collect, peace, finally, settle, agree
+51. around, before; around, after; before; less -> safety, military, pocket, hour, piece
+52. around, before; around, after; before; after, less -> upstairs, groom, storm, shower, bed
+53. before; after, inside; after, really is; less -> fill, push, young, remain, nervous
+54. inside, before; before, around; could be -> tiny, nose, trial, assume, insurance
+55. around, less; inside, before; more -> nation, sea, gravity, ocean, earth
+56. around; inside, really is; after -> blade, metal, element, rusty, glass
+57. around, less; after, around; less -> bird, divorce, clothes, power, pride
+58. before, inside; after, really is; really is -> judge, law, commissioner, bench, prosecutor
+59. around, less; inside, before; more -> valley, mountain, cave, bear, lake
+60. around; inside, before; after, inside -> damn, arrive, appreciate, milk, vote

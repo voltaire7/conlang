@@ -1,0 +1,9 @@
+{
+ "label": "read-shuffled-compass-A-O",
+ "model": "model-O",
+ "result": "1: mystery\n2: fall\n3: understand\n4: expect\n5: distance\n6: emergency\n7: create\n8: clothes\n9: settle\n10: enter\n11: wine\n12: arms\n13: keep\n14: station\n15: night\n16: cave\n17: arrive\n18: continue\n19: tiny\n20: deep\n21: law\n22: ocean\n23: hill\n24: safety\n25: bottle\n26: body\n27: memory\n28: busy\n29: crisis\n30: immunity\n31: rusty\n32: expensive\n33: prove\n34: bed\n35: past\n36: roof\n37: familiar\n38: borrow\n39: camera\n40: fist\n41: fake\n42: send\n43: virus\n44: win\n45: field\n46: quiet\n47: weather\n48: cash\n49: door\n50: hair\n51: floor\n52: territory\n53: property\n54: rise\n55: shake\n56: become\n57: naked\n58: practice\n59: horn\n60: fill",
+ "cost": 0.034356,
+ "models": [
+  "model-O"
+ ]
+}

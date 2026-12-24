@@ -1,0 +1,667 @@
+Each item has an original English sentence (O) and what someone understood after it had been sent through a very terse channel (R). Judge how much of the meaning arrived. Compare only the meaning, not the style. The channel doesn't carry a/the, he/she/they, or singular/plural, and it doesn't carry exact tense: ignore those, unless the sentence is about them. A nearest broader word for a rare one is fine (animal for weasel counts as a detail lost, crying for grieving is kept).
+
+K = kept: the whole meaning is there: who or what, what happens, to whom, whether it's so, asked or only possible, and the conditions, reasons and descriptions.
+D = detail lost: the main point is there and right, but a part of it is missing, vaguer or added.
+W = wrong: the main point is missing or different, or someone who trusts R would believe something false about who did what to whom, whether it's so, what belongs to what, or why.
+
+Be strict and consistent. Answer with one line per item: "number: letter". Nothing else.
+
+1
+O: The old man left.
+R: An old man left.
+
+2
+O: They sold their car and bought bikes.
+R: People sell cars and buy bicycles.
+
+3
+O: His companion followed with quiet and easy step.
+R: The friend follows at a quiet and easy walk.
+
+4
+O: The wolf, however, did truly come at last.
+R: The wolf really does come late.
+
+5
+O: The old man left.
+R: The old man left.
+
+6
+O: The boy chased the wolf.
+R: The boy chases the wolf.
+
+7
+O: Each undertook his proper duty in accordance with his own nature and powers.
+R: All the men did the work correctly, following nature and also the man's power.
+
+8
+O: The cat cunningly resolved to destroy this chance-made colony.
+R: The cat cleverly decided to destroy the accidental village.
+
+9
+O: Not many days later, winter set in again with renewed frost and cold.
+R: A few days later, winter began again, with new ice and cold.
+
+10
+O: The wolf chased the boy.
+R: The wolf chases the boy.
+
+11
+O: It gets dark early in winter.
+R: Darkness comes early in winter.
+
+12
+O: If it rains, the road will be closed.
+R: The road will be closed if it rains.
+
+13
+O: The boy chased the wolf.
+R: The boy quickly followed the wolf.
+
+14
+O: How many legs does a spider have?
+R: How many legs does a spider have?
+
+15
+O: The old man left.
+R: The old man leaves.
+
+16
+O: He asked if he could borrow my bike.
+R: A man asked to borrow my bicycle.
+
+17
+O: She was a soldier and will be a king.
+R: A woman was a soldier. A woman will be a king.
+
+18
+O: Turn right at the traffic lights and go straight on.
+R: You turn right near the traffic light, then go straight.
+
+19
+O: The baby started to cry when she saw the dog.
+R: The baby begins to cry when the baby sees a dog.
+
+20
+O: Not many days later, winter set in again with renewed frost and cold.
+R: After a few days, winter begins again with new, cold ice.
+
+21
+O: Each undertook his proper duty in accordance with his own nature and powers.
+R: Everyone accepted the proper work that went with their own nature and power.
+
+22
+O: She has been learning to drive for six months.
+R: The woman has already been learning to drive for six months.
+
+23
+O: They sold their car and bought bikes.
+R: People sell their car and then buy a bicycle.
+
+24
+O: She has been learning to drive for six months.
+R: The woman has been learning to drive for six months.
+
+25
+O: Various public performers contended for the prize.
+R: Many different performers compete for a prize.
+
+26
+O: The letter was written by a child.
+R: The child writes a letter.
+
+27
+O: Is there no young grass left?
+R: Does no young grass remain?
+
+28
+O: She works from nine to five.
+R: The woman works from nine to five.
+
+29
+O: The man is called Wolf.
+R: The man's name is Wolf.
+
+30
+O: He threatened her with a fake gun.
+R: The man frightens the woman with a fake gun.
+
+31
+O: Perceiving their simplicity, he cast down a huge log into the lake.
+R: The man saw stupid people, and then he threw a big piece of wood into the lake.
+
+32
+O: They at once killed the goat, and so healed the ass.
+R: The people quickly killed a goat to heal the donkey.
+
+33
+O: I am not yet come to my full size.
+R: I am not yet full-grown.
+
+34
+O: I don't know who you are.
+R: I don't know who you are.
+
+35
+O: The wolf chased the boy.
+R: The wolf chases the boy.
+
+36
+O: He asked if he could borrow my bike.
+R: The man asked if he could borrow my bicycle.
+
+37
+O: She has been learning to drive for six months.
+R: The woman learned to drive six months ago.
+
+38
+O: The man is old.
+R: The man is old.
+
+39
+O: The wolf chased the boy.
+R: The wolf chased the boy.
+
+40
+O: Can you tell me the time, please?
+R: Could you tell me the time?
+
+41
+O: There, in the sight of the eagle, the fox gobbled them up.
+R: There, a big bird of prey sees a fox quickly eating an animal.
+
+42
+O: Is there no young grass left?
+R: Does the young grass no longer exist?
+
+43
+O: Not every child slept.
+R: Not all children sleep.
+
+44
+O: I made someone cut my hair yesterday.
+R: Yesterday I had someone cut my hair.
+
+45
+O: The baby stopped crying when her mother came home.
+R: The baby stopped crying when its mother came home.
+
+46
+O: He drives to work, but his wife takes the bus.
+R: The man drives to work. His wife takes the bus.
+
+47
+O: They at once killed the goat, and so healed the ass.
+R: People quickly kill the goat and so heal the donkey.
+
+48
+O: The dog that the woman fears bit the man.
+R: The woman is afraid of the dog. This dog bit a man.
+
+49
+O: The old man left.
+R: The old man goes.
+
+50
+O: Is the doctor awake?
+R: Is the doctor awake?
+
+51
+O: The baby stopped crying when her mother came home.
+R: The baby stops crying when its mother comes home.
+
+52
+O: She was a soldier and will be a king.
+R: The woman was a soldier. The woman will be king.
+
+53
+O: Various public performers contended for the prize.
+R: A different showman, who performed for crowds, fought for a reward.
+
+54
+O: His companion followed with quiet and easy step.
+R: The man's friend follows with a quiet, easy walk.
+
+55
+O: The wolf, however, did truly come at last.
+R: The wolf truly came the last time.
+
+56
+O: Can you tell me the time, please?
+R: Can you tell me the time?
+
+57
+O: He asked if he could borrow my bike.
+R: A man asks a man whether he could borrow my bicycle.
+
+58
+O: The dog that the woman fears bit the man.
+R: The woman is afraid of the dog that bit the man.
+
+59
+O: Not many days later, winter set in again with renewed frost and cold.
+R: A few days later, winter came again, with ice and also cold.
+
+60
+O: Not many days later, winter set in again with renewed frost and cold.
+R: After a few days, winter begins again with new ice and cold.
+
+61
+O: The lioness came up, and bitterly lamented the death of her whelp.
+R: The mother lion came and cried out in pain about her baby lion's death.
+
+62
+O: They had now almost reached the town.
+R: People have now almost arrived at the town.
+
+63
+O: I don't know who you are.
+R: I don't know your name.
+
+64
+O: The cat cunningly resolved to destroy this chance-made colony.
+R: The smart cat decides to destroy this lucky village.
+
+65
+O: It rained all night, and the cellar is full of water.
+R: It rained all night. Now the cellar is full of water.
+
+66
+O: Would you like a bag for these apples?
+R: Do you want a bag for this apple?
+
+67
+O: She was a soldier and will be a king.
+R: The woman used to be a soldier. The woman will be queen.
+
+68
+O: Each undertook his proper duty in accordance with his own nature and powers.
+R: Everyone does their own proper work, following their own nature and power.
+
+69
+O: I don't know who you are.
+R: I don't know who you are.
+
+70
+O: Would you like a bag for these apples?
+R: Do you want a bag for these apples?
+
+71
+O: The patient was given the wrong medicine.
+R: Someone gives the sick person the wrong medicine.
+
+72
+O: The hotel where we stayed had a swimming pool.
+R: The hotel where we stayed had a swimming bath.
+
+73
+O: They had now almost reached the town.
+R: The people had now almost arrived in town.
+
+74
+O: Then a stag intruded into his domain and shared his pasture.
+R: Then the goat went into the man's big forest and then ate grass with the man.
+
+75
+O: He threatened her with a fake gun.
+R: The man frightens the woman with a fake gun.
+
+76
+O: The dog that the woman fears bit the man.
+R: The woman fears the dog that bit the man.
+
+77
+O: Then a stag intruded into his domain and shared his pasture.
+R: Then a forest goat enters the man's land. The goat shares the man's grass field.
+
+78
+O: I am not yet come to my full size.
+R: I haven't reached my full size yet.
+
+79
+O: No child slept.
+R: No child slept.
+
+80
+O: He threatened her with a fake gun.
+R: The man frightens the woman with a fake gun.
+
+81
+O: They quickly agreed to exchange the produce of their day’s sport.
+R: People quickly agree to trade a day's hunting for food.
+
+82
+O: It rained all night, and the cellar is full of water.
+R: It rained all night. Now the room at the bottom of the house is full of water.
+
+83
+O: They promised amply to repay him the favour which they asked.
+R: The people promised to give the man a big reward because he helped the people who asked.
+
+84
+O: He drives to work, but his wife takes the bus.
+R: The man drives to work. His wife takes the bus.
+
+85
+O: She works from nine to five.
+R: The woman starts work at nine. She finishes work at five.
+
+86
+O: His companion followed with quiet and easy step.
+R: The man's friend follows with a quiet, easy walk.
+
+87
+O: She works from nine to five.
+R: The woman works from nine o'clock to five o'clock.
+
+88
+O: Is there no young grass left?
+R: Does no young grass still exist?
+
+89
+O: Various public performers contended for the prize.
+R: Different shows have people fight for a prize.
+
+90
+O: The letter was written by a child.
+R: The letter is written by a child.
+
+91
+O: If it rains, the road will be closed.
+R: The road will be closed if it rains.
+
+92
+O: Would you like a bag for these apples?
+R: Do you want a bag for this apple?
+
+93
+O: Various public performers contended for the prize.
+R: Different shows have people trying to win rewards.
+
+94
+O: He quit his job because he was tired of travelling.
+R: The man leaves work because he is tired from travelling.
+
+95
+O: The king left without his sword.
+R: The king leaves without his sword.
+
+96
+O: She works from nine to five.
+R: The woman works from nine to five.
+
+97
+O: If it rains, the road will be closed.
+R: The road will be closed if it rains.
+
+98
+O: He therefore rolled himself in flour and lay down in a dark corner.
+R: So the man rolls in the place of wheat dust. The man lies down in a dark corner.
+
+99
+O: How many legs does a spider have?
+R: How many legs does a spider have?
+
+100
+O: I am not yet come to my full size.
+R: I am not yet full-sized.
+
+101
+O: I made someone cut my hair yesterday.
+R: Yesterday I had someone cut my hair.
+
+102
+O: His master, quickly coming up, was very much disappointed, and fiercely abused the dog.
+R: The dog's owner comes fast. The owner's big hope fails. The angry, cruel owner attacks the dog.
+
+103
+O: How many legs does a spider have?
+R: How many legs does a spider have?
+
+104
+O: Not every child slept.
+R: Some children don't sleep.
+
+105
+O: Various public performers contended for the prize.
+R: People of many different arts tried to win the reward.
+
+106
+O: The river is older than the city.
+R: The river is older than the city.
+
+107
+O: Some boatmen sailing by saw her, and taking a successful aim, mortally wounded her.
+R: A sailor sees a woman, and then the man successfully shoots her, so she is fatally wounded.
+
+108
+O: She works from nine to five.
+R: The woman works from nine o'clock to five o'clock.
+
+109
+O: Is the doctor awake?
+R: Is the doctor awake?
+
+110
+O: Perceiving their simplicity, he cast down a huge log into the lake.
+R: The man sees that the people are stupid, so he throws a big log into the lake.
+
+111
+O: The king left without his sword.
+R: The king goes without his sword.
+
+112
+O: They at once killed the goat, and so healed the ass.
+R: People are quick to kill a goat, so people heal the donkey.
+
+113
+O: Some boatmen sailing by saw her, and taking a successful aim, mortally wounded her.
+R: Some sailors see a woman. A man who is a good shot shoots the woman. The wound kills the woman.
+
+114
+O: How many legs does a spider have?
+R: How many legs does a spider have?
+
+115
+O: They sold their car and bought bikes.
+R: The people sold the car and then bought a bicycle.
+
+116
+O: The man is called Wolf.
+R: The man's name is Wolf.
+
+117
+O: The bridge fell because the river rose.
+R: The bridge is going down because the river is going up.
+
+118
+O: Can you tell me the time, please?
+R: Could you tell me the time?
+
+119
+O: Some boatmen sailing by saw her, and taking a successful aim, mortally wounded her.
+R: The man on the sailboat sees a woman, then shoots her, giving her a fatal wound.
+
+120
+O: If it rains, the road will be closed.
+R: If it rains, the road will be closed.
+
+121
+O: Turn right at the traffic lights and go straight on.
+R: You turn right at the traffic light. Then go straight.
+
+122
+O: The old man left.
+R: The old man left.
+
+123
+O: The cat cunningly resolved to destroy this chance-made colony.
+R: The clever cat decides to destroy this village. Chance made the village.
+
+124
+O: Turn right at the traffic lights and go straight on.
+R: Turn right near the traffic light, then go straight.
+
+125
+O: The hotel where we stayed had a swimming pool.
+R: We sleep in a hotel that has a swimming pool.
+
+126
+O: Is the doctor awake?
+R: Is the doctor awake?
+
+127
+O: The wolf chased the boy.
+R: The wolf chases the boy.
+
+128
+O: The hare, scared by the noise, awoke and scudded away.
+R: The rabbit is frightened by a loud sound, then wakes up and runs quickly.
+
+129
+O: The wolf, however, did truly come at last.
+R: The wolf really did come, but late.
+
+130
+O: He quit his job because he was tired of travelling.
+R: The man left work because he was tired from travelling.
+
+131
+O: Then a stag intruded into his domain and shared his pasture.
+R: Then a deer enters the man's land. The animal shares the man's grass.
+
+132
+O: Do you want to pay in cash or by card?
+R: Do you want to pay with coins? Or by card?
+
+133
+O: The wolf chased the boy.
+R: The wolf chases the boy.
+
+134
+O: It gets dark early in winter.
+R: Winter darkness comes early.
+
+135
+O: There, in the sight of the eagle, the fox gobbled them up.
+R: An eagle sees a fox quickly eating an animal there.
+
+136
+O: The king left without his sword.
+R: The king left without his sword.
+
+137
+O: He threatened her with a fake gun.
+R: The man frightened the woman with a fake gun.
+
+138
+O: Not every child slept.
+R: Some children did not sleep.
+
+139
+O: They promised amply to repay him the favour which they asked.
+R: People ask the man for help. People promise the man a big reward.
+
+140
+O: His master, quickly coming up, was very much disappointed, and fiercely abused the dog.
+R: The owner came quickly, very unhappy, and said cruel words to the dog.
+
+141
+O: They quickly agreed to exchange the produce of their day’s sport.
+R: Two quickly agree to trade the results of the day's hunt.
+
+142
+O: How many legs does a spider have?
+R: How many legs does a spider have?
+
+143
+O: Some boatmen sailing by saw her, and taking a successful aim, mortally wounded her.
+R: Some boatman sailed near, saw the woman, took good aim and wounded her to death.
+
+144
+O: She was a soldier and will be a king.
+R: The woman was a soldier and will be king.
+
+145
+O: His master, quickly coming up, was very much disappointed, and fiercely abused the dog.
+R: The dog's owner comes quickly. The owner is very sad, and the angry owner hits the dog.
+
+146
+O: The letter was written by a child.
+R: The child wrote a letter.
+
+147
+O: His master, quickly coming up, was very much disappointed, and fiercely abused the dog.
+R: The man came quickly, lost great hope, and then spoke angrily and cruelly to his dog.
+
+148
+O: The patient was given the wrong medicine.
+R: Someone gives the wrong medicine to the sick person.
+
+149
+O: She has been learning to drive for six months.
+R: Now the woman is learning to drive for six months.
+
+150
+O: No child slept.
+R: No child slept.
+
+151
+O: Is the doctor awake?
+R: Is the doctor awake?
+
+152
+O: The old man left.
+R: The old man leaves.
+
+153
+O: They promised amply to repay him the favour which they asked.
+R: People promise a big reward to the man because he helped the people who asked.
+
+154
+O: His companion followed with quiet and easy step.
+R: The friend followed, walking quietly and easily.
+
+155
+O: The bridge fell because the river rose.
+R: The bridge broke because the river rose.
+
+156
+O: Is there no young grass left?
+R: Does no young grass stay?
+
+157
+O: He therefore rolled himself in flour and lay down in a dark corner.
+R: So the man rolled in flour and then lay down in a dark corner.
+
+158
+O: The river is older than the city.
+R: The river is older than the city.
+
+159
+O: No child slept.
+R: No child is sleeping.
+
+160
+O: Perceiving their simplicity, he cast down a huge log into the lake.
+R: The man sees many stupid ones. The man throws a very big piece of wood toward the lake.
+
+161
+O: The letter was written by a child.
+R: The child writes a letter.
+
+162
+O: They promised amply to repay him the favour which they asked.
+R: People ask the man for help. People promise the man a big reward.
+
+163
+O: The river is older than the city.
+R: The river is older than the city.
+
+164
+O: How many legs does a spider have?
+R: How many legs does a spider have?
+
+165
+O: He quit his job because he was tired of travelling.
+R: The man left work because he was tired from traveling.

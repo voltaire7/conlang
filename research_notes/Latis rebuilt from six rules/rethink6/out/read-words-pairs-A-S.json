@@ -1,0 +1,9 @@
+{
+ "label": "read-words-pairs-A-S",
+ "model": "model-S",
+ "result": "1: metal\n2: roof\n3: grant\n4: shower\n5: elevator\n6: cost\n7: practice\n8: hill\n9: gate\n10: send\n11: door\n12: situation\n13: win\n14: beer\n15: house\n16: camera\n17: blood\n18: property\n19: law\n20: field\n21: remain\n22: watch\n23: stand\n24: milk\n25: bang\n26: earth\n27: piece\n28: coughing\n29: health\n30: press\n31: continue\n32: truck\n33: hope\n34: mountain\n35: horn\n36: square\n37: nose\n38: assume\n39: grateful\n40: busy\n41: sweet\n42: afraid\n43: bone\n44: finger\n45: create\n46: army\n47: dummy\n48: real\n49: night\n50: slip\n51: silver\n52: bird\n53: familiar\n54: angry\n55: happen\n56: weather\n57: deep\n58: jealous\n59: cash\n60: peace",
+ "cost": 0.030114000000000002,
+ "models": [
+  "model-S"
+ ]
+}

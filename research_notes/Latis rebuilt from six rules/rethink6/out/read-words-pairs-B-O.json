@@ -1,0 +1,9 @@
+{
+ "label": "read-words-pairs-B-O",
+ "model": "model-O",
+ "result": "1: cash\n2: bang\n3: grant\n4: remain\n5: castle\n6: floor\n7: night\n8: assume\n9: liquor\n10: continue\n11: afraid\n12: horn\n13: rise\n14: jealous\n15: win\n16: truck\n17: create\n18: camera\n19: stand\n20: divorce\n21: slip\n22: mountain\n23: create\n24: keep\n25: earth\n26: piece\n27: sweet\n28: send\n29: dummy\n30: fact\n31: cost\n32: army\n33: practice\n34: risk\n35: angry\n36: clothes\n37: silver\n38: peace\n39: finger\n40: health\n41: blood\n42: real\n43: grateful\n44: virus\n45: field\n46: nose\n47: square\n48: property\n49: lung\n50: imagine\n51: busy\n52: door\n53: storm\n54: roof\n55: milk\n56: metal\n57: familiar\n58: hill\n59: law\n60: press",
+ "cost": 0.034895999999999996,
+ "models": [
+  "model-O"
+ ]
+}

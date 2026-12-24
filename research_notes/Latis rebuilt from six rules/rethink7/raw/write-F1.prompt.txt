@@ -1,0 +1,105 @@
+Here are the rules of a small written language.
+
+Every sign is a noun; nothing changes form: run is also running, old also age. A, the, plural and tense stay open unless a sign says them. An empty cell ends a sentence. Signs stand in one row. What happens stands between who does it and what it's done to. What stands before a sign narrows it; what stands after it says something about it. A sign in the middle belongs to both sides, and each side is so by itself. Give a thing at most two narrowing signs; say the rest in a sentence of its own. Some nouns open a side of what's before them, and what follows fills it: cause, effect, condition, goal, source, place, top, bottom, side, time, tool, company, lack, topic, owner, name, more, less. Ship name star: the ship's name is Star. None, all, could, must, past, future and now stand before what they're about, and what stands first covers what follows. Unknown stands where the answer would be; before what happens, it asks whether it's so.
+
+Examples:
+An old king sees a big ship.
+| old | king | see | big | ship |
+The horse that the king sold bit a soldier.
+| king | sell | horse | bite | soldier |
+No horse runs.
+| none | horse | run |
+Every horse runs.
+| all | horse | run |
+The king laughs because the ship burns.
+| king | laugh | cause | ship | burn |
+A ship is bigger than a horse.
+| ship | big | more | horse |
+Who stole the horse?
+| unknown | steal | horse |
+Is the king singing?
+| king | unknown | sing |
+The ship might burn tomorrow.
+| tomorrow | ship | could | burn |
+
+You may use only these signs:
+I accept accident across add after again age agree air alive all allow almost alone already also always angry animal answer apologize apple argue arm army arrive art ask atom attack aunt autumn avoid awake baby back bad bag ball banana bank bath bathroom beach bear beautiful become bed bedroom bee beer before begin believe bell belong bicycle big bird birth bite black blood blue boat body boil bomb bone book boring borrow bottle bottom bow-weapon bowl box boy brain branch brave bread break breakfast breath bridge bring-along brother brown build burn bus business busy butter butterfly buy cake call-up camel camera camp candle capital captain car card care careful carry cat catch cause celebrate cell centre certain chair chance change chase cheap cheese chicken child chocolate choose church cinema circle city class clock closed cloth clothes cloud coat coffee coin cold colour come comfort company compare complain computer condition confused continue cook cool copy corn corner correct cough could count country court cousin cover cow crab crazy crime cross crowd cruel cry cup curious cut dance danger dark daughter day dead decide declare deep delicious describe desert destroy dictionary different dig dinner dirty disappear discover discuss do doctor dog door doubt down draw dream dress-clothes drink drive dry duck dust ear early earth east easy eat edge effect egg eight electricity elephant empty end enemy energy engine enjoy enough enter envelope escape evening example excited exist exit expect expensive explain eye face factory fail false family far farm farmer fast fat father favourite fear feel fence festival fever few field fight fill film find finger fire first fish five fix flag flat float floor flow flower fly fly-insect fog follow food foot foreign forest forget forgive fork four fox free freeze fresh friend frog fruit full fun funny furniture future garden gas gather gentle ghost gift girl give glass glue go goal goat god gold good government grandfather grandmother grass grave greedy green greet grey ground group grow guess guest guide guilty gun hair half hand hang happen happy harbour hard hat hate have head heal health hear heart heavy hell help hero hide high hill history hit hole home honest honey hope horse hospital hot hotel hour house how-many hundred hungry hunt hurry husband ice idea imagine improve insect inside interesting invite iron island jealous join joke joy judge juice jump justice keep key kick kill kind king kiss kitchen kitten knee knife knock know lack lake lamp land language last-one late laugh law lawyer lazy leader leaf learn leather leave left-side leg lend less letter library lie lie-down lift light like line lion lip liquid listen lock lonely long look lose loud love low lunch machine magic make man many map market marry maybe meaning measure meat medicine meet melt message metal middle milk mind minute mirror mistake moment money monkey month moon more morning mosquito most mother mountain mouse mouth movement music must naked name narrow nature necessary needle neighbour nest net never new news night nine none normal north nose nothing now number nurse obey offer office often oil old one onion open opinion orange order oven owner pack page pain pair palace paper parent park part party past patience pay peace pen people pepper perfect phone photo photograph-it picture piece pig pilot place plan plane planet plant plate play pleasant pocket poem point poison police polite politics poor popular pot potato pour power pray pregnant prepare press price priest prison prisoner problem promise protect proud prove pull punishment puppy pure push put queen quiet rabbit race radio rain read ready reality reason red refuse religion remember rent resemble rest restaurant result return reward rice rich ride right-side ring risk river road robot rocket roll roof room root rope rough round rule-over run rust safe sail salad salt same sand satisfied say school science scissors scream sea search secret see seed selfish sell seller send sentence serious serve seven shadow shake shape share shark sharp sheep shelf shine ship shirt shoe shoot shop short shoulder show shy sick side sign silver single sister sit six size skill skin sky slave sleep slide slow small smart smell smile smoke smooth snake snow so soap society sock soft soldier solve some someone son song soon soul sound soup sour source south space special speech spider spoon sport spring stairs stand star station stay steal steam still stone storm story straight strange stranger street strong student study stupid succeed sudden suffer sugar summer sun surprise swallow sweet swim sword system table tail take taste tax tea teacher tear tell temperature tent test thank then there thick thief thin thing think thirsty this thousand three throw ticket tie tie-clothes tiger time tired today tomato tomorrow tongue tool tooth top topic touch tourist towel tower town toy trade train translate trap travel treasure tree truck true trust try turn turtle twin two ugly umbrella uncle understand university unknown up use vegetable village visit voice vote wait walk wall want war warm warn wash water wave we weak wear weather wedding week weekend weight west wet whale wheat wheel when where whisper white whole wide wife wild win wind window wine wing winter wise with wolf woman wood wool word work worry wound write year yellow yes yesterday you young zero
+
+Write each English sentence below in this language. A reader who knows only the rules and never sees the English has to get the meaning back. Use as few signs as you can without letting them misread it. If there is no sign for something, use the nearest one or describe it with several signs.
+
+Format: one line per sentence, "number: signs", with a space between neighbouring signs in the row. Write [] for the empty cell between two sentences, if you need more than one. No comments.
+
+1: I don't know who you are.
+2: The baby stopped crying when her mother came home.
+3: The patient was given the wrong medicine.
+4: The baby started to cry when she saw the dog.
+5: Turn right at the traffic lights and go straight on.
+6: Can you tell me the time, please?
+7: She has been learning to drive for six months.
+8: The letter was written by a child.
+9: The hotel where we stayed had a swimming pool.
+10: He drives to work, but his wife takes the bus.
+11: He asked if he could borrow my bike.
+12: It rained all night, and the cellar is full of water.
+13: I made someone cut my hair yesterday.
+14: Would you like a bag for these apples?
+15: How many legs does a spider have?
+16: He quit his job because he was tired of travelling.
+17: It gets dark early in winter.
+18: She works from nine to five.
+19: They sold their car and bought bikes.
+20: Do you want to pay in cash or by card?
+21: Perceiving their simplicity, he cast down a huge log into the lake.
+22: The wolf, however, did truly come at last.
+23: Is there no young grass left?
+24: They quickly agreed to exchange the produce of their day’s sport.
+25: Some boatmen sailing by saw her, and taking a successful aim, mortally wounded her.
+26: His master, quickly coming up, was very much disappointed, and fiercely abused the dog.
+27: I am not yet come to my full size.
+28: They had now almost reached the town.
+29: The hare, scared by the noise, awoke and scudded away.
+30: The lioness came up, and bitterly lamented the death of her whelp.
+31: The cat cunningly resolved to destroy this chance-made colony.
+32: Then a stag intruded into his domain and shared his pasture.
+33: He therefore rolled himself in flour and lay down in a dark corner.
+34: They at once killed the goat, and so healed the ass.
+35: They promised amply to repay him the favour which they asked.
+36: Not many days later, winter set in again with renewed frost and cold.
+37: There, in the sight of the eagle, the fox gobbled them up.
+38: Each undertook his proper duty in accordance with his own nature and powers.
+39: His companion followed with quiet and easy step.
+40: Various public performers contended for the prize.
+41: The wolf chased the boy.
+42: The boy chased the wolf.
+43: The dog that the woman fears bit the man.
+44: The old man left.
+45: The man is old.
+46: He threatened her with a fake gun.
+47: No child slept.
+48: Not every child slept.
+49: If it rains, the road will be closed.
+50: The bridge fell because the river rose.
+51: The river is older than the city.
+52: Is the doctor awake?
+53: The man is called Wolf.
+54: She was a soldier and will be a king.
+55: The king left without his sword.
+
+Then fifteen more. For each, write two lines: S (the sentence, as short as you can) and L (the same signs, plus one or two more signs of your choice that make it more exact). Follow the rules of the language in both. In S1 to S5 make the first thing more exact, in S6 to S10 what happens, in S11 to S15 the last thing or the whole.
+Format: "S1: signs" and "L1: signs", and so on.
+
+1: She hears herself.
+2: The bread smells good.
+3: She speaks three languages.
+4: They won the match.
+5: He leaves tomorrow.
+6: He made a mistake.
+7: It's not my fault.
+8: We have met before.
+9: Nobody remembered my birthday.
+10: Whose bag is this?
+11: Is anybody home?
+12: Nobody else came.
+13: The insects are harmless.
+14: The pessimist expects rain.
+15: The nation seceded.

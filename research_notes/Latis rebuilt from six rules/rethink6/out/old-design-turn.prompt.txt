@@ -1,0 +1,131 @@
+You describe ideas for a cold, spare written language. It looks at the world as if no human were watching: nothing is good or bad in itself, and a feeling is only something that happens in a body. Every word names a thing and a happening alike. You answer only with the lines asked for.
+
+=====
+
+In this language a word is one glyph, made of a few lines. This is how a glyph gets its meaning:
+
+There are twelve basic meanings, in six pairs of opposites:
+- in: holds something, or is inside | out: is around, or goes outward
+- go: changes or moves | stay: holds still, keeps as it is
+- order: has a pattern | mess: has no pattern, is scattered
+- full: there is stuff, nothing is missing | empty: a gap, something is missing
+- strong: much force or heat | weak: little force or heat
+- mark: stands for something else, carries its pattern | thing: is only itself, matter
+
+Each of the twelve upright and level lines of the glyph is one of these meanings. Those that touch each other are one part: they are true together.
+
+A slanted line joins two parts, and goes from left to right: what is at its left end turns into, or leads to, what is at its right end. If nothing upright or level touches one end, that end is "something", which isn't named.
+
+So a glyph is a few parts with arrows between them, such as [empty, in] → [full]. A part with two arrows out leads to both. All of it is about one idea. What has no line is left open.
+
+Decide what the glyph of each idea below should say, so that a stranger who knows only the text above, and sees only the glyph, could tell which idea it is. Say what is true of the idea and sets it apart from other ideas. For each idea give:
+- main: 2 to 5 statements that the stranger needs most, the most telling one first
+- also: up to 5 more that are true and typical
+- not: up to 5 that would be wrong or mislead
+
+A statement is one of the twelve meanings, such as "strong", or a turn from one part to another, such as "empty > full" or "in + empty > full + stay". A turn may have three parts. A statement with + and without > says that the meanings are in one part. Opposites can't be in the same part, but they can be in two parts that turn into each other.
+
+Write one line for each idea and nothing else, like this, with statements separated by semicolons:
+idea | main: ...; ... | also: ...; ... | not: ...; ...
+
+Ideas:
+trousers
+river
+fold
+key
+week
+destruction
+truth
+cover
+want
+left
+muscle
+hole
+soul
+wool
+bulb
+protest
+water
+iron
+ash
+great
+wound
+eye
+good
+run
+rule
+taste
+broken
+loss
+meat
+steam
+brother
+position
+money
+father
+flat
+strange
+amount
+development
+size
+god
+increase
+love
+yellow
+nothing
+scissors
+respect
+frame
+dog
+beautiful
+touch
+secret
+conscious
+mouth
+low
+right
+gun
+process
+cough
+long
+theory
+worm
+advertisement
+debt
+suck
+music
+arm
+mass
+heavy
+approval
+red
+chance
+thick
+existence
+machine
+price
+degree
+stitch
+not
+plough
+quality
+branch
+edge
+wide
+sort
+support
+discovery
+false
+separate
+art
+pump
+hate
+paste
+plant
+cart
+reason
+street
+hit
+comparison
+woman
+you

@@ -1,0 +1,9 @@
+{
+ "label": "read-shuffled-path-A-O",
+ "model": "model-O",
+ "result": "1: horn\n2: coughing\n3: skin\n4: ocean\n5: stop\n6: pocket\n7: nose\n8: hair\n9: continue\n10: quiet\n11: needle\n12: immunity\n13: property\n14: title\n15: imagine\n16: press\n17: settle\n18: arrive\n19: sleep\n20: understand\n21: pretend\n22: tense\n23: carpet\n24: blood\n25: uncomfortable\n26: judge\n27: bottle\n28: cave\n29: ship\n30: metal\n31: flower\n32: tax\n33: jerk\n34: cash\n35: expensive\n36: door\n37: hill\n38: emergency\n39: consider\n40: conspiracy\n41: decision\n42: clothes\n43: shower\n44: fill\n45: busy\n46: keep\n47: fall\n48: weather\n49: deep\n50: liquor\n51: camera\n52: garden\n53: level\n54: midnight\n55: gate\n56: restaurant\n57: hand\n58: dinner\n59: victory\n60: practice",
+ "cost": 0.050172,
+ "models": [
+  "model-O"
+ ]
+}

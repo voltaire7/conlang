@@ -1,0 +1,9 @@
+{
+ "label": "read-shuffled-pairs-A-O",
+ "model": "model-O",
+ "result": "1: glass\n2: recognize\n3: farm\n4: still\n5: watch\n6: prosecutor\n7: defense\n8: insurance\n9: elevator\n10: bottle\n11: create\n12: date\n13: noon\n14: power\n15: complex\n16: fall\n17: beer\n18: dummy\n19: health\n20: clothes\n21: hair\n22: crisis\n23: supposed\n24: lung\n25: finger\n26: fish\n27: operation\n28: stand\n29: imagine\n30: career\n31: temple\n32: hour\n33: fish\n34: nervous\n35: sweet\n36: weird\n37: storm\n38: deep\n39: technique\n40: tape\n41: army\n42: skin\n43: settle\n44: ticket\n45: silver\n46: hours\n47: house\n48: horn\n49: bear\n50: weather\n51: flower\n52: milk\n53: familiar\n54: immunity\n55: station\n56: gravity\n57: territory\n58: borrow\n59: find\n60: defeat",
+ "cost": 0.03518,
+ "models": [
+  "model-O"
+ ]
+}

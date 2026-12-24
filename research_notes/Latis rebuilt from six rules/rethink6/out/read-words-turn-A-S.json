@@ -1,0 +1,9 @@
+{
+ "label": "read-words-turn-A-S",
+ "model": "model-S",
+ "result": "1: situation\n2: risk\n3: hope\n4: beer\n5: angry\n6: expensive\n7: bone\n8: enter\n9: hill\n10: mountain\n11: nap\n12: base\n13: win\n14: coughing\n15: farm\n16: press\n17: spike\n18: truck\n19: army\n20: concentrate\n21: absolute\n22: decision\n23: create\n24: property\n25: mystery\n26: watch\n27: sweet\n28: milk\n29: busy\n30: assume\n31: grateful\n32: house\n33: fill\n34: pocket\n35: law\n36: afraid\n37: settle\n38: create\n39: groom\n40: nose\n41: grant\n42: bang\n43: intend\n44: interesting\n45: calm\n46: silver\n47: find\n48: blood\n49: slip\n50: metal\n51: bird\n52: finger\n53: ocean\n54: camera\n55: dummy\n56: jealous\n57: roof\n58: million\n59: door\n60: divorce",
+ "cost": 0.043898,
+ "models": [
+  "model-S"
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "label": "read-words-compass-B-S",
+ "model": "model-S",
+ "result": "1: finger\n2: horn\n3: health\n4: expect\n5: fake\n6: valley\n7: judge\n8: keep\n9: recognize\n10: arms\n11: awful\n12: nap\n13: assume\n14: element\n15: remain\n16: bird\n17: slip\n18: find\n19: sweet\n20: pocket\n21: tough\n22: real\n23: divorce\n24: dedicated\n25: defense\n26: door\n27: lamb\n28: virus\n29: practice\n30: flower\n31: field\n32: still\n33: gate\n34: win\n35: operation\n36: rise\n37: angry\n38: immunity\n39: situation\n40: camera\n41: finally\n42: wine\n43: private\n44: rock\n45: happen\n46: wash\n47: expensive\n48: restaurant\n49: ocean\n50: shower\n51: familiar\n52: final\n53: memory\n54: arrive\n55: silver\n56: desk\n57: swim\n58: nose\n59: million\n60: create",
+ "cost": 0.046846,
+ "models": [
+  "model-S"
+ ]
+}

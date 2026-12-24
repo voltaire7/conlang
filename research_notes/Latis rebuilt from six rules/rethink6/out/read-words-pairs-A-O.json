@@ -1,0 +1,9 @@
+{
+ "label": "read-words-pairs-A-O",
+ "model": "model-O",
+ "result": "1: pretend\n2: truck\n3: dummy\n4: earth\n5: virus\n6: settle\n7: silver\n8: deep\n9: army\n10: restaurant\n11: busy\n12: situation\n13: bone\n14: house\n15: create\n16: property\n17: fill\n18: beer\n19: victory\n20: field\n21: practice\n22: milk\n23: familiar\n24: piece\n25: law\n26: horn\n27: bang\n28: finger\n29: crush\n30: gate\n31: bird\n32: divorce\n33: real\n34: career\n35: watch\n36: jealous\n37: afraid\n38: assume\n39: metal\n40: night\n41: storm\n42: station\n43: hill\n44: angry\n45: grant\n46: health\n47: camera\n48: create\n49: understand\n50: door\n51: send\n52: sweet\n53: blood\n54: continue\n55: mountain\n56: expensive\n57: imagine\n58: roof\n59: rise\n60: press",
+ "cost": 0.03492,
+ "models": [
+  "model-O"
+ ]
+}

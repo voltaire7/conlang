@@ -1,0 +1,9 @@
+{
+ "label": "read-words-facts-A-S",
+ "model": "model-S",
+ "result": "1: piece\n2: garden\n3: house\n4: fake\n5: settle\n6: watch\n7: grant\n8: blood\n9: defeat\n10: deal\n11: mountain\n12: milk\n13: property\n14: horn\n15: gate\n16: glass\n17: silver\n18: trial\n19: remain\n20: bird\n21: continue\n22: beer\n23: door\n24: situation\n25: expect\n26: familiar\n27: sweet\n28: crush\n29: bone\n30: finger\n31: truck\n32: disease\n33: rise\n34: career\n35: murder\n36: law\n37: shortly\n38: expensive\n39: create\n40: valley\n41: nose\n42: jealous\n43: million\n44: hand\n45: ocean\n46: press\n47: square\n48: happen\n49: busy\n50: practice\n51: shower\n52: health\n53: grateful\n54: final\n55: territory\n56: roof\n57: divorce\n58: camera\n59: afraid\n60: shake",
+ "cost": 0.036038,
+ "models": [
+  "model-S"
+ ]
+}

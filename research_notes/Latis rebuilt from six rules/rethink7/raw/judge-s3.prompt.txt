@@ -1,0 +1,631 @@
+Each item has an original English sentence (O) and what someone understood after it had been sent through a very terse channel (R). Judge how much of the meaning arrived. Compare only the meaning, not the style. The channel doesn't carry a/the, he/she/they, or singular/plural, and it doesn't carry exact tense: ignore those, unless the sentence is about them. A nearest broader word for a rare one is fine (animal for weasel counts as a detail lost, crying for grieving is kept).
+
+K = kept: the whole meaning is there: who or what, what happens, to whom, whether it's so, asked or only possible, and the conditions, reasons and descriptions.
+D = detail lost: the main point is there and right, but a part of it is missing, vaguer or added.
+W = wrong: the main point is missing or different, or someone who trusts R would believe something false about who did what to whom, whether it's so, what belongs to what, or why.
+
+Be strict and consistent. Answer with one line per item: "number: letter". Nothing else.
+
+469
+O: Grieving over his loss, the father resolved to kill the snake.
+R: Father cried because he had lost, and had decided to kill the snake.
+
+470
+O: The mule which had been robbed and wounded bewailed his misfortunes.
+R: In the past, a man stole and wounded a long-eared horse, which cried out, a bad chance.
+
+471
+O: The man is old.
+R: The man is old.
+
+472
+O: He had been there before.
+R: The man has already visited there before.
+
+473
+O: The farmer, wishing to catch him, shut the gate.
+R: The farmer closes the door because he wants to catch the animal.
+
+474
+O: There is not half enough straw for them to lie on.
+R: The man lies on dry grass, and half the grass is not enough.
+
+475
+O: No child slept.
+R: No child sleeps.
+
+476
+O: As soon as he comes, we'll eat.
+R: The man will come, and then we will eat soon.
+
+477
+O: The farmer, wishing to catch him, shut the gate.
+R: The farmer closes the fence door because the farmer wants to catch an animal.
+
+478
+O: Momus, however, being very envious of the handicraft of each, found fault with all.
+R: The joking god was more jealous of all work before. The joking god found a mistake in all the work.
+
+479
+O: Grieving over his loss, the father resolved to kill the snake.
+R: The father cried because the man lost. The father decided to kill the snake.
+
+480
+O: The mule which had been robbed and wounded bewailed his misfortunes.
+R: A thief steals from a pack horse and wounds the horse. The horse weeps over its bad luck.
+
+481
+O: Momus, however, being very envious of the handicraft of each, found fault with all.
+R: God complains about all things because God is most jealous of all work.
+
+482
+O: The climate is changing faster than ever.
+R: The weather is changing faster now than ever before.
+
+483
+O: There were many people waiting outside.
+R: Many people were waiting outside.
+
+484
+O: The farmer, wishing to catch him, shut the gate.
+R: The farmer wanted to catch the man. So the farmer closed the gate.
+
+485
+O: If it rains, the road will be closed.
+R: The road will be closed when it could rain.
+
+486
+O: The king left without his sword.
+R: The king left without his sword.
+
+487
+O: There is not half enough straw for them to lie on.
+R: The man lies on dry grass; the grass is not even half enough.
+
+488
+O: Neither of my parents went to university.
+R: Neither my mother nor my father went to university.
+
+489
+O: The ass, being heavily laden, moved slowly out of the way.
+R: The long-eared horse slowly leaves the road because it is carrying a heavy bag.
+
+490
+O: The boy chased the wolf.
+R: A boy chases a wolf.
+
+491
+O: As soon as he comes, we'll eat.
+R: We will eat soon after the man comes.
+
+492
+O: He threatened her with a fake gun.
+R: The man uses a fake gun, wanting the woman to fear.
+
+493
+O: He threatened her with a fake gun.
+R: A man made a woman fear using a false gun.
+
+494
+O: Then he requested the fox to do him the favour to make a division.
+R: Then the man asked the fox to share.
+
+495
+O: The lion alone challenged him to combat.
+R: The lion, alone, calls up a man to fight.
+
+496
+O: Hence she obtained her crest, which is popularly said to be her father’s grave-hillock.
+R: This happens because the woman has pointed hair. Many people say this woman's father is in a grave on the hill.
+
+497
+O: We didn't have enough chairs for all the guests.
+R: We do not have enough chairs for all the guests.
+
+498
+O: Now he declares that I am healed.
+R: Now the man declares that I am healed.
+
+499
+O: He is a patient man.
+R: A patient man.
+
+500
+O: She was a soldier and will be a king.
+R: The woman was a soldier, and the same woman will be king.
+
+501
+O: Momus, however, being very envious of the handicraft of each, found fault with all.
+R: The god is jealous of all work; the god complains about all work.
+
+502
+O: The climate is changing faster than ever.
+R: The earth's weather is changing faster than ever before.
+
+503
+O: He threatened her with a fake gun.
+R: The man used a fake gun, which made the woman afraid.
+
+504
+O: The climate is changing faster than ever.
+R: The weather changed faster than at any time before, for a long time.
+
+505
+O: The horse consented and allowed the man to mount him.
+R: A horse allows a man to ride.
+
+506
+O: The river is older than the city.
+R: The river is older than the city.
+
+507
+O: The horse consented and allowed the man to mount him.
+R: The horse agrees; the horse allows a man to ride the horse.
+
+508
+O: The river is older than the city.
+R: The river is older than the city.
+
+509
+O: The bridge fell because the river rose.
+R: A bridge fell because the river rose.
+
+510
+O: The tired travellers reached the village before sunset.
+R: The tired tourists arrived at the village before evening.
+
+511
+O: The tired travellers reached the village before sunset.
+R: The tired man travels and arrives at the village before sunset.
+
+512
+O: The cat is under the table.
+R: The table covers the cat.
+
+513
+O: The wolf chased the boy.
+R: The wolf chased the boy.
+
+514
+O: Now he declares that I am healed.
+R: The man declares, "Now I heal."
+
+515
+O: The girls lost the match by three points.
+R: The girl lost the sport by three points.
+
+516
+O: Then he requested the fox to do him the favour to make a division.
+R: Then the man asked the fox to share.
+
+517
+O: But the mouse reached his hole in safety.
+R: The mouse arrives at a hole; it arrives safe.
+
+518
+O: The ass, being heavily laden, moved slowly out of the way.
+R: The donkey carrying a heavy load left slowly along the road.
+
+519
+O: The man is old.
+R: The man is old.
+
+520
+O: Is the doctor awake?
+R: Is the doctor awake?
+
+521
+O: All the beasts came to visit their king, except the fox.
+R: All the animals visit the king. The fox does not come.
+
+522
+O: Now he declares that I am healed.
+R: The man declares my health, declaring it now.
+
+523
+O: The tired travellers reached the village before sunset.
+R: The tired tourists arrived at the village before sunset.
+
+524
+O: The old man left.
+R: The old man is leaving.
+
+525
+O: But the mouse reached his hole in safety.
+R: The mouse safely arrived at the hole, its home.
+
+526
+O: The dog that the woman fears bit the man.
+R: The woman fears that the dog bites the man.
+
+527
+O: Now he declares that I am healed.
+R: The man declares, "I am healthy now."
+
+528
+O: She was a soldier and will be a king.
+R: The woman was a soldier. The same woman will be king.
+
+529
+O: The old man left.
+R: The old man left.
+
+530
+O: Then he requested the fox to do him the favour to make a division.
+R: The man asks, then asks the fox to help with sharing.
+
+531
+O: The old man left.
+R: The old man left.
+
+532
+O: When the morning dawned, the cock, as usual, crowed very loudly several times.
+R: A man's chicken normally cries loudly many times when morning begins.
+
+533
+O: The plumber said he would come between two and four.
+R: A man who works with water said that the same man would come in the middle of two hours and four hours.
+
+534
+O: He threatened her with a fake gun.
+R: The woman fears the man because the gun is fake.
+
+535
+O: Hence she obtained her crest, which is popularly said to be her father’s grave-hillock.
+R: This caused a bird to begin having head hair. Many men said head hair at the hill, the grave of the father.
+
+536
+O: All the beasts came to visit their king, except the fox.
+R: Every animal visits the king's fox, which visits no one.
+
+537
+O: But the mouse reached his hole in safety.
+R: The mouse arrives at its hole and is safe.
+
+538
+O: The children built a house of snow.
+R: The child builds a snow house.
+
+539
+O: Presently they came up to a group of old men in earnest debate.
+R: Then the man arrives at the group; the man is old; the man discusses seriously.
+
+540
+O: Not every child slept.
+R: Not all the children are asleep.
+
+541
+O: We are grateful for your help.
+R: We thank you for helping.
+
+542
+O: The wolf chased the boy.
+R: A wolf chases a boy.
+
+543
+O: Hence she obtained her crest, which is popularly said to be her father’s grave-hillock.
+R: So the woman had hair high on her head. Many men say the same hair from the grave hill belongs to the father.
+
+544
+O: No child slept.
+R: No child sleeps.
+
+545
+O: Neither of my parents went to university.
+R: My parent does not go to university; the going was before.
+
+546
+O: The king left without his sword.
+R: The king left without a sword.
+
+547
+O: The old man left.
+R: The old man leaves.
+
+548
+O: The mule which had been robbed and wounded bewailed his misfortunes.
+R: Someone stole and wounded a long-eared horse; it cried at a bad accident.
+
+549
+O: The farmer, wishing to catch him, shut the gate.
+R: The farmer wants to catch a man; the farmer closes the fence door.
+
+550
+O: The man is old.
+R: The man is old.
+
+551
+O: No child slept.
+R: The child does not sleep.
+
+552
+O: The cat is under the table.
+R: The cat is under the table.
+
+553
+O: No child slept.
+R: The child did not sleep.
+
+554
+O: No one can live without water.
+R: The man is alive, and water is necessary.
+
+555
+O: The plumber said he would come between two and four.
+R: The water worker said before that the same man would come after two hours, before four hours.
+
+556
+O: Many kinds of birds live here.
+R: Many different birds are alive in this place.
+
+557
+O: The wolf chased the boy.
+R: The wolf chases the boy.
+
+558
+O: She has two cats, and one of them is black.
+R: The woman has two cats. One cat is black.
+
+559
+O: Hence she obtained her crest, which is popularly said to be her father’s grave-hillock.
+R: Many people say this bird has hair on its head because the hair is the grave mound of the bird's father.
+
+560
+O: Momus, however, being very envious of the handicraft of each, found fault with all.
+R: God is more jealous of all work; God complains about all work.
+
+561
+O: But the mouse reached his hole in safety.
+R: A mouse was safe arriving at the mouse hole.
+
+562
+O: If it rains, the road will be closed.
+R: The road will be closed if it rains.
+
+563
+O: Many kinds of birds live here.
+R: Many different birds are alive in this place.
+
+564
+O: He is a patient man.
+R: The man is patient.
+
+565
+O: The mule which had been robbed and wounded bewailed his misfortunes.
+R: The thief steals the centaur's bag and wounds the centaur. The centaur cries over a bad accident.
+
+566
+O: No child slept.
+R: The child did not sleep.
+
+567
+O: But the mouse reached his hole in safety.
+R: The mouse safely reaches its hole.
+
+568
+O: She has two cats, and one of them is black.
+R: A woman has two cats. One cat is black.
+
+569
+O: The serpent had the advantage, and was about to strangle the bird.
+R: The snake is stronger. The snake almost tied the killer of the bird.
+
+570
+O: The wolf chased the boy.
+R: A wolf chases a boy.
+
+571
+O: The ass, being heavily laden, moved slowly out of the way.
+R: The small, heavy-carrying horse walked slowly and left the road.
+
+572
+O: When the morning dawned, the cock, as usual, crowed very loudly several times.
+R: The man's chicken sings louder and many times; its singing is normal when morning begins.
+
+573
+O: The girls lost the match by three points.
+R: The girl lost the game by three points.
+
+574
+O: The children built a house of snow.
+R: The child builds a snow house.
+
+575
+O: The girls lost the match by three points.
+R: The girl loses the game by three points.
+
+576
+O: There is not half enough straw for them to lie on.
+R: There is less than half enough dry grass to lie down on.
+
+577
+O: We didn't have enough chairs for all the guests.
+R: There are not enough chairs for all guests.
+
+578
+O: But the mouse reached his hole in safety.
+R: A mouse arrived at the safe hole.
+
+579
+O: The king left without his sword.
+R: The king left without his sword.
+
+580
+O: The old man left.
+R: The old man leaves.
+
+581
+O: As soon as he comes, we'll eat.
+R: The man comes, and then soon afterward we eat.
+
+582
+O: If it rains, the road will be closed.
+R: The road is closed when rain could come.
+
+583
+O: Is the doctor awake?
+R: Is the doctor awake?
+
+584
+O: The wolf chased the boy.
+R: The wolf chased the boy.
+
+585
+O: The cat is under the table.
+R: The cat stays under the table.
+
+586
+O: Now he declares that I am healed.
+R: The man declares now that I heal.
+
+587
+O: The horse consented and allowed the man to mount him.
+R: A horse agrees and allows a man to ride it.
+
+588
+O: Neither of my parents went to university.
+R: My parent does not go to university.
+
+589
+O: The serpent had the advantage, and was about to strangle the bird.
+R: The snake grows stronger and almost closes off the bird's breath.
+
+590
+O: The climate is changing faster than ever.
+R: The weather now changes faster than ever before.
+
+591
+O: I was cooking dinner when the lights went out.
+R: I cook dinner, cooking when the light ends.
+
+592
+O: The ass, being heavily laden, moved slowly out of the way.
+R: The long-eared horse carried something heavy and slowly left the road.
+
+593
+O: There is not half enough straw for them to lie on.
+R: Dry grass is half enough for many men to lie down, and none do.
+
+594
+O: He had been there before.
+R: The man has already visited there.
+
+595
+O: My parents don't let me stay out late.
+R: My parents do not allow me to stay out late.
+
+596
+O: Then he requested the fox to do him the favour to make a division.
+R: Then the man asked the fox to share help.
+
+597
+O: He threatened her with a fake gun.
+R: The man made the woman afraid with a false gun.
+
+598
+O: The girls lost the match by three points.
+R: The girl loses at sport; she loses three points.
+
+599
+O: I was cooking dinner when the lights went out.
+R: I cooked dinner when the lamp was dark.
+
+600
+O: The tired travellers reached the village before sunset.
+R: The tired man who had traveled arrived at the village before night.
+
+601
+O: There is not half enough straw for them to lie on.
+R: There isn't even half enough dry grass for the animal to lie on.
+
+602
+O: The climate is changing faster than ever.
+R: Earth's weather changes faster than ever before.
+
+603
+O: The serpent, turning about, bit the crow with a mortal wound.
+R: The snake turned and bit the black bird, a deadly wound.
+
+604
+O: He owes me fifty dollars.
+R: The man must pay; he pays me money, half a hundred.
+
+605
+O: She has two cats, and one of them is black.
+R: A woman has two cats. One cat is black.
+
+606
+O: There is not half enough straw for them to lie on.
+R: The man lies on dry grass; the grass is not even half enough.
+
+607
+O: The lion alone challenged him to combat.
+R: The man asks to fight the lion by himself.
+
+608
+O: The serpent had the advantage, and was about to strangle the bird.
+R: The snake was stronger than the bird. The snake almost crushed the bird.
+
+609
+O: Momus, however, being very envious of the handicraft of each, found fault with all.
+R: They complain that God is jealous of all handiwork. God finds fault in everything.
+
+610
+O: Momus, however, being very envious of the handicraft of each, found fault with all.
+R: The jealous god complains about all the work.
+
+611
+O: The river is older than the city.
+R: The river is older than the city.
+
+612
+O: The cat is under the table.
+R: The cat is under the table.
+
+613
+O: The children built a house of snow.
+R: A child builds a snow house.
+
+614
+O: No one can live without water.
+R: Water is necessary for all living things.
+
+615
+O: A general laugh saluted her on the presentation of her son.
+R: Everyone greeted the woman with laughter when she showed her son.
+
+616
+O: Neither of my parents went to university.
+R: No parent of mine goes to university.
+
+617
+O: The bridge fell because the river rose.
+R: The bridge fell because the river rose.
+
+618
+O: We are grateful for your help.
+R: We thank you because you help.
+
+619
+O: Grieving over his loss, the father resolved to kill the snake.
+R: The father loses; the father cries; the father decides to kill the snake.
+
+620
+O: The boy chased the wolf.
+R: The boy chases the wolf.
+
+621
+O: The serpent had the advantage, and was about to strangle the bird.
+R: The snake wins, having almost suffocated the bird to death.
+
+622
+O: But the mouse reached his hole in safety.
+R: A mouse arrived safely at its hole.
+
+623
+O: We didn't have enough chairs for all the guests.
+R: We did not have enough chairs for all the guests.
+
+624
+O: You can stay with us as long as you like.
+R: You can stay with us; stay as long as you want.

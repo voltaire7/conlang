@@ -1,0 +1,9 @@
+{
+ "label": "read-words-turn-B-S",
+ "model": "model-S",
+ "result": "1: coughing\n2: stop\n3: expensive\n4: fill\n5: pocket\n6: happen\n7: sweet\n8: send\n9: pretend\n10: rise\n11: decision\n12: slip\n13: earth\n14: flower\n15: horn\n16: concentrate\n17: metal\n18: memory\n19: night\n20: arrive\n21: temple\n22: final\n23: grateful\n24: divorce\n25: dummy\n26: bang\n27: cash\n28: truck\n29: blood\n30: beer\n31: bored\n32: million\n33: army\n34: enter\n35: press\n36: case\n37: grant\n38: mountain\n39: bed\n40: door\n41: lung\n42: create\n43: finger\n44: judge\n45: camera\n46: real\n47: station\n48: garden\n49: roof\n50: assume\n51: victory\n52: floor\n53: science\n54: tax\n55: familiar\n56: angry\n57: bird\n58: settle\n59: watch\n60: imagine",
+ "cost": 0.039349999999999996,
+ "models": [
+  "model-S"
+ ]
+}

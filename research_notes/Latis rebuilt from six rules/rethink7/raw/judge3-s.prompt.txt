@@ -1,0 +1,303 @@
+Each item has two English sentences, X and Y. Say how their claims relate. Ignore a/the, he/she/they, singular/plural and exact tense; a broader or narrower word for the same thing counts as saying less or more.
+X = X says all that Y says, and more. Y = Y says all that X says, and more. S = they say the same. N = neither: each says something that the other doesn't, or they clash.
+Answer one line per item: "number: letter".
+
+1
+X: The old man leaves tomorrow.
+Y: The man is leaving tomorrow.
+
+2
+X: Insects pose no danger.
+Y: Insects are no danger; man is the danger.
+
+3
+X: We have already met and greeted each other.
+Y: We met.
+
+4
+X: We have already met before.
+Y: We met before.
+
+5
+X: I am not guilty.
+Y: I am not guilty; the guilt is the accident's.
+
+6
+X: The bread smells good.
+Y: Hot bread smells good.
+
+7
+X: A young woman hears herself.
+Y: The woman hears herself.
+
+8
+X: The young woman speaks three languages.
+Y: The woman speaks three languages.
+
+9
+X: Insects are no danger to man.
+Y: Insects are not dangerous.
+
+10
+X: No more come.
+Y: No more come there.
+
+11
+X: I am not guilty.
+Y: I am not guilty.
+
+12
+X: No different people come to this place.
+Y: No other people come.
+
+13
+X: The hopeless man expects rain tomorrow.
+Y: A man without hope expects rain.
+
+14
+X: We have already met before.
+Y: We have met before.
+
+15
+X: I have already met the group before.
+Y: We met.
+
+16
+X: I am not the cause of this.
+Y: I did not cause this.
+
+17
+X: The bread is fresh; the bread smells good.
+Y: The bread smells good.
+
+18
+X: The bread smells good.
+Y: Fresh bread smells good.
+
+19
+X: We had already met.
+Y: We have already met.
+
+20
+X: Fresh bread smells good.
+Y: The bread smells good.
+
+21
+X: Whose bag is this?
+Y: Whose bag is this now?
+
+22
+X: Insects are no danger to people.
+Y: Insects are no danger.
+
+23
+X: The woman speaks three languages.
+Y: The young woman speaks three languages.
+
+24
+X: The less hopeful man expects that it will rain.
+Y: The man with less hope expects rain.
+
+25
+X: Nobody remembered my birthday.
+Y: No one remembers my birthday.
+
+26
+X: The man made a stupid mistake.
+Y: The man made a mistake.
+
+27
+X: The woman student speaks three languages.
+Y: The woman speaks three languages.
+
+28
+X: Is anybody home?
+Y: Are there people inside the house now?
+
+29
+X: I make no mistakes.
+Y: I make no mistakes.
+
+30
+X: Of the two men, the man wins the sport.
+Y: The man wins at sport.
+
+31
+X: Nobody remembers the day I was born.
+Y: Nobody remembered to celebrate my birthday.
+
+32
+X: These people win at sport.
+Y: The people win at sport.
+
+33
+X: A country leaves a group of countries.
+Y: The country leaves.
+
+34
+X: The woman hears the same woman.
+Y: The young woman hears the same woman.
+
+35
+X: The man has no hope or expectation of rain.
+Y: With no hope, the man expects heavy rain.
+
+36
+X: The man made a mistake.
+Y: The man makes a mistake.
+
+37
+X: The country leaves the group.
+Y: The country leaves the group of countries.
+
+38
+X: Fresh bread smells good.
+Y: The bread smells good.
+
+39
+X: This woman hears the same woman.
+Y: The woman hears the same about the woman.
+
+40
+X: The man leaves tomorrow.
+Y: The old man leaves tomorrow.
+
+41
+X: Who does this carrier bag belong to?
+Y: Who does this bag belong to?
+
+42
+X: These people won the sport.
+Y: The people win the game.
+
+43
+X: This man leaves tomorrow.
+Y: The man leaves tomorrow.
+
+44
+X: A group of young men won the sport.
+Y: A group of men won the sport.
+
+45
+X: The woman hears herself.
+Y: This woman hears herself.
+
+46
+X: The villagers won at sports.
+Y: The people won at sport.
+
+47
+X: Is someone home?
+Y: Is someone at home?
+
+48
+X: The man counted the mistakes.
+Y: The man made a mistake.
+
+49
+X: Who has this bag now?
+Y: Who has this bag?
+
+50
+X: The woman speaks three languages.
+Y: The young woman speaks three languages.
+
+51
+X: More men did not come there before.
+Y: No more men came.
+
+52
+X: No hopeful man expects rain.
+Y: Nobody hopes a man will expect anything after the rain.
+
+53
+X: Whose home is it?
+Y: Is someone inside the house?
+
+54
+X: The man did not remember my birthday today.
+Y: The man did not remember my birthday.
+
+55
+X: The young woman speaks three languages.
+Y: The woman speaks three languages.
+
+56
+X: Is someone at home?
+Y: Is this home someone's?
+
+57
+X: A country left a group of countries.
+Y: A country left old countries.
+
+58
+X: No more people came in the evening.
+Y: No more people came.
+
+59
+X: I am not guilty of breaking it.
+Y: I am not guilty.
+
+60
+X: The man will leave tomorrow.
+Y: The old man will leave tomorrow.
+
+61
+X: The man makes a mistake.
+Y: The man made a mistake.
+
+62
+X: Who has this bag?
+Y: Who has this bag?
+
+63
+X: The man will leave tomorrow.
+Y: Tomorrow the old man leaves.
+
+64
+X: The man has no hope; the man expects rain.
+Y: The man has no hope; the man expects rain tomorrow.
+
+65
+X: Insects are not a danger.
+Y: Insects are not a danger to people.
+
+66
+X: No man remembered my birthday.
+Y: No man remembers my birthday.
+
+67
+X: The young woman hears a woman.
+Y: The woman hears a woman.
+
+68
+X: Is the man home now?
+Y: Where is the man's home?
+
+69
+X: No one remembers my birthday.
+Y: Nobody remembers the day of their own birth, as in "I was born."
+
+70
+X: What do you have in this bag now?
+Y: Who has this bag?
+
+71
+X: The man makes a mistake.
+Y: The man made a mistake before.
+
+72
+X: A group left the country before.
+Y: The country leaves the group.
+
+73
+X: The group left the country.
+Y: The country left the big group of countries.
+
+74
+X: The man comes no more.
+Y: The man comes no more; he came before.
+
+75
+X: No insect is a danger to everyone.
+Y: No insect is dangerous.

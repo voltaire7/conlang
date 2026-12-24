@@ -1,0 +1,84 @@
+You read glyphs of a cold, spare written language that you have never seen before. You know nothing about it but what you are told. You answer only with the lines asked for.
+
+=====
+
+In this language a word is one glyph, made of 3 to 8 lines. This is how a glyph gets its meaning:
+
+The nine points of the glyph are three times and three places.
+- Columns, left to right: before, now, after.
+- Rows, top to bottom: outside, edge, inside.
+Inside is the idea itself and what it holds. Outside is everything else. The edge is where the two meet.
+
+A line carries what is at one of its points to the other:
+- A level line: it stays in that place while time passes.
+- A slanted line: it moves. Downwards it comes in, upwards it goes out.
+- An upright line: at that one moment the two places are joined, and what is in one is also in the other.
+
+Read from left to right, since time runs that way. Where lines come together, things meet. Where a line forks, something splits. A line that starts on the left tells how it begins, and a line that ends on the right tells how it ends.
+
+All lines are true together. What has no line is left open.
+
+Every word names a thing and a happening alike, coldly seen, as if no human were watching. What a glyph says is only a rough outline of the idea.
+
+Below is what the lines of 60 glyphs say, and five words for each. Which word is the glyph? Answer every number with one of its five words, like "12: river", and nothing else.
+
+1. before, outside and edge are joined; stays edge from before to now; stays inside from before to now; moves from outside now to edge after; now, outside, edge and inside are joined -> dare, risk, hear, deep, final
+2. before, outside and edge are joined; stays edge from before to after; stays inside from before to after; now, edge and inside are joined -> confused, invite, become, decision, health
+3. before, outside and edge are joined; moves from outside before to edge now; moves from edge now to inside after; stays inside from now to after -> fake, opportunity, hour, sweet, emergency
+4. stays edge from before to now; stays inside from before to after; stays outside from before to after; now, outside, edge and inside are joined -> distance, flower, silly, jealous, prime
+5. before, outside and edge are joined; moves from outside before to edge now; stays inside from before to now; moves from inside now to edge after; now, edge and inside are joined; after, outside and edge are joined -> angry, bottle, allow, kitchen, murder
+6. moves from outside before to edge now; stays edge from before to now; stays outside from before to now; now, edge and inside are joined; stays inside from now to after -> camera, power, fish, bottle, sure
+7. moves from inside before to edge now; stays inside from before to now; moves from edge now to outside after; stays edge from now to after -> quiet, dumb, young, create, tape
+8. before, outside and edge are joined; stays edge from before to after; now, edge and inside are joined; stays inside from now to after -> base, knife, cash, career, swim
+9. before, edge and inside are joined; moves from inside before to edge now; moves from edge now to outside after; after, outside, edge and inside are joined -> damn, arrive, appreciate, milk, vote
+10. moves from edge before to inside now; moves from edge before to outside now; stays inside from before to after; now, outside and edge are joined -> stand, million, understand, stupid, warm
+11. before, outside and edge are joined; moves from outside before to edge now; stays inside from before to after; moves from edge now to inside after -> coughing, medical, virus, disease, skin
+12. moves from outside before to edge now; stays edge from before to now; stays inside from before to after; now, edge and inside are joined -> nation, sea, gravity, ocean, earth
+13. moves from edge before to outside now; stays inside from before to after; moves from outside now to edge after; now, outside, edge and inside are joined -> hill, valley, rock, temple, high
+14. before, edge and inside are joined; stays edge from before to after; stays outside from before to after; now, outside and edge are joined -> field, farm, camp, ball, garden
+15. before, outside, edge and inside are joined; moves from inside before to edge now; now, edge and inside are joined; stays inside from now to after -> tiny, nose, trial, assume, insurance
+16. before, outside and edge are joined; moves from outside before to edge now; stays inside from before to now; stays outside from before to after; now, edge and inside are joined -> situation, fact, case, tense, crisis
+17. before, edge and inside are joined; stays edge from before to after; now, outside and edge are joined; after, outside and edge are joined -> needle, knee, fist, finger, neck
+18. before, outside and edge are joined; moves from edge before to inside now; stays inside from before to now; moves from inside now to edge after; after, outside and edge are joined -> judge, law, commissioner, bench, prosecutor
+19. before, edge and inside are joined; moves from outside before to edge now; stays edge from before to now; stays inside from before to after; moves from edge now to outside after -> awful, roof, weird, sleep, bring
+20. moves from inside before to edge now; moves from outside before to edge now; stays edge from now to after; after, outside, edge and inside are joined -> difficult, find, send, deal, stop
+21. before, outside, edge and inside are joined; stays edge from before to after; stays inside from before to after -> stop, still, intend, again, continue
+22. moves from inside before to edge now; moves from outside before to edge now; moves from edge now to inside after -> bang, shake, operation, victory, fair
+23. before, outside, edge and inside are joined; moves from inside before to edge now; now, edge and inside are joined; stays inside from now to after -> technique, practice, exam, concentrate, gym
+24. moves from outside before to edge now; stays inside from before to after; moves from edge now to outside after; now, edge and inside are joined -> past, dinner, blame, silver, science
+25. before, outside, edge and inside are joined; stays edge from before to after; stays inside from before to after -> defense, pretend, mystery, live, square
+26. before, outside, edge and inside are joined; stays edge from before to after; stays inside from before to after; after, outside and edge are joined -> tough, glad, truck, difficult, hair
+27. moves from outside before to edge now; stays outside from before to now; moves from edge now to inside after; now, edge and inside are joined -> borrow, press, prepare, wash, ball
+28. before, outside, edge and inside are joined; moves from outside before to edge now; stays inside from before to after; moves from inside now to edge after; after, outside and edge are joined -> dare, grateful, restaurant, fish, prove
+29. before, edge and inside are joined; moves from inside before to edge now; moves from edge now to outside after; now, edge and inside are joined; stays inside from now to after -> safety, military, pocket, hour, piece
+30. before, outside and edge are joined; moves from edge before to inside now; stays edge from before to after; stays inside from before to after -> naked, proper, blood, jealous, recognize
+31. moves from inside before to edge now; moves from outside before to edge now; stays inside from before to now; moves from edge now to inside after; after, edge and inside are joined -> wine, coffee, liquor, beer, pizza
+32. before, outside and edge are joined; moves from edge before to inside now; moves from inside now to edge after; now, edge and inside are joined; after, outside and edge are joined -> midnight, noon, night, nap, shortly
+33. before, edge and inside are joined; stays inside from before to now; moves from edge now to inside after; moves from edge now to outside after; now, edge and inside are joined -> weather, deserve, divorce, regret, smile
+34. stays edge from before to now; stays outside from before to after; now, outside, edge and inside are joined; stays inside from now to after -> watch, drive, keep, evil, field
+35. before, outside, edge and inside are joined; stays inside from before to now; moves from inside now to edge after; after, outside and edge are joined -> hope, think, imagine, guess, expect
+36. moves from inside before to edge now; moves from outside before to edge now; stays inside from before to now; moves from edge now to outside after; after, outside and edge are joined -> grace, grant, aid, accept, immunity
+37. moves from inside before to edge now; moves from outside before to edge now; moves from edge now to inside after -> stupid, nose, station, jerk, stop
+38. moves from edge before to inside now; moves from outside before to edge now; stays outside from before to now; now, edge and inside are joined; stays inside from now to after -> ship, afraid, fish, base, memory
+39. before, outside, edge and inside are joined; moves from inside before to edge now; moves from edge now to inside after; stays edge from now to after -> house, floor, desk, suite, carpet
+40. before, outside and edge are joined; moves from outside before to edge now; now, edge and inside are joined; stays edge from now to after; stays inside from now to after -> collect, peace, finally, settle, agree
+41. before, outside and edge are joined; moves from edge before to inside now; moves from outside before to edge now; stays inside from before to after -> stop, bored, busy, dedicated, hours
+42. moves from inside before to edge now; moves from outside before to edge now; stays inside from before to after; moves from edge now to outside after -> defeat, earn, title, victory, win
+43. before, outside, edge and inside are joined; moves from outside before to edge now; stays inside from before to after; now, outside and edge are joined; stays edge from now to after -> fake, trick, conspiracy, passport, dummy
+44. before, edge and inside are joined; moves from outside before to edge now; stays inside from before to now; moves from edge now to outside after; now, edge and inside are joined -> cost, expensive, ridiculous, complex, annoying
+45. before, outside and edge are joined; moves from outside before to edge now; moves from edge now to inside after; after, edge and inside are joined -> happen, slip, may, fall, crush
+46. before, edge and inside are joined; moves from inside before to edge now; moves from edge now to outside after; now, outside and edge are joined -> arms, leg, hand, military, army
+47. before, outside, edge and inside are joined; stays inside from before to after; now, outside, edge and inside are joined -> different, familiar, uncomfortable, interesting, closest
+48. before, outside and edge are joined; stays edge from before to after; stays inside from before to after; now, edge and inside are joined -> body, lamb, lung, liver, bone
+49. moves from outside before to edge now; moves from inside now to edge after; now, outside and edge are joined; stays edge from now to after -> upstairs, groom, storm, shower, bed
+50. before, outside and edge are joined; stays inside from before to after; stays outside from before to after; now, outside, edge and inside are joined; after, outside and edge are joined -> mere, property, supposed, absolute, real
+51. before, edge and inside are joined; moves from inside before to edge now; moves from edge now to outside after; now, outside and edge are joined -> shake, calm, prove, horn, tiny
+52. before, edge and inside are joined; moves from inside before to edge now; moves from edge now to outside after; now, outside and edge are joined -> elevator, level, rise, slightly, spike
+53. moves from outside before to edge now; moves from edge now to outside after; now, edge and inside are joined; stays inside from now to after -> happen, consider, familiar, black, create
+54. before, edge and inside are joined; moves from outside before to edge now; stays edge from before to after; stays inside from before to after -> property, tax, own, territory, private
+55. moves from outside before to edge now; stays edge from before to now; stays outside from before to after; moves from edge now to inside after -> enter, castle, ticket, palace, gate
+56. before, edge and inside are joined; moves from edge before to outside now; moves from inside before to edge now; stays outside from now to after; after, outside and edge are joined -> bird, divorce, clothes, power, pride
+57. moves from edge before to outside now; moves from inside before to edge now; moves from outside now to edge after; now, outside and edge are joined -> valley, mountain, cave, bear, lake
+58. before, edge and inside are joined; moves from inside before to edge now; stays inside from before to after; moves from edge now to outside after -> fill, push, young, remain, nervous
+59. before, edge and inside are joined; stays edge from before to after; stays inside from before to after; now, outside and edge are joined -> blade, metal, element, rusty, glass
+60. moves from outside before to edge now; stays edge from before to now; moves from edge now to inside after -> lovely, quit, door, trick, date

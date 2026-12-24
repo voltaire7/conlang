@@ -1,0 +1,9 @@
+{
+ "label": "read-words-path-A-O",
+ "model": "model-O",
+ "result": "1: hear\n2: health\n3: opportunity\n4: distance\n5: allow\n6: camera\n7: create\n8: base\n9: vote\n10: understand\n11: virus\n12: ocean\n13: hill\n14: field\n15: assume\n16: crisis\n17: knee\n18: judge\n19: roof\n20: deal\n21: continue\n22: operation\n23: practice\n24: past\n25: live\n26: tough\n27: press\n28: prove\n29: piece\n30: recognize\n31: coffee\n32: nap\n33: divorce\n34: watch\n35: expect\n36: grant\n37: station\n38: memory\n39: carpet\n40: settle\n41: dedicated\n42: win\n43: passport\n44: cost\n45: fall\n46: hand\n47: familiar\n48: lung\n49: shower\n50: real\n51: horn\n52: rise\n53: consider\n54: property\n55: enter\n56: bird\n57: mountain\n58: push\n59: blade\n60: door",
+ "cost": 0.049912,
+ "models": [
+  "model-O"
+ ]
+}

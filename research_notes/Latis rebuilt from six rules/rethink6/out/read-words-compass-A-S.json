@@ -1,0 +1,9 @@
+{
+ "label": "read-words-compass-A-S",
+ "model": "model-S",
+ "result": "1: liquor\n2: door\n3: slip\n4: rock\n5: camp\n6: shake\n7: assume\n8: truck\n9: horn\n10: accept\n11: real\n12: memory\n13: restaurant\n14: cave\n15: deal\n16: expect\n17: career\n18: dummy\n19: cost\n20: metal\n21: kitchen\n22: distance\n23: fill\n24: earn\n25: virus\n26: camera\n27: body\n28: sleep\n29: continue\n30: station\n31: happen\n32: practice\n33: bird\n34: past\n35: health\n36: bench\n37: piece\n38: shower\n39: shortly\n40: case\n41: ocean\n42: suite\n43: hand\n44: needle\n45: create\n46: arrive\n47: wash\n48: rise\n49: divorce\n50: naked\n51: dedicated\n52: gate\n53: final\n54: settle\n55: private\n56: opportunity\n57: familiar\n58: square\n59: understand\n60: keep",
+ "cost": 0.042852,
+ "models": [
+  "model-S"
+ ]
+}

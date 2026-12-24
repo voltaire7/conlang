@@ -1,0 +1,236 @@
+Here are the rules of a small written language.
+
+Every sign is a noun; nothing changes form: run is also running, old also age. A, the, plural and tense stay open unless a sign says them. An empty cell ends a sentence. Signs stand in one row. Signs near each other belong together, the nearer the more. Order means nothing: any order of the same signs says the same, so nothing says who does it and to whom unless a sign says so. None, all, unknown (a question), could, must, before (past) and after (future) belong to the signs beside them.
+
+Examples:
+An old king sees a big ship.
+| king | old | see | ship | big |
+The horse that the king sold bit a soldier.
+| king | sell | horse | bite | soldier |
+No horse runs.
+| none | horse | run |
+Every horse runs.
+| all | horse | run |
+The king laughs because the ship burns.
+| king | laugh | cause | ship | burn |
+A ship is bigger than a horse.
+| ship | big | more | horse |
+Who stole the horse?
+| unknown | steal | horse |
+Is the king singing?
+| king | sing | unknown |
+The ship might burn tomorrow.
+| ship | burn | could | tomorrow |
+
+Below are texts in it, one per number, unrelated to each other. Say what each means, as one natural English sentence (or two, if there is an empty cell). Give the one meaning you find most likely by the rules. Don't add anything that isn't there and don't leave anything out.
+Format: one line each, "number: English". No comments.
+
+1:
+| woman | fear | dog | bite | man | pain | past |
+
+2:
+| I   | lend | past | half | hundred | money | man | must | pay |
+
+3:
+| all | laugh | greet | woman | past | when | woman | show | son |
+
+4:
+| woman | soldier | past | after | king |
+
+5:
+| I   | mother | father | none | university | past |
+
+6:
+| tired | tourist | arrive | village | past | before | evening |
+
+7:
+| many | different | bird | alive | here |
+
+8:
+| past | horse | yes | allow | man | ride |
+
+9:
+| all | alive | must | water |
+
+10:
+| I   | parent | none | allow | I   | late | none | home |
+
+11:
+| man | warn | false | gun | woman | fear | past |
+
+12:
+| you | could | stay | with | we  | long | you | enjoy |
+
+13:
+| cause | past | bird | have | head | top | people | say | father | grave | small | hill |
+
+14:
+| woman | say | three | language |
+
+15:
+| woman | have | two | cat | one | black |
+
+16:
+| none | child | sleep | past |
+
+17:
+| lion | alone | invite | man | fight | past |
+
+18:
+| cat | low | table |
+
+19:
+| none | half | enough | dry | grass | animal | lie |
+
+20:
+| snake | turn | bite | past | black | bird | wound | dead |
+
+21:
+| country | leave | big | country | group | past |
+
+22:
+| when | man | come | we  | soon | eat | after |
+
+23:
+| people | inside | home | now | unknown |
+
+24:
+| man | declare | now | I   | heal |
+
+25:
+| mouse | arrive | hole | home | safe | past |
+
+26:
+| god | jealous | more | all | hand | work | complain | all | past |
+
+27:
+| past | I   | cook | dinner | when | light | none |
+
+28:
+| insect | none | danger | all |
+
+29:
+| wolf | hunt | past | fear | run | boy |
+
+30:
+| then | man | ask | past | fox | help | share |
+
+31:
+| early | morning | man | chicken | normal | loud | voice | many | time | past |
+
+32:
+| past | many | people | wait | none | inside |
+
+33:
+| none | all | child | sleep | past |
+
+34:
+| all | animal | visit | king | past | fox | none | visit |
+
+35:
+| past | snake | strong | almost | kill | bird | none | breath |
+
+36:
+| people | win | sport | past |
+
+37:
+| patience | man |
+
+38:
+| old | man | leave | past |
+
+39:
+| king | leave | past | none | with | sword |
+
+40:
+| none | remember | celebrate | past | I   | birth | day |
+
+41:
+| could | rain | cause | road | closed | after |
+
+42:
+| none | I   | guilty |
+
+43:
+| none | hope | man | expect | heavy | rain |
+
+44:
+| now | weather | change | fast | more | all | past |
+
+45:
+| bridge | fall | past | cause | river | grow |
+
+46:
+| small | long | hunt | animal | always | win | past |
+
+47:
+| river | old | more | city |
+
+48:
+| people | soon | arrive | past | old | man | group | serious | argue |
+
+49:
+| long | ear | horse | carry | heavy | slow | leave | road | past |
+
+50:
+| girl | lose | sport | past | three | point |
+
+51:
+| boy | hunt | past | fear | run | wolf |
+
+52:
+| this | bag | carry | belong | unknown |
+
+53:
+| child | past | build | snow | house |
+
+54:
+| past | man | steal | wound | long | ear | horse | cry | bad | chance |
+
+55:
+| man | old |
+
+56:
+| woman | hear | same | woman |
+
+57:
+| horse | wound | fall | dead | war | field | past |
+
+58:
+| water | work | man | past | say | come | after | two | middle | four | clock |
+
+59:
+| we  | meet | past |
+
+60:
+| father | cry | lose | cause | decide | kill | snake | past |
+
+61:
+| man | leave | tomorrow |
+
+62:
+| bread | smell | good |
+
+63:
+| man | name | wolf |
+
+64:
+| past | man | there | already |
+
+65:
+| none | more | people | come | past | evening |
+
+66:
+| man | mistake | past |
+
+67:
+| farmer | want | catch | man | farmer | close | door | past |
+
+68:
+| you | help | we  | thank |
+
+69:
+| doctor | awake | unknown |
+
+70:
+| past | none | enough | chair | all | guest |

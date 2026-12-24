@@ -1,0 +1,84 @@
+You read glyphs of a cold, spare written language that you have never seen before. You know nothing about it but what you are told. You answer only with the lines asked for.
+
+=====
+
+In this language a word is one glyph, made of 3 to 8 lines. This is how a glyph gets its meaning:
+
+There are twelve basic meanings, in six pairs of opposites:
+- in: holds something, or is inside | out: is around, or goes outward
+- go: changes or moves | stay: holds still, keeps as it is
+- order: has a pattern | mess: has no pattern, is scattered
+- full: there is stuff, nothing is missing | empty: a gap, something is missing
+- strong: much force or heat | weak: little force or heat
+- mark: stands for something else, carries its pattern | thing: is only itself, matter
+
+Each of the twelve upright and level lines of the glyph is one of these meanings. Those that touch each other are one part: they are true together.
+
+A slanted line joins two parts, and goes from left to right: what is at its left end turns into, or leads to, what is at its right end. If nothing upright or level touches one end, that end is "something", which isn't named.
+
+So a glyph is a few parts with arrows between them, such as [empty, in] → [full]. A part with two arrows out leads to both. All of it is about one idea. What has no line is left open.
+
+Every word names a thing and a happening alike, coldly seen, as if no human were watching. What a glyph says is only a rough outline of the idea.
+
+Below is what the lines of 60 glyphs say, and five words for each. Which word is the glyph? Answer every number with one of its five words, like "12: river", and nothing else.
+
+1. [in, stay, order] → [out, go, mess, strong] -> coughing, medical, virus, disease, skin
+2. [go] → [in, stay, order, full] -> stop, still, intend, again, continue
+3. [in, strong, mark] → [out, full] -> cost, expensive, ridiculous, complex, annoying
+4. [go, full, weak, thing] → [in, stay, empty] -> fill, push, young, remain, nervous
+5. [out, full, thing] → [in, stay, mess, empty] -> safety, military, pocket, hour, piece
+6. [empty] → [out, go, full, thing]; [stay] → [out, go, full, thing] -> happen, consider, familiar, black, create
+7. [in] → [out, go, order, full, weak] -> fake, opportunity, hour, sweet, emergency
+8. [in, stay, order, empty, mark] → [out, go] -> difficult, find, send, deal, stop
+9. [in, stay, order, empty, mark] → [out] -> defense, pretend, mystery, live, square
+10. [empty] → [out, go, order, full, weak] -> elevator, level, rise, slightly, spike
+11. [go, mess, strong] → [in, stay, order, full] -> confused, invite, become, decision, health
+12. [in, stay, empty] → [out, go, weak, thing] -> happen, slip, may, fall, crush
+13. [out, stay, order, full, strong, thing] -> nation, sea, gravity, ocean, earth
+14. [in, empty, strong] → [out, go, full] -> distance, flower, silly, jealous, prime
+15. [in, stay, order] → [out, go, strong, thing] -> shake, calm, prove, horn, tiny
+16. [go, mess, strong] → [in, stay, order] -> technique, practice, exam, concentrate, gym
+17. [out, stay, order, full, strong, thing] -> blade, metal, element, rusty, glass
+18. [out, go, mess] → [in, stay, weak, mark] -> ship, afraid, fish, base, memory
+19. [out, go, full, weak] → [in, stay, empty] -> midnight, noon, night, nap, shortly
+20. [out, go, weak, thing] → [in, stay, empty] -> damn, arrive, appreciate, milk, vote
+21. [in, stay, order, full, weak, thing] -> hill, valley, rock, temple, high
+22. [empty] → [stay, order, full, weak]; [go] → [stay, order, full, weak] -> dare, risk, hear, deep, final
+23. [in, empty] → [out, full, weak] -> dare, grateful, restaurant, fish, prove
+24. [in, stay, order, empty, mark] → [out, go] -> weather, deserve, divorce, regret, smile
+25. [out, go, order, full] → [in, empty, mark] -> fake, trick, conspiracy, passport, dummy
+26. [in, stay] → [out, go, mess, strong] -> bang, shake, operation, victory, fair
+27. [in, strong, mark] → [out, go, order, full] -> base, knife, cash, career, swim
+28. [in, go, empty, strong, thing] → [order, full] -> tough, glad, truck, difficult, hair
+29. [in] → [out, go, order, full, strong, thing] -> naked, proper, blood, jealous, recognize
+30. [in] → [go, mess, full, weak, thing] -> wine, coffee, liquor, beer, pizza
+31. [in, go, mess, empty, strong] → [order, full] -> stop, bored, busy, dedicated, hours
+32. [out, stay, order, full, strong, mark] -> stand, million, understand, stupid, warm
+33. [out, go, order, full, strong, thing] -> arms, leg, hand, military, army
+34. [out, go, thing] → [in, stay, order, empty] -> enter, castle, ticket, palace, gate
+35. [out, go, full, strong, thing] → [in, stay] -> borrow, press, prepare, wash, ball
+36. [in, stay, order] → [out, go, thing] -> situation, fact, case, tense, crisis
+37. [in, empty, mark] → [out, go, order, full] -> grace, grant, aid, accept, immunity
+38. [out, stay, order, full, strong, thing] -> valley, mountain, cave, bear, lake
+39. [out, go, mess, empty, weak, thing] → [stay] -> upstairs, groom, storm, shower, bed
+40. [in, stay, order, empty] → [out, go, thing] -> lovely, quit, door, trick, date
+41. [in, stay, order, empty, strong, thing] -> body, lamb, lung, liver, bone
+42. [in, mess, empty] → [out, order, full, thing] -> quiet, dumb, young, create, tape
+43. [in] → [out, go, order, weak, thing] -> needle, knee, fist, finger, neck
+44. [in, go, mess, strong, mark] → [order] -> judge, law, commissioner, bench, prosecutor
+45. [out, go, thing] → [in, stay, order, empty] -> camera, power, fish, bottle, sure
+46. [out, stay, order, full, strong, thing] -> mere, property, supposed, absolute, real
+47. [out, go, weak, thing] → [in, stay, empty] -> stupid, nose, station, jerk, stop
+48. [in, empty] → [out, go, order, full, weak] -> field, farm, camp, ball, garden
+49. [mess, empty] → [out, stay, order, full, thing] -> awful, roof, weird, sleep, bring
+50. [in, stay, empty] → [full, weak, thing] -> tiny, nose, trial, assume, insurance
+51. [mess, empty, strong, mark] → [out, order, full] -> defeat, earn, title, victory, win
+52. [out, stay, order, full, strong, thing] -> house, floor, desk, suite, carpet
+53. [out, stay, order, full, strong, mark] -> past, dinner, blame, silver, science
+54. [in, stay] → [out, full, thing] -> property, tax, own, territory, private
+55. [out, go] → [in, stay, order, mark] -> different, familiar, uncomfortable, interesting, closest
+56. [in, stay] → [out, go, mess, full, strong] -> angry, bottle, allow, kitchen, murder
+57. [in, empty] → [out, go, order, weak, thing] -> bird, divorce, clothes, power, pride
+58. [go, mess] → [in, stay, order, full, weak] -> collect, peace, finally, settle, agree
+59. [out, go] → [in, stay, order, strong, mark] -> watch, drive, keep, evil, field
+60. [in, stay, empty, mark] → [out, full] -> hope, think, imagine, guess, expect

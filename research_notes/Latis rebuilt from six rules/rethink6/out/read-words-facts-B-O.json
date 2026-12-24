@@ -1,0 +1,9 @@
+{
+ "label": "read-words-facts-B-O",
+ "model": "model-O",
+ "result": "1: mountain\n2: metal\n3: health\n4: continue\n5: practice\n6: watch\n7: gate\n8: settle\n9: square\n10: horn\n11: blood\n12: create\n13: bang\n14: piece\n15: dummy\n16: happen\n17: busy\n18: afraid\n19: finger\n20: familiar\n21: rise\n22: expect\n23: silver\n24: crisis\n25: million\n26: arms\n27: disease\n28: press\n29: jealous\n30: deal\n31: career\n32: roof\n33: pizza\n34: truck\n35: milk\n36: bone\n37: camera\n38: defeat\n39: nose\n40: aid\n41: murder\n42: house\n43: crush\n44: divorce\n45: field\n46: emergency\n47: grateful\n48: final\n49: expensive\n50: storm\n51: bird\n52: ocean\n53: remain\n54: rock\n55: property\n56: assume\n57: noon\n58: door\n59: prosecutor\n60: property",
+ "cost": 0.037924,
+ "models": [
+  "model-O"
+ ]
+}

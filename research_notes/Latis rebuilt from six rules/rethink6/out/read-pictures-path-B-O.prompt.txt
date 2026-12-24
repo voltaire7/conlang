@@ -1,0 +1,86 @@
+You read glyphs of a cold, spare written language that you have never seen before. You know nothing about it but what you are told. You answer only with the lines asked for.
+
+=====
+
+In this language a word is one glyph, made of 3 to 8 lines. This is how a glyph gets its meaning:
+
+The nine points of the glyph are three times and three places.
+- Columns, left to right: before, now, after.
+- Rows, top to bottom: outside, edge, inside.
+Inside is the idea itself and what it holds. Outside is everything else. The edge is where the two meet.
+
+A line carries what is at one of its points to the other:
+- A level line: it stays in that place while time passes.
+- A slanted line: it moves. Downwards it comes in, upwards it goes out.
+- An upright line: at that one moment the two places are joined, and what is in one is also in the other.
+
+Read from left to right, since time runs that way. Where lines come together, things meet. Where a line forks, something splits. A line that starts on the left tells how it begins, and a line that ends on the right tells how it ends.
+
+All lines are true together. What has no line is left open.
+
+Every word names a thing and a happening alike, coldly seen, as if no human were watching. What a glyph says is only a rough outline of the idea.
+
+The pictures show 60 numbered glyphs. Each glyph lies on a grid of 3 by 3 points, which isn't drawn. It always touches all four sides of its grid. The points are numbered like this, top row first: 1 2 3 / 4 5 6 / 7 8 9. Every line joins two neighbouring points, so 1-2 is the left half of the top side, 2-5 goes from the middle of the top side down to the centre, and 5-9 goes from the centre to the bottom right corner. A long straight stroke is two lines.
+
+Each glyph has five words below. Which word is the glyph? First write down the lines that you see, then the word: "12: 1-2 2-5 5-9 | river". Answer every number in this way, and write nothing else.
+
+1. collect, peace, finally, settle, agree
+2. hope, think, imagine, guess, expect
+3. stop, still, intend, again, continue
+4. confused, invite, become, decision, health
+5. fake, trick, conspiracy, passport, dummy
+6. bird, divorce, clothes, power, pride
+7. lovely, quit, door, trick, date
+8. weather, deserve, divorce, regret, smile
+9. borrow, press, prepare, wash, ball
+10. stupid, nose, station, jerk, stop
+11. tiny, nose, trial, assume, insurance
+12. elevator, level, rise, slightly, spike
+13. judge, law, commissioner, bench, prosecutor
+14. stand, million, understand, stupid, warm
+15. past, dinner, blame, silver, science
+16. naked, proper, blood, jealous, recognize
+17. shake, calm, prove, horn, tiny
+18. mere, property, supposed, absolute, real
+19. wine, coffee, liquor, beer, pizza
+20. grace, grant, aid, accept, immunity
+21. safety, military, pocket, hour, piece
+22. house, floor, desk, suite, carpet
+23. happen, consider, familiar, black, create
+24. angry, bottle, allow, kitchen, murder
+25. ship, afraid, fish, base, memory
+26. nation, sea, gravity, ocean, earth
+27. base, knife, cash, career, swim
+28. camera, power, fish, bottle, sure
+29. blade, metal, element, rusty, glass
+30. stop, bored, busy, dedicated, hours
+31. bang, shake, operation, victory, fair
+32. dare, risk, hear, deep, final
+33. fake, opportunity, hour, sweet, emergency
+34. needle, knee, fist, finger, neck
+35. awful, roof, weird, sleep, bring
+36. property, tax, own, territory, private
+37. hill, valley, rock, temple, high
+38. upstairs, groom, storm, shower, bed
+39. fill, push, young, remain, nervous
+40. different, familiar, uncomfortable, interesting, closest
+41. valley, mountain, cave, bear, lake
+42. arms, leg, hand, military, army
+43. distance, flower, silly, jealous, prime
+44. cost, expensive, ridiculous, complex, annoying
+45. happen, slip, may, fall, crush
+46. difficult, find, send, deal, stop
+47. tough, glad, truck, difficult, hair
+48. technique, practice, exam, concentrate, gym
+49. situation, fact, case, tense, crisis
+50. field, farm, camp, ball, garden
+51. watch, drive, keep, evil, field
+52. coughing, medical, virus, disease, skin
+53. damn, arrive, appreciate, milk, vote
+54. enter, castle, ticket, palace, gate
+55. defeat, earn, title, victory, win
+56. body, lamb, lung, liver, bone
+57. quiet, dumb, young, create, tape
+58. midnight, noon, night, nap, shortly
+59. defense, pretend, mystery, live, square
+60. dare, grateful, restaurant, fish, prove
