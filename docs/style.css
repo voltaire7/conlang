@@ -92,6 +92,8 @@ code, .atoms, .gloss code { font: 13.5px/1.9 var(--mono); overflow-wrap: anywher
 .word:hover, .word.on { color: var(--line); border-bottom-color: var(--line); }
 .notes { margin-top: 18px; padding-left: 22px; color: var(--soft); font-size: 15px; }
 .notes b { font-weight: 400; color: #ffb35d; }
+.notes .error { margin: 0 0 6px; color: #ff8a7a; }
+.notes .error b { color: inherit; font-weight: 700; }
 .notes i { font-style: normal; color: var(--text); }
 
 .reader { display: grid; grid-template-columns: minmax(280px, 440px) 1fr; gap: clamp(32px, 6vw, 90px); align-items: start; }

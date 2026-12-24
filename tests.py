@@ -288,6 +288,32 @@ def test_doubts(failures):
     return len(DOUBTS)
 
 
+CONTRACTIONS = [
+    ("I dont know.", "I don't know.", "“don't”"),
+    ("Its cold.", "It's cold.", "“It's”"),
+    ("Its food is cold.", "Its food is cold.", None),
+    ("Your cold.", "You're cold.", "“You're”"),
+    ("I should'nt go.", "I shouldn't go.", "“shouldn't”"),
+    ("I're cold.", "I'm cold.", "“I'm”"),
+    ("He don't know.", "He doesn't know.", "“doesn't”"),
+    ("Lets go.", "Let's go.", "“Let's”"),
+    ("She lets me go.", "She lets me go.", None),
+    ("I ain't here.", "I'm not here.", None),
+    ("The dog's in its house.", "The dog is in its house.", None),
+    ("I'm've it. The dog sleeps.", "The dog sleeps.", "“I'm've”"),
+]
+
+
+def test_contractions(failures):
+    """A wrong contraction is an error, and it's translated like the right one."""
+    it = translate.Translator()
+    for text, right, about in CONTRACTIONS:
+        words, errors = [some for _, some, _ in it.text(text)], " ".join(it.errors)
+        failures.expect(about in errors if about else not errors, f"'{text}': expected {'an error about ' + about if about else 'no error'}, got '{errors}'")
+        failures.expect(words == [some for _, some, _ in it.text(right)], f"'{text}' should be the same as '{right}'")
+    return len(CONTRACTIONS)
+
+
 def test_website(failures):
     """The translator in the browser has every file it needs, and says the same as this one."""
     with tempfile.TemporaryDirectory() as folder:
@@ -351,6 +377,7 @@ def main():
         ("random texts in different orders", test_order(grammar, failures)),
         ("English texts with a known verdict", test_english(failures)),
         ("English texts with a known doubt", test_doubts(failures)),
+        ("contractions, right and wrong", test_contractions(failures)),
         ("website that works", test_website(failures)),
         ("words that come back from their sound", test_sounds(failures)),
         ("words that can be names", test_names(failures)),

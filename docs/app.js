@@ -280,7 +280,7 @@ async function wake() {
 
 async function translate() {
   const text = $("#source").value.trim(), mine = ++asked;
-  if (!text) return tell({ lines: [], made: [], unknown: [], lost: [], light: [], doubts: [], sums: [], clash: [] });
+  if (!text) return tell({ errors: [], lines: [], made: [], unknown: [], lost: [], light: [], doubts: [], sums: [], clash: [] });
   if (known.has(text)) return tell(known.get(text));
   try {
     python ??= wake();
@@ -324,8 +324,9 @@ function tell(result) {
   }));
   const glyphs = result.lines.flatMap(([, , codes]) => codes).join("").length;
   $("#listen").hidden = !glyphs;
-  $("#state").textContent = glyphs ? `${glyphs} glyphs in ${result.lines.length} ${result.lines.length === 1 ? "sentence" : "sentences"}` : "Nothing to translate yet";
+  $("#state").textContent = glyphs ? `${glyphs} glyphs in ${result.lines.length} ${result.lines.length === 1 ? "sentence" : "sentences"}` : (result.errors ?? []).length ? "Nothing could be translated" : "Nothing to translate yet";
   $("#notes").replaceChildren(
+    ...(result.errors ?? []).map((error) => el("p", { className: "error" }, el("b", { textContent: "Error: " }), error)),
     ...(result.sums ?? []).map((said) => el("p", {}, el("b", { textContent: said }))),
     ...(result.made.length ? ["Made by rule: ", el("i", { textContent: result.made.join(", ") }), ". "] : []),
     ...(result.unknown.length ? ["Words it doesn’t know, left out: ", el("b", { textContent: result.unknown.join(", ") }), ". "] : []),

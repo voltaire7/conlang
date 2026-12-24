@@ -23,6 +23,7 @@ from multiprocessing import Pool
 from pathlib import Path
 
 import compute
+import contractions
 import english
 import grids
 from dictionary import Dictionary
@@ -120,6 +121,7 @@ class Translator:
     def start(self):
         self.people, self.seats, self.unknown, self.loose = {}, {"x": None, "y": None}, [], []
         self.light, self.than, self.plural = [], False, set()
+        self.errors = []  # contractions that are wrong
         self.doubts, self.prons, self.again = [], [], set()  # why each sentence could be wrong; who a pronoun could also be; what was named before
         self.hint = self.sought = self.everys = None
         self.count, self.kinds, self.last, self.story, self.told = 0, {}, [], False, {}
@@ -2228,6 +2230,7 @@ class Translator:
     def text(self, english):
         """A whole text: (English, words, rows) for each sentence of Latis."""
         self.start()
+        english, self.errors = contractions.corrected(english, self.english)
         if unit := re.search(r"\b(dollars|euros|pounds)\b", english):  # he offered it for thirty
             english = re.sub(r"\bfor (ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|\d+)(?=[.,!?])", rf"for \1 {unit[1]}", english[unit.end():]).join([english[:unit.end()], ""])
         there = r"((?:in|on|under|near|behind) (?:the|my|our|your|his|her|their) [a-z]+)"
@@ -2382,6 +2385,8 @@ def report(it, lines):
         print(f"  {' '.join(words)}\n    {'  '.join(' '.join(row) for row in rows)}")
     if made := [f"{word} = {it.english.derived[word][1]}" for word in it.english.derived if it.english.derived[word] and any(re.search(rf"\b{word}\b", w) for _, words, _ in lines for w in words)]:
         print(f"Made by rule: {', '.join(made)}")
+    for error in it.errors:
+        print(f"Error: {error}")
     for english, said in it.sums:
         print(f"{english} {said}")
     if named := [f"{name} is {it.order[n]}" + (f", called “{it.idea(name)}”" if name in it.titled else "") for name, n in it.people.items() if isinstance(name, str) and name[0].isupper() and n in it.order]:
