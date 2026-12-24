@@ -66,7 +66,15 @@ So the words that are used all the time are short and have to be learned, as in 
 
 What the lines say always follows from where they are. That an event is called *house* was a choice, and another one may fit it just as well.
 
-**Can you guess the words?** Partly. A language model that had never seen Latis got the ideas with their lines, and then words to guess, with three tries for each. It named 13 of 40 rare words from their row of ideas, and 5 of 40 common words from their one glyph. With five words to choose from, it got 22 of 40 of the common ones, where luck would give 8. When every word was one glyph, it named only 2 of 40. So a single glyph says what kind of event a word is, but mostly not which one.
+**Can you guess the words?** Partly. A language model that had never seen Latis got the ideas with their lines, and then 120 words to guess:
+
+| | Named in three tries | Picked from five |
+|---|---|---|
+| common words, from their one glyph | 9 of 40 | 37 of 40 |
+| rare words, from their row of ideas | 16 of 40 | not tried |
+| before, when every word was one glyph | 2 of 40 | 22 of 40 |
+
+The numbers aren't quite comparable. The last reader was also told how to go about it: to think of the ideas that would describe each word, and compare their lines with the glyph. An earlier one without that advice got 5 of 40 and 22 of 40 on the common words of a draft. So the lines are enough to recognise a word if you know what it could be, but mostly not to name it out of nothing.
 
 Every glyph is drawn to fill a square. Its outer lines lie flat along the sides, and slanted lines are cut off flat where they reach one.
 
