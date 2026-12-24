@@ -332,7 +332,7 @@ To add a word, put a line in one of the files in `words/dictionary/`, such as `t
 |---|---|
 | [`words/`](words) | the language: every sign (`glyphs.txt`), every other word as a few signs (`phrases.txt`), the atoms and the core words (`grids.txt`), the big dictionary (`dictionary/`), the rules that make *washable* from *wash* (`families.txt`), and a draft of 60 ideas between the atoms and the words (`ideas.txt`) |
 | [`texts/`](texts) | the story and the examples (`texts.txt`), a story in atoms, and short texts with the verdict they should get |
-| [`guide/`](guide) | the grammar, how the exact meaning works next to other languages, and what else each word could mean |
+| [`guide/`](guide) | the grammar, how text looks, how the exact meaning works next to other languages, and what else each word could mean |
 | [`tools/`](tools) | every program, see below |
 | [`english/`](english) | what the translator knows about English: kinds of words, idioms, words with two meanings, usual rewordings, and 2,618 test sentences |
 | [`proofs/`](proofs) | the axioms and theorems (`foundations/`), and theorems to prove yourself (`duels/`) |

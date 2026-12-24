@@ -74,7 +74,7 @@ def sharp(shape):
 
 
 def broken(shape):
-    """The rules in AGENTS.md that a shape breaks."""
+    """The rules in AGENTS.md that a shape breaks, and that it has to go through the centre."""
     out, points = [], meeting(shape)
     middles = [(a[0] + b[0], a[1] + b[1]) for a, b in shape]
     if pieces(shape) != 1:
