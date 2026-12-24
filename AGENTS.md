@@ -19,16 +19,16 @@ This is a hard constraint. Every glyph is one 3×3 grid of points, and:
 
 Its centre is the thing itself, and every line is one step. Only the direction counts, and it always means the same: around, inside, before, after, more, less, could be, really is. So the lines of any glyph can be read, also of the 10,000 that aren't a sign.
 
-`glyphs.txt` has the paths of all signs. They are described by hand, by asking what a thing is, coldly and without putting humans in the middle. `./glyphs.py try "B>O I>A"` says whether a shape is free. Two rules keep signs apart, and `./glyphs.py` checks them:
+`words/glyphs.txt` has the paths of all signs. They are described by hand, by asking what a thing is, coldly and without putting humans in the middle. `tools/glyphs.py try "B>O I>A"` says whether a shape is free. Two rules keep signs apart, and `tools/glyphs.py` checks them:
 
 - Two signs differ in at least two lines.
 - Half a turn is the opposite. Two signs may only be each other's half turn if they are opposites, and then it's written as `cold = turned hot`.
 
 ## Few signs, many words
 
-Only common words have a sign. All others are a phrase of two to four signs in `phrases.txt`, and no two words have the same phrase. Each sign narrows the ones after it, and the last one is what it is: `telescope = far see tool`. A name for a sign must be a word that people understand.
+Only common words have a sign. All others are a phrase of two to four signs in `words/phrases.txt`, and no two words have the same phrase. Each sign narrows the ones after it, and the last one is what it is: `telescope = far see tool`. A name for a sign must be a word that people understand.
 
-What a word means exactly is written in atoms, in `grids.txt` and `dictionary/`. The atoms and the lines are two layers, and `grammar.md` and `exact.md` explain them.
+What a word means exactly is written in atoms, in `words/grids.txt` and `words/dictionary/`. The atoms and the lines are two layers, and `guide/grammar.md` and `guide/exact.md` explain them.
 
 ## Opposites are never listed
 
@@ -36,7 +36,7 @@ What contradicts what follows from the definitions, or from half a turn. If the 
 
 ## No word classes
 
-Every sign names a thing or a happening, and nothing asks which. If English has two words for one idea, Latis has one sign: *move* and *movement*, *happy* and *happiness*, *sun* and *sunny*. Such pairs are in `dictionary/28-one-idea.txt`, or under "The same thing" in `phrases.txt`. Only different things get different words, such as *teach* and *teacher*.
+Every sign names a thing or a happening, and nothing asks which. If English has two words for one idea, Latis has one sign: *move* and *movement*, *happy* and *happiness*, *sun* and *sunny*. Such pairs are in `words/dictionary/28-one-idea.txt`, or under "The same thing" in `words/phrases.txt`. Only different things get different words, such as *teach* and *teacher*.
 
 ## A sentence is a chain
 
@@ -52,6 +52,10 @@ Every glyph sits in its own 3×3 cell, and all cells lie on one big grid. There 
 
 Anything that draws glyphs must check these rules for every glyph it makes.
 
+## Keep the root folder empty
+
+Only `README.md`, `AGENTS.md` and `run-website.command` are in `/`. Programs go in `tools/`, the language in `words/`, English in `english/`, drawings in `pictures/`. `docs/` is the website, and GitHub needs that name.
+
 ## Commit and push yourself, as you see fit
 
-Commit and push when you think it makes sense, without asking first. Commit directly to `master`: no other branches, and no pull requests. Run `./glyphs.py`, `./grids.py`, `./dictionary.py`, `./translate.py test`, `./proofs.py` and `./tests.py` before that. If the translator says something else on purpose, run `./translate.py learn` and read what changed. After any change to words or signs, run `./glyphs.py draw`, `./proofs.py draw` and `./website.py`.
+Commit and push when you think it makes sense, without asking first. Commit directly to `master`: no other branches, and no pull requests. Run `tools/glyphs.py`, `tools/grids.py`, `tools/dictionary.py`, `tools/translate.py test`, `tools/proofs.py` and `tools/tests.py` before that. If the translator says something else on purpose, run `tools/translate.py learn` and read what changed. After any change to words or signs, run `tools/glyphs.py draw`, `tools/proofs.py draw` and `tools/website.py`.

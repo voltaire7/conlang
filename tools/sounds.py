@@ -172,7 +172,7 @@ def check():
         elif sounds.hear(sound) != [name]:
             wrong.append(f"{name} doesn't come back from “{sound}”")
     if not RECORDING.exists() or mark(sounds).encode() not in RECORDING.read_bytes()[:4096]:
-        wrong.append("docs/sounds.mp3 is missing or out of date: run ./sounds.py record")
+        wrong.append("docs/sounds.mp3 is missing or out of date: run tools/sounds.py record")
     return wrong
 
 

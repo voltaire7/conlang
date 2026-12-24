@@ -20,10 +20,10 @@ from pathlib import Path
 import glyphs
 from glyphs import Problem
 
-HERE = Path(__file__).resolve().parent
-TABLE = HERE / "grids.txt"
-STORY = HERE / "grids-story.txt"
-CLASHES = HERE / "grids-clashes.txt"
+HERE = Path(__file__).resolve().parent.parent  # the folder of the project
+TABLE = HERE / "words/grids.txt"
+STORY = HERE / "texts/grids-story.txt"
+CLASHES = HERE / "texts/grids-clashes.txt"
 LONGEST = 10
 SWAPS = {"equal", "distinct", "union", "disjoint", "and", "or"}  # the order of what these take says nothing
 

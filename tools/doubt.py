@@ -25,7 +25,7 @@ FITS = {"he": ("man", "someone", "name", ""), "she": ("woman", "someone", "name"
 
 
 def pairs(path):
-    return [[part.strip() for part in line.split(" = ")] for line in (HERE / path).read_text().splitlines() if " = " in line and not line.startswith("#")]
+    return [[part.strip() for part in line.split(" = ")] for line in (HERE / "english" / path).read_text().splitlines() if " = " in line and not line.startswith("#")]
 
 
 def tokens(said):
@@ -36,7 +36,7 @@ class Doubt:
     def __init__(self, latis, reader, senses):
         self.latis, self.english, self.senses = latis, reader, senses
         self.two = {word: meanings.split(" | ") for word, meanings in pairs("doubts.txt")}
-        self.usual = {word: set(said.split()) for word, said in pairs("rewordings.txt")} if (HERE / "rewordings.txt").exists() else {}
+        self.usual = {word: set(said.split()) for word, said in pairs("rewordings.txt")} if (HERE / "english/rewordings.txt").exists() else {}
 
     def reasons(self, text, said, prons, again):
         """Why a sentence could be wrong. prons: who it, he, she and they were, and who else they could be."""
@@ -155,11 +155,11 @@ def learned():
     from translate import TESTS, Translator
     it = Translator()
     tests = [line.split("#")[0].strip().partition(" = ")[::2] for line in TESTS.read_text().splitlines() if " = " in line.split("#")[0]]
-    return "# What translate.py says instead of a word, for doubt.py. Made by ./doubt.py learn: don't change it by hand.\n# A word with \"?\" is said in too many ways to tell.\n\n" + "\n".join(it.doubt.rewordings(tests)) + "\n"
+    return "# What translate.py says instead of a word, for doubt.py. Made by tools/doubt.py learn: don't change it by hand.\n# A word with \"?\" is said in too many ways to tell.\n\n" + "\n".join(it.doubt.rewordings(tests)) + "\n"
 
 
 if __name__ == "__main__":
     if sys.argv[1:] != ["learn"]:
         sys.exit(__doc__.strip())
-    (HERE / "rewordings.txt").write_text(learned())
+    (HERE / "english/rewordings.txt").write_text(learned())
     print("wrote rewordings.txt")

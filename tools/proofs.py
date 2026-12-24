@@ -20,8 +20,8 @@ import grids
 from glyphs import HERE, INK, SOFT, Problem
 from grids import facts, fits, split
 
-FOLDER = HERE / "foundations"
-DUELS = HERE / "duels"
+FOLDER = HERE / "proofs/foundations"
+DUELS = HERE / "proofs/duels"
 SLOTS = ("x", "y", *(str(-n) for n in range(1, 10)))
 MEANS = {  # what "union", "and" and "disjoint" do in each kind of foundation
     "sets": {},
@@ -261,7 +261,7 @@ def draw_duel(number):
     for name in (n for n in duel.kind if n.startswith("round-")):
         text(48, y, name.replace("-", " ").capitalize(), 18, INK)
         y = draw_rows(put, duel.latis, duel.texts[name], 48, y + 24, 14, 20) + 50
-    glyphs.page(f"duels/{number}/glyphs.svg", out, 1160, glyphs.legend(put, text, y, ("Grammar", "Links", "Numbers", "Ideas")))
+    glyphs.page(f"proofs/duels/{number}/glyphs.svg", out, 1160, glyphs.legend(put, text, y, ("Grammar", "Links", "Numbers", "Ideas")))
 
 
 def draw(foundation):
@@ -275,7 +275,7 @@ def draw(foundation):
             text(48 + width * 3 * step + 24, y + 30, foundation.says[name], 12)
             y = draw_rows(put, foundation.latis, foundation.texts[name], 48, y, step, width) + 30
         y += 20
-    glyphs.page(f"foundations/{foundation.name}.svg", out, 48 + width * 3 * step + 700, y + 10)
+    glyphs.page(f"proofs/foundations/{foundation.name}.svg", out, 48 + width * 3 * step + 700, y + 10)
 
 
 def main(args):

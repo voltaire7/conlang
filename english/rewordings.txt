@@ -1,4 +1,4 @@
-# What translate.py says instead of a word, for doubt.py. Made by ./doubt.py learn: don't change it by hand.
+# What translate.py says instead of a word, for doubt.py. Made by tools/doubt.py learn: don't change it by hand.
 # A word with "?" is said in too many ways to tell.
 
 accident = ?

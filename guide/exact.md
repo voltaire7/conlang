@@ -77,7 +77,7 @@ What Latis doesn't take over: endings that must agree, three genders, eight case
 
 ## Word families
 
-Sanskrit makes the doer, the tool and what can be done from a root in a fixed way. Latis does so too. The rules are in [`families.txt`](families.txt), and the dictionary follows them. The translator also uses them for words that the dictionary doesn't have, which gives it thousands more:
+Sanskrit makes the doer, the tool and what can be done from a root in a fixed way. Latis does so too. The rules are in [`families.txt`](../words/families.txt), and the dictionary follows them. The translator also uses them for words that the dictionary doesn't have, which gives it thousands more:
 
 | Family | It says | For example |
 |---|---|---|

@@ -1,5 +1,5 @@
 # How the sentences of translate-tests.txt are written.
-# Made by ./translate.py learn: read what changed before you keep it.
+# Made by tools/translate.py learn: read what changed before you keep it.
 
 The dog sleeps. = dog sleep
 The old man saw a black dog in the forest. = old man see black dog in> forest

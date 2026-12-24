@@ -1,7 +1,7 @@
-# Duel 1. Write your proofs here, then run:  ./proofs.py duel 1
+# Duel 1. Write your proofs here, then run:  tools/proofs.py duel 1
 #
 # The theorems are in glyphs.svg, in the same folder. All axioms and theorems
-# you can use are in foundations/geometry.txt. After "by", name the ones you
+# you can use are in proofs/foundations/geometry.txt. After "by", name the ones you
 # need, and say what they are about:
 #
 #   by path(x, y, -1) swap(disjoint(x, y), 0)

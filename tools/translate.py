@@ -31,8 +31,8 @@ from doubt import Doubt, rivals
 from english import GAP, GIVE, TOWARDS, Clause, English, Group, Join, Node, Np
 from glyphs import HERE, Problem
 
-TESTS = HERE / "translate-tests.txt"
-SAID = HERE / "say-tests.txt"
+TESTS = HERE / "english/translate-tests.txt"
+SAID = HERE / "english/say-tests.txt"
 
 GETS = {"give", "send", "lend", "sell", "pay", "offer", "hand-over", "bring", "tell", "teach", "show", "bring-along", "ask"}
 TAKE = {"take", "steal", "buy", "borrow", "receive", "get", "absorb", "earn", "seize"}
@@ -2444,7 +2444,7 @@ def picture(lines):
                 text(wide + 36, y + 14, english, 17, glyphs.INK)
             text(wide + 36, y + 34, " ".join(map(glyphs.written, row)), 12)
             y = max(glyphs.draw_page(put, glyphs.set_out([row]), 48, y, 12), y + 36) + 24
-    glyphs.page("translation.svg", out, wide + 36 + max(640, max(len(" ".join(row)) for _, rows in lines for row in rows) * 7), y)
+    glyphs.page("pictures/translation.svg", out, wide + 36 + max(640, max(len(" ".join(row)) for _, rows in lines for row in rows) * 7), y)
 
 
 def compare(line):
@@ -2477,7 +2477,7 @@ def examples(path):
 def learn():
     with Pool() as pool:
         said = pool.map(written, dict.fromkeys(line.partition(" = ")[0] for line in examples(TESTS)), 8)
-    SAID.write_text("# How the sentences of translate-tests.txt are written.\n# Made by ./translate.py learn: read what changed before you keep it.\n\n" + "\n".join(said) + "\n")
+    SAID.write_text("# How the sentences of translate-tests.txt are written.\n# Made by tools/translate.py learn: read what changed before you keep it.\n\n" + "\n".join(said) + "\n")
     print(f"wrote {SAID.name}: {len(said)} sentences")
     return 0
 

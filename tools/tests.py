@@ -13,19 +13,22 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+from pathlib import Path
 from xml.dom.minidom import parseString
 
-import atoms
 import compute
 import contradictions
 import doubt
 import glyphs
 import grids
-import lang
 import say
-import script
 import sounds
 import translate
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "first-version"))
+import atoms  # noqa: E402
+import lang  # noqa: E402
+import script  # noqa: E402
 
 CASES = {
     "descriptions": [
@@ -378,17 +381,17 @@ def test_doubts(failures):
         failures.expect(about in why if about else not why, f"'{text}': expected {'a doubt about ' + about if about else 'no doubt'}, got '{why}'")
     for word in it.doubt.two:
         failures.expect(it.english.word(word), f"doubts.txt: '{word}' isn't a word")
-    failures.expect((lang.HERE / "rewordings.txt").read_text() == doubt.learned(), "rewordings.txt is out of date: run ./doubt.py learn")
+    failures.expect((glyphs.HERE / "english/rewordings.txt").read_text() == doubt.learned(), "rewordings.txt is out of date: run tools/doubt.py learn")
     return len(DOUBTS)
 
 
 def test_website(failures):
     """The translator in the browser has every file it needs, and says the same as this one."""
     with tempfile.TemporaryDirectory() as folder:
-        with zipfile.ZipFile(lang.HERE / "docs/latis.zip") as packed:
+        with zipfile.ZipFile(glyphs.HERE / "docs/latis.zip") as packed:
             packed.extractall(folder)
-        said = [subprocess.run([sys.executable, "translate.py", "She ran out of paper."], cwd=where, capture_output=True, text=True).stdout for where in (folder, lang.HERE)]
-    failures.expect(said[0] and said[0] == said[1], "docs/latis.zip doesn't work or is out of date: run ./website.py")
+        said = [subprocess.run([sys.executable, "tools/translate.py", "She ran out of paper."], cwd=where, capture_output=True, text=True).stdout for where in (folder, glyphs.HERE)]
+    failures.expect(said[0] and said[0] == said[1], "docs/latis.zip doesn't work or is out of date: run tools/website.py")
     return 1
 
 
@@ -483,11 +486,11 @@ def test_names(failures):
 
 def test_readme(failures):
     """What the README shows is what you get."""
-    readme = (lang.HERE / "README.md").read_text()
-    run = lambda *args: subprocess.run([sys.executable, *args], cwd=lang.HERE, capture_output=True, text=True)
+    readme = (glyphs.HERE / "README.md").read_text()
+    run = lambda *args: subprocess.run([sys.executable, *args], cwd=glyphs.HERE, capture_output=True, text=True)
     examples = re.findall(r"\| `([^`]+)` \| `(\[[^`]+\])`", readme)
     for words, array in examples:
-        failures.expect(run("lang.py", "write", words).stdout.splitlines()[:1] == [array], f"README.md: the array for '{words}' is out of date")
+        failures.expect(run("first-version/lang.py", "write", words).stdout.splitlines()[:1] == [array], f"README.md: the array for '{words}' is out of date")
     return len(examples)
 
 
@@ -517,7 +520,7 @@ def main():
     ):
         print(f"{count:6,} {title}")
     if compute.check():
-        failures.append("sums: see above, or run ./compute.py")
+        failures.append("sums: see above, or run tools/compute.py")
     for failure in failures[:20]:
         print(f"FAILED {failure}")
     print(f"{len(failures)} failed" + (", only the first 20 are shown" if len(failures) > 20 else "") if failures else "Everything works.")

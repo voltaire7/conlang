@@ -294,7 +294,7 @@ async function wake() {
   const { loadPyodide } = await import(`${PYODIDE}pyodide.mjs`);
   const run = await loadPyodide({ indexURL: PYODIDE });
   run.unpackArchive(await (await fetch(`latis.zip${version}`)).arrayBuffer(), "zip");
-  run.runPython("import json, sys\nsys.path.insert(0, '.')\nimport translate, website\nit = translate.Translator()\n");
+  run.runPython("import json, sys\nsys.path.insert(0, 'tools')\nimport translate, website\nit = translate.Translator()\n");
   return run.runPython("lambda text, exact: json.dumps(website.translated(translate.Translator(), text, exact))");
 }
 

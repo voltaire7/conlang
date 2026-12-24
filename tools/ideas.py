@@ -21,7 +21,7 @@ class Ideas:
         for word in self.latis.made:
             self.latis.find(word)
         self.names = []
-        for line in (grids.HERE / "ideas.txt").read_text().splitlines():
+        for line in (grids.HERE / "words/ideas.txt").read_text().splitlines():
             if line := line.split("#")[0].strip():
                 name, _, says = line.partition(" : ")
                 if name not in self.latis.words or not says or name in self.names:

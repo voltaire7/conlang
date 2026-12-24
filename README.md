@@ -4,7 +4,7 @@ Latis is a constructed language where a glyph is a compass. In its centre is the
 
 This is a whole story, *The machine in the house*, and then some examples:
 
-![The machine in the house, written in Latis](texts.svg)
+![The machine in the house, written in Latis](pictures/texts.svg)
 
 It has two layers. The **glyphs** are what you read and write. They're vague unless you write more. The **atoms** are underneath: eight tiny ideas and their opposites, which say exactly what each word means, so that a program can reason with it. It's an experiment, and everything here can still change.
 
@@ -39,7 +39,7 @@ The other rules for shapes:
 
 11,278 shapes follow the first three, and 911 of them are signs. The others can be read too, but nothing in the dictionary is called that. On the website you can draw one and see what it says.
 
-All signs are in [`glyphs.txt`](glyphs.txt), and [drawn here](glyphs.svg). Language models described each word by hand, mostly a few ways each. A program then chose among those descriptions, or changed one a little, so that no two signs look alike.
+All signs are in [`words/glyphs.txt`](words/glyphs.txt), and [drawn here](pictures/glyphs.svg). Language models described each word by hand, mostly a few ways each. A program then chose among those descriptions, or changed one a little, so that no two signs look alike.
 
 The rules come from [accelerando-8192](https://github.com/gillverd/accelerando-8192), an alien alphabet for ordinary text, except that a glyph has to go through the centre. In accelerando the shapes stand for pieces of English text.
 
@@ -47,7 +47,7 @@ The rules come from [accelerando-8192](https://github.com/gillverd/accelerando-8
 
 **863 common words have a sign of their own.** Those you have to learn.
 
-**The other 7,575 are phrases** of two to four signs. Each one narrows the ones after it, and the last one says what it is:
+**The other 7,573 are phrases** of two to four signs. Each one narrows the ones after it, and the last one says what it is:
 
 | Word | Signs |
 |---|---|
@@ -73,7 +73,7 @@ What happens stands between who does it and what it's done to. What stands befor
 
 **There are no kinds of words.** Every sign names a thing or a happening: *movement* is also *to move*, and *sun* is also *sunny*. So *stone movement* is "the stone moves" or its movement, and *man movement stone* is "the man moves the stone".
 
-Whatever you leave out stays open: when it is, how many there are, who does it. The more you write, the more exact it gets. [`grammar.md`](grammar.md) teaches all of it.
+Whatever you leave out stays open: when it is, how many there are, who does it. The more you write, the more exact it gets. [`guide/grammar.md`](guide/grammar.md) teaches all of it.
 
 A text is one big grid, filled from side to side. There's no space between glyphs, and an empty cell ends a sentence.
 
@@ -147,7 +147,7 @@ There are no nouns or verbs here either. *x* is "it" and *y* is "the other". Tur
 | union, disjoint | plus, and how far apart they are |
 | and, or | times, and how many times one goes into the other |
 
-So "2 is equal to 1 plus 1" is `equal(2, union(1, 1))`, and [`compute.py`](compute.py) can tell that it's true. It also finds unknown numbers: "If 3 times x minus 4 is 11, what is x?" gives 5.
+So "2 is equal to 1 plus 1" is `equal(2, union(1, 1))`, and [`tools/compute.py`](tools/compute.py) can tell that it's true. It also finds unknown numbers: "If 3 times x minus 4 is 11, what is x?" gives 5.
 
 **Who is who** is told by numbers below zero, so nobody can be mistaken for a count. −2 is the first one in a text, −3 the next. And −1 is what is being said right now. That's all it takes for *I* (what gives it off), *you* (it will be in you), *here*, *now* and *this*.
 
@@ -173,11 +173,11 @@ Here a sentence is a few words side by side, all about the same *x* and *y*. `ol
 - **A number below zero says who** *x* or *y* is, until a new one comes.
 - **Each sentence comes after the one before.** `find(predecessor x, predecessor y)` goes back in time.
 
-How that compares with other languages, and with Sanskrit most of all, is in [`exact.md`](exact.md).
+How that compares with other languages, and with Sanskrit most of all, is in [`guide/exact.md`](guide/exact.md).
 
 ## The dictionary
 
-The story needs 76 words. [`dictionary/`](dictionary) adds about 8,500 more, and 2,800 other names for them. They're made from each other, but never in a circle, so every one of them unfolds into atoms:
+The story needs 76 words. [`words/dictionary/`](words/dictionary) adds about 8,500 more, and 2,800 other names for them. They're made from each other, but never in a circle, so every one of them unfolds into atoms:
 
 | Word | Made of | So it says |
 |---|---|---|
@@ -196,15 +196,15 @@ Picking from five is easy, so later models had to name the word with nothing to 
 
 ## The translator
 
-[`translate.py`](translate.py) turns English into Latis. It reads the English as a tree, and writes that twice: [`say.py`](say.py) as glyphs, and `translate.py` in atoms.
+[`tools/translate.py`](tools/translate.py) turns English into Latis. It reads the English as a tree, and writes that twice: [`tools/say.py`](tools/say.py) as glyphs, and `translate.py` in atoms.
 
-![A few sentences, translated](translation.svg)
+![A few sentences, translated](pictures/translation.svg)
 
 It works by rules, so it never makes anything up. Words that it doesn't know are left out, and it says so. To see how good it is, three language models that hadn't seen the tests each wrote 100 new sentences and judged the exact meaning: 242 of the 300 came out right, about four in five. The four rounds before that gave 241, 236, 226 and 249. Every round had new sentences and new judges, so a few points up or down mean little. Mistakes get fixed after each round, but the next one finds new ones: English has a great many of them.
 
 It also says where it isn't sure, and why: a word with two meanings, an "it" that could be someone else, a word that left no trace. In that same round it noticed 32 of the 58 mistakes. It also doubted or reported 35 of the 242 good sentences. So a sentence without a warning was right about 89% of the time, and one with a warning was wrong nearly half of the time.
 
-[`english.py`](english.py) reads the English. It can handle lists, questions, commands, quotes, and clauses such as "the bridge that the soldiers destroyed".
+[`tools/english.py`](tools/english.py) reads the English. It can handle lists, questions, commands, quotes, and clauses such as "the bridge that the soldiers destroyed".
 
 ## Are the atoms the real building blocks?
 
@@ -218,9 +218,9 @@ A program can check whether a text contradicts itself. There is no list of oppos
 - **From the glyphs.** A glyph turned by half is always the opposite, whether it's a word or not. So this also works for the 10,000 shapes without a word:
 
 ```
-./contradictions.py "The invisible man is visible."
-./contradictions.py read "house old / house young"
-./contradictions.py read "house [B>O>I I>A] / house [A>I>O O>B]"
+tools/contradictions.py "The invisible man is visible."
+tools/contradictions.py read "house old / house young"
+tools/contradictions.py read "house [B>O>I I>A] / house [A>I>O O>B]"
 ```
 
 In the atoms, each sentence is one moment, so things can change from one to the next:
@@ -231,7 +231,7 @@ In the atoms, each sentence is one moment, so things can change from one to the 
 | young, then still the same and old | contradiction |
 | because he left, she was cold, and she was hot | contradiction |
 
-More examples are in [`grids-clashes.txt`](grids-clashes.txt).
+More examples are in [`texts/grids-clashes.txt`](texts/grids-clashes.txt).
 
 ## Proofs
 
@@ -241,22 +241,22 @@ A **foundation** is a file of axioms, and you can swap it. The atoms stay the sa
 
 | Foundation | It says | Proved so far |
 |---|---|---|
-| [`sets.txt`](foundations/sets.txt) | everything is a set | there is only one empty set, nothing is inside itself, nothing holds everything (Russell) |
-| [`peano.txt`](foundations/peano.txt) | everything is a number | 2 and 2 is 4, it and that is that and it, no number is its own next one |
-| [`geometry.txt`](foundations/geometry.txt) | everything is a point, or a way from one to another | Pythagoras, Thales, and that the middles of any four sides make a parallelogram |
+| [`proofs/foundations/sets.txt`](proofs/foundations/sets.txt) | everything is a set | there is only one empty set, nothing is inside itself, nothing holds everything (Russell) |
+| [`proofs/foundations/peano.txt`](proofs/foundations/peano.txt) | everything is a number | 2 and 2 is 4, it and that is that and it, no number is its own next one |
+| [`proofs/foundations/geometry.txt`](proofs/foundations/geometry.txt) | everything is a point, or a way from one to another | Pythagoras, Thales, and that the middles of any four sides make a parallelogram |
 
 In set theory, *interior* is what a set holds, and *exterior* is the one thing around that. So "two sets with the same things inside are the same" becomes "it is what is around its insides". In Peano's arithmetic, *nothing* is 0 and *successor* is the next number. His first two axioms are also proved from sets, so one foundation can partly stand on the other. In geometry, *disjoint* is the way from one point to another, *union* is one way and then the other, and *and* multiplies two ways, which gives lengths and right angles.
 
-![The axioms and theorems of geometry](foundations/geometry.svg)
+![The axioms and theorems of geometry](proofs/foundations/geometry.svg)
 
 What's missing is the axiom of replacement, Peano's induction proved from sets, and a geometry with lines that go on forever, areas and angles other than right ones. The program only checks proofs. Finding them is up to you. In the drawings, each atom is the sign for the word that's closest to it, such as *same* for `equal`. The last claim is what's proved, and the ones before it are what's given.
 
 ### Duels
 
-In the 16th century, mathematicians fought duels with problems, and wrote their methods as sentences and even poems. You can do that here. Read the theorems in [`duels/1/glyphs.svg`](duels/1/glyphs.svg), write your proofs in [`duels/1/proof.txt`](duels/1/proof.txt), and let the program judge:
+In the 16th century, mathematicians fought duels with problems, and wrote their methods as sentences and even poems. You can do that here. Read the theorems in [`proofs/duels/1/glyphs.svg`](proofs/duels/1/glyphs.svg), write your proofs in [`proofs/duels/1/proof.txt`](proofs/duels/1/proof.txt), and let the program judge:
 
 ```bash
-./proofs.py duel 1
+tools/proofs.py duel 1
 ```
 
 ## The sound
@@ -267,54 +267,54 @@ The consonant pairs are *p* / *b*, *t* / *d*, *k* / *g*, *s* / *z*, *f* / *v*, *
 
 The first syllable of a glyph is stressed.
 
-[`sounds.py`](sounds.py) turns any sentence into sound, and the sound back into signs. The website says everything aloud.
+[`tools/sounds.py`](tools/sounds.py) turns any sentence into sound, and the sound back into signs. The website says everything aloud.
 
 ## The website
 
-[`docs/`](docs) is a website where you can write in Latis, take any word apart and read the story. The translator runs in the browser, as the same Python code. To open it on your own computer, run `./run-website.command`, or double-click it on a Mac, and run `./website.py` after changing any words.
+[`docs/`](docs) is a website where you can write in Latis, take any word apart and read the story. The translator runs in the browser, as the same Python code. To open it on your own computer, run `./run-website.command`, or double-click it on a Mac, and run `tools/website.py` after changing any words.
 
 ## Try it
 
 You need Python 3.9 or newer, and nothing else.
 
 ```bash
-./glyphs.py                     # check every sign and phrase
-./glyphs.py show cold           # what its lines say
-./glyphs.py try "B>O I>A"       # is this shape free for a new sign?
-./glyphs.py read "man dead in> morning"   # what each sign does
-./glyphs.py draw                # draw the signs and the texts again
-./sounds.py say "old man see sea"         # how it sounds
+tools/glyphs.py                     # check every sign and phrase
+tools/glyphs.py show cold           # what its lines say
+tools/glyphs.py try "B>O I>A"       # is this shape free for a new sign?
+tools/glyphs.py read "man dead in> morning"   # what each sign does
+tools/glyphs.py draw                # draw the signs and the texts again
+tools/sounds.py say "old man see sea"         # how it sounds
 ```
 
 ```bash
-./grids.py                      # check the atoms
-./grids.py show fear            # take a word apart
-./grids.py read excess predecessor x  # find out what a row of atoms says
-./grids.py count 2026           # a number as atoms
-./grids.py clash "young / stay old"   # look for a contradiction, "/" ends a sentence
-./compute.py 2 is equal to 1 plus 1   # is it true?
-./compute.py "What is 2 plus 3?"      # work it out
-./proofs.py                     # check every proof
-./proofs.py peano either-way    # look at one theorem
-./proofs.py draw                # draw the foundations
+tools/grids.py                      # check the atoms
+tools/grids.py show fear            # take a word apart
+tools/grids.py read excess predecessor x  # find out what a row of atoms says
+tools/grids.py count 2026           # a number as atoms
+tools/grids.py clash "young / stay old"   # look for a contradiction, "/" ends a sentence
+tools/compute.py 2 is equal to 1 plus 1   # is it true?
+tools/compute.py "What is 2 plus 3?"      # work it out
+tools/proofs.py                     # check every proof
+tools/proofs.py peano either-way    # look at one theorem
+tools/proofs.py draw                # draw the foundations
 ```
 
 ```bash
-./dictionary.py                 # check the whole dictionary
-./dictionary.py show teacher    # take a word apart
-./dictionary.py uses light      # find the words that are made from it
-./translate.py "She heard the dog."   # translate
-./translate.py exact "She heard the dog."   # and say when
-./translate.py text.txt         # translate a file
-./translate.py draw text.txt    # translate a file and draw it
-./translate.py test             # try all the test sentences
+tools/dictionary.py                 # check the whole dictionary
+tools/dictionary.py show teacher    # take a word apart
+tools/dictionary.py uses light      # find the words that are made from it
+tools/translate.py "She heard the dog."   # translate
+tools/translate.py exact "She heard the dog."   # and say when
+tools/translate.py text.txt         # translate a file
+tools/translate.py draw text.txt    # translate a file and draw it
+tools/translate.py test             # try all the test sentences
 ```
 
-To add a word, put a line in one of the files in `dictionary/`, such as `telescope = tool(x, see) far(x, y)`, and one in `phrases.txt`, such as `telescope = far see tool`, or one in `glyphs.txt` if it's common enough for a sign of its own. To change the core, put a line in `grids.txt`, such as `old = excess predecessor x : a lot came before it`. Then run `./glyphs.py`, `./dictionary.py` and `./website.py`. To write a text, change `texts.txt`.
+To add a word, put a line in one of the files in `words/dictionary/`, such as `telescope = tool(x, see) far(x, y)`, and one in `words/phrases.txt`, such as `telescope = far see tool`, or one in `words/glyphs.txt` if it's common enough for a sign of its own. To change the core, put a line in `words/grids.txt`, such as `old = excess predecessor x : a lot came before it`. Then run `tools/glyphs.py`, `tools/dictionary.py` and `tools/website.py`. To write a text, change `texts/texts.txt`.
 
 ## What it can't do yet
 
-- **Many words fit a little too much.** *Hear* also fits seeing, and *pain* fits an alarm that says something is broken. [`grids-check.md`](grids-check.md) goes through all of them.
+- **Many words fit a little too much.** *Hear* also fits seeing, and *pain* fits an alarm that says something is broken. [`guide/grids-check.md`](guide/grids-check.md) goes through all of them.
 - **It only finds some contradictions.** It knows that a dog isn't a cat, because it counts their kinds of chromosomes, but not that a dog isn't a tree, or that the dead don't work. Nothing in those definitions says so. In glyphs, it only compares short sentences that are alike. The translator takes sentences in the present to be about one moment, until something happens in them.
 - **It has no senses.** *Red* can only be measured. What red looks like has no atoms.
 - **It can't say what is being counted.** *Dog* is 39 kinds of something in the core of its cells, but a chicken has 39 too.
@@ -328,47 +328,43 @@ To add a word, put a line in one of the files in `dictionary/`, such as `telesco
 
 ## Files
 
-| File | What's in it |
+| Folder | What's in it |
 |---|---|
-| `glyphs.txt` | every sign, and the paths that draw it |
-| `phrases.txt` | every other word, as a few signs |
-| `texts.txt` | the story and the examples, with English |
-| `glyphs.py` | the rules for shapes, the compass, and what draws and checks it all |
-| `say.py` | what writes sentences in signs, for the translator |
-| `sounds.py` | how signs sound, and the voice for the website |
-| `grids.txt` | the atoms and the core words |
-| `grids.py` | the tool for atoms |
-| `grids-story.txt` | a story in atoms, with English |
-| `grids-clashes.txt` | short texts and proofs, with the verdict they should get |
-| `dictionary/`, `dictionary.py` | the big dictionary, and the tool for it |
-| `ideas.txt`, `ideas.py` | a draft of 60 ideas between the atoms and the words, and a tool that says words with them |
-| `translate.py`, `translate-tests.txt`, `say-tests.txt` | the translator, and 2,618 sentences with what they mean in atoms and how they're written |
-| `contradictions.py` | what finds that a text says something and its opposite, in English or in glyphs |
-| `agreement.py` | what finds English verbs that don't go with who they're about, such as "you am" |
-| `doubt.py`, `doubts.txt`, `rewordings.txt` | what says where the translator could be wrong, the words with two meanings, and the usual rewordings |
-| `families.txt` | the rules that make *washable* from *wash* |
-| `english.py`, `english.txt` | what reads the English, and what kind of word each English word is |
-| `idioms.txt` | English phrases that don't mean what their words say, in plain words |
-| `grammar.md` | the grammar |
-| `exact.md` | how the exact meaning works, next to other languages |
-| `vectors/` | the comparison with a neural network's word vectors |
-| `docs/`, `website.py`, `run-website.command` | the website, and what fills it with the words |
-| `foundations/` | axioms and theorems, one file for each foundation |
-| `duels/` | theorems to prove yourself |
-| `proofs.py` | the proof checker, and the judge in a duel |
-| `glyphs.svg`, `texts.svg`, `translation.svg` | the drawings |
-| `grids-check.md` | what else each word could mean |
-| `AGENTS.md` | the rules that anything working on Latis has to follow |
+| [`words/`](words) | the language: every sign (`glyphs.txt`), every other word as a few signs (`phrases.txt`), the atoms and the core words (`grids.txt`), the big dictionary (`dictionary/`), the rules that make *washable* from *wash* (`families.txt`), and a draft of 60 ideas between the atoms and the words (`ideas.txt`) |
+| [`texts/`](texts) | the story and the examples (`texts.txt`), a story in atoms, and short texts with the verdict they should get |
+| [`guide/`](guide) | the grammar, how the exact meaning works next to other languages, and what else each word could mean |
+| [`tools/`](tools) | every program, see below |
+| [`english/`](english) | what the translator knows about English: kinds of words, idioms, words with two meanings, usual rewordings, and 2,618 test sentences |
+| [`proofs/`](proofs) | the axioms and theorems (`foundations/`), and theorems to prove yourself (`duels/`) |
+| [`pictures/`](pictures) | the drawings |
+| [`docs/`](docs) | the website. GitHub only shows a website from a folder with this name |
+| [`vectors/`](vectors) | the comparison with a neural network's word vectors |
+| [`first-version/`](first-version) | Latis before this |
+
+Only three files are outside: this one, `AGENTS.md` with the rules that anything working on Latis has to follow, and `run-website.command`, which opens the website when you double-click it.
+
+| Tool | What it does |
+|---|---|
+| `glyphs.py` | has the rules for shapes and the compass, and draws and checks it all |
+| `sounds.py` | says how signs sound, and makes the voice for the website |
+| `grids.py`, `dictionary.py`, `ideas.py` | are for atoms, the big dictionary and the draft of ideas |
+| `translate.py`, `english.py`, `say.py` | translate, read the English, and write the signs |
+| `contradictions.py` | finds that a text says something and its opposite, in English or in glyphs |
+| `agreement.py` | finds English verbs that don't go with who they're about, such as "you am" |
+| `doubt.py` | says where the translator could be wrong |
+| `proofs.py`, `compute.py` | check proofs, judge a duel, and work out sums |
+| `website.py` | fills the website with the words |
+| `tests.py` | checks that nothing broke |
 
 ## The first version
 
-Before this, Latis was an array of integers. A word was a product of primes, one symbol joined the words, and a program could check a text for contradictions. It has 124 words and still works, with Python 3.10 or newer. `tests.py` checks both versions:
+Before this, Latis was an array of integers. A word was a product of primes, one symbol joined the words, and a program could check a text for contradictions. It has 124 words and still works, with Python 3.10 or newer. It's all in [`first-version/`](first-version), and `tools/tests.py` checks both versions:
 
 ```bash
-./lang.py show dog             # take a word apart
-./lang.py write "big mountain" # words to an array
-./lang.py compile story.txt    # look for mistakes and contradictions
-./tests.py                     # check that nothing broke
+first-version/lang.py show dog             # take a word apart
+first-version/lang.py write "big mountain" # words to an array
+first-version/lang.py compile first-version/story.txt    # look for mistakes and contradictions
+tools/tests.py                             # check that nothing broke
 ```
 
 | File | What's in it |
@@ -376,6 +372,6 @@ Before this, Latis was an array of integers. A word was a product of primes, one
 | `particles.txt`, `words.txt`, `names.txt` | its ideas, words and names |
 | `sentences.txt`, `hard.txt`, `story.txt` | its texts |
 | `atoms.txt`, `lines.txt` | what its ideas are made of, and how they're drawn |
-| `lang.py`, `atoms.py`, `script.py`, `tests.py` | its tools |
+| `lang.py`, `atoms.py`, `script.py` | its tools |
 | `lines.svg`, `story.svg` | its drawings |
 | `compare.md` | its two grammars, side by side |

@@ -25,8 +25,8 @@ from itertools import combinations, product
 from math import atan2, hypot
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-SIGNS, PHRASES, TEXTS = HERE / "glyphs.txt", HERE / "phrases.txt", HERE / "texts.txt"
+HERE = Path(__file__).resolve().parent.parent  # the folder of the project
+SIGNS, PHRASES, TEXTS = HERE / "words/glyphs.txt", HERE / "words/phrases.txt", HERE / "texts/texts.txt"
 WIDTH = 13  # cells in a row of text
 INK, SOFT, PAPER = "#5dff62", "#3f8f49", "#000000"
 POINTS = list(product(range(3), repeat=2))
@@ -356,7 +356,7 @@ def unwritten(text):
 def draw():
     out = []
     put, text = pen(out)
-    page("glyphs.svg", out, 1160, legend(put, text, 56))
+    page("pictures/glyphs.svg", out, 1160, legend(put, text, 56))
     out = []
     put, text = pen(out)
     y = 56
@@ -370,7 +370,7 @@ def draw():
             text(48 + WIDTH * 36 + 20, y + 34, " ".join(map(written, row)), 12)
             y = max(draw_page(put, set_out([row]), 48, y, 12), y + 36) + 24
         y += 40
-    page("texts.svg", out, 1200, y)
+    page("pictures/texts.svg", out, 1200, y)
 
 
 # ---- Checking ----

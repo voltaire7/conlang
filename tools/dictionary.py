@@ -15,7 +15,7 @@ import grids
 from glyphs import HERE, INK, Problem
 from grids import clash, split
 
-FOLDER = HERE / "dictionary"
+FOLDER = HERE / "words/dictionary"
 MOST = 250  # atoms in a word
 
 
@@ -214,7 +214,7 @@ def main(args):
                 put(48 + j * 36, 48 + i * 60, step, shape)
             text(wide, 48 + i * 60 + 11, name, 17, INK)
             text(wide, 48 + i * 60 + 29, latis.says[latis.find(name)], 12)
-        glyphs.page("dictionary.svg", out, wide + 640, 48 + len(rows) * 60 + 12)
+        glyphs.page("pictures/dictionary.svg", out, wide + 640, 48 + len(rows) * 60 + 12)
         return 0
     print(__doc__.strip())
     return 1

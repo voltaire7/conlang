@@ -537,7 +537,7 @@ class English:
         self.latis = latis
         self.known = {**{n: n for n in [*latis.words, *latis.made]}, **latis.same}
         kinds = {}
-        for part in (HERE / "english.txt").read_text().split("\n\n")[1:]:
+        for part in (HERE / "english/english.txt").read_text().split("\n\n")[1:]:
             name, _, words = part.partition(":")
             kinds[name.strip()] = set(words.split())
         self.adjectives, self.both, self.only_verbs = kinds["adjectives"], kinds["adjectives and nouns"], kinds["only verbs"]
@@ -566,7 +566,7 @@ class English:
             lecture quote envy quiz coach honour litter pant slaughter crack-it exceed extract forge groan highlight interfere merge mumble nag obsess overhear persecute pierce plunge regulate revive revolve
             smuggle soothe specify stagger sue supervise sustain testify thrive vary verify sprout exploit accelerate hail""".split())
         self.irregular, self.respelling = {}, False
-        self.idioms = Idioms(HERE / "idioms.txt", self.forms)
+        self.idioms = Idioms(HERE / "english/idioms.txt", self.forms)
         for entry in IRREGULAR.split():
             verb, past, *part = entry.split(":")
             self.irregular.setdefault(past, []).append((verb, "past"))
@@ -574,7 +574,7 @@ class English:
         self.names, self.cache, self.numbers, self.derived = set(), {}, NUMBERS, {}
         self.families, self.no_family = [], set()
         self.people = set()  # first names: Mark left, but mark the page
-        for line in (HERE / "families.txt").read_text().splitlines():
+        for line in (HERE / "words/families.txt").read_text().splitlines():
             if line.startswith("not family:"):
                 self.no_family |= set(line.partition(":")[2].split())
             elif line and not line.startswith("#"):

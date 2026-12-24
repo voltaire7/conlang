@@ -20,7 +20,9 @@ import sounds
 import translate
 
 DOCS = glyphs.HERE / "docs"
-SOURCES = ["agreement.py", "glyphs.py", "glyphs.txt", "phrases.txt", "say.py", "say-tests.txt", "grids.py", "grids.txt", "dictionary.py", "english.py", "english.txt", "idioms.txt", "families.txt", "compute.py", "contradictions.py", "doubt.py", "doubts.txt", "rewordings.txt", "sounds.py", "translate.py", "translate-tests.txt"]  # what the translator needs in the browser
+SOURCES = [f"tools/{name}.py" for name in "agreement compute contradictions dictionary doubt english glyphs grids say sounds translate website".split()] + [
+    "words/glyphs.txt", "words/grids.txt", "words/phrases.txt", "words/families.txt", "words/dictionary/*.txt", "texts/texts.txt",
+    "english/english.txt", "english/idioms.txt", "english/doubts.txt", "english/rewordings.txt", "english/translate-tests.txt", "english/say-tests.txt"]  # what the translator needs in the browser
 SAMPLES = [
     "The old man heard a wolf. He was afraid, so he made a fire.",
     "The house by the sea is cold in winter. Nobody lives there.",
@@ -124,12 +126,12 @@ def build():
     (DOCS / "icon.svg").write_text(icon())
     (DOCS / "data.json").write_text(json.dumps(data(), ensure_ascii=False, separators=(",", ":")))
     with zipfile.ZipFile(DOCS / "latis.zip", "w", zipfile.ZIP_DEFLATED) as out:
-        for path in [*(glyphs.HERE / name for name in SOURCES), *sorted((glyphs.HERE / "dictionary").glob("*.txt")), glyphs.HERE / "website.py", glyphs.TEXTS]:
+        for path in [path for name in SOURCES for path in sorted(glyphs.HERE.glob(name))]:
             entry = zipfile.ZipInfo(str(path.relative_to(glyphs.HERE)), (2026, 1, 1, 0, 0, 0))  # the same bytes every time
             entry.compress_type = zipfile.ZIP_DEFLATED
             out.writestr(entry, path.read_bytes())
     for name in ("glyphs.svg", "texts.svg"):
-        (DOCS / name).write_bytes((glyphs.HERE / name).read_bytes())
+        (DOCS / name).write_bytes((glyphs.HERE / "pictures" / name).read_bytes())
     stamp()
     print("wrote docs/")
 
