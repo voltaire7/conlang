@@ -1,0 +1,28 @@
+# Everyday words that are one glyph too, although no sentence in translate-tests.txt has
+# them. All other words are a row of ideas. After a change, run ./translate.py arrange.
+
+accomplish account acknowledge across activity adopt advance adventure affair age
+aggressive amaze amount annoy appearance approve area attention average avoid bar base
+baseball basic battle beauty become beer behave belongings bend betray bitter blame blood
+boast boyfriend breath brutal budget bullet bush camel can captain celebrate change-it
+character charity choice cigarette claim close club come-from comfort comment committee
+compare compose condition conduct consider container convict convince copy crack crawl
+crazy dare date-of-day debt decision definite department detail dial dictionary dining
+disagree disappointed discuss diversity downtown dream drunk ear ease economic economy
+effort embarrassed emergency emotion ensure entire eternity exactly example express-self
+extinguish face-it fascinating fill flesh fool force-it foreign fortunate friendship front
+frustrated fun future gas gay genius ghost girlfriend golden golf government grade
+graduate gun habit handle-it hang-out heart helmet humanity ignore illegal impatient
+impress improve independent individual industry influence innocent intense investigate
+issue journalist justice justify kick level-of lie-of likely list loose maintain mall
+memory mental message method mobile model mood moral motivate murderer mushroom native
+necessary normal obey occupy one opinion overcome pack package penny pig pigeon polite
+politician politics porch pray prediction prime progress project promise promote propose
+prove push qualify quality raise-child reality reason referee region relation religion
+remind repay report-it research resource respect risk role rose rule-over rumour scale
+scene scrape serious serve session set-it severe sex shape shave shock sin situation slam
+sleepy slide so society software solution solve soup source southern space speak-with
+speech sport spreading stability stack stupid sudden-change suffer sum sunglasses suppose
+sweep target task tease text therapy tie-clothes tight toy translate transport truck upset
+useful vice violate voice warn weak website weight-unit white will willing wipe yearly
+yell-at zone zoo

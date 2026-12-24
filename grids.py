@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Latis on 3 by 3 grids: every line is an event, and every word is one glyph.
+"""Latis on 3 by 3 grids: every line is an event, and every word is one glyph or a row of ideas.
 
   grids.py                 check every word in grids.txt, and the story in grids-story.txt
   grids.py show WORD       a word, its number and its opposite
@@ -436,20 +436,36 @@ class Signs:
         self.made, _, lines = spellings()
         self.shape = {name: lines.get(name) or self.idea[some[0]] for name, some in self.made.items() if name in lines or len(some) == 1}
         self.names = {shape: name for name, shape in self.grammar.items()}
+        self.row = {name: [self.grammar[f"joined-{len(some)}"], *map(self.idea.get, some)] for name, some in self.made.items() if name not in self.shape and 1 < len(some) < 5 and all(one in self.idea for one in some)}
+        self.joined = {tuple(row[1:]): name for name, row in self.row.items()}
         for name, shape in self.shape.items():
             self.names.setdefault(shape, (name, False))
             self.names.setdefault(upside_down(shape), (name, True))
 
-    def glyph(self, sign):
-        """A sign as a glyph: grammar, or a word and whether it's upside down."""
+    def glyphs(self, sign):
+        """A sign as glyphs: grammar, or a word and whether it's upside down. A word is one glyph, or a row of ideas."""
         if type(sign) is str:
-            return self.grammar[sign]
-        return upside_down(self.shape[sign[0]]) if sign[1] else self.shape[sign[0]]
+            return [self.grammar[sign]]
+        row = self.row.get(sign[0]) or [self.shape[sign[0]]]
+        return [*map(upside_down, row)] if sign[1] else row
 
-    def sign(self, shape):
-        if shape not in self.names:
-            raise Problem(f"no word has the lines {code_of(shape)}")
-        return self.names[shape]
+    def signs(self, shapes):
+        """Glyphs back into signs."""
+        shapes, out = [*shapes], []
+        while shapes:
+            shape = shapes.pop(0)
+            if shape not in self.names:
+                raise Problem(f"no word has the lines {code_of(shape)}")
+            sign = self.names[shape]
+            if type(sign) is str and sign.startswith("joined-"):
+                n = int(sign[-1])
+                some, shapes = tuple(shapes[:n]), shapes[n:]
+                over = tuple(map(upside_down, some))
+                if some not in self.joined and over not in self.joined:
+                    raise Problem("no word is made of these ideas")
+                sign = (self.joined[some], False) if some in self.joined else (self.joined[over], True)
+            out.append(sign)
+        return out
 
 
 @cache
@@ -459,8 +475,8 @@ def signs():
 
 # ---- Sentences: words stand right next to each other, and an empty cell ends a sentence ----
 #
-# Every word is one glyph. Upside down, inside and outside trade places, so the word is
-# about the other one: "see" becomes "is seen by".
+# A word that is used a lot is one glyph. Others are a row of their ideas, and a sign says
+# how many. Upside down, inside and outside trade places, so the word is about the other one: "see" becomes "is seen by".
 #
 # The 48 shapes that are the same upside down have no inside or outside of their own.
 # They are never about a thing, so they are the grammar. All stand in front of what
@@ -844,7 +860,7 @@ def from_signs(latis, some, known=1):
 def write_each(latis, texts, known=1):
     """A sentence as glyphs, and the highest number that someone has after it."""
     some, known = signs_of(latis, texts, known)
-    return [signs().glyph(sign) for sign in some], known
+    return [shape for sign in some for shape in signs().glyphs(sign)], known
 
 
 def write(latis, *texts):
@@ -854,7 +870,7 @@ def write(latis, *texts):
 
 def from_cells(latis, cells, known=1):
     """The glyphs of a sentence back into texts, from nothing but their lines."""
-    return from_signs(latis, map(signs().sign, cells), known)
+    return from_signs(latis, signs().signs(cells), known)
 
 
 def meant(latis, texts):
@@ -1351,8 +1367,11 @@ def check(latis):
         if unknown := [idea for idea in some if idea not in every.idea]:
             wrong.append(f"{name} is made of {', '.join(unknown)}, which {'are' if unknown[1:] else 'is'} not in {IDEAS.name}")
         elif name not in every.shape:
-            wrong.append(f"{name} has no lines: run ./translate.py arrange")
-        elif len(odd := every.shape[name] - frozenset().union(*map(every.idea.get, some))) > 1:
+            if name not in every.row:
+                wrong.append(f"{name} has too many ideas: four at most")
+            elif every.joined[tuple(every.row[name][1:])] != name:
+                wrong.append(f"{name} and {every.joined[tuple(every.row[name][1:])]} have the same ideas")
+        elif odd := every.shape[name] - frozenset().union(*map(every.idea.get, some)):
             wrong.append(f"{name} has lines that no idea of it has: {code_of(odd)}")
     for name, row in latis.words.items():
         same[latis.meaning(row)].append(name)
@@ -1383,7 +1402,7 @@ def check(latis):
         if value(latis.parse(counted(n))) != n:
             wrong.append(f"{n} doesn't read back as a number")
     wrong += [f"{' and '.join(names)} mean the same" for names in same.values() if len(names) > 1]
-    print(f"The rules allow {len(known)} shapes. {len(every.names)} of them mean something, {len(every.grammar)} as grammar, and the others are events without a name.")
+    print(f"The rules allow {len(known)} shapes. {len(every.names)} of them have a word, {len(every.grammar)} as grammar, and the others are events without a name.")
     print(f"{len(latis.words)} words from {len(latis.atoms)} atoms and their opposites")
     print(f"More than {LONGEST} atoms: {', '.join(n for n, row in latis.words.items() if len(row) > LONGEST) or 'none'}")
     print(f"{len(lines)} sentences, {sum(len(write(latis, *words)) for _, words, _, _ in lines) / len(lines):.1f} glyphs long on average")
@@ -1404,7 +1423,7 @@ def show(latis, name):
         return
     row = latis.words[name]
     print(f"  ideas:       {' '.join(latis.spelling.get(name, ['none of its own']))}")
-    for line in in_time(signs().shape.get(name, ())):
+    for line in in_time(signs().shape.get(name, ())):  # none, if it's written as a row of ideas
         print(f"    {event(line)}")
     print(f"  atoms:       {' '.join(row)}")
     print(f"  number:      {latis.number(row)}")

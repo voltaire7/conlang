@@ -184,7 +184,7 @@ def main(args):
     if args[:1] == ["say"] and args[1:]:
         texts = grids.split(" ".join(args[1:]), " ")
         names = [latis.find(text) for text in texts]
-        said = [sounds.glyph(grids.signs().shape[name]) for name in names] if all(name in latis.spelling for name in names) else sounds.say(latis, *texts)  # only words, or a sentence
+        said = [sounds.glyph(shape) for name in names for shape in grids.signs().glyphs((latis.find(name), False))] if all(name in latis.spelling for name in names) else sounds.say(latis, *texts)  # only words, or a sentence
         print(" ".join(map("-".join, said)))
     elif args[:1] == ["hear"] and args[1:]:
         print(" ".join(sounds.hear(latis, " ".join(args[1:]).replace("-", ""))))
@@ -192,7 +192,7 @@ def main(args):
         record(sounds)
     elif not args:
         wrong = check(latis)
-        long = sorted(len(sounds.glyph(shape)) for shape in grids.signs().shape.values())
+        long = sorted(sum(len(sounds.glyph(shape)) for shape in grids.signs().glyphs((name, False))) for name in grids.signs().made)
         print(*wrong, f"{len(sounds.of)} halves, and {len(long)} words that all come back from their sound" if not wrong else f"{len(wrong)} problems", sep="\n")
         print(f"Syllables in a word: {sum(long) / len(long):.1f} on average, {long[-1]} at most")
         return bool(wrong)

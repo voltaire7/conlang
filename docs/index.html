@@ -7,8 +7,8 @@
 <meta name="description" content="A constructed language where every line of a glyph is an event. Draw one, and see what it means.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=9e7bf6e330">
-<script type="module" src="app.js?v=9e7bf6e330"></script>
+<link rel="stylesheet" href="style.css?v=fd70e9314e">
+<script type="module" src="app.js?v=fd70e9314e"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,7 +23,7 @@
 <section class="hero" id="top">
   <div class="pitch">
     <h1>The meaning is <em>inside</em> the word.</h1>
-    <p>Latis is a constructed language. A word is one glyph, and every line of it is one event between outside and inside, before and after. Take a line away from <i>house</i>, and it’s a trap.</p>
+    <p>Latis is a constructed language. Every line of a glyph is one event between outside and inside, before and after. A house is where what comes in stays, and can get out again. Take that last line away, and it’s a trap.</p>
     <p class="actions"><a class="button" href="#script">Draw a glyph</a><a class="link" href="#write">Write something</a></p>
   </div>
   <figure class="field">
@@ -36,7 +36,7 @@
   <div><dt>lines to draw with</dt><dd>20</dd></div>
   <div><dt>possible glyphs</dt><dd>12,098</dd></div>
   <div><dt>words</dt><dd id="count">5,071</dd></div>
-  <div><dt>glyphs in a sentence</dt><dd>7.3</dd></div>
+  <div><dt>glyphs in a sentence</dt><dd>8</dd></div>
 </dl>
 
 <section id="write">
@@ -81,8 +81,8 @@
     </div>
   </div>
   <p class="aside">A glyph is one connected event. It reaches from before to after and from the outside to the inside, and never goes in a circle. Upside down, inside and outside trade places, so <i>see</i> becomes <i>is seen by</i>. In a mirror, time runs backwards.</p>
-  <details open><summary>126 ideas</summary><p>All other words are made of the lines of these. Which lines an idea has was decided by hand, by asking what happens in it.</p><div id="ideas" class="family"></div></details>
-  <details><summary>44 signs of grammar</summary><p>These look the same upside down. Inside and outside are alike in them, so they can’t be about any thing.</p><div id="grammar" class="family"></div></details>
+  <details open><summary>126 ideas</summary><p>All other words are made of these. Someone had to choose which events make a house, so another shape might have fitted too. But what each line says never changes.</p><div id="ideas" class="family"></div></details>
+  <details><summary>47 signs of grammar</summary><p>These look the same upside down. Inside and outside are alike in them, so they can’t be about any thing.</p><div id="grammar" class="family"></div></details>
 </section>
 
 <section id="words">
@@ -116,13 +116,14 @@
   </div>
   <div class="points">
     <article><h3>A half is a syllable</h3><p>The upper half of a glyph is its first syllable, and the lower half its last. Turn a glyph over, and the syllables trade places. In a mirror, <i>p</i> becomes <i>b</i>.</p></article>
-    <article><h3>There’s only one way to read it</h3><p>Every word has a shape of its own, and says how many clauses follow it. So a program reads every sentence back exactly as it was written.</p></article>
+    <article><h3>There’s only one way to read it</h3><p>No two words are written the same, and every word says how many clauses follow it. So a program reads every sentence back exactly as it was written.</p></article>
     <article><h3>No nouns, no verbs</h3><p>Every word is a claim about <i>x</i> and <i>y</i>, “it” and “the other”. Words side by side are all true at once, so their order is mostly free.</p></article>
     <article><h3>A sentence is about two things</h3><p>It starts with who is new, and then words follow about those two. A word is about the first one, or upside down about the other. A sign of grammar changes who the two are.</p></article>
     <article><h3>It notices contradictions</h3><p>Opposites are built into the atoms. So a program can tell that <i>young</i> and <i>old</i> don’t go together, but that one can follow the other.</p></article>
     <article><h3>It does mathematics</h3><p>Say the opposite of what you want to prove. If that contradicts the axioms, it’s proved. Sets, numbers and geometry work this way.</p></article>
     <article><h3>Lines are strict, names aren’t</h3><p>What the lines of a glyph say always follows from where they are. That the event is called <i>house</i> was a choice, and similar words share lines, so you still have to learn them.</p></article>
-    <article><h3>Some things have no word</h3><p>Every shape that the rules allow is an event. About 1,900 of them have no name, because no word in the dictionary is for them.</p></article>
+    <article><h3>Most things have no word</h3><p>Every shape that the rules allow is an event. About 3,000 of the 12,098 have a word. Nothing human is for the others.</p></article>
+    <article><h3>Common words are short</h3><p>About 1,500 words are one glyph. The others are a row of whole ideas, so you can read them without having seen them before: <i>dark, play, house</i> is a nightclub.</p></article>
   </div>
   <ul class="files">
     <li><a href="grids-story.svg" download>The story as a drawing</a><span>SVG</span></li>
@@ -144,6 +145,7 @@
   <h3 id="entry-name"></h3>
   <p id="entry-others"></p>
   <p id="entry-sound" class="sound"></p>
+  <div id="entry-means"></div>
   <ul id="entry-lines" class="lines"></ul>
   <p><button type="button" id="entry-pad" class="listen">Change its lines</button></p>
   <div id="entry-tree" class="tree"></div>

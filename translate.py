@@ -15,6 +15,7 @@ in grammar.md.
 import re
 import sys
 import unicodedata
+from bisect import bisect_left
 from collections import Counter
 from heapq import heappop, heappush
 from math import log
@@ -2459,51 +2460,60 @@ def words_in(line):
     return [sign[0] for _, words, _ in tester.text(line.partition(" = ")[0]) for sign in grids.signs_of(tester.latis, words)[0] if type(sign) is tuple]
 
 
-def arrange(it):
-    """Give every word its lines, and write them into spelling.txt.
+def unlike(shape, some):
+    """How little a shape looks like a word with these ideas: lines that none of them has, and lines of them that it hasn't."""
+    every, missing = 0, []
+    for one, long in some:
+        every |= one
+        missing.append(bin(one & ~shape).count("1") / long)
+    return 2 * bin(shape & ~every).count("1") / bin(shape).count("1") + sum(missing) / len(missing) + max(missing) / 2
 
-    A word can only have lines that its ideas have, and should have as many of them as it can, with some from every idea. No two
-    words can have the same shape, also not upside down. Of all ways to share out the shapes, this finds the one that fits best,
-    and words that are used a lot count more."""
+
+def compared(job):
+    """For one shape, the words that could have it, and what each costs: less if the shape looks like fewer other words."""
+    shape, words = job
+    far = [unlike(shape, some) for some in words]
+    order = sorted(far)
+    out = []
+    for place, some in enumerate(words):
+        every = 0
+        for one, _ in some:
+            every |= one
+        if not shape & ~every and all(one & shape for one, _ in some):
+            out.append((place, log(1 + bisect_left(order, far[place]), 2) + far[place]))
+    return shape, out
+
+
+def arrange(it):
+    """Choose which words are one glyph, give them their lines, and write them into spelling.txt.
+
+    These are the words of the test sentences and of common.txt. A word can only have lines that its ideas have, with some from every idea. No two
+    words can have the same shape, also not upside down. Whoever compares a shape with the ideas of all these words should find the
+    right one first, so a shape costs more if it looks more like other words. Of all ways to share out the shapes, this finds the
+    cheapest. A word that no shape fits is written as a row of ideas."""
     made, usual, _ = grids.spellings()
     lines = [line for line in (line.split("#")[0].strip() for line in TESTS.read_text().splitlines()) if line]
     idea, used = grids.signs().idea, Counter()
-    with Pool() as pool:
-        for some in pool.imap(words_in, lines, 8):
-            used.update(some)
     bit = {line: 1 << i for i, line in enumerate(grids.LINES)}
     mask = lambda shape: sum(bit[line] for line in shape)
     turned = {mask(shape): mask(grids.upside_down(shape)) for shape in grids.shapes()}
-    own = {name: idea[some[0]] for name, some in made.items() if some == (name,)}
     taken = {mask(way) for shape in idea.values() for way in (shape, grids.upside_down(shape))}
-    free = [shape for shape, other in turned.items() if shape != other and shape not in taken]
-    rest = [name for name in made if name not in own]
-
-    def shapes_for(name, strange):
-        """The shapes that a word could have, with some lines that no idea of it has, and what each costs."""
-        some = [mask(idea[one]) for one in made[name]]
-        every, found = 0, {}
-        for one in some:
-            every |= one
-        for shape in free:
-            if bin(shape & ~every).count("1") == strange:
-                missing = sum((bin(one & ~shape).count("1") / bin(one).count("1")) * (1.3 if one == some[-1] else 1) for one in some)
-                price = (missing + 4 * sum(not one & shape for one in some) + 4 * strange) * (1 + log(1 + used[name]))
-                place = min(shape, turned[shape])
-                if place not in found or price < found[place][0]:
-                    found[place] = price, shape
-        return found
-
-    ways = {name: shapes_for(name, 0) for name in rest}
-    owner = matched(ways)
-    strange = [name for name in rest if name not in owner]
-    if strange:  # too many words have the same ideas: some can have one line of their own
-        for name in rest:
-            more = shapes_for(name, 1)
-            ways[name] |= more if name in strange else dict(sorted(more.items(), key=lambda one: one[1][0])[:30])
-    owner = matched(ways)
-    if lost := [name for name in rest if name not in owner]:
-        raise grids.Problem(f"no shape is left for {', '.join(lost)}: give {'them' if lost[1:] else 'it'} other ideas")
+    free = sorted(shape for shape, other in turned.items() if shape != other and shape not in taken)
+    with Pool() as pool:
+        for some in pool.imap(words_in, lines, 8):
+            used.update(some)
+        common = re.sub(r"#.*", "", (HERE / "common.txt").read_text()).split()
+        if unknown := [name for name in common if name not in made]:
+            raise grids.Problem(f"common.txt: no word is called {', '.join(unknown)}")
+        often = sorted(name for name in {*used, *common} if name in made and made[name] != (name,))
+        words = [sorted({(mask(idea[one]), len(idea[one])) for one in made[name]}) for name in often]
+        ways = {name: {} for name in often}
+        for shape, some in pool.imap(compared, [(shape, words) for shape in free], 64):
+            place = min(shape, turned[shape])
+            for n, price in some:
+                if place not in ways[often[n]] or price < ways[often[n]][place][0]:
+                    ways[often[n]][place] = price, shape
+    owner = matched({name: dict(sorted(some.items(), key=lambda way: way[1])[:300]) for name, some in ways.items()})
     back = {mask(shape): shape for shape in grids.shapes()}
     text = [line for line in grids.SPELLING.read_text().splitlines() if line.startswith("#")]
     for name in sorted(made, key=lambda name: (name.lower(), name)):
@@ -2511,9 +2521,8 @@ def arrange(it):
         text.append(f"{name}{' ' + usual[name] if name in usual else ''} = {' '.join(made[name])}{shape}")
     first = next(i for i, line in enumerate(text) if line[0] != "#")
     grids.SPELLING.write_text("\n".join([*text[:first], "", *text[first:]]) + "\n")
-    whole = sum(all(not mask(idea[one]) & ~mask(back[ways[name][owner[name]][1]]) for one in made[name]) for name in rest)
-    odd = sum(any(all(not bit[line] & mask(idea[one]) for one in made[name]) for line in back[ways[name][owner[name]][1]]) for name in rest)
-    print(f"{len(rest)} words got their lines. {whole} of them have every line of all their ideas, and {odd} have one line that no idea of them has.")
+    clear = sum(ways[name][owner[name]][0] < 1 + unlike(ways[name][owner[name]][1], words[often.index(name)]) for name in owner)
+    print(f"{len(owner)} words got lines. For {clear} of them, no other of these words fits the lines better. Rows of ideas instead: {', '.join(name for name in often if name not in owner) or 'none'}")
     return 0
 
 

@@ -47,8 +47,9 @@ function setOut(sentences, wide) {
   const cells = [];
   let n = 0;
   sentences.forEach((codes, s) => {
+    const own = codes.map(wordsIn);
     codes.forEach((code, w) => [...code].forEach((glyph, i) => {
-      cells.push({ s, w, i, row: Math.floor(n / wide), at: n % wide, glyph });
+      cells.push({ s, w, i, own: own[w][i], row: Math.floor(n / wide), at: n % wide, glyph });
       n++;
     }));
     n++;
@@ -62,7 +63,7 @@ function drawText(box, sentences, best, over = () => {}, press = () => {}) {
   const step = Math.min(best, width / (3 * wide));
   const [cells, rows] = setOut(sentences, wide);
   const page = svg("svg", { width, height: Math.max(1, rows * 3 * step) }), groups = new Map();
-  for (const { s, w, i, row, at, glyph } of cells) {
+  for (const { s, w, i, row, at, glyph, own } of cells) {
     const key = `${s} ${w}`, x = at * 3 * step, y = row * 3 * step;
     if (!groups.has(key)) {
       const group = svg("g", { "data-at": key });
@@ -71,8 +72,8 @@ function drawText(box, sentences, best, over = () => {}, press = () => {}) {
       page.append(group);
     }
     const cell = svg("g", {}, svg("rect", { "data-cell": i, x: x - step / 2, y: y - step / 2, width: 3 * step, height: 3 * step }), svg("path", { d: pathOf(glyph, x, y, step) }));
-    cell.addEventListener("pointerenter", () => over(s, w, glyph));
-    cell.addEventListener("click", () => press(glyph));
+    cell.addEventListener("pointerenter", () => over(s, w, own.said));
+    cell.addEventListener("click", () => press(own.w));
     groups.get(key).append(cell);
   }
   box.replaceChildren(page);
@@ -196,7 +197,7 @@ function branch(w) {
 }
 
 function show(w) {
-  const [width, height] = drawWord($("#entry-glyphs"), w.code, 32);
+  const [width, height] = drawWord($("#entry-glyphs"), w.code, w.code.length > 1 ? 24 : 32);
   Object.assign($("#entry-glyphs").style, { width: `${width}px`, aspectRatio: `${width} / ${height}` });
   $("#entry-name").textContent = w.name;
   $("#entry-others").textContent = w.others.length ? `also ${w.others.join(", ")}` : "";
@@ -205,7 +206,10 @@ function show(w) {
   const listen = el("button", { type: "button", className: "listen", textContent: "Listen" });
   listen.addEventListener("click", () => speak(listen, [[w.code]], (now) => said.forEach((span, i) => span.classList.toggle("now", i === now?.i))));
   $("#entry-sound").replaceChildren(listen, el("i", {}, ...said.flatMap((span, i) => (i ? ["\u00ad", span] : [span]))));
-  $("#entry-lines").replaceChildren(...reading(w.code, w.ideas));
+  const single = w.code.length === 1;
+  $("#entry-means").replaceChildren(...explained(w));
+  $("#entry-lines").replaceChildren(...(single ? reading(w.code, w.ideas) : []));
+  $("#entry-pad").hidden = !single;
   $("#entry-pad").onclick = () => { $("#entry").close(); load(w.code); };
   $("#entry-tree").replaceChildren(...branch(w).childNodes);
   $("#entry-atoms").textContent = isCore(w) ? "" : atomsOf(w.atoms);
@@ -222,8 +226,8 @@ const firstWord = (caption) => (caption.match(/[A-Za-z][A-Za-z'-]*/g) ?? []).map
 
 // ---- The field at the top ----
 
-const core = words.filter((w) => isCore(w) && !/^(number|there are|\d|an? \d|-?\d)/.test(w.made));
-const fieldWords = core.map((_, i) => core[(i * 23 + core.findIndex((w) => w.name === "fear")) % core.length]);
+const core = [...ideas.keys()].map((name) => entry.get(name)).filter((w) => w?.code.length === 1);
+const fieldWords = core.map((_, i) => core[(i * 23 + core.findIndex((w) => w.name === "house")) % core.length]);
 let lit;
 function drawField() {
   const box = $("#field"), { width, height } = box.getBoundingClientRect();
@@ -250,7 +254,7 @@ function drawField() {
     path.classList.add("lit");
     if (!still) path.animate([{ clipPath: "inset(-10px 100% -10px -10px)" }, { clipPath: "inset(-10px)" }], { duration: 900, easing: "ease-out" });
     $("#lit b").textContent = w.name;
-    $("#lit span").textContent = w.made;
+    $("#lit span").textContent = `${capital(ideas.get(w.name).says)}.`;
     $("#lit").onclick = () => show(w);
     turn = (turn + 7) % shown.length;
   };
@@ -298,9 +302,9 @@ function tell(result) {
   if (playing?.button === $("#listen")) hush();
   now = result;
   const said = result.lines.map(([, w]) => w), marks = [];
-  const over = (s, w, glyph) => {
+  const over = (s, w, name) => {
     document.querySelectorAll("#write .on").forEach((n) => n.classList.remove("on"));
-    $("#spot").textContent = s === undefined ? "" : called(glyph) || said[s][w];
+    $("#spot").textContent = s === undefined ? "" : name || said[s][w];
     if (s === undefined) return;
     $(`#page [data-at="${s} ${w}"]`)?.classList.add("on");
     marks[s]?.[w]?.classList.add("on");
@@ -337,7 +341,7 @@ let sample = 0;
 $("#sample").addEventListener("click", () => { $("#source").value = data.samples[++sample % data.samples.length][0]; translate(); });
 $("#listen").addEventListener("click", () => speak($("#listen"), now.lines.map(([, , codes]) => codes), (here) => {
   follow($("#page"), here);
-  $("#spot").textContent = here ? `${called(now.lines[here.s][2][here.w][here.cell])}: ${syllable(here.sound)}` : "";
+  $("#spot").textContent = here ? `${wordsIn(now.lines[here.s][2][here.w])[here.cell].said}: ${syllable(here.sound)}` : "";
 }));
 $("#save").addEventListener("click", () => {
   const page = $("#page svg").cloneNode(true), pad = 24, w = +page.getAttribute("width") + 2 * pad, h = +page.getAttribute("height") + 2 * pad;
@@ -389,8 +393,39 @@ function reading(key, from = []) {
     return el("li", {}, mark, el("b", { textContent: data.events[c.charCodeAt(0) - 97] }), el("span", { textContent: `${owners.length && from.length > 1 ? `From ${owners.join(" and ")}. ` : ""}Without it: ${left ?? wrongWith(rest)[0]}.` }));
   });
 }
-/** Opens the word that a glyph stands for. */
-const open = (key) => { const w = entry.get(glyphOf(key)[0]); if (w && !grammar.has(glyphOf(key)[0])) show(w); };
+const capital = (some) => some[0].toUpperCase() + some.slice(1);
+/** What happens in any shape, in plain words and in the order of time. */
+function tale(key) {
+  const places = ["the outside", "the edge", "the inside"], steps = [[], [], [], [], []];
+  for (const [a, b, c, d] of [...glyphOf(key)[2]].map(lineOf)) {
+    const [p, q] = [places[b], places[d]];
+    steps[a + c].push(a === c ? `${places[Math.min(b, d)]} touches ${places[Math.max(b, d)]}` : b === d ? (b === 1 ? "the edge holds" : `${p} stays as it is`) : b + d === 1 ? (b ? "something leaves the edge for the outside" : "something comes from the outside to the edge") : b === 1 ? "something goes in from the edge" : "something comes from the inside to the edge");
+  }
+  return steps.map((some, i) => some.length && `${["At the start", "Then", "Now", "After that", "In the end"][i]}, ${some.join(", and ")}.`).filter(Boolean).join(" ");
+}
+/** What a word comes to: its own explanation if it's an idea, or those of its ideas. */
+function explained(w) {
+  if (ideas.has(w.name)) return [el("p", { className: "gist", textContent: `${capital(ideas.get(w.name).says)}.` })];
+  return [el("ul", { className: "madeof" }, ...[...new Set(w.ideas)].filter((name) => ideas.has(name)).map((name) => {
+    const small = svg("svg", { "aria-hidden": "true" });
+    drawWord(small, ideas.get(name).key, 10);
+    return el("li", {}, small, el("p", {}, el("b", { textContent: name }), ` ${ideas.get(name).says}`));
+  }))];
+}
+const turnKey = (key) => keyAt.get([...glyphOf(key)[2]].map((c) => turnedOver.get(c)).sort().join(""));
+/** The words that are written as a row of ideas. */
+const rows = new Map(words.filter((w) => w.code.length > 1).flatMap((w) => [[w.code, [w, ""]], [[...w.code].map(turnKey).join(""), [w, ", upside down"]]]));
+/** For each glyph of a text, the word that it belongs to and what it's called. */
+function wordsIn(code) {
+  const keys = [...code], out = [];
+  while (out.length < keys.length) {
+    const at = out.length, name = glyphOf(keys[at])[0], n = name.startsWith("joined-") ? +name.slice(-1) + 1 : 1, row = rows.get(keys.slice(at, at + n).join(""));
+    for (let i = 0; i < n; i++) out.push(row ? { w: row[0], said: row[0].name + row[1] } : { w: grammar.has(name) ? undefined : entry.get(name), said: called(keys[at]) });
+  }
+  return out;
+}
+/** Opens the word that a glyph belongs to. */
+const open = (w) => w && show(w);
 
 // ---- The pad ----
 
@@ -416,10 +451,10 @@ function drawPad() {
     const why = wrongWith(lines);
     box.replaceChildren(el("h3", { textContent: "Not a glyph yet" }), el("p", { textContent: `${why.map((some, i) => (i ? some : some[0].toUpperCase() + some.slice(1))).join(", and ")}.` }));
   } else if (grammar.has(plain)) {
-    box.replaceChildren(el("h3", { textContent: plain }), el("p", { textContent: `Grammar: ${grammar.get(plain)}. It’s the same upside down, so it isn’t about any thing.` }));
-  } else if (w || ideas.has(plain)) {
-    box.replaceChildren(el("h3", { textContent: name }), el("p", {}, ...(w ? linked(w.made, show) : [ideas.get(plain).says]), turned ? " Upside down, it’s said about the other one." : ""),
-      ...(ideas.has(plain) && w ? [el("p", { textContent: `As an idea: ${ideas.get(plain).says}.` })] : w ? [el("p", { textContent: `Made of ${w.ideas.join(", ")}.` })] : []));
+    box.replaceChildren(el("h3", { textContent: plain }), el("p", { className: "gist", textContent: `${capital(grammar.get(plain))}${/[?.]$/.test(grammar.get(plain)) ? "" : "."}` }), el("p", { textContent: `It’s the same upside down, so it isn’t about any thing.` }));
+  } else if (w) {
+    box.replaceChildren(el("h3", { textContent: name }), ...(turned ? [el("p", { textContent: `Upside down, inside and outside trade places. So this is ${plain}, said about the other one:` })] : []), ...explained(w),
+      ...(ideas.has(plain) ? [] : [el("p", { textContent: tale(key) })]), el("p", { className: "exact" }, "Exactly: ", ...linked(w.made, show)));
   } else {
     const all = data.lines.map((_, i) => String.fromCharCode(97 + i));
     const near = new Map();
@@ -430,7 +465,9 @@ function drawPad() {
         if (k && entry.has(glyphOf(k)[0]) && !grammar.has(glyphOf(k)[0]) && !near.has(called(k))) near.set(called(k), k);
       }
     }
-    box.replaceChildren(el("h3", { className: "alien", textContent: "No human word" }), el("p", { textContent: `This happens too, but none of the ${words.length.toLocaleString("en")} words in the dictionary is for it. Its lines still say what it is.` }),
+    const inside = [...ideas.values()].filter((idea) => [...glyphOf(idea.key)[2]].every((c) => lines.includes(c)));
+    box.replaceChildren(el("h3", { className: "alien", textContent: "No human word" }), el("p", { className: "gist", textContent: tale(key) }), el("p", { textContent: "This can happen too, but no word is for it." }),
+      ...(inside.length ? [el("p", { textContent: `In it: ${inside.map((idea) => `${idea.name} (${idea.says})`).join("; ")}.` })] : []),
       ...(near.size ? [el("p", {}, "One line away: ", ...[...near].slice(0, 8).flatMap(([said, k], i) => { const button = el("button", { type: "button", className: "word", textContent: said }); button.addEventListener("click", () => load(k)); return [i ? " · " : "", button]; }))] : []));
   }
   $("#lines").replaceChildren(...(key ? reading(key, w ? w.ideas : []) : [...lines].map((c) => el("li", { className: "bare" }, el("b", { textContent: data.events[c.charCodeAt(0) - 97] })))));
@@ -476,7 +513,7 @@ $("#clear").addEventListener("click", () => { drawnLines = new Set(); drawPad();
 $("#say").addEventListener("click", () => speak($("#say"), [[keyAt.get([...drawnLines].sort().join(""))]]));
 for (const [box, some] of [["#ideas", data.ideas], ["#grammar", data.grammar]]) {
   $(box).append(...some.map(([name, says, key]) => {
-    const small = svg("svg", { "aria-hidden": "true" }), button = el("button", { type: "button", title: says }, small, name);
+    const small = svg("svg", { "aria-hidden": "true" }), button = el("button", { type: "button" }, small, el("span", {}, el("b", { textContent: name }), says));
     drawWord(small, key, 10);
     button.dataset.key = key;
     button.addEventListener("click", () => load(key));
@@ -495,7 +532,7 @@ function more() {
   $("#grid").append(...some.map((w) => {
     const glyphs = svg("svg", { "aria-hidden": "true", preserveAspectRatio: "xMinYMid meet" });
     drawWord(glyphs, w.code, 10);
-    const card = el("button", { type: "button", className: "card" }, glyphs, el("b", { textContent: w.name }), el("span", { className: isCore(w) ? "says" : "", textContent: w.made }));
+    const card = el("button", { type: "button", className: "card" }, glyphs, el("b", { textContent: w.name }), el("span", { className: isCore(w) || ideas.has(w.name) ? "says" : "", textContent: ideas.get(w.name)?.says ?? w.made }));
     card.addEventListener("click", () => show(w));
     return card;
   }));
@@ -536,9 +573,9 @@ function drawTale() {
 
   data.story.forEach(([, said, codes, says], i) => {
     const article = $("#tale").children[i], note = article.querySelector("p");
-    const over = (s, w, glyph) => {
+    const over = (s, w, name) => {
       article.querySelectorAll(".on").forEach((n) => n.classList.remove("on"));
-      note.textContent = s === undefined ? says : `${called(glyph)}, in ${said[w]}`;
+      note.textContent = s === undefined ? says : `${name}, in ${said[w]}`;
       if (s !== undefined) article.querySelector(`[data-at="${s} ${w}"]`).classList.add("on");
     };
     drawText(article.firstChild, [codes], 12, over, open);

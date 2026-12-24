@@ -41,7 +41,7 @@ def code(latis, sentences):
     out, known = [], 1
     for texts in sentences:
         rows, known = grids.by_text(latis, texts, known)
-        out.append(["".join(GLYPHS[grids.signs().glyph(sign)] for sign in some) for some in rows])
+        out.append(["".join(GLYPHS[shape] for sign in some for shape in grids.signs().glyphs(sign)) for some in rows])
     return out
 
 
@@ -86,7 +86,7 @@ def data():
         if other != name:
             others.setdefault(name, []).append(other)
     number = {atom: f"{n:x}" for n, atom in enumerate([a for a, _ in latis.atoms] + [b for _, b in reversed(latis.atoms)])}
-    words = [[name, others.get(name, []), latis.says[name] if name in latis.core else latis.made[name], GLYPHS[signs.shape[name]], " ".join(latis.spelling[name]), latis.topic.get(name, "core"), "".join(number[atom] for atom in latis.words[latis.find(name)])]
+    words = [[name, others.get(name, []), latis.says[name] if name in latis.core else latis.made[name], "".join(GLYPHS[shape] for shape in signs.glyphs((name, False))), " ".join(latis.spelling[name]), latis.topic.get(name, "core"), "".join(number[atom] for atom in latis.words[latis.find(name)])]
              for name in sorted([*latis.core, *latis.made], key=str.lower) if latis.topic.get(name) != "families" and (name in latis.spelling)]
     points, glyphs = drawings()
     story = grids.story(latis)

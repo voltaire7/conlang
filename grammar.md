@@ -5,7 +5,7 @@ What each part of grammar does in Latis, where the idea is also found, and where
 | Feature | In Latis | Compare |
 |---|---|---|
 | **Kinds of words** | There's one kind. Every word is a claim, and can stand for a thing, a quality or an event. | Straits Salish and Mundari were said to be like this, but [that is disputed](https://doi.org/10.1515/lity.2005.9.3.351) |
-| **Order in a word** | A word is one glyph. Its ideas are listed from the special to the general: *far, see, tool* is a telescope. In its definition, an atom comes before what it takes. | English compounds, and Polish notation |
+| **Order in a word** | A common word is one glyph, and a rare one is a row of ideas. They go from the special to the general: *far, see, tool* is a telescope. In its definition, an atom comes before what it takes. | English compounds, and Polish notation |
 | **Order in a sentence** | Free. All words of a sentence are true at once. | Sanskrit, where endings and not order say who does what |
 | **Who does what** | Two pointers, *x* and *y*. Every word has a usual shape: *man* is about one thing, *see* about two, *want* about someone and a clause. Signs in front of the word say what differs from that. | the valency of verbs, in every language |
 | **Names, counts** | Numbers below zero name someone, numbers above it count. | [Lojban](https://lojban.org/publications/cll/) also keeps the two apart |

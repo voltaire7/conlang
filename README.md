@@ -1,6 +1,6 @@
 # Latis
 
-Latis is a constructed language where every line of a glyph is something that happens. A word is one glyph: a few lines between outside and inside, before and after. Take one line away, and it's another event. So it's dense, about seven glyphs for a sentence, and still built from pieces that mean something.
+Latis is a constructed language where every line of a glyph is something that happens. A common word is one glyph: a few lines between outside and inside, before and after. Take one line away, and it's another event. So it's dense, about seven glyphs for a sentence, and still built from pieces that mean something.
 
 This is a whole story, *Rex and the snow*:
 
@@ -37,26 +37,36 @@ The rules for shapes are rules for events as well:
 - no lines cross, and there are no closed loops: it never goes around in a circle
 - at most three lines meet at a point, and at most two corners are sharp
 
-A program finds every shape that follows them, 12,098 in all, and each says something different. 10,166 of them are used for words and grammar. The other 1,932 are events too, but no word in the dictionary is for them. On the website you can draw lines and see what you get.
+A program finds every shape that follows them, 12,098 in all, and each says something different. 2,971 of them have a word or a bit of grammar. The other 9,127 are events too, but no word in the dictionary is for them. On the website you can draw lines and see what you get.
 
 **Turn a glyph upside down**, and inside and outside trade places. In a sentence, that means that the word is about the other one: *see* becomes "is seen by". **In a mirror**, time runs backwards: *give* and *take*, *begin* and *end*, *make* and *break*, *hot* and *cold* are mirror images.
 
 ### Words from ideas
 
-126 ideas got their lines by hand, by asking what happens in each. They're in [`events.txt`](events.txt). Every other word is made of ideas, and its glyph is made of their lines:
+126 ideas are the beginning. I chose their lines by judgment, by asking what happens in each, and [`events.txt`](events.txt) has them with an explanation. All other words are made of these ideas, and there are two ways to write that.
+
+**About 1,460 common words are one glyph.** It's made only of lines that its ideas have:
 
 | Word | Ideas |
 |---|---|
 | window | house, light |
 | night | dark, day |
-| cry | pain, water |
-| telescope | far, see, tool |
+| teacher | give, learn, someone |
 
-Two or three ideas mostly have more lines than fit into one glyph. So a program shares out the shapes: every word gets one of its own, with as many of its ideas' lines as possible. 4,260 of these 4,933 words have only lines from their ideas. The other 673 have one line that isn't from any of them, because too many words have similar ideas.
+Two or three ideas mostly have more lines than fit into one glyph, so some are left out. A program chooses which, so that the shape looks more like this word's ideas than like those of any other common word. That works for nine in ten.
+
+**The other 3,600 words are a row of whole ideas**, after a sign that says how many. You can read these without ever having seen the word:
+
+| Word | Glyphs |
+|---|---|
+| telescope | *joined-3*, *far*, *see*, *tool* |
+| nightclub | *joined-3*, *dark*, *play*, *house* |
+
+So the words that are used all the time are short and have to be learned, as in most languages, and the rare ones explain themselves.
 
 What the lines say always follows from where they are. That an event is called *house* was a choice, and another one may fit it just as well.
 
-**Can you guess the words?** Partly. A language model that had never seen Latis got the ideas with their lines, and the bare lines of 80 words. With five words to choose from, it got 22 of 40 right, where luck would give 8. With nothing to choose from and three guesses, it only named 2 of 40, *floor* and *alone*, and once *teach* for *teacher*. When a glyph showed two whole blocks and the model got their names, it named 56 of 100. So a glyph says what kind of event a word is, but not which one: 126 ideas can be combined in far more ways than there are shapes.
+**Can you guess the words?** Partly. A language model that had never seen Latis got the ideas with their lines, and then words to guess, with three tries for each. It named 13 of 40 rare words from their row of ideas, and 5 of 40 common words from their one glyph. With five words to choose from, it got 22 of 40 of the common ones, where luck would give 8. When every word was one glyph, it named only 2 of 40. So a single glyph says what kind of event a word is, but mostly not which one.
 
 Every glyph is drawn to fill a square. Its outer lines lie flat along the sides, and slanted lines are cut off flat where they reach one.
 
@@ -68,7 +78,7 @@ A text is one big grid, filled from side to side. There's no space between glyph
 
 A sentence is always about two things, and at first those are *x* and *y*. Words follow, in almost any order, and each is about the first one, or upside down about the other. So "it sees the other, and the other is old" is two glyphs: *see*, and *old* upside down.
 
-48 shapes are the same upside down. Inside and outside are alike in them, so they can't be about one thing or the other, and they are the grammar. 44 are used:
+48 shapes are the same upside down. Inside and outside are alike in them, so they can't be about one thing or the other, and they are the grammar. 47 are used:
 
 | Signs | They say |
 |---|---|
@@ -80,12 +90,13 @@ A sentence is always about two things, and at first those are *x* and *y*. Words
 | *not*, *potential*, *predecessor* … | this holds for the next claim: not, can, before |
 | *all-2*, *all-3*, *all-4* | the next two, three or four claims belong together |
 | *is-it-so*, *do-this* | a question, a command |
+| *joined-2*, *joined-3*, *joined-4* | the next two, three or four ideas are one word |
 
 All of these stand in front. Many words need none, because every word has a usual shape: *man* is about one thing, *see* is about two, *want* is about someone and a clause, and *because* is about two clauses.
 
 Digits are ideas after *number-of*: *without* is 0, *single* is 1, *different* is 2. The last digit is upside down, so you can see where the number ends.
 
-A sentence takes 7.3 glyphs on average, over the 2,510 test sentences of the translator. With the empty cell, that's 8.3 cells. When a glyph held two half-blocks, it was 8.8 and 9.8. When it held atoms, it was 20 and 23.
+A sentence takes 7.3 glyphs on average in the 2,510 test sentences of the translator, and an empty cell. Their words were all picked to be short, though. In 4,320 other sentences it's 8.1. When every word was one glyph, those took 7.7, so words that are easier to read cost about half a glyph.
 
 ## The atoms
 
@@ -238,7 +249,7 @@ Every glyph is two syllables: its upper half, which is the lines that touch the 
 
 The consonant pairs are *p* / *b*, *t* / *d*, *k* / *g*, *s* / *z*, *f* / *v*, *ch* / *j*, *l* / *r* and *w* / *y*. The vowels are as in Italian, *ai* is as in *Thai* and *au* as in *Audi*. The 11 halves that are their own mirror image end in a weak vowel, *ë*, like the *a* in *sofa*. If two halves can be joined in more than one way, a weak syllable between them says which.
 
-The first syllable of a glyph is stressed. A word has 2.2 syllables on average, and 3 at most.
+The first syllable of a glyph is stressed. A common word has two or three syllables, and one that is a row of ideas has more, up to 14.
 
 [`sounds.py`](sounds.py) turns any sentence into sound, and the sound back into words. The website says everything aloud.
 
@@ -275,7 +286,7 @@ You need Python 3.9 or newer, and nothing else.
 ./translate.py test             # try all the test sentences
 ```
 
-To add a word, put a line in one of the files in `dictionary/`, such as `seed = successor plant`, give it ideas in `spelling.txt`, such as `seed = begin plant`, and run `./translate.py arrange`, which finds lines for it, and `./dictionary.py`. To change the core, put a line in `grids.txt`, such as `old = excess predecessor x : a lot came before it`. To write a text, change `grids-story.txt`. Then run `./grids.py`.
+To add a word, put a line in one of the files in `dictionary/`, such as `seed = successor plant`, give it ideas in `spelling.txt`, such as `seed = begin plant`, and run `./translate.py arrange`, which finds lines for it if it's a common word, and `./dictionary.py`. To change the core, put a line in `grids.txt`, such as `old = excess predecessor x : a lot came before it`. To write a text, change `grids-story.txt`. Then run `./grids.py`.
 
 ## What it can't do yet
 
@@ -287,7 +298,7 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 - **The translator gets lost** in long sentences, with four people at once, and in words with two meanings. It says what it left out, and often where it could have misread something, but not always.
 - **"Neither true nor false" is a contradiction.** *True* and *false* leave no room between them.
 - **You have to learn the glyphs.** The lines say what kind of event a word is, but many events are alike. *Fire* and *light* could both have been something else.
-- **There's little room left for grammar.** 44 of the 48 shapes that are the same upside down are taken.
+- **There's little room left for grammar.** 47 of the 48 shapes that are the same upside down are taken.
 - **Nobody has read or heard it yet but a program.** The sounds were chosen to be easy to tell apart, but no one has tried to learn them.
 
 ## Files
@@ -295,7 +306,8 @@ To add a word, put a line in one of the files in `dictionary/`, such as `seed = 
 | File | What's in it |
 |---|---|
 | `events.txt` | the ideas and the grammar, and which lines each one has |
-| `spelling.txt` | the ideas and the lines of every word |
+| `spelling.txt` | the ideas of every word, and the lines of the common ones |
+| `common.txt` | everyday words that are one glyph, besides those in the test sentences |
 | `grids.txt` | the atoms and the core words |
 | `sounds.py` | how words sound, and the voice for the website |
 | `grids-story.txt` | the story, with English |

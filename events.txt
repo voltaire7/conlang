@@ -10,8 +10,8 @@
 #
 #   idea = its lines : what they come to
 #
-# A word is made of one or more ideas, and its glyph is made of their lines: spelling.txt
-# says which. A digit in brackets is what an idea means after "number-of".
+# A word is made of one or more ideas. If it's used a lot, it is one glyph, made of their
+# lines. If not, it is a row of whole ideas. spelling.txt says which. A digit in brackets is what an idea means after "number-of".
 
 house = o1e2 e2i2 i2i3 i2e3 : what comes in stays, and can get out again (4)
 road = o1e2 e2o3 e2i2 : what comes from outside goes on outside
@@ -148,7 +148,7 @@ eat = o1e2 e2o3 e2i3 : of what comes, a part stays inside and the rest is gone
 grow = i1i2 i1e2 o1e2 e2i3 : the inside stays, and what comes is added to it
 
 # Grammar: shapes that are the same upside down. Inside and outside are alike in them, so
-# they aren't about any thing. There are 48 of these, and four don't mean anything yet.
+# they aren't about any thing. There are 48 of these, and one doesn't mean anything yet.
 
 x-y = o2e2 e2i2 o1o2 i1i2 o2o3 i2i3 : two go on side by side and touch: the one and the other
 x-third = o1e2 i1e2 o1o2 i1i2 o2o3 i2i3 : now it's about the one and a third
@@ -194,3 +194,6 @@ below-0 = o1e1 e1i1 e1e2 e2e3 o3e3 e3i3 o2o3 i2i3 : a number below 0 comes next:
 and = e1i1 i1i2 i2i3 o1e1 o1o2 o2o3 e1e2 e2e3 : the next two amounts, times each other
 called = o1e2 i1e2 o1o2 i1i2 o2o3 i2i3 e2e3 : a name, made from the next claim
 only = e1e2 e2o3 e2i3 o1o2 i1i2 o2o3 i2i3 : no claim, only who or what
+joined-2 = o1o2 i1i2 o2e3 i2e3 : the next two ideas are one word
+joined-3 = o1o2 o1e2 i1e2 i1i2 e2e3 o3e3 e3i3 : the next three ideas are one word
+joined-4 = o1o2 e1e2 i1i2 o2o3 e2e3 i2i3 o3e3 e3i3 : the next four ideas are one word

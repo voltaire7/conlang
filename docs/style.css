@@ -107,6 +107,18 @@ code, .atoms, .gloss code { font: 13.5px/1.9 var(--mono); overflow-wrap: anywher
 #pad .whole { fill: var(--line); }
 #pad .loose { fill: none; stroke: #ffb35d; stroke-width: .14; stroke-linecap: round; }
 #pad path, #pad circle { pointer-events: none; }
+.told .gist, #entry-means .gist { font-size: 22px; line-height: 1.35; color: var(--text) !important; max-width: 26em; margin-top: 10px !important; }
+.told .exact { font: 14px/1.7 var(--mono); }
+.madeof { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.madeof li { display: grid; grid-template-columns: 26px 1fr; gap: 14px; align-items: center; }
+.madeof svg { width: 26px; }
+.madeof svg path, #ideas svg path, #grammar svg path { fill: var(--line); }
+.told .madeof li p, .madeof p { margin: 0 !important; color: var(--soft); line-height: 1.4; }
+.madeof b { font-weight: 400; color: var(--bright); margin-right: 8px; }
+#ideas, #grammar { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+#ideas button, #grammar button { text-align: left; font-size: 14px; line-height: 1.35; color: var(--soft); align-items: flex-start; }
+#ideas svg, #grammar svg { flex: none; width: 26px; margin-top: 3px; }
+#ideas b, #grammar b { display: block; font-weight: 400; font-size: 17px; color: var(--bright); }
 .tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
 .tools button { padding: 10px 14px; border: 1px solid var(--rule); font-size: 15px; }
 .tools button:hover { color: var(--line); background: #071407; }
@@ -127,7 +139,7 @@ details { margin-top: 34px; }
 summary { cursor: pointer; font-size: 21px; color: var(--text); }
 summary:hover { color: var(--line); }
 details p { margin-top: 8px; max-width: 46em; color: var(--soft); }
-details .family { max-height: 420px; overflow: auto; }
+details .family { max-height: 560px; overflow: auto; }
 .family button[aria-pressed=true] { background: #0f3a14; color: var(--bright); }
 .aside { margin-top: 44px; max-width: 46em; color: var(--soft); }
 .family { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
