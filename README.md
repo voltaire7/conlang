@@ -37,7 +37,7 @@ The rules for shapes are rules for events as well:
 - no lines cross, and there are no closed loops: it never goes around in a circle
 - at most three lines meet at a point, and at most two corners are sharp
 
-A program finds every shape that follows them, 12,098 in all, and each says something different. 3,305 of them have a word or a bit of grammar. The other 8,793 are events too, but no word in the dictionary is for them. On the website you can draw lines and see what you get.
+A program finds every shape that follows them, 12,098 in all, and each says something different. 3,605 of them have a word or a bit of grammar. The other 8,493 are events too, but no word in the dictionary is for them. On the website you can draw lines and see what you get.
 
 **Turn a glyph upside down**, and inside and outside trade places. In a sentence, that means that the word is about the other one: *see* becomes "is seen by". **In a mirror**, time runs backwards: *give* and *take*, *begin* and *end*, *make* and *break*, *hot* and *cold* are mirror images.
 
@@ -45,7 +45,7 @@ A program finds every shape that follows them, 12,098 in all, and each says some
 
 126 ideas are the beginning. I chose their lines by judgment, by asking what happens in each, and [`events.txt`](events.txt) has them with an explanation. All other words are made of these ideas, and there are two ways to write that.
 
-**About 1,630 common words are one glyph.** It's made only of lines that its ideas have:
+**About 1,780 common words are one glyph.** It's made only of lines that its ideas have:
 
 | Word | Ideas |
 |---|---|
@@ -55,7 +55,7 @@ A program finds every shape that follows them, 12,098 in all, and each says some
 
 Two or three ideas mostly have more lines than fit into one glyph, so some are left out. A program chooses which, so that the shape looks more like this word's ideas than like those of any other common word. That works for nine in ten.
 
-**The other 5,400 words are a row of whole ideas**, after a sign that says how many. You can read these without ever having seen the word:
+**The other 6,800 words are a row of whole ideas**, after a sign that says how many. You can read these without ever having seen the word:
 
 | Word | Glyphs |
 |---|---|
@@ -104,7 +104,7 @@ All of these stand in front. Many words need none, because every word has a usua
 
 Digits are ideas after *number-of*: *without* is 0, *single* is 1, *different* is 2. The last digit is upside down, so you can see where the number ends.
 
-A sentence takes 7.3 glyphs on average in the 2,552 test sentences of the translator, and an empty cell. Their words were all picked to be short, though. In 4,337 other sentences it's 8.1. When every word was one glyph, those took 7.7, so words that are easier to read cost about half a glyph.
+A sentence takes 7.2 glyphs on average in the 2,618 test sentences of the translator, and an empty cell. Their words were all picked to be short, though. In 4,351 other sentences it's 8.1. When every word was one glyph, those took 7.7, so words that are easier to read cost about half a glyph.
 
 ## The atoms
 
@@ -180,7 +180,7 @@ How that compares with other languages, and with Sanskrit most of all, is in [`g
 
 ## The dictionary
 
-The story needs 76 words. [`dictionary/`](dictionary) adds about 7,000 more, and 2,400 other names for them. They're made from each other, but never in a circle, so every one of them unfolds into atoms:
+The story needs 76 words. [`dictionary/`](dictionary) adds about 8,500 more, and 2,800 other names for them. They're made from each other, but never in a circle, so every one of them unfolds into atoms:
 
 | Word | Made of | So it says |
 |---|---|---|

@@ -3,6 +3,35 @@
 # the word classes that macOS has for English, and corrected by hand.)
 
 adjectives:
+  absentminded abyssal acclaimed adjoining ageless airtight amorous analogous androgynous angelic anticlockwise ardent
+  argumentative armored armoured astute asymmetric averse avid avoidable balding bent bespoke bewitched blessed
+  blissful bloodthirsty bloody boastful bony bossy boundless boyish brainy brotherly burly bygone callous ceaseless
+  celestial celibate chaste childlike clad clockwise clothed coherent compliant concealed congenital conspicuous
+  copious cordless counterclockwise crusty cursed deafblind demented demonic derelict devilish devout diabolical
+  dilapidated dimwitted discernible discontented discourteous disheveled disorganized disparate disposable
+  dissatisfied dissimilar distrustful divorced domineering downhill downstream drab drinkable earnest edgy empirical
+  eponymous equivocal euphoric exposed extraterrestrial farsighted fatherless fearsome ferocious feverish fiendish
+  forlorn formidable friendless frigid fruitful gallant garbled gargantuan garrulous gaudy geriatric giddy girlish
+  girly glaring godlike godly gooey gory graceful gregarious grouchy gusty gutsy handcrafted handheld handmade handy
+  hapless haunted heartfelt hefty hereditary hidden hilly hoarse homegrown horny humorless humourless husky idiotic
+  immeasurable imperceptible impromptu inadvertent inborn incessant incoherent incomparable incomprehensible
+  inconsolable indecisive indolent inedible inescapable infantile inhabited inherited innermost insincere insolent
+  insufferable involuntary irreligious jobless jovial ladylike lanky lengthy lewd limber limitless lowermost luscious
+  lush lustful magnanimous malevolent malicious marshy matchless meandering measurable meek melancholic melancholy
+  melodious meticulous microscopic minimalist moonlit moronic motherless motherly motivated mournful multipurpose
+  murky mushy myopic myriad mythological nearsighted needless nefarious neighboring nimble noiseless nonsensical
+  noticeable noxious oblique oblivious obnoxious omnipresent omniscient opulent otherworldly outermost outlying
+  outsize overbearing overcrowded overhead overpriced oversized overworked painstaking pallid panicky peaceable petite
+  philanthropic pious pitiless placid pointy ponderous populated posh potable premeditated preventable promiscuous
+  prudish puritan quarrelsome queasy rabid ravishing recyclable redundant relentless renewable reticent reusable
+  rhythmic rudimentary sadistic sagacious saintly satanic savoury secondhand serrated shrewd sinuous slick slimy
+  slipshod sloppy somber speculative spiteful starry stinking stony subconscious subterranean subtropical succulent
+  superfluous surly sustainable swampy taciturn tacky tangy tanned tattered testy thriving timeless transient turbid
+  ubiquitous unambitious unaware unclothed unending unforeseen unfortunate ungainly ungodly unimaginative uninhabited
+  unintelligible unintentional unkempt unlimited unlucky unmistakable unnatural unnoticeable unobtrusive unpaid
+  unparalleled unplanned unproven unrecognizable unrivaled unselfish unsightly unsociable untimely unverified
+  unwavering unwelcoming unwieldy unwilling uphill upstream valiant verdant virile wakeful washable watchful wearable
+  weightless winding workless wounded wretched wrinkled wrinkly
   aboard aboriginal abysmal accountable acidic acoustic acute adaptable adept adjacent adjustable adorable
   advantageous adverse aesthetic affectionate affordable aged agile airborne akin allied almighty aloof alphabetical
   altruistic amateurish ambiguous ample antiquated antisocial apathetic appalling applicable appreciative apprehensive
@@ -156,6 +185,33 @@ adjectives and nouns:
   vegetarian violet virgin warm west white whole wild wrong young
 
 only verbs:
+  abdicate abhor abide abort absolve accredit adhere admonish affirm aggravate alleviate ameliorate amplify
+  anesthetize annex annihilate anoint appall appease apportion apprehend assassinate astonish astound atone attest
+  await baffle baptize belittle bequeath berate bewilder bicker blacken bludgeon blurt bombard braise brandish
+  brighten broaden browse bungle burp canvass capitulate capsize captivate careen certify characterize chastise
+  cheer-up christen circumcise cleanse clink coerce coincide commemorate comply compress comprise conform conjecture
+  conjure conscript contend convalesce convene converge correlate corroborate counteract covet cremate criminalize
+  crochet crumble cuckold curtail dampen darken debunk decimate deepen defame defecate deflate deform demean
+  demilitarize demonize demote denote depict depose derail deride dethrone differentiate disarm disband disdain
+  disembark disintegrate dissect dissipate diverge domesticate ejaculate elapse elicit elongate elope emancipate
+  embalm embroider encamp enchant enclose encompass encroach endeavor endeavour engulf enrage enslave ensue entail
+  enthrall envelop epitomize erect erode estrange etch evoke exacerbate exalt exasperate exemplify exert expel
+  exterminate extort extrapolate extricate fabricate falsify fasten flatten flog forage foretell gag galvanize gape
+  gawk gladden glisten globalize glorify glow gratify grope guzzle harden heckle hoodwink horrify hypnotize
+  hypothesize illuminate imbue impale impregnate incinerate incite indict induce industrialize inflate infringe
+  infuriate inoculate inscribe instill interpolate intersect irk jot juxtapose knead languish laze leer legitimize
+  lengthen lessen levitate linger lob loiter loosen magnify maim marinate masturbate maximize memorialize meow
+  mesmerize minimize mitigate mobilize modernise moisten molest mull muse mutilate mystify nationalize necessitate
+  negate normalize nullify obliterate ogle optimize pacify pee penalize penetrate perjure perplex pertain peruse
+  pillage pinpoint piss placate pluck poop postulate preside privatize procrastinate propel prophesy puke pummel
+  purify quadruple ramble ransack ravage reallocate rebut recant reclaim recoup rectify recuperate recur redistribute
+  refute rehabilitate relinquish reminisce renounce repent repudiate resuscitate retract reunite rewrite ripen rouse
+  ruminate salvage sanitize saturate saunter saute scavenge scorch scour scrawl sculpt scurry secede segregate sharpen
+  shear shrivel signify simulate singe sizzle skew skim slander slurp smolder smother smoulder snicker snooze soften
+  solder solidify somersault squabble squish standardize sterilize stiffen stir-fry stomp streamline subdivide
+  substantiate sulk sweeten swerve taint tamper teleport theorize thicken throttle tighten tinkle trample trespass
+  underpin unfasten unfold unleash unload unnerve unpack unwrap uphold urbanize urinate venerate vex vie vilify vouch
+  waive weaken weld whiten widen wield woo wring
   abbreviate abstain-from accumulate acquit activate administer affix align allocate allot allude amass amend annotate
   appraise approximate arouse auction-off authenticate authorize automate avenge awaken babble befriend beg-for
   begrudge behead besiege bestow blackmail blockade blow-up bolster boycott brainstorm breastfeed calibrate caress

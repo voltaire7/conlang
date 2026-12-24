@@ -1,6 +1,6 @@
 # Matter, the sky, the weather and the land.
 
-light, ray, glow = excess(fast)
+light, ray = excess(fast)
 dark, darkness, dim = deficit(light)
 bright, shining = excess(light)
 shadow, shade = dark place(x, solid(y))

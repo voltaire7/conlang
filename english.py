@@ -541,7 +541,8 @@ class English:
             name, _, words = part.partition(":")
             kinds[name.strip()] = set(words.split())
         self.adjectives, self.both, self.only_verbs = kinds["adjectives"], kinds["adjectives and nouns"], kinds["only verbs"]
-        self.verbs = {n for n in self.known if latis.topic.get(self.known[n]) in ("04-doing", "15-verbs", "19-more-verbs")} | THAT | TOVERBS | INGS | MAKE | set((
+        self.verbs = {n for n in self.known if latis.topic.get(self.known[n]) in ("04-doing", "15-verbs", "19-more-verbs", "24-even-more-verbs")} | THAT | TOVERBS | INGS | MAKE | set((
+            "mock tease detest pester retrieve conceive refrain inhabit coordinate foster reign intimidate thaw decay growl hum squeak rattle flicker dazzle glare murmur flush hatch splash limp idle triple mop plow plough "
             "turn-down turn-up break-down ski skate fall-for give-up get-up find-out own rest put-on take-off "
             "do ignite require absorb adapt adjust adopt advertise advise announce annoy appeal appear approach approve arise arrest ask assign avoid awaken bark become "
             "begin behave believe belong betray bite bleed bless blink blush boast boil bounce burn cancel care carve cause change cheat climb clothe "
