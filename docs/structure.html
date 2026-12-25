@@ -54,6 +54,9 @@ button { cursor: pointer; }
 .ladder p { line-height: 1.4; } .ladder span { display: block; font: 13px var(--sans); color: var(--soft); } .ladder b { display: block; font-weight: 400; font-size: 23px; color: var(--ink); } .ladder svg { display: block; width: 100%; max-width: 260px; fill: var(--ink); } .ladder text { font: 13px var(--sans); fill: var(--soft); text-anchor: middle; }
 .ladder .step { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .ladder .real { fill: none; stroke: var(--soft); stroke-width: 1.6; } .ladder svg circle.step { fill: none; }
 .proofs { margin-top: 16px; } .proofs p { display: grid; grid-template-columns: 260px 1fr; gap: 4px 30px; padding: 13px 0; border-top: 1px solid var(--rule); color: var(--soft); } .proofs b { font-weight: 400; font-size: 20px; color: var(--text); }
+.rainbow { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; margin: 26px 0 100px; font: 13px/64px var(--sans); color: var(--soft); } .rainbow i { font-style: normal; } #rainbow { position: relative; height: 64px; border-radius: 8px; }
+#rainbow button { position: absolute; top: 72px; transform: translateX(-50%); font: 14px/1.3 var(--sans); color: var(--soft); text-align: center; } #rainbow button::before { content: ""; position: absolute; left: 50%; top: -20px; width: 2px; height: 17px; background: #fff; } #rainbow b { display: block; font: 22px/1.2 var(--serif); color: var(--text); } #rainbow .orange { transform: translateX(-88%); } #rainbow .orange::before { left: 88%; } #rainbow .yellow { transform: translateX(-12%); } #rainbow .yellow::before { left: 12%; } #rainbow button:hover { color: var(--ink); }
+.mixed { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px 26px; margin-top: 16px; } .mixed button { display: flex; align-items: center; gap: 14px; color: var(--soft); } .mixed i { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--rule); } .mixed b { display: block; font-weight: 400; color: var(--text); } .mixed button:hover b { color: var(--ink); }
 .lesson { display: grid; gap: 14px; margin-top: 20px; max-width: 860px; } .lesson > div { justify-self: start; max-width: 88%; padding: 14px 20px 16px; border: 1px solid var(--rule); border-radius: 16px; background: var(--lift); } .lesson > .teacher { justify-self: end; border-color: #38503a; }
 .lesson span { font: 13px var(--sans); color: var(--soft); } .lesson .said { font-size: 20px; } .lesson .said .gone { font: inherit; color: var(--half); } .lesson .then { position: relative; margin-top: 5px; padding-left: 30px; } .lesson .then::before { content: "→"; position: absolute; left: 0; top: 1px; color: var(--ink); font-size: 20px; } .lesson .said button { border-color: transparent; } .lesson .said button:hover, .lesson .said .on { border-color: var(--ink); }
 .kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: 18px; }
@@ -63,6 +66,7 @@ button { cursor: pointer; }
 #field { display: block; width: 100%; margin-top: 18px; cursor: crosshair; }
 #name { min-height: 1.6em; margin-top: 10px; }
 #search { width: min(100%, 340px); margin-top: 14px; padding: 9px 15px; border: 1px solid var(--rule); border-radius: 30px; background: var(--lift); }
+@media (max-width: 560px) { .rainbow { grid-template-columns: 1fr; } .rainbow i { display: none; } #rainbow button { font-size: 11px; } #rainbow b { font-size: 16px; } #rainbow .green { transform: translateX(-28%); } #rainbow .green::before { left: 28%; } #rainbow .yellow { transform: translateX(-24%); } #rainbow .yellow::before { left: 24%; } }
 @media (max-width: 860px) { .base, .ladder > div, .proofs p { grid-template-columns: 1fr; } .two { grid-template-columns: 1fr; } .shown { position: static; max-height: none; order: -1; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
@@ -91,6 +95,12 @@ button { cursor: pointer; }
   <h2>What follows</h2>
   <p class="soft">Proved with nothing but the definitions and the rules. By hand: no program has checked these yet.</p>
   <div class="proofs" id="proofs"></div>
+
+  <h2>Colours are fractions</h2>
+  <p class="soft">From the darkest red to the last violet, the energy of light doubles once. A colour of the rainbow is how far along you are.</p>
+  <div class="rainbow" aria-hidden="true"><i>infrared</i><div id="rainbow"></div><i>ultraviolet</i></div>
+  <p class="soft">These aren’t in the rainbow. They are more than one fraction at once, or less light:</p>
+  <div class="mixed" id="mixed"></div>
 
   <h2>A lesson without names</h2>
   <p class="soft">A teacher and a student talk only in descriptions. An arrow means “is more precisely”. Tap a word to see what it means. Yellow words aren’t explained yet. There are fewer after the arrows than before them, but not none.</p>
@@ -195,6 +205,11 @@ function draw(fresh) {
   const top = Math.max(0, ...built.map((w) => w.level));
   $("#levels").replaceChildren(...Array.from({ length: top }, (_, i) => row(String(i + 1), built.filter((w) => w.level === i + 1))), ...(started.length ? [row("…", started)] : []));
   drawLesson();
+  const LOOK = { red: "#e32222", orange: "#ff8a1c", yellow: "#ffe32e", green: "#23c43f", blue: "#1f7bff", violet: "#7a2ce0", white: "#ffffff", grey: "#8b8f8a", black: "#000000", pink: "#ff9db0", brown: "#7a4312", purple: "#b02cc0" }, share = (text) => { const [a, b] = text.split("/"); return a / b; };
+  const bands = data.rules["The rainbow"].map(([name, far]) => ({ name, far, at: share(far) * 100 }));
+  $("#rainbow").style.background = `linear-gradient(90deg, #4a0505, ${bands.map(({ name, at }) => `${LOOK[name]} ${at}%`).join(", ")}, #2a0a52)`;
+  $("#rainbow").replaceChildren(...bands.map(({ name, far, at }) => { const node = el("button", { type: "button", className: name, title: words.get(name)?.says, onclick: () => { pick(name); $("#shown").scrollIntoView({ behavior: "smooth", block: "center" }); } }, el("b", { textContent: far }), name); node.style.left = `${at}%`; return node; }));
+  $("#mixed").replaceChildren(...["white", "grey", "black", "pink", "purple", "brown"].filter((name) => words.has(name)).map((name) => { const spot = el("i"); spot.style.background = LOOK[name]; return el("button", { type: "button", onclick: () => { pick(name); $("#shown").scrollIntoView({ behavior: "smooth", block: "center" }); } }, spot, el("span", {}, el("b", { textContent: name }), plain(words.get(name).says))); }));
   $("#ladder").replaceChildren(...data.rules["The ladder of numbers"].map(([name, fresh, asked, lost], i) => el("div", {}, numbers_(i), el("p", { className: "who" }, el("b", { textContent: name }), fresh), el("p", {}, el("span", { textContent: "Needed for" }), asked), el("p", {}, el("span", { textContent: lost ? "What gets lost" : "" }), lost ?? ""))));
   $("#proofs").replaceChildren(...data.rules["What follows"].map(([name, says]) => el("p", {}, el("b", { textContent: name.replace(/-(?=\d)/g, "−") }), says.replace(/-(?=\d)/g, "−"))));
   const list = (title, some) => el("div", {}, el("h3", { textContent: title }), el("ul", {}, ...some.map((one) => el("li", { textContent: one }))));

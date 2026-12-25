@@ -59,6 +59,15 @@ i × i = -1 | Times i is a quarter turn. Do it twice, and it's a half turn, whic
 The square root of 2 is no fraction | Say it's a : b, with both as small as they can be. Then a × a is 2 × b × b, so a is even. Say a is 2 × c. Then b × b is 2 × c × c, so b is even, too. But then both could be smaller.
 The ladder ends | Eight dimensions work as well, the octonions. But there it makes a difference which steps you take together first, and that breaks what is always true.
 
+## The rainbow
+# colour | how far from the least visible energy to double that energy
+red | 1/10
+orange | 1/3
+yellow | 3/8
+green | 1/2
+blue | 2/3
+violet | 9/10
+
 ## A lesson
 # A teacher and a student talk without names: no "gravity", no "space-time", no "star". There
 # are only descriptions, and "->" means "is more precisely".
@@ -181,10 +190,30 @@ particle = quantum of a field
 interaction = field of a symmetry
 electromagnetic-field = field of circle symmetry
 photon = quantum of the electromagnetic-field
-colour = photon energy in three dimensions | three dimensions
 strong-force = field of three circle symmetry
 gluon = quantum of the strong-force
 gravity = curved space-time
+
+## Colours
+light = many photons
+visible-light = light with energy from one to two
+half = one of two same parts
+colour = fraction of visible-light | three dimensions
+red = one tenth of visible-light
+orange = one third of visible-light
+yellow = three eighths of visible-light
+green = half of visible-light
+blue = two thirds of visible-light
+violet = nine tenths of visible-light
+infrared = light with less energy than visible-light
+ultraviolet = light with more energy than visible-light
+white = all visible-light
+black = no light
+grey = less white
+dark = less light
+pink = red and white
+brown = dark orange
+purple = red and blue, without green
 
 ## Matter
 electron = particle with mass and negative charge | negative point

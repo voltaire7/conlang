@@ -24,7 +24,7 @@ class Problem(Exception):
     pass
 
 
-RULES = {"What you may do": [], "What is always true": [], "Rules you can add": [], "The ladder of numbers": [], "What follows": [], "A lesson": []}
+RULES = {"What you may do": [], "What is always true": [], "Rules you can add": [], "The ladder of numbers": [], "What follows": [], "The rainbow": [], "A lesson": []}
 
 
 def read():
