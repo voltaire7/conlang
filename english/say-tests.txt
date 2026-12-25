@@ -3108,3 +3108,4 @@ My grandfather planted this tree when he was a boy. = I have grandfather make th
 The more people came, the louder it became. = this many become loud if> people many come
 Without a word she closed the book. = woman make book closed without> word
 Rain is good for the fields. = rain good to> field
+A photon is light. = energy point light
