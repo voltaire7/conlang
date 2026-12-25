@@ -1,6 +1,6 @@
 # The words in english/structure.txt that the owner of the project said are good, with their
 # definition at that time. All others still need work, and so does a good one once its
-# definition changes. "tools/structure.py good WORD ..." adds words, "bad WORD ..." takes them out.
+# definition changes. The foundation comes later. "tools/structure.py good WORD ..." adds words, "bad WORD ..." takes them out.
 #
 #   word = definition | another definition
 

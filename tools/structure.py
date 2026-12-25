@@ -114,14 +114,14 @@ def line(name):
 def good():
     """The words that were said to be good and still have the same definition."""
     lines = {one.strip() for one in (HERE / "english/good.txt").read_text().splitlines() if one.strip() and one[0] != "#"}
-    foundation, words, _ = read()
-    return {name for name in (*foundation, *words, *SMALL, *NUMBERS) if line(name) in lines}
+    words = read()[1]
+    return {name for name in (*words, *SMALL, *NUMBERS) if line(name) in lines}
 
 
 def judge(names, are_good):
     path = HERE / "english/good.txt"
-    foundation, words, _ = read()
-    if wrong := [name for name in names if name not in foundation and name not in words and name not in SMALL | NUMBERS]:
+    words = read()[1]
+    if wrong := [name for name in names if name not in words and name not in SMALL | NUMBERS]:
         raise Problem(f"there's no word {', '.join(wrong)}")
     lines = [one for one in path.read_text().splitlines() if one[:1] == "#" or one.split(" = ")[0].strip() not in names]
     path.write_text("\n".join([*lines, *(line(name) for name in names if are_good)]) + "\n")
@@ -156,8 +156,8 @@ def main(args):
         gone = [len([part for part in used(one, names) if part not in names and part not in NUMBERS]) for _, says in RULES["A lesson"] for one in says.split(" -> ")[:1] if " -> " in says], [len([part for part in used(one, names) if part not in names and part not in NUMBERS]) for _, says in RULES["A lesson"] for one in says.split(" -> ")[-1:] if " -> " in says]
         print(f"In the lesson, {sum(gone[0])} unexplained words stand before the arrows, and {sum(gone[1])} after them.")
     print(f"{built} words are explained down to the foundation, and {len(level) - built} are started. {len({*Vocabulary().kind, *level})} words in all.")
-    foundation, words, _ = read()
-    print(f"{len(good())} are good, and {len({*foundation, *words, *SMALL, *NUMBERS}) - len(good())} need work.")
+    words = read()[1]
+    print(f"{len(good())} are good, and {len({*words, *SMALL, *NUMBERS}) - len(good())} need work.")
     for one, names in shared().items():
         print(f"  \"{one}\" can mean {', '.join(names)}")
     if missing:
