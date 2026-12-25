@@ -88,7 +88,7 @@ Teacher | yes.
 
 ## Mathematics
 different = opposite of same
-order = one step after another
+order = one step after another | structure without chaos
 back = opposite step
 repeat = step after the same step
 number = repeated steps | how many
@@ -105,9 +105,9 @@ real = without gaps
 collection = many as one
 set = collection of points | points as one
 object = collection of points | set
-function = step from every point of a set
+function = step from every point of a set | goal of an object
 line = one real dimension | one dimension | two connected points
-plane = two real dimensions | two dimensions
+plane = two real dimensions | two dimensions | flying hollow object
 curve = line with changing direction
 symmetry = step to the same
 positive = more than zero
@@ -121,11 +121,11 @@ integer = number or opposite number
 sum = steps after steps
 difference = steps after opposite steps
 product = repeated sum
-power = repeated product
+power = repeated product | energy per duration
 part = step that repeats to one step | set in a set
 ratio = opposite of a product | number per number
 fraction = ratio of two integers | part
-root = opposite of a power
+root = opposite of a power | part of a plant below the ground
 real-number = point on a real line | number without gaps
 irrational = real-number, but no fraction
 root-of-two = distance across a square
@@ -153,7 +153,7 @@ probability = fraction of events
 make = change to
 
 ## Space and time
-space = three real dimensions | three dimensions
+space = three real dimensions | three dimensions | distance between objects
 straight = without change of direction
 near = at less distance
 far = at more distance
@@ -177,7 +177,7 @@ rest = same coordinates over time
 speed = distance per duration
 size = distance in three dimensions | three dimensions
 cycle = repeating change
-wave = moving cycle
+wave = moving cycle | moving water
 moving = in motion
 
 ## Shapes
@@ -186,7 +186,7 @@ full = with every point in it
 long = with more size in one direction
 growing = with more and more size
 shape = connected points
-side = line between two points
+side = line between two points | half of an object
 corner = point between two sides
 triangle = three connected points
 square = four connected points, with same sides and corners | four connected points
@@ -208,9 +208,9 @@ conserved = same after a change
 energy = number conserved over time
 momentum = number conserved over space
 charge = number conserved over a circle
-mass = energy at rest
-force = change of motion | change
-field = number at every event
+mass = energy at rest | many objects as one
+force = change of motion | change | many humans with one goal
+field = number at every event | flat ground with plants
 quantum = smallest change
 particle = quantum of a field
 interaction = field of a symmetry
@@ -242,9 +242,9 @@ spread = movement away from a point
 chaos = movement without a same direction
 
 ## Colours
-light = many photons
+light = many photons | with less mass
 visible-light = light with energy from one to two
-half = one of two same parts
+half = fraction of two same parts
 colour = fraction of visible-light | three dimensions
 red = one tenth of visible-light
 orange = one third of visible-light
@@ -270,7 +270,7 @@ proton = positive point | three quarks
 neutron = point with zero charge | three quarks
 nucleus = protons and neutrons
 atom = nucleus with electrons
-element = atoms with the same number of protons
+element = atoms with the same number of protons | part of a set
 hydrogen = atom with one proton
 boron = atom with five protons | fifth element
 aether = matter of the sky | fifth element
@@ -285,23 +285,23 @@ diamond = carbon crystal | hardest transparent stone | wedding ring stone
 ## Heat
 heat = energy of many small motions
 temperature = heat per particle
-state = place and motion of every particle
+state = place and motion of every particle | many humans in one place
 entropy = number of same states
 
 ## World
-star = ball of fusing atoms
+star = ball of fusing atoms | shape with many corners
 fusing = many to one
 planet = ball around a star
 sky = space around a planet
 
 ## Life
 life = calculate rule on set until lifespan equal zero | matter against entropy
-cell = smallest life
+cell = smallest life | part of a structure
 death = lifespan equal zero | opposite of life
 age = steps since the first one
 neighbour = point one step away
 eat = add energy from matter
-animal = life that eats | animate object
+animal = moving life | animate object
 hunt = moving after an animal
 pack = many animals
 wolf = animal that hunts in packs | animate object
@@ -337,7 +337,7 @@ glass = hard transparent object | inanimate object
 wall = large flat hard object | inanimate object
 rope = long thin soft object | inanimate object
 needle = long thin hard object | inanimate object
-ring = circle of metal | inanimate object
+ring = circle of metal | inanimate object | circle
 wheel = turning circle | inanimate object
 box = hollow cube | inanimate object
 cup = hollow object for liquid | inanimate object
@@ -389,7 +389,7 @@ tree = large hard plant
 language = many signs as one
 human = animal with language | animate object
 house = hollow object for humans | inanimate object
-fly = motion through air
+fly = motion through air | small flying animal
 bird = flying animal | animate object
 fish = animal in water | animate object
 dog = wolf with humans | animate object
