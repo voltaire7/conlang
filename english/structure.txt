@@ -24,14 +24,14 @@ least(x): the smallest step that x can take
 
 ## Mathematics
 number = many(next(thing)): how many steps you have gone
-line = each(number, thing): a thing for every number
+line = each(number, thing): one number tells you where you are
 circle = turn(many(next(thing))): many steps, and then nothing has changed
 triple = together(circle, circle, circle): three circles taken as one
 
 ## Space and time
-space = together(line, line, line): three lines that cross
+space = each(together(number, number, number), thing): three numbers tell you where you are: along, across and up
 time = opposite(line): a line that counts with the opposite sign
-space-time = together(space, time): space and time taken as one
+space-time = together(space, time): four numbers tell you where and when you are
 place = one(space): one point of space
 moment = one(time): one point of time
 event = one(space-time): one place at one moment
