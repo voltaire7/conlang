@@ -1,9 +1,0 @@
-{
- "label": "read-words-compass-A-O",
- "model": "model-O",
- "result": "1: private\n2: create\n3: decision\n4: field\n5: expensive\n6: bottle\n7: cash\n8: understand\n9: assume\n10: fall\n11: camp\n12: dummy\n13: ocean\n14: coffee\n15: valley\n16: settle\n17: naked\n18: judge\n19: sleep\n20: virus\n21: piece\n22: familiar\n23: silver\n24: find\n25: dedicated\n26: nap\n27: shake\n28: floor\n29: rise\n30: divorce\n31: emergency\n32: truck\n33: accept\n34: restaurant\n35: live\n36: arrive\n37: kitchen\n38: shower\n39: absolute\n40: blade\n41: victory\n42: practice\n43: castle\n44: wash\n45: bone\n46: door\n47: fill\n48: station\n49: create\n50: cave\n51: divorce\n52: army\n53: guess\n54: continue\n55: distance\n56: situation\n57: finger\n58: win\n59: memory\n60: final",
- "cost": 0.034456,
- "models": [
-  "model-O"
- ]
-}

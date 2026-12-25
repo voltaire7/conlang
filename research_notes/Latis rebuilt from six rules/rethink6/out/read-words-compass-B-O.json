@@ -1,9 +1,0 @@
-{
- "label": "read-words-compass-B-O",
- "model": "model-O",
- "result": "1: hill\n2: win\n3: decision\n4: create\n5: gate\n6: field\n7: calm\n8: dedicated\n9: expensive\n10: grateful\n11: divorce\n12: blood\n13: case\n14: million\n15: silver\n16: find\n17: press\n18: tough\n19: virus\n20: still\n21: wine\n22: lung\n23: jealous\n24: keep\n25: live\n26: expect\n27: happen\n28: final\n29: base\n30: angry\n31: memory\n32: finger\n33: camera\n34: accept\n35: real\n36: opportunity\n37: nap\n38: own\n39: practice\n40: sleep\n41: fall\n42: door\n43: familiar\n44: rise\n45: hand\n46: operation\n47: fake\n48: floor\n49: nose\n50: settle\n51: hour\n52: storm\n53: remain\n54: assume\n55: ocean\n56: rusty\n57: bird\n58: judge\n59: mountain\n60: arrive",
- "cost": 0.061224,
- "models": [
-  "model-O"
- ]
-}

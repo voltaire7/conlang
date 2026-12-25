@@ -1,9 +1,0 @@
-{
- "label": "read-shuffled-turn-A-O",
- "model": "model-O",
- "result": "1: familiar\n2: slip\n3: immunity\n4: distance\n5: valley\n6: opportunity\n7: dummy\n8: hours\n9: fish\n10: bottle\n11: hand\n12: nose\n13: fair\n14: bed\n15: spike\n16: knee\n17: ship\n18: tape\n19: bottle\n20: beer\n21: stand\n22: sleep\n23: health\n24: bear\n25: virus\n26: silver\n27: noon\n28: carpet\n29: stop\n30: arrive\n31: glass\n32: date\n33: farm\n34: territory\n35: career\n36: again\n37: gravity\n38: case\n39: borrow\n40: nervous\n41: settle\n42: keep\n43: station\n44: lung\n45: recognize\n46: safety\n47: win\n48: practice\n49: defense\n50: familiar\n51: regret\n52: property\n53: horn\n54: expect\n55: truck\n56: judge\n57: castle\n58: clothes\n59: deep\n60: expensive",
- "cost": 0.038607999999999996,
- "models": [
-  "model-O"
- ]
-}

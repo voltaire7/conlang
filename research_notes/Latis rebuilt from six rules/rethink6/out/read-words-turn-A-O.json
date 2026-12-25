@@ -1,9 +1,0 @@
-{
- "label": "read-words-turn-A-O",
- "model": "model-O",
- "result": "1: mystery\n2: create\n3: nap\n4: lung\n5: decision\n6: assume\n7: guess\n8: restaurant\n9: victory\n10: door\n11: busy\n12: clothes\n13: practice\n14: hair\n15: floor\n16: army\n17: gate\n18: slip\n19: divorce\n20: create\n21: press\n22: beer\n23: camera\n24: roof\n25: understand\n26: ocean\n27: field\n28: jealous\n29: metal\n30: expensive\n31: fill\n32: find\n33: hill\n34: watch\n35: dummy\n36: nose\n37: spike\n38: base\n39: continue\n40: afraid\n41: piece\n42: territory\n43: shower\n44: mountain\n45: law\n46: angry\n47: emergency\n48: familiar\n49: finger\n50: grant\n51: blood\n52: property\n53: virus\n54: calm\n55: operation\n56: settle\n57: risk\n58: case\n59: silver\n60: milk",
- "cost": 0.038467999999999995,
- "models": [
-  "model-O"
- ]
-}

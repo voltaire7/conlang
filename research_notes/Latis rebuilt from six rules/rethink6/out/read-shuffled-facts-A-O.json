@@ -1,9 +1,0 @@
-{
- "label": "read-shuffled-facts-A-O",
- "model": "model-O",
- "result": "1: high\n2: upstairs\n3: finger\n4: nation\n5: nose\n6: health\n7: press\n8: fish\n9: stop\n10: sweet\n11: live\n12: power\n13: practice\n14: murder\n15: grant\n16: jealous\n17: ship\n18: create\n19: ball\n20: complex\n21: difficult\n22: coffee\n23: cash\n24: date\n25: tape\n26: night\n27: enter\n28: silver\n29: sleep\n30: hand\n31: push\n32: weather\n33: crisis\n34: hour\n35: defeat\n36: deal\n37: flower\n38: lung\n39: house\n40: property\n41: judge\n42: keep\n43: stand\n44: fall\n45: arrive\n46: bear\n47: stop\n48: deep\n49: hope\n50: different\n51: jerk\n52: collect\n53: operation\n54: shake\n55: dummy\n56: coughing\n57: rise\n58: bird\n59: element\n60: property",
- "cost": 0.054668,
- "models": [
-  "model-O"
- ]
-}

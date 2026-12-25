@@ -1,9 +1,0 @@
-{
- "label": "read-words-turn-B-O",
- "model": "model-O",
- "result": "1: temple\n2: bird\n3: win\n4: absolute\n5: angry\n6: send\n7: metal\n8: busy\n9: remain\n10: blood\n11: press\n12: earth\n13: practice\n14: arrive\n15: tiny\n16: judge\n17: virus\n18: finger\n19: memory\n20: horn\n21: imagine\n22: understand\n23: familiar\n24: create\n25: station\n26: truck\n27: pocket\n28: settle\n29: roof\n30: garden\n31: fact\n32: grant\n33: create\n34: mystery\n35: door\n36: fall\n37: restaurant\n38: camera\n39: become\n40: watch\n41: rise\n42: science\n43: beer\n44: enter\n45: house\n46: continue\n47: cash\n48: expensive\n49: shake\n50: night\n51: distance\n52: opportunity\n53: own\n54: regret\n55: bone\n56: bed\n57: fake\n58: hear\n59: army\n60: mountain",
- "cost": 0.038412,
- "models": [
-  "model-O"
- ]
-}

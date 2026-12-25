@@ -1,9 +1,0 @@
-{
- "label": "read-words-path-A-S",
- "model": "model-S",
- "result": "1: health\n2: gravity\n3: divorce\n4: busy\n5: camera\n6: borrow\n7: familiar\n8: tough\n9: body\n10: shower\n11: understand\n12: memory\n13: absolute\n14: virus\n15: create\n16: blade\n17: jealous\n18: hill\n19: nap\n20: hear\n21: wine\n22: judge\n23: concentrate\n24: arms\n25: suite\n26: vote\n27: restaurant\n28: needle\n29: horn\n30: assume\n31: operation\n32: pocket\n33: blood\n34: crisis\n35: imagine\n36: annoying\n37: passport\n38: consider\n39: sweet\n40: nose\n41: own\n42: field\n43: kitchen\n44: enter\n45: earn\n46: settle\n47: immunity\n48: mystery\n49: keep\n50: mountain\n51: fall\n52: dinner\n53: regret\n54: door\n55: roof\n56: continue\n57: push\n58: deal\n59: base\n60: rise",
- "cost": 0.04937,
- "models": [
-  "model-S"
- ]
-}

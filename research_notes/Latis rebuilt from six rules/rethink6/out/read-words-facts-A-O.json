@@ -1,9 +1,0 @@
-{
- "label": "read-words-facts-A-O",
- "model": "model-O",
- "result": "1: law\n2: career\n3: roof\n4: hill\n5: remain\n6: hand\n7: afraid\n8: murder\n9: horn\n10: grant\n11: square\n12: mountain\n13: happen\n14: busy\n15: final\n16: jealous\n17: milk\n18: beer\n19: fake\n20: defeat\n21: truck\n22: deal\n23: grateful\n24: sweet\n25: blood\n26: watch\n27: familiar\n28: million\n29: rise\n30: crush\n31: finger\n32: property\n33: crisis\n34: continue\n35: metal\n36: territory\n37: expect\n38: health\n39: silver\n40: door\n41: practice\n42: disease\n43: ocean\n44: divorce\n45: press\n46: shower\n47: expensive\n48: noon\n49: create\n50: gate\n51: bang\n52: nose\n53: bird\n54: assume\n55: bone\n56: settle\n57: garden\n58: piece\n59: floor\n60: bottle",
- "cost": 0.037748,
- "models": [
-  "model-O"
- ]
-}

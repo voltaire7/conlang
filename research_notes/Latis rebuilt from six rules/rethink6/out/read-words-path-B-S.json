@@ -1,9 +1,0 @@
-{
- "label": "read-words-path-B-S",
- "model": "model-S",
- "result": "1: station\n2: cash\n3: ship\n4: cost\n5: blade\n6: collect\n7: nap\n8: milk\n9: press\n10: ball\n11: restaurant\n12: divorce\n13: bench\n14: camera\n15: crush\n16: nose\n17: quit\n18: hear\n19: virus\n20: invite\n21: defeat\n22: piece\n23: tape\n24: coffee\n25: hand\n26: shower\n27: accept\n28: expect\n29: consider\n30: gravity\n31: bang\n32: busy\n33: cave\n34: lung\n35: dinner\n36: roof\n37: truck\n38: smile\n39: real\n40: dummy\n41: send\n42: keep\n43: enter\n44: crisis\n45: flower\n46: horn\n47: defense\n48: closest\n49: hill\n50: practice\n51: kitchen\n52: warm\n53: sweet\n54: finger\n55: still\n56: rise\n57: floor\n58: blood\n59: fill\n60: territory",
- "cost": 0.060294,
- "models": [
-  "model-S"
- ]
-}

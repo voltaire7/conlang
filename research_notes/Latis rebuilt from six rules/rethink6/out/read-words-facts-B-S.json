@@ -1,9 +1,0 @@
-{
- "label": "read-words-facts-B-S",
- "model": "model-S",
- "result": "1: create\n2: crisis\n3: horn\n4: jealous\n5: happen\n6: million\n7: glass\n8: gate\n9: watch\n10: press\n11: sweet\n12: square\n13: career\n14: practice\n15: prosecutor\n16: afraid\n17: body\n18: arms\n19: bird\n20: passport\n21: settle\n22: mountain\n23: door\n24: busy\n25: shortly\n26: remain\n27: roof\n28: house\n29: familiar\n30: bang\n31: divorce\n32: camera\n33: rock\n34: pizza\n35: truck\n36: expect\n37: own\n38: ocean\n39: grant\n40: murder\n41: property\n42: continue\n43: expensive\n44: grateful\n45: disease\n46: crush\n47: final\n48: rise\n49: milk\n50: trial\n51: piece\n52: defeat\n53: garden\n54: finger\n55: deal\n56: shower\n57: blood\n58: nose\n59: silver\n60: health",
- "cost": 0.033556,
- "models": [
-  "model-S"
- ]
-}
