@@ -10,7 +10,7 @@ const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/";
 /** Which version of the site this is. All its files are asked for with it, so a browser never mixes old and new ones. */
 const version = new URL(import.meta.url).search;
 const data = await (await fetch(`data.json${version}`)).json();
-const words = data.words.map(([name, others, code, topic]) => ({ name, others, code, topic }));
+const words = data.words.map(([name, others, code, topic, also = []]) => ({ name, others, code, topic, also }));
 const entry = new Map(words.flatMap((w) => [w.name, ...w.others].map((n) => [n, w])));
 words.forEach((w) => entry.set(w.name, w));
 const byCode = new Map();
@@ -23,6 +23,7 @@ const glyphOf = (key) => data.glyphs[key.charCodeAt(0) - 0x4e00];
 const keyAt = new Map(data.glyphs.map(([, lines], i) => [lines, String.fromCharCode(0x4e00 + i)]));
 const signs = new Map(data.signs.map(([name, kind, says, key]) => [name, { name, kind, says, key }]));
 words.forEach((w) => { if (!byCode.has(w.code) || signs.has(w.name)) byCode.set(w.code, w); });
+words.forEach((w) => w.also.forEach((code) => byCode.has(code) || byCode.set(code, w))); // the other ways to say it
 /** How a sign is shown: "in>" as "in→", "in" as "←in", and "bite<", which is bite in the mirror, as "←bite". */
 /** Names in a text: glyphs that are no word, and who they stand for. */
 const called = new Map(Object.entries(data.called));
@@ -143,7 +144,7 @@ function drawText(box, rows, best, over = () => {}) {
 function wordsIn(code) {
   const keys = [...code], out = [], edge = (k) => k < 0 || k >= keys.length || ["Grammar", "Links", undefined].includes(kindOf(keys[k]));
   while (out.length < keys.length) {
-    const at = out.length, n = [4, 3, 2].find((n) => at + n <= keys.length && edge(at - 1) && edge(at + n) && byCode.has(code.slice(at, at + n))) ?? 1, w = byCode.get(code.slice(at, at + n));
+    const at = out.length, n = [8, 7, 6, 5, 4, 3, 2].find((n) => at + n <= keys.length && edge(at - 1) && edge(at + n) && byCode.has(code.slice(at, at + n))) ?? 1, w = byCode.get(code.slice(at, at + n));
     for (const key of keys.slice(at, at + n)) out.push({ w: n > 1 ? w : undefined, key, said: `${labelOf(key)}${n > 1 ? `, in ${w.name}` : ""}` });
   }
   return out;
@@ -429,7 +430,7 @@ function around(key, go = load) {
 // ---- One word, taken apart ----
 
 /** The word for one glyph, or the glyph alone if it has none. */
-const wordOf = (key) => byCode.get(key) ?? { name: called.get(key) ?? (nameOf(key) || "no word for this"), others: [], code: key };
+const wordOf = (key) => byCode.get(key) ?? { name: called.get(key) ?? (nameOf(key) || "no word for this"), others: [], also: [], code: key };
 let trail = []; // the entries that led to this one
 function show(w, back = false) {
   if (!$("#entry").open) trail = [];
@@ -443,7 +444,11 @@ function show(w, back = false) {
   const said = syllablesOf(w.code).map(({ sound }) => el("span", { textContent: syllable(sound) })), listen = el("button", { type: "button", className: "listen", textContent: "Listen" });
   listen.addEventListener("click", () => speak(listen, [w.code], (now) => said.forEach((span, i) => span.classList.toggle("now", i === now?.i))));
   $("#entry-sound").replaceChildren(listen, el("i", {}, ...said.flatMap((span, i) => (i ? ["\u00ad", span] : [span]))));
-  $("#entry-means").replaceChildren(...(single ? [el("p", { className: "gist", textContent: caption(w.code) }), el("div", { className: "around" }, ...around(w.code, (key) => show(wordOf(key))))] : [el("p", { className: "gist" }, ...spelled(w.code).flatMap((some, i) => (i ? [" ", some] : [some])))]));
+  $("#entry-means").replaceChildren(...(single ? [el("p", { className: "gist", textContent: caption(w.code) }), el("div", { className: "around" }, ...around(w.code, (key) => show(wordOf(key))))] : [el("p", { className: "gist" }, ...spelled(w.code).flatMap((some, i) => (i ? [" ", some] : [some])))]), ...(w.also ?? []).map((code) => {
+    const node = svg("svg", { "aria-hidden": "true" }), [wide, high] = drawWord(node, code, 9);
+    Object.assign(node.style, { width: `${wide}px`, height: `${high}px` });
+    return el("div", { className: "also" }, node, el("p", {}, "or ", ...spelled(code).flatMap((some, i) => (i ? [" ", some] : [some]))));
+  }));
   $("#entry-pad").hidden = !single;
   $("#entry-pad").onclick = () => { $("#entry").close(); load(w.code); };
   const more = single ? words.filter((o) => o.code.length > 1 && o.code.includes(w.code)) : [], listed = (some) => some.slice(0, 24).flatMap((o, i) => [i ? ", " : "", ...linked(o.name, (one) => show(one))]).concat(some.length > 24 ? " …" : "");

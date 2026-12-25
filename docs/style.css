@@ -7,6 +7,7 @@
 }
 [data-theme=paper] { --bg: #f3efe4; --lift: #faf7ef; --ink: #17241a; --hot: #000; --text: #20251f; --soft: #6b7065; --rule: #d8d1bf; --ghost: #e4ddcc; --never: #b8391b; --glow: transparent; color-scheme: light; }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 18px/1.6 var(--serif); -webkit-font-smoothing: antialiased; transition: background .4s, color .4s; overflow-x: clip; }
 ::selection { background: var(--ink); color: var(--bg); }
@@ -256,6 +257,9 @@ dialog h3 { margin: 0; font-style: italic; font-size: 52px; line-height: 1.05; l
 .sound { display: flex; gap: 18px; align-items: baseline; margin-top: 12px; }
 .sound .now { color: var(--ink); }
 #entry-pad { margin-top: 24px; }
+.also { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.also svg { flex: none; max-width: 100%; }
+#entry-means .also p { margin: 0; }
 #entry-back { display: block; margin: -8px 0 22px; font: 15px var(--sans); color: var(--soft); }
 #entry-back[hidden] { display: none; }
 #entry-back:hover { color: var(--ink); }

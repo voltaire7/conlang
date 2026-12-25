@@ -187,7 +187,7 @@ class Signs:
     """The lines of every sign, from glyphs.txt, and the words that are phrases or share a sign, from phrases.txt."""
 
     def __init__(self):
-        self.shape, self.kind, self.says, self.phrase, self.same = Shapes(), {}, {}, {}, {}
+        self.shape, self.kind, self.says, self.phrase, self.other, self.same = Shapes(), {}, {}, {}, {}, {}
         for title, name, some in table(SIGNS):
             if name in self.shape:
                 raise Problem(f"{SIGNS.name}: {name} is there twice")
@@ -200,7 +200,7 @@ class Signs:
                 self.says[name + "<"] = says + ", the other way round"
         for _, name, some in table(PHRASES):
             if " " in some:
-                self.phrase[name] = tuple(some.split())
+                self.phrase[name], *self.other[name] = [tuple(row.split()) for row in some.split(" | ")]
             else:
                 self.same[name] = some
         self.name = {shape: name for name, shape in self.shape.items()}
@@ -208,12 +208,17 @@ class Signs:
         for shape, name in self.own.items():
             self.name.setdefault(mirror(shape), name + "<")
         self.shape |= {name: shape for shape, name in self.name.items()}
-        self.meant = {some: name for name, some in self.phrase.items()}
+        self.meant = {some: name for name in self.phrase for some in self.rows(name)}
 
     def row(self, name):
         """A word as signs: one, or the few that say it."""
         name = self.same.get(name, name)
         return (name,) if name in self.shape else self.phrase.get(name)
+
+    def rows(self, name):
+        """Every way to say a word. They mean the same thing, but each one looks at it from another side."""
+        first = self.row(name)
+        return [first, *self.other.get(self.same.get(name, name), [])] if first else []
 
     def shapes(self, row):
         if unknown := [name for name in row if name not in self.shape and not is_name(name)]:
@@ -463,7 +468,7 @@ def check():
             wrong.append(f"{name} is {other}, so it needs no sign or phrase of its own")
         if other not in every.shape and other not in every.phrase:
             wrong.append(f"{name} is {other}, but that has no sign and no phrase")
-    for name, row in every.phrase.items():
+    for name, row in ((name, row) for name in every.phrase for row in every.rows(name)):
         if name in every.shape:
             wrong.append(f"{name} has a sign, so it needs no phrase")
         if unknown := [sign for sign in row if sign not in every.shape]:

@@ -86,11 +86,13 @@ Most pages turn into something that no human has a use for.
 
 ## Words
 
-**A sign is the fewest lines that say a word.** There are 957 of them, in [`words/glyphs.txt`](words/glyphs.txt), and [drawn here](pictures/glyphs.svg). A glyph that contains the lines of a word says that word too, and something more. That's so for more than 5,000 other glyphs. The rest are things that we don't have a word for, and some of them are used for names: Lena is the glyph that sounds like *lada*.
+**A sign is the fewest lines that say a word.** There are 959 of them, in [`words/glyphs.txt`](words/glyphs.txt), and [drawn here](pictures/glyphs.svg). A glyph that contains the lines of a word says that word too, and something more. That's so for more than 5,000 other glyphs. The rest are things that we don't have a word for, and some of them are used for names: Lena is the glyph that sounds like *lada*.
 
 **The lines are true but vague.** *Wolf* is whatever takes in something that went on by itself, so a spider is one too. Latis is oligosynthetic: it describes, and doesn't have an exact sign for everything.
 
-**The other 7,584 words are phrases** of a few signs. The last sign says what it is: a telescope is *see far by→ tool*, a tool that sees far. A photon is *most small light energy*, mass is *still energy*, and an element is its number: carbon is the sixth atom. They're in [`words/phrases.txt`](words/phrases.txt).
+**The other 7,668 words are phrases** of a few signs. The last sign says what it is: a telescope is *see far by→ tool*, a tool that sees far. A proton is a *positive point*, a photon is an *energy point*, and mass is *still energy*.
+
+**A word can have several definitions.** They mean the same thing, but look at it from different sides, like *eat*, *dine* and *ingest*. A diamond is the *most hard light open stone* (the hardest transparent one), or a *wedding ring stone*. *Light* and *photon* are the same thing too: one is what you see, and the other is what physics counts. All of this is in [`words/phrases.txt`](words/phrases.txt).
 
 **Everything is a noun.** *Move* is *movement*, and *happy* is *happiness*.
 
@@ -129,7 +131,7 @@ For a proof you may do two things: write what is already drawn, and use a law. A
 
 **Every program can be written as laws.** A row is a tape, one of its signs is the state that the machine is in, and a law says what that turns into. The run of a machine is then a proof. The *busy beaver* with three states writes six ones in 19 steps, and each step is checked from the shapes. The machines are in [`words/machines.txt`](words/machines.txt), and `tools/axioms.py run "busy beaver"` runs one. It follows that no program can tell in advance everything that follows from a page of laws, since it can't know which machines ever stop.
 
-**The axioms aren't part of the language.** They're texts written in it, in [`words/axioms.txt`](words/axioms.txt), and [drawn here](pictures/axioms.svg). Anyone who prefers another foundation writes another page. There are 110: for counting, multiplying, more and less, any number, collections, matter, heat, forces, light and life. Almost every axiom also holds in the mirror. From "what's lifeless stays lifeless" follows that what's alive was alive before.
+**The axioms aren't part of the language.** They're texts written in it, in [`words/axioms.txt`](words/axioms.txt), and [drawn here](pictures/axioms.svg). Anyone who prefers another foundation writes another page. There are 113: for counting, multiplying, more and less, any number, collections, matter, heat, forces, light and life. Almost every axiom also holds in the mirror. From "what's lifeless stays lifeless" follows that what's alive was alive before.
 
 ## Physics
 

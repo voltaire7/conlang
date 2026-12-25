@@ -148,6 +148,11 @@ heat never goes to the hotter one: colder, heat =>
 # they are the same from both sides: whoever pushes is pushed back.
 what is in one space attracts each other: near -> attract
 what is above is held or comes down: above -> push, to>
+# Positive and negative are each other's mirror images. So two negatives push each other away
+# as well: that's the first law in the mirror, and it isn't written.
+equals push each other away: positive near positive -> positive push positive
+opposites attract each other: positive near negative -> positive attract negative
+opposites attract, the other way round: negative near positive -> negative attract positive
 a push changes nothing for the whole: near, push -> whole-the-same
 
 ## Light

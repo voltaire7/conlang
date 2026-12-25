@@ -200,7 +200,7 @@ def test_sounds(failures):
     voice = sounds.Sounds()
     for name in ("Lena", "Tom", "Marie", "Rex", "Anna"):
         failures.expect(sounds.named(name) not in glyphs.signs().name and sounds.named(name) != sounds.named(name + "2"), f"sounds: {name} should get a glyph without a word, and a second one if that's taken")
-    for name, row in glyphs.signs().phrase.items():
+    for name, row in ((name, row) for name in glyphs.signs().phrase for row in glyphs.signs().rows(name)):
         failures.expect(voice.hear(" ".join(map("".join, voice.say(row)))) == list(row), f"sounds: '{name}' doesn't come back")
     return len(glyphs.signs().shape) + len(glyphs.signs().phrase)
 

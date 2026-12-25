@@ -90,7 +90,7 @@ def data():
     others = {}
     for other, name in words.same.items():
         others.setdefault(name, []).append(other)
-    listed = [[name, others.get(name, []), code(signs.row(name)), words.topic[name]] for name in sorted(words.kind, key=str.lower) if signs.row(name)]
+    listed = [[name, others.get(name, []), code(signs.row(name)), words.topic[name], *([[code(row) for row in signs.rows(name)[1:]]] if signs.rows(name)[1:] else [])] for name in sorted(words.kind, key=str.lower) if signs.row(name)]
     said, shapes = drawings()
     sums = {}
     for text in ("1 + 1 = 2", "2 + 3 = 5", "7 + 5 = 12", "2 * 3 = 6", "3 * 4 = 12"):

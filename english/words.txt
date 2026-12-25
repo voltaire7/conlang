@@ -94,12 +94,14 @@ have, hold, contain, own, possess : two
 without, lack : two
 same, identical, alike, match : two
 different, other, another, dissimilar, disparate, difference : two
-big, large, great, spacious, sizable, considerable
+big, large, spacious, sizable, considerable
+great
 small, little, tiny, slight
 many, much, plenty, numerous : two
 few : two
 long
-short, brief
+short
+brief
 far, distant, remote, secluded, far-from, faraway : two
 close : two
 true, real, actually, truly, reality, truth
@@ -134,20 +136,28 @@ think, thought, ponder : two
 idea, concept, notion : two
 believe, belief : two
 good, fine-quality : two
-bad, evil, awful, lousy : two
+bad : two
+evil : two
+awful : two
+lousy : two
 like : two
-hate, loathe, detest, hatred : two
+hate, detest, hatred : two
+loathe : two
 useful, beneficial, worthwhile, practical : two
 useless : two
 kind, type, sort, category, considerate : two
 group, set, collection, bunch
 one-of, member : two
 power, force : two
-strong, powerful, mighty, strength : two
-weak, feeble : two
+strong, powerful, strength : two
+mighty : two
+weak : two
+feeble : two
 hard, difficult : two
 easy, simple : two
-fast, quick, rapid, swift
+fast, quick
+swift
+rapid
 still, motionless, stationary, immobile
 sudden, abrupt
 gradual, steady, gradually
@@ -158,17 +168,21 @@ edge, border, boundary, limit, brink, verge : two
 side, face-of : part two
 surface : two
 centre, center, core, heart-of, central : two
-high, tall, lofty
+high, tall
+lofty
 top : part two
 low
 bottom : part two
 front : two
 back, rear : two
 end-of, tip : part two
-thin, slim
+thin
+slim
 line
 point, dot, spot : two
-empty, hollow, vacant, void, deserted
+empty, hollow, vacant
+deserted
+void
 hole, gap, opening : two
 full, packed
 open
@@ -403,8 +417,10 @@ beginning, origin
 ## Mind
 mind, consciousness
 see, vision, sight : two
-angry, anger, mad, outraged, enraged, livid, pissed : two
-smart, clever, intelligent, intelligence : two
+angry, anger, mad, outraged, livid, pissed : two
+enraged : two
+smart, intelligent, intelligence : two
+clever : two
 habit, custom : two
 secret, mysterious : two
 cruel, mean-hearted, harsh, vicious, ruthless, merciless : two
@@ -429,9 +445,15 @@ despise, contempt : two
 respect, admire : two
 soul, spirit
 emotion, feeling : two
-happy, glad, cheerful, delighted, overjoyed, gladness, jubilant
+happy, delighted, gladness
+glad
+cheerful
+overjoyed
+jubilant
 rage, fury : two
-terror, horror, panic
+terror
+panic
+horror
 worry, anxiety, nervous : two
 brave, courage, courageous, guts, bravery
 coward, cowardly : two
@@ -601,35 +623,51 @@ fly, flight
 shape-it, mould-it, form-it : two
 build, construct : two
 push : two
-throw, toss, hurl, fling : two
-eat, devour : two
+throw, fling : two
+hurl : two
+toss : two
+eat : two
+devour : two
+ingest : two
 dig : two
 touch, contact, adjacent, neighbouring : two
 feel-it : two
 drink : two
-cry, weep, sob : two
+cry : two
+weep : two
+sob : two
 cook : two
 trap, capture : two
 carry : two
 attack, assault : two
 follow : two
 swim
-kill, murder, slay : two
+kill : two
+murder : two
+slay : two
 hunt : two
 return, come-back
-jump, leap, hop
+jump
+leap
+hop
 hide, conceal : two
-pull, drag, yank : two
+pull : two
+yank : two
+drag : two
 breathe, respiration
 walk, step
 ready
 chew : two
 sing : two
 cover, wrap : two
-steal, rob, theft : two
-hit, strike, beat : two
+steal, theft : two
+rob : two
+hit : two
+beat : two
+strike : two
 close-it : two
-turn, rotate, spin
+turn, rotate
+spin
 cut : two
 move, budge : two
 put, lay, set-down, place-it : two
@@ -640,13 +678,17 @@ become, turn-into : two
 run
 crawl, creep
 dance
-travel, journey, trip : two
-wander, roam
+travel : two
+journey : two
+trip : two
+wander
+roam
 arrive, reach, attain, arrival : two
 enter : two
 exit : two
 chase, pursue, pursuit : two
-escape, flee : two
+escape : two
+flee : two
 pass : two
 cross, grumpy : two
 roll
@@ -662,7 +704,9 @@ wait : two
 rest-up, relax, rest-it : two
 hurry, rush, haste : two
 press, squeeze : two
-catch, grab, seize : two
+catch : two
+grab : two
+seize : two
 hold-on, grip : two
 bring-along, bring, deliver : two
 send, mail : two
@@ -676,14 +720,17 @@ bite : two
 scratch : two
 kiss : two
 hug, embrace : two
-laugh, chuckle, giggle, laughter
+laugh, laughter
+chuckle
+giggle
 tickle : two
 stroke, pet-it : two
 tear-up, rip : two
 split : two
 break : two
 crush, smash, mash : two
-destroy, ruin, demolish, eradicate, messed, destruction : two
+destroy, demolish, eradicate, messed, destruction : two
+ruin : two
 damage, harm, harmful, spoil : two
 fix, repair, mend : two
 create, invent : two
@@ -704,15 +751,20 @@ wipe, dry-it : two
 bake : two
 fry : two
 roast, grill : two
-swallow, gulp : two
+swallow : two
+gulp : two
 lick : two
 suck : two
 feed : two
 blow : two
 smile : two
-scream, shout, yell, shriek, holler
+scream, holler
+shout
+yell
+shriek
 whisper
-speak-with, talk, chat, chatter, converse : two
+speak-with, talk, chatter, converse : two
+chat : two
 tell, inform, notify : two
 ask, inquire, inquiry, question, request
 answer, reply, respond : two
@@ -725,7 +777,9 @@ discuss : two
 argue, quarrel : two
 agree, accord, agreement : two
 disagree, contradict, disagreement : two
-promise, swear, vow
+promise
+swear
+vow
 warn : two
 threaten : two
 order-it, command : two
@@ -747,7 +801,12 @@ read : two
 draw, paint : two
 count : two
 compare, comparison : two
-look, watch, stare, peek, peep, gaze : two
+look : two
+stare : two
+peek : two
+peep : two
+gaze : two
+watch : two
 notice, spot-it, observe : two
 search, seek, look-for : two
 discover, detect, discovery : two
@@ -759,7 +818,8 @@ study, practise, practice : two
 solve : two
 choose, select, pick, choice, option, alternative : two
 decide, decision : two
-work, labour, labor : two
+work, labor : two
+labour : two
 try, attempt, strive, endeavor, endeavour : two
 succeed, success, successful : two
 fail, failure : two
@@ -783,7 +843,8 @@ share : two
 owe : two
 earn : two
 use, employ : two
-spend, waste : two
+spend : two
+waste : two
 gather, collect, assemble : two
 scatter : two
 store, stock : two
@@ -866,10 +927,12 @@ nod : two
 wave-at, wave-it : two
 point-at : two
 clap, applaud : two
-knock, bang : two
+knock : two
+bang : two
 ring, chime : worn
 roar, bellow
-glitter, sparkle, twinkle
+glitter, sparkle
+twinkle
 surround, encircle : two
 elect, election : two
 pretend, feign : two
@@ -1162,15 +1225,21 @@ solid
 shadow, shade : two
 sound, noise, commotion
 loud, noisy, aloud, deafening
-quiet, silent, silence
+quiet
+silent
+silence
 liquid, fluid
 gas, vapour
 air
-wind, breeze
-storm, gale : two
+wind
+breeze
+storm : two
+gale : two
 hurricane, typhoon : two
 tornado, whirlwind : two
-fire, flame, blaze
+fire
+blaze
+flame
 burn, ignite : two
 smoke, fumes
 ash, cinder
@@ -1192,11 +1261,13 @@ frost : food
 rain, shower : food
 drizzle : food
 cloud : food
-fog, mist : food two
+fog : food two
+mist : food two
 lightning : two
 thunder : two
 colour, color, hue
-sky, heaven : two
+sky : two
+heaven : two
 rainbow : two
 sun : two
 dew : food two
@@ -1208,12 +1279,15 @@ spring
 summer
 autumn, fall-season : two
 winter
-wet, damp, moist, humid
-dry, arid, parched, drought-stricken
+wet, moist, humid
+damp
+dry, arid, drought-stricken
+parched
 flood : food two
 land
 drought
-sea, ocean : food
+sea : food
+ocean : food
 wave : food
 moon : two
 tide : food two
@@ -1221,12 +1295,15 @@ current-water, stream-flow
 bubble
 foam, froth : two
 drop-of, droplet
-earth, soil, dirt
+earth
+dirt
+soil
 mud
 dust, powder
 stone, rock
 sand : two
-gravel, pebble
+gravel
+pebble
 boulder
 crystal
 metal
@@ -1234,7 +1311,8 @@ clay
 lake : food
 pond, pool : food
 river : food
-stream, brook, creek : food
+stream, creek : food
+brook : food
 waterfall : food
 spring-water, source-water : food
 well : food two
@@ -1256,7 +1334,8 @@ swamp, marsh, bog
 meadow, field-grass
 field
 volcano
-lava, magma
+lava
+magma
 earthquake
 avalanche, landslide
 glacier : food
@@ -1290,12 +1369,14 @@ magnet, magnetic : two
 matter, substance, material, stuff, physical : two
 mixture, mix, blend : two
 pure, clean, sheer
-dirty, filthy, polluted
+dirty, polluted
+filthy
 poison, toxic, venom : two
 oil : two
 gasoline, fuel, petrol : two
 coal : two
-wood, timber
+wood
+timber
 transparent, clear, clarity
 glass
 paper
@@ -1342,7 +1423,9 @@ silver-colour
 colourful, vibrant, colorful : two
 pale, pallid : two
 taste, flavour, flavor : two
-smell, scent, odour, odor, aroma : two
+smell, odour, odor : two
+aroma : two
+scent : two
 sweet : two
 bitter : two
 sour : two
@@ -1430,7 +1513,9 @@ south
 west : two
 like-this, as, similar, similarity : two
 must, have-to, should, need : two
-strange, weird, unusual, bizarre : two
+strange, unusual : two
+weird : two
+bizarre : two
 about-topic : two
 outside : two
 for, for-sake, sake : two
@@ -6670,7 +6755,8 @@ grassy, leafy : two
 wooded, forested : two
 oily, greasy : two
 foamy, frothy : two
-soggy, soaked, sodden
+soggy, sodden
+soaked
 watery : food
 juicy : two
 creamy : two
