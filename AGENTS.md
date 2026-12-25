@@ -24,7 +24,7 @@ Every glyph is one 3×3 grid of points, and:
 4. It has 3 to 8 lines, each between two neighbouring points.
 5. It has no closed loops, so it is always open, like a twig.
 6. At most 3 lines meet at a point.
-7. **The language is capable of proofs and sums.**
+7. It has at most 2 sharp corners, narrower than a right angle.
 
 It's fine if accelerando has the same glyph. Anything that draws glyphs must check these rules for every glyph it makes.
 
