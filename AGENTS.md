@@ -2,15 +2,20 @@
 
 ## The language
 
-These seven rules don't change unless the owner of the project explicitly says so. If one of them gets in the way, say so and ask, but don't bend it, reword it or add to it.
+These twelve rules don't change unless the owner of the project explicitly says so. If one of them gets in the way, say so and ask, but don't bend it, reword it or add to it.
 
-1. **Glyphs follow accelerando's rules.** They're listed below.
+1. **Glyphs follow accelerando's rules.** They're listed below. Every glyph the rules allow gets used.
 2. **The meaning of a word can be inferred from the parts of its glyph.**
 3. **Vague by default, and more exact the more you write.**
 4. **Procedural is better than hand-picked.** Opposites and contradictions, for example, follow from the meanings and are never listed.
 5. **Reductionist.** Everything is described as physics and mathematics, built up from the simplest parts. Nothing counts as basic just because humans find it obvious.
 6. **Everything is a noun.** *Move* is *movement* and *happy* is *happiness*.
 7. **The language is capable of proofs and sums.**
+8. **It's oligosynthetic.** It doesn't need a glyph that means exactly *wolf*.
+9. **Every line has a reason.** Take one away, and it's clear what changed.
+10. **Any shape you draw means something,** whether humans have a word for it or not.
+11. **The foundation matters most:** it has to carry the axioms of mathematics and also describe a wolf.
+12. **Mathematical elegance is more important than human understanding.**
 
 Everything else about the language can change. How it works now is in `README.md` and `guide/`, and how text looks is in `guide/style.md`.
 
