@@ -148,8 +148,8 @@ function wordsIn(code) {
   }
   return out;
 }
-/** Opens the word that a glyph belongs to, or its sign if it's only grammar. */
-const open = ({ w, key }) => { const word = w ?? byCode.get(key); if (word) show(word); else load(key); };
+/** Opens the entry of a word, or of a single glyph. */
+const open = ({ w, key }) => show(w ?? wordOf(key));
 /** A row of signs in words, as buttons. */
 const spelled = (code) => [...code].map((key) => {
   const button = el("button", { type: "button", className: "word", textContent: labelOf(key) });
@@ -401,9 +401,9 @@ function inside(key) {
   return largest.length ? [el("p", {}, "Inside it: ", ...largest.slice(0, 5).flatMap((s, i) => [i ? ", " : "", wordButton(s.name, s.key)]), ".")] : [];
 }
 /** The four ways to turn a glyph, drawn small. */
-function around(key) {
+function around(key, go = load) {
   return [["Mirror", "mirror"], ["Upside down", "over"], ["Both", "half"], ["Quarter turn", "quarter"]].map(([title, how]) => {
-    const other = moved(key, how), node = button("", () => load(other));
+    const other = moved(key, how), node = button("", () => go(other));
     node.append(picture(other, 14), el("span", {}, title, el("b", { textContent: other === key ? "the same" : nameOf(other) || "no word" })));
     return node;
   });
@@ -411,7 +411,13 @@ function around(key) {
 
 // ---- One word, taken apart ----
 
-function show(w) {
+/** The word for one glyph, or the glyph alone if it has none. */
+const wordOf = (key) => byCode.get(key) ?? { name: called.get(key) ?? (nameOf(key) || "no word for this"), others: [], code: key };
+let trail = []; // the entries that led to this one
+function show(w, back = false) {
+  if (!$("#entry").open) trail = [];
+  if (!back) trail.push(w);
+  $("#entry-back").hidden = trail.length < 2;
   const single = w.code.length === 1, [width, height] = drawWord($("#entry-glyphs"), w.code, single ? 60 : Math.min(30, 170 / w.code.length + 8));
   Object.assign($("#entry-glyphs").style, { width: `${width}px`, aspectRatio: `${width} / ${height}` });
   $("#entry-name").textContent = w.name;
@@ -420,17 +426,17 @@ function show(w) {
   const said = syllablesOf(w.code).map(({ sound }) => el("span", { textContent: syllable(sound) })), listen = el("button", { type: "button", className: "listen", textContent: "Listen" });
   listen.addEventListener("click", () => speak(listen, [w.code], (now) => said.forEach((span, i) => span.classList.toggle("now", i === now?.i))));
   $("#entry-sound").replaceChildren(listen, el("i", {}, ...said.flatMap((span, i) => (i ? ["\u00ad", span] : [span]))));
-  $("#entry-means").replaceChildren(...(single ? [el("p", { className: "gist", textContent: caption(w.code) }), el("div", { className: "around" }, ...around(w.code))] : [el("p", { className: "gist" }, ...spelled(w.code).flatMap((some, i) => (i ? [" ", some] : [some])))]));
-  $("#entry-means").onclick = (e) => { if (single && e.target.closest("button")) $("#entry").close(); };
+  $("#entry-means").replaceChildren(...(single ? [el("p", { className: "gist", textContent: caption(w.code) }), el("div", { className: "around" }, ...around(w.code, (key) => show(wordOf(key))))] : [el("p", { className: "gist" }, ...spelled(w.code).flatMap((some, i) => (i ? [" ", some] : [some])))]));
   $("#entry-pad").hidden = !single;
   $("#entry-pad").onclick = () => { $("#entry").close(); load(w.code); };
-  const more = single ? words.filter((o) => o.code.length > 1 && o.code.includes(w.code)) : [], listed = (some) => some.slice(0, 24).flatMap((o, i) => [i ? ", " : "", ...linked(o.name, show)]).concat(some.length > 24 ? " …" : "");
+  const more = single ? words.filter((o) => o.code.length > 1 && o.code.includes(w.code)) : [], listed = (some) => some.slice(0, 24).flatMap((o, i) => [i ? ", " : "", ...linked(o.name, (one) => show(one))]).concat(some.length > 24 ? " …" : "");
   $("#entry-inside").replaceChildren(...(more.length ? [`Part of ${more.length} longer ${more.length === 1 ? "word" : "words"}: `, ...listed(more)] : []));
   if (!$("#entry").open) $("#entry").showModal();
   $("#entry").scrollTop = 0;
 }
 $("#entry").addEventListener("click", (e) => e.target === $("#entry") && $("#entry").close());
 $("#entry").addEventListener("close", () => hush());
+$("#entry-back").addEventListener("click", () => { trail.pop(); show(trail.at(-1), true); });
 
 /** Which rules a row of lines breaks, and what that means. */
 function wrongWith(lines) {

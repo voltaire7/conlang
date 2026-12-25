@@ -7,9 +7,9 @@
 <meta name="description" content="A constructed language. Four kinds of stroke carry words, sums, proofs and physics, and a glyph becomes another word when you turn it.">
 <meta name="theme-color" content="#0b0d0b">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=2cde2296ab">
+<link rel="stylesheet" href="style.css?v=76e45c04d7">
 <script>try { document.documentElement.dataset.theme = localStorage.latisTheme || ""; } catch {}</script>
-<script type="module" src="app.js?v=2cde2296ab"></script>
+<script type="module" src="app.js?v=76e45c04d7"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -175,12 +175,13 @@
 
 <dialog id="entry" aria-labelledby="entry-name">
   <form method="dialog"><button aria-label="Close">×</button></form>
+  <button id="entry-back" type="button" hidden>← Back</button>
   <svg id="entry-glyphs" aria-hidden="true"></svg>
   <h3 id="entry-name"></h3>
   <p id="entry-others"></p>
   <p id="entry-sound" class="sound"></p>
   <div id="entry-means"></div>
-  <p><button type="button" id="entry-pad" class="listen">Change its strokes</button></p>
+  <p><button type="button" id="entry-pad" class="button">Change its strokes</button></p>
   <p id="entry-inside" class="uses"></p>
 </dialog>
 <noscript><p class="notes">This page needs JavaScript to draw the glyphs.</p></noscript>
