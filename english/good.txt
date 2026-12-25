@@ -4,3 +4,5 @@
 #
 #   word = definition | another definition
 
+nothing = {}
+one = {nothing}

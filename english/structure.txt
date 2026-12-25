@@ -135,7 +135,7 @@ negative = less than zero
 
 ## Numbers
 zero = {} | step to the same point
-one = {zero} | next of zero
+one = {nothing}
 two = {zero, one} | next of one
 three = {zero, one, two} | next of two
 four = {zero, one, two, three} | next of three
