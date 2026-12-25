@@ -45,6 +45,17 @@ If a sentence begins with such a sign, it leaves open who does it: *break window
 
 What happens to only one thing has to be said of that one. "The man moves the stone" is *man make stone movement*: the man does something, and then the stone moves.
 
+**In a word made of several signs, the thing it's done to stands in the same place as in a sentence:**
+
+| Word | In a sentence |
+|---|---|
+| teach: *make learn* | mother make child learn: the mother teaches her child |
+| feed: *give food* | girl give bird have food: the girl feeds the bird |
+| bury: *put in→ ground* | we put dog in→ ground: we buried the dog |
+| washable: *easy to→ wash* | shirt easy to→ wash: the shirt is washable |
+
+Words such as *end without big*, infinite, turn around when they follow what they describe: *end without big sea* is an infinite sea, and *sea big without→ end* says that the sea is infinite.
+
 ## Links
 
 The arrow points at what is linked. *In→*, *to→*, *from→*, *with→*, *without→*, *using→*, *by→*, *about→*, *after→*, *before→*, *because→*, *if→* and *although→* come before it, and *←in* and the others after it:

@@ -5,8 +5,8 @@
 #
 # Rules are tried from the top.
 
-can't be done  | un-able un-ible in-able in-ible   | verb       | not can W
-can be done    | -able -ible                       | verb       | can W
+can't be done  | un-able un-ible in-able in-ible   | verb       | hard to> W
+can be done    | -able -ible                       | verb       | easy to> W
 undone         | un-                               | participle | not W
 not            | un- in- im- ir- il- dis- non-     | adjective  | not W
 without        | -less                             | any        | without W
@@ -18,7 +18,7 @@ a little       | -ish                              | adjective  | few W
 full of it     | -y                                | noun       | many W
 undoing        | un-                               | verb       | end W
 badly          | mis-                              | verb       | W bad
-who does it    | -er -or                           | verb       | can W someone
+who does it    | -er -or                           | verb       | W by> someone
 
 # In Latis everything is a noun, so "discover" and "discovery" are one word.
 

@@ -28,7 +28,8 @@ WAYS = {  # English prepositions, as links
 SIDES = {"near": "near", "beside": "near", "next-to": "near", "by": "near", "above": "above", "over": "above", "on": "above", "below": "below", "under": "below", "beneath": "below", "behind": "behind", "in-front-of": "before", "between": "between", "among": "between", "across": "across", "outside": "around", "past": "near", "up": "above", "down": "below", "around": "around"}
 PLACED = set("here there abroad upstairs downstairs outside inside everywhere home today tomorrow yesterday tonight now".split())
 SPOTS = {"here": ["this", "place"], "there": ["far", "place"], "outside": ["house", "around", "place"], "inside": ["house"], "everywhere": ["all", "place"], "home": ["house"], "abroad": ["foreign", "land"], "upstairs": ["above", "floor"], "downstairs": ["below", "floor"], "tonight": ["this", "night"], "now": ["now"]}
-MUCH = {"excess": ["many"], "more": ["many"], "most": ["most"], "deficit": ["few"], "less": ["few"], "almost": ["almost"], "?": ["unknown"]}
+EASE = {"easy", "hard", "difficult", "dangerous", "safe", "good", "bad", "ready", "possible", "impossible", "nice", "fun", "pleasant", "expensive", "cheap", "free", "simple", "quick", "slow", "heavy", "important", "necessary", "useful", "interesting", "boring", "beautiful"}  # easy to wash, but happy to see you
+MUCH = {"excess": ["many"], "more": ["many"], "most": ["most"], "deficit": ["few"], "less": ["few"], "almost": ["almost"], "half": ["half"], "?": ["unknown"]}
 MANY = {"many": ["many"], "few": ["few"], "some": ["some"], "most": ["most"]}
 JOINS = {"because": "because", "if": "if", "when": "in", "while": "in", "as": "in", "after": "after", "although": "although", "as-if": "if", "since": "after", "unless": "if"}
 TURNED = {"above": "below", "below": "above", "behind": "before>"}  # links that need another one to point back
@@ -38,15 +39,15 @@ ASIDE, BACK = "(", ")"  # and that clause comes after the sentence that it inter
 STOP = "/"  # here a sentence is cut in two
 TIMES = {"how-long": ["unknown", "time"], "when": ["unknown", "time"], "how-often": ["unknown", "count", "time"], "where": ["unknown", "place"]}
 DEEDS = {  # words that mean something else as a deed
-    "do-so": "do", "miss": "wish", "get": "take", "die": "dead", "close": "closed", "blow": "air push", "type": "machine write", "row": "boat pull", "wonder": "self ask",
+    "live": "alive", "dwell": "home stay",     "do-so": "do", "miss": "wish", "get": "take", "die": "dead", "close": "closed", "blow": "air push", "type": "machine write", "row": "boat pull", "wonder": "self ask",
     "spell": "letter say", "sort": "order put", "suit": "pleasant make", "drop": "down", "photograph": "photo make", "quit": "work end", "matter": "importance", "seem": "same look", "hold": "hand have", "order": "tell", "command": "tell",
 }
 REACH = {  # deeds that say what happens to who does them, and how these link to something else: he laughs about it
     "want": "to>", "leave": "from>", "wait": "to>", "arrive": "to>", "enter": "to>", "hope": "to>", "laugh": "about>", "smile": "to>", "scream": "to>", "refuse": "from>", "play": "using>", "succeed": "in>", "fail": "in>",
     "up": "to>", "phone": "to>", "guide": "to>", "comfort": "to>", "smell": "about>", "run": "in>", "walk": "in>", "drive": "using>", "fly": "using>", "sign": "about>", "must": "to>", "dance": "in>", "dream": "about>", "judge": "about>",
-    "skill": "in>", "work": "using>", "travel": "in>", "pray": "to>", "cough": "about>", "cry": "about>", "sleep": "in>", "weight": "about>", "lie": "to>", "jump": "above", "test": "about>", "stay": "in>", "exit": "from>",
+    "skill": "in>", "size": "to>", "work": "using>", "travel": "in>", "pray": "to>", "cough": "about>", "cry": "about>", "sleep": "in>", "weight": "about>", "lie": "to>", "jump": "above", "test": "about>", "stay": "in>", "exit": "from>",
 }
-THINGS = {"boss": "work leader", "life": "alive", "world": "earth", "person": "someone"}
+THINGS = {"universe": "all thing", "boss": "work leader", "life": "alive", "world": "earth", "person": "someone"}
 HOW = {"next": "future", "friendly": "friend same", "anxious": "worry", "nice": "pleasant", "kind-hearted": "kind", "skilled": "good", "skillful": "good", "well": "good", "stay": "still"}
 FELT = {"rain", "snow", "storm", "thunder", "hail"}
 HANDS = {"give", "sell", "lend", "pay", "offer", "buy", "take", "borrow", "steal", "accept"}  # they stand between two people
@@ -91,7 +92,14 @@ class Say:
         return self.words(HOW.get(name) or translate.QUALITIES.get(name, name))
 
     def deed(self, name):
-        return self.words(DEEDS.get(name) or translate.DEEDS.get(name, name))
+        return self.front(self.words(DEEDS.get(name) or translate.DEEDS.get(name, name)))
+
+    def front(self, row):
+        """An infinite sea is an "end without big sea", but the sea is "big without> end": what it's about stands next to it."""
+        at = [k for k, sign in enumerate(row) if sign + ">" in self.signs.shape]
+        if len(at) != 1 or not 0 < at[0] < len(row) - 1 or any(sign.endswith(">") for sign in row) or self.signs.is_between(row[-1]):
+            return row
+        return [*row[at[0] + 1:], row[at[0]] + ">", *row[:at[0]]]
 
     @staticmethod
     def row(parts):
@@ -199,13 +207,13 @@ class Say:
         if np.number == "?":
             parts.append(["unknown", "count"])
         elif np.number in MANY:
-            if np.number != "many" or self.exact or np.very:
+            if np.number != "many" or np.told or self.exact or np.very:
                 parts.append((["most"] if np.very == "excess" else []) + MANY[np.number])
         elif np.number not in (None, 1) or np.number == 1 and (np.pron == "those" or np.only or np.of):
             parts.append(self.number(np.number) if type(np.number) is not float else self.word(str(np.number)))
         elif self.exact and np.one and np.det == "a":
             parts.append(["one"])
-        if np.more:
+        if np.more and np.number != "few":
             parts.append(["again"])
         for word, degree in np.words[:-1] if np.words else []:
             parts.append([*MUCH.get(degree, []), *self.quality(word)])
@@ -248,24 +256,48 @@ class Say:
         if isinstance(rel, (Group, Join)):
             some = [self.relative(one, after) for one in (rel.items if isinstance(rel, Group) else [rel.main])]
             return [sign for one, _ in some for sign in one], [sign for _, one in some for sign in one]
+        if rel.subj is not None and rel.subj.owner is not None and rel.subj.owner.gap:  # the girl whose brother is a pilot
+            what = rel.subj.but(owner=None)
+            mods, core, links = self.about(rel, what)
+            row, what = [*mods, *core, *(sign for link in links for sign in self.linked(link))], self.thing(what)
+            if rel.passive and not any(way == "by" for way, _ in rel.pps or []):  # the boy whose bike was stolen
+                row = [*mods, *core, *what, "belong"]
+                return ([], [ASIDE, *row, HEAD, BACK]) if after else (row, [])
+            if after:
+                return [], ["have", *what, *row]
+            if not links and not any(self.signs.is_between(sign) for sign in row):
+                return [*row, *what, "belong"], []
+            if not mods and not links and self.named_by(core):
+                return [*core, "by>", *what, "belong"], []
+            return [], ["have", *what, *row, STOP]
         lost = rel.subj is not None and rel.subj.gap
         mods, core, links = self.about(rel, None if lost else rel.subj, whole=lost)
         rest = [sign for link in links for sign in self.linked(link)]
         if lost:
             if rel.passive or not (mods or rest or rel.obj is not None or rel.inner):  # the broken cup, the sleeping dog
+                if not rel.passive and core and self.signs.is_between(core[-1]):  # the woman who was reading
+                    return ([], [*mods, *core]) if after else ([*mods, *core, "by>"], [])
                 return [*mods, *core, *rest], []
             if after:
                 return [], [*mods, *core, *rest]
             if not mods and not rest and len(core) > 1 and STOP not in core and ASIDE not in core:
                 if core[0] == "have" and not any(self.signs.is_between(sign) for sign in core[1:]):  # the man who has a dog: dog belong man
                     return [*core[1:], "belong"], []
-                if core[0] not in ("have", "belong", "become") and self.signs.is_between(core[0]) and self.signs.kind[core[0]] not in ("Links", "Comparing") and not self.signs.is_between(core[-1]):  # the dog that bit the man: bite man by> dog
+                if self.named_by(core):  # the dog that bit the man: bite man by> dog
                     return [*core, "by>"], []
             return [], [*mods, *core, *rest, STOP]
         who = self.thing(rel.subj)
+        way = next((self.way(way) for way, np in rel.pps or [] if np is not None and np.gap), "in" if rel.where is not None and rel.where.gap else None)
+        if way:  # the people I work with, the house where I was born
+            row = [*who, *mods, *core, *rest, self.forward(way)]
+            return ([], [ASIDE, *row, HEAD, BACK]) if after else (row, [])
         if after:  # the bread that you made
             return [], [ASIDE, *who, *mods, *core, HEAD, *rest, BACK]
         return [*who, *mods, *core, *([links[-1][0]] if links and not links[-1][1] else [])], []
+
+    def named_by(self, core):
+        """Whether "by>" can stand behind it: a deed, and what it's done to."""
+        return len(core) > 1 and core[0] not in ("have", "belong", "become") and self.signs.is_between(core[0]) and self.signs.kind[core[0]] not in ("Links", "Comparing") and not self.signs.is_between(core[-1])
 
     def linked(self, link):
         way, np = link[:2]
@@ -286,6 +318,14 @@ class Say:
         time = self.it.english.is_time(where) if where.words or where.number else False
         if way == "by" and time:
             return ("in", np) if where.number else ("before", np)
+        if way == "on" and verb in ("hit", "kiss", "touch", "bite", "wound", "strike", "slap", "kick"):  # a stone hit him on the head
+            return "in", np
+        if way == "at" and verb in ("throw", "shoot", "shout", "bark", "aim", "scream", "spit"):
+            return "to", np
+        if way == "of" and verb in ("make", "build"):  # made of gold
+            return "from", np
+        if way == "for" and verb in ("apologize", "thank", "punish", "blame", "praise", "forgive", "reward", "hate", "famous", "arrest"):
+            return "because", np
         if way == "for" and time and where.owner is None and where.det != "the" and where.rank is None and not (where.words and where.words[0][0] == "first"):  # for two hours: all of them
             return "in", np
         if way in SIDES and not time and not (way == "by" and (verb is None or verb in translate.MOTION or where.words and where.words[-1][0] in translate.RIDES)) and not (way == "around" and verb in translate.MOTION):
@@ -299,14 +339,24 @@ class Say:
     def said(self, c):
         """A clause without who does it: can, not and the like, what happens and what it is done to, and its links."""
         mods, links, how, before, late = [], [], [], [], []
+        if c.verb == "teach" and c.to is None and (to := next((one for one in c.pps or [] if one[0] == "to"), None)):
+            c = c.but(to=to[1], pps=[one for one in c.pps if one is not to])
+        if c.verb == "need" and c.obj is not None and c.obj.det == "no" and not c.inner:  # we needed no lamp
+            c = c.but(neg=True, obj=c.obj.but(det="a"))
         verb, obj, comp = c.verb, c.obj, c.comp or []
+        if self.deed(verb) == ["say", "with>", "someone"] and any(way in ("to", "with") for way, _ in c.pps or []):  # she talked to him
+            verb, c = "say", c.but(pps=[("with" if way == "to" else way, np) for way, np in c.pps])
+        if verb == "live" and (c.asks == "where" or c.where is not None or any(set(one[:2]) & {"alone", "together"} for one in [*(c.advs or []), *(c.comp or [])] if isinstance(one, tuple))):
+            verb = "dwell"
         if c.asks == "whether" and c.degree != "?":
             mods.append("is-it-so")
         if self.exact and c.modal not in ("will", "would") and verb != "exist":
             mods += ["was"] if c.tense else ["is"] if c.doing else []
         if c.modal in ("will", "would") and c.asks != "if":
             mods.append("will-be")
-        never = ["never"] if c.never else ["not"] if c.neg else []
+        never = ["never"] if c.never else ["not"] if c.neg or c.ended else []
+        if c.ended:  # he no longer works here
+            links.append(("in", ["now"]))
         for modal in (c.modal, c.modal2):
             if modal in ("can", "must"):
                 mods += [modal, *never] if modal == "must" and not c.free else [*never, modal]
@@ -331,6 +381,8 @@ class Say:
         for np in c.times or []:
             links.append(("in", [*self.thing(np), "past"] if np.ago and np.words else ["far", "time"] if np.ago else self.thing(np)))
         way = {"where": "in", "when": "in", "how-long": "in", "how-often": "in", "why": "because", "how": "using"}.get(c.asks)
+        if way and c.end == "from":  # where do you come from?
+            way = "from"
         if way:
             links.append((way, TIMES.get(c.asks, ["unknown"])))
         if c.fill is not None and obj is not None and obj.gap:
@@ -338,7 +390,8 @@ class Say:
         elif c.fill is not None and verb == "be" and not any(where is not None and where.gap for _, where in c.pps or []):  # who you are
             comp = [c.fill]
         elif c.fill is not None and not any(one == "like" for one, _ in c.pps or []):
-            links.append(("in", self.thing(c.fill)))
+            way = next((way for way, where in c.pps or [] if where is not None and where.gap), "in")  # what is it made of?
+            links.append(("from" if way == "of" and verb in ("make", "build") else self.way(way), self.thing(c.fill)))
         if c.degree:
             how.append(MUCH.get(c.degree, ["many"]))
         for one, where in c.pps or []:
@@ -351,7 +404,9 @@ class Say:
                 late = self.thing(where, True)
             elif found := self.link(one, where, verb):
                 links.append(found)
-        if c.to is not None and not c.to.gap:
+        if c.to is not None and not c.to.gap and verb == "teach" and obj is not None:  # she teaches children songs
+            late, obj = self.thing(obj), c.to
+        elif c.to is not None and not c.to.gap:
             links.append(("to", ["self"] if c.to.pron == "each-other" else self.thing(c.to, True)))
         for one in comp:
             if not isinstance(one, Np) and one[0] == "at" and (found := self.link(one[1], one[4], verb)):
@@ -419,23 +474,52 @@ class Say:
         if inner:
             kind, tree = inner
             if kind in ("too", "so", "enough") or verb == "be":
-                links.append(("to" if kind in ("too", "so", "enough") else "because" if kind == "to" else "about", self.clause(tree)))
+                links.append(("to" if kind in ("too", "so", "enough") or kind == "to" and any(isinstance(one, tuple) and one[1] in EASE for one in comp) else "because" if kind == "to" else "about", self.clause(tree)))
             else:
                 ask = ["is-it-so"] if kind == "whether" and getattr(tree, "degree", None) != "?" else []
                 tree_said = self.clause(tree, ask=kind if kind in ("where", "when", "why", "how") else None, mods=ask)
                 same = tree.subj if isinstance(tree, Node) and not isinstance(tree, (Group, Join)) else None
                 if kind == "does" and obj is not None and not obj.gap and same is not None and self.thing(same) == self.thing(obj):
-                    core = self.row([*how, self.deed(verb)])
+                    deed = self.deed(verb)
+                    if deed[:1] == ["make"] and deed[1:]:  # she taught me to swim: she makes me learn to swim
+                        core = self.row([*how, *self.act(deed, name)])
+                        tree_said = self.clause(tree.but(subj=Np(gap=True)))
+                    else:
+                        core = self.row([*how, deed])
                 core = [*core, *tree_said]
         return mods, core, links
 
     def act(self, deed, name):
         """What is done, and to what. If a deed stands between two things, that's all. If not, it's what the other one does then: he makes the stone move."""
+        if name and len(deed) > 1 and deed[0] == "make":  # to block is to make hard: "tree make road hard"
+            if any(self.signs.is_between(sign) for sign in deed[1:]) and self.signs.kind.get(name[-1]) not in SOMEONE and name[-1] not in STANDINS:  # she teaches songs: "make learn song"
+                return [deed, name]
+            return [["make"], name, deed[1:]]
+        if name and (whole := self.inside(deed, name)):
+            return [whole]
+        if name and deed and not self.signs.is_between(deed[0]) and next((self.signs.kind.get(sign) for sign in deed if self.signs.is_between(sign)), "") == "Links":  # to stir is "turn using> spoon": she makes the milk turn
+            return [["make"], name, deed]
         if not name or not deed or any(self.signs.is_between(sign) for sign in deed):
             return [deed, name]
+        if deed[-1] in REACH and name[-1] in ("north", "south", "east", "west", "up", "down"):  # the birds flew south
+            return [deed, ["to>"], name]
         if deed[-1] in REACH:
             return [deed, [REACH[deed[-1]]], name]
         return [["make"], name, deed]
+
+    def inside(self, deed, name):
+        """What a deed of a few signs is done to stands next to it: to bury is "put in> ground", so "put dog in> ground". To behead is "cut head", so "cut king have head"."""
+        if len(deed) > 1 and deed[-1].endswith(">"):  # to sign is "put name in>"
+            return [*deed, *name]
+        at = next((k for k, sign in enumerate(deed) if self.signs.is_between(sign)), None)
+        if at is None or at + 1 == len(deed) or deed[at] in ("make", "have", "belong") or self.signs.kind.get(deed[at]) == "Links":
+            return None
+        rest = deed[at + 1:]
+        if self.signs.is_between(rest[0]):
+            return [*deed[:at + 1], *name, *rest] if self.signs.kind.get(rest[0]) == "Links" else None
+        if any(self.signs.is_between(sign) and sign != "of" for sign in rest):
+            return None
+        return [*deed[:at + 1], *name, *([] if rest[-1] in (*name, "someone", "thing", "people", "all") else ["have", *rest])]
 
     @staticmethod
     def is_self(c, obj):
@@ -468,7 +552,7 @@ class Say:
             elif kind == "count":
                 out.append(self.amount(word))
             else:
-                out.append([*MUCH.get("?" if kind == "how-old" else degree, []), *self.quality(word)])
+                out.append([*MUCH.get("?" if kind == "how-old" else degree, []), *self.front(self.quality(word))])
         return out
 
     def about(self, c, doer, whole=False):
@@ -491,6 +575,10 @@ class Say:
         who = tree.subj
         if tree.notall and isinstance(who, Np):  # not all birds can fly: some can't
             tree, who = tree.but(notall=None, neg=not tree.neg), who.but(det=None, whole=None, number="some")
+        if isinstance(who, Np) and who.items and who.neg:  # neither the king nor the queen
+            tree, who = tree.but(neg=True), who.but(neg=None, conj="and")
+        elif isinstance(tree.obj, Np) and tree.obj.items and tree.obj.neg:
+            tree = tree.but(neg=True, obj=tree.obj.but(neg=None, conj="and"))
         extra, core, links = self.about(tree, who)
         extra = [*mods, *extra]
         if tree.verb in ("name", "call") and tree.obj is not None and tree.obj.name and tree.passive:  # her dog is named Star
@@ -504,7 +592,7 @@ class Say:
             who = self.thing(doer) if place else []
             if theme:
                 at = next((k for k, sign in enumerate(core) if self.signs.is_between(sign)), None)
-                core = [*core[:at + 1], *theme, *core[at + 1:]] if at is not None else ["make", *theme, *core]
+                core = self.inside(core, theme) or [*core[:at + 1], *theme, *core[at + 1:]] if at is not None else ["make", *theme, *core]
             if top:
                 self.last = None
             said = [*who, *extra, *core]

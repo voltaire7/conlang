@@ -45,7 +45,7 @@ PREPS = set("in at on inside by near beside under over behind around through acr
 SUBS = {"because": "because", "since": "since", "as": "when", "although": "although", "though": "although", "if": "if", "when": "when", "while": "when",
         "whenever": "if", "after": "after", "before": "before", "until": "before", "unless": "unless", "so-that": "so-that", "as-if": "as-if"}
 DEGREES = {"very": "excess", "really": "excess", "extremely": "excess", "so": "excess", "too": "excess", "quite": "excess", "hardly": "deficit", "barely": "deficit",
-           "slightly": "deficit", "rather": "excess", "a-bit": "deficit", "most": "most", "more": "excess", "less": "deficit", "least": "deficit", "half": "deficit", "almost": "almost", "nearly": "almost", "howmuchly": "?"}
+           "slightly": "deficit", "rather": "excess", "a-bit": "deficit", "most": "most", "more": "excess", "less": "deficit", "least": "deficit", "half": "half", "almost": "almost", "nearly": "almost", "howmuchly": "?"}
 OFTEN = {"often": "+often", "always": "+always", "usually": "+often", "a-lot": "excess", "much": "excess", "a-little": "deficit", "seldom": "deficit", "rarely": "deficit",
          "sometimes": "can", "maybe": "can", "perhaps": "can", "probably": "can", "possibly": "can", "never": "never", "ever": "", "even": "", "just": "", "only": "", "also": "+also",
          "too": "+also", "still": "+stay", "already": "+already", "then": "", "indeed": "", "finally": "+eventually", "both": "", "yet": "", "at-last": "+eventually", "however": "", "therefore": "", "almost": "almost", "nearly": "almost", "along": ""}
@@ -312,11 +312,11 @@ COMMON = [
     (r"\ba couple (?=(?!of\b)[a-z]+s\b)", "a couple of "), (r"\ba (?:little )?bit too\b", "too"), (r"\b(?:a (?:little )?bit) (?=more\b|less\b|[a-z]+er\b)", ""), (r"\b(is|are|was|were|am|'s|'re|'m|be|been|feel|feels|felt|look|looks|looked|seem|seems|seemed|sounds|got|get|getting) (?:a (?:little )?bit|kind of|sort of|kinda|somewhat|a little) (?=(?!of\b|too\b|the\b|a\b|an\b|than\b|more\b|better\b|worse\b|time\b|some\b|enough\b)[a-z]+)", r"\1 "),
     (r"\b(a|an) (?:pretty|fairly|quite|rather) (?=[a-z]+ [a-z]+)", "a "), (r"\bquite an? (?=[a-z]+ [a-z]+)", "a "), (r"\bpretty (often|well|much|soon|fast|quickly|badly|early|late|hard)\b", lambda m: {"much": "almost"}.get(m[1], m[1])), (r"\b(some) pretty (?=[a-z]+ [a-z]+s\b)", r"\1 "), (r"\b(?:like|enjoy)(?:s|d|ed)? (?:it |that )?quite\b", "like"),
     (r"\bLet's go (?=(?!to\b|home\b|out\b|and\b|for\b|in\b|on\b|back\b|there\b|now\b|together\b|outside\b|inside\b|with\b|by\b|down\b|up\b|away\b|[a-z]+ing\b)[a-z]+ )", "Let's "), (r"\b(will|can|could|to|must|should|I'll|please|'ll) go (?=(?:see|get|find|ask|help|tell|check|talk|look|buy|do|eat|have|visit|watch|play|wash)\b)", r"\1 "),
-    (r"^(?:To tell (?:you )?the truth|To be honest|To put it bluntly|To be frank|Honestly|Frankly|To be fair|Strictly speaking|Generally speaking|In fact|As a matter of fact|You know|Look|Listen|Hey|Well|OK|Okay|Oh|Wow|Hi|Hello|Actually|Luckily for us|Basically),? (?=[A-Za-z])", ""),
-    (r",? (?:to tell (?:you )?the truth|to be honest|you know|in fact|as a matter of fact|honestly|by the way)(?=[.,!?])", ""), (r"\b(?:actually|honestly|basically|literally) (?=[a-z])", ""), (r"(?<=[a-z]),? (?:actually|though|basically|altogether|at all|whatsoever|after all)(?=[.!?]|$)", ""),
+    (r"^(?:To tell (?:you )?the truth|To be honest|To put it bluntly|To be frank|Honestly|Frankly|To be fair|Strictly speaking|Generally speaking|In fact|As a matter of fact|You know,|Look|Listen|Hey|Well|OK|Okay|Oh|Wow|Hi|Hello|Actually|Luckily for us|Basically),? (?=[A-Za-z])", ""),
+    (r",? (?:to tell (?:you )?the truth|to be honest|in fact|as a matter of fact|honestly|by the way)(?=[.,!?])|, you know(?=[.,!?])", ""), (r"\b(?:actually|honestly|basically|literally) (?=[a-z])", ""), (r"(?<=[a-z]),? (?:actually|though|basically|altogether|at all|whatsoever|after all)(?=[.!?]|$)", ""),
     (r"\b(not|n't|never|no longer)\b([^.,?!]*?) any ?(?:more|longer)(?=[.,!?]| because\b| since\b| and\b| but\b| when\b|$)", r"\1\2 now"), (r"\b(?:someday|some day|one of these days)\b", "one day"), (r"\b(?:at )?any ?time soon\b", "soon"), (r"\banytime\b", "always"), (r"\b(?:sometime|some time) (?=(?:next|this|tomorrow|soon|in|on|before|after)\b)", ""),
     (r"\b(someone|somebody|anyone|nobody|everybody|everyone) else's\b", "other people's"), (r"\b[Uu]pon\b", "on"), (r"\bwherever (?=" + WHOSE + ")", "everywhere where "), (r"\be-mail", "email"), (r"\b(?:all right|alright|okay)\b(?! if\b)", "good"), (r"\b[Aa]nyways?,? ", ""), (r"\b(?:damn|damned|freaking|fucking|bloody) (?=[a-z])", ""),
-    (r"\bBoth of (them|us|you)\b", lambda m: {"them": "The two people", "us": "We", "you": "You two"}[m[1]]), (r"\b(?:to )?both of (us|you)\b", r"\1"), (r"\bboth of them\b", "the two"), (r"\ball of (you|us|them|it|this|that)\b", r"\1"), (r"\bAll of (you|us|them)\b", lambda m: {"you": "You all", "us": "We all", "them": "They all"}[m[1]]),
+    (r"\b(the (?:first|last)) to (?=[a-z]+\b)(?!the\b|my\b)", r"\1 person to "), (r"\b(answer(?: to [^.!?]+)?) (is|was) no(?=[.!?])", r"\1 \2 false"), (r"\b(answer(?: to [^.!?]+)?) (is|was) yes(?=[.!?])", r"\1 \2 true"), (r"\band both (?=(?:are|were|is|was|have|had|[a-z]+(?:ed|ep|pt|me|nt))\b)(?!the\b)", "and the two "), (r"\bBoth of (them|us|you)\b", lambda m: {"them": "The two people", "us": "We", "you": "You two"}[m[1]]), (r"\b(?:to )?both of (us|you)\b", r"\1"), (r"\bboth of them\b", "the two"), (r"\ball of (you|us|them|it|this|that)\b", r"\1"), (r"\bAll of (you|us|them)\b", lambda m: {"you": "You all", "us": "We all", "them": "They all"}[m[1]]),
     (r"\b(come|came|comes|coming|go|goes|went|get|got|gets) (home|back) (?=(?:from|to|at|in|on|before|after|until|late|early)\b)", r"\1 \2 "), (r"\bdon't get home until\b", "come home"),
     (r"\b(had|have|has) (?:absolutely )?no idea\b(?: (?=(?:what|who|where|when|why|how|whether|if|which|that)\b))?", lambda m: {"had": "did not know ", "have": "do not know ", "has": "does not know "}[m[1]]), (r"\b(don't|doesn't|didn't) have (?:any idea|a clue|the slightest idea|the faintest idea)\b(?: of)?", r"\1 know"),
     (r"\b(was|were|got|get|gets|been|be) (?:fired|sacked|laid off)(?=[.,!?]|$| (?:from|by|for|because|yesterday|last|today)\b)", lambda m: {"was": "lost the job", "were": "lost the job", "got": "lost the job", "get": "lose the job", "gets": "loses the job", "been": "lost the job", "be": "lose the job"}[m[1]]), (r"\b(fired|sacked) (?=(?:me|him|her|us|them|you|[A-Z][a-z]+|the [a-z]+|my [a-z]+|his [a-z]+)\b)", "dismissed "),
@@ -324,7 +324,7 @@ COMMON = [
     (r"\b(is|are|was|were|am|'s|'re|'m) headed (?:to|for|towards?)\b", r"\1 going to"), (r"\bheading (?:to|for|towards?)\b", "going to"), (r"\b(head|heads|headed) (?:to|for|towards?) (?=(?:the|a|my|his|her|our|their|work|school|[A-Z]))", lambda m: {"head": "go", "heads": "goes", "headed": "went"}[m[1]] + " to "), (r"\b(is|are|was|were|be) based on\b", lambda m: ("came" if m[1] in ("was", "were") else "comes" if m[1] == "is" else "come") + " from"),
     (r"\b(figure|figures|figured|figuring) (?:it |that |this )?out\b", lambda m: {"figure": "understand", "figures": "understands", "figured": "understood", "figuring": "understanding"}[m[1]]), (r"\b(is|are|was|were|am|'s|'re|'m|been|started|start) dating\b", lambda m: {"started": "began to love", "start": "begin to love", "been": "been together with"}.get(m[1], m[1] + " together with")),
     (r"\bsooner or later\b", "one day"), (r"\bno sooner\b", "just"), (r"\bsooner\b", "earlier"), (r"\b[Ee]specially\b,?", "most of all"), (r"\bfully\b", "completely"), (r"\bapart from\b", "except"), (r"\b(fall|falls|fell|falling) apart\b", lambda m: {"fall": "break", "falls": "breaks", "fell": "broke", "falling": "breaking"}[m[1]]), (r"\bahead of time\b", "early"), (r"\bahead of\b", "before"), (r"\b[Gg]o ahead\b", "Begin"), (r"\bthroughout\b", "during"),
-    (r"\blots and lots of\b|\ba whole lot of\b", "many"), (r"\ba whole lot\b|\blots\b(?! of)", "a lot"), (r"\b(?:the )?whole lot\b", "everything"), (r"\ba lot (?=(?:more|less|better|worse|[a-z]+er)\b)", "much "), (r"\b[Ww]hat else\b", lambda m: m[0][0] + "hat more"), (r"\b(nothing|something|anything|everything) else\b", lambda m: {"nothing": "no other thing", "something": "another thing", "anything": "another thing", "everything": "all other things"}[m[1]]), (r"\b[Ss]omewhere else\b|\belsewhere\b", "in another place"), (r"\bnowhere else\b", "in no other place"), (r"\banywhere else\b", "in another place"), (r"\banywhere\b", "somewhere"), (r"\b(?:someplace|somewhere) else\b", "in another place"), (r"\bsomeplace\b", "somewhere"), (r"\bor else\b", "otherwise"), (r"\bafterwards?\b", "later"), (r"\bbeforehand\b", "before"), (r"\bper (day|week|month|year|hour)\b", r"every \1"), (r"\bactual (?=[a-z])", "real "), (r"\bcolored\b", "coloured"), (r"\bmerely\b", "only"), (r"\brepeatedly\b", "often"), (r"\bincreasingly\b", "more and more"), (r"\b(?:whilst|whereas)\b", "while"), (r"\bvia\b", "through"), (r"\bregarding\b", "about"), (r"\bamongst\b", "among"), (r"\bunderneath\b", "under"), (r"\blet alone\b", "and also not"), (r"\bgood-bye\b", "goodbye"), (r"\bthe (fifth|sixth|seventh|eighth|ninth|tenth) (?=[a-z]+)", lambda m: "number-" + m[1] + " ") if False else (r"\bgoodnight\b", "good night"),
+    (r"\blots and lots of\b|\ba whole lot of\b|\b(?:hundreds|thousands|millions|dozens) (?:and (?:hundreds|thousands|millions) )?of\b", "many"), (r"(?:\b(?:is|was|are|were|am|got|gets?)|'m|'s|'re) married to\b", lambda m: (" " if m[0][0] == "'" else "") + "married"), (r"\ba whole lot\b|\blots\b(?! of)", "a lot"), (r"\b(?:the )?whole lot\b", "everything"), (r"\ba lot (?=(?:more|less|better|worse|[a-z]+er)\b)", "much "), (r"\b[Ww]hat else\b", lambda m: m[0][0] + "hat more"), (r"\b(nothing|something|anything|everything) else\b", lambda m: {"nothing": "no other thing", "something": "another thing", "anything": "another thing", "everything": "all other things"}[m[1]]), (r"\b[Ss]omewhere else\b|\belsewhere\b", "in another place"), (r"\bnowhere else\b", "in no other place"), (r"\banywhere else\b", "in another place"), (r"\banywhere\b", "somewhere"), (r"\b(?:someplace|somewhere) else\b", "in another place"), (r"\bsomeplace\b", "somewhere"), (r"\bor else\b", "otherwise"), (r"\bafterwards?\b", "later"), (r"\bbeforehand\b", "before"), (r"\bper (day|week|month|year|hour)\b", r"every \1"), (r"\bactual (?=[a-z])", "real "), (r"\bcolored\b", "coloured"), (r"\bmerely\b", "only"), (r"\brepeatedly\b", "often"), (r"\bincreasingly\b", "more and more"), (r"\b(?:whilst|whereas)\b", "while"), (r"\bvia\b", "through"), (r"\bregarding\b", "about"), (r"\bamongst\b", "among"), (r"\bunderneath\b", "under"), (r"\blet alone\b", "and also not"), (r"\bgood-bye\b", "goodbye"), (r"\bthe (fifth|sixth|seventh|eighth|ninth|tenth) (?=[a-z]+)", lambda m: "number-" + m[1] + " ") if False else (r"\bgoodnight\b", "good night"),
     (r"\b(get|gets|got|getting) rid of\b", lambda m: {"get": "throw away", "gets": "throws away", "got": "threw away", "getting": "throwing away"}[m[1]]), (r"\b[Rr]ather than\b", "and not"), (r"\bmore ([a-z]+) than ([a-z]+)(?=[.!?]|$)", lambda m: m[0] if m[2] in ("before", "usual", "ever", "me", "you", "him", "her", "us", "them", "mine", "yours", "expected", "that", "this", "now", "necessary", "money", "enough", "most", "others", "one", "normal", "people") or m[2].endswith("s") or m[2] in NUMBERS else f"not {m[2]}, but {m[1]}"),
     (r"^Since when (do|does|did|have|has|is|are) ", r"How long \1 "), (r"\b([Ii])n spite of\b", lambda m: "Despite" if m[1] == "I" else "despite"), (r"\bin order (?:not )?to\b", lambda m: "so as not to" if "not" in m[0] else "to"),
     (r"\b(is|are|was|were|am|be|'s|'re|'m) willing to do\b", lambda m: f"{'would' if m[1][0] == 'w' else ' will'} do"),
@@ -1069,6 +1069,8 @@ class English:
                 for end2, cost2, one in self.one(j):
                     if one.pron in ("this", "who") and both is None and last == ",":
                         continue
+                    if one.words and not one.det and t[j] in ("thought", "left", "felt", "saw", "fell", "rose", "cut", "hit", "cast", "found", "ground") and some[0].det:  # he looked at the stars and thought of home
+                        cost2 += 0.8
                     if last == ",":
                         more.append((end2, cost + cost2 + 0.15, [*some, one]))
                     else:
@@ -1099,7 +1101,7 @@ class English:
             found.append((i + 1, -0.5, np.but(rank=HOURS.get(w) or int(w))))
         if t[i].startswith("named-") and np.words:  # a man called Wolf
             found.append((i + 1, -0.5, np.but(rels=[*(np.rels or []), Clause(verb="name", obj=Np(name=t[i][6:].replace("-", " ")), subj=Np(gap=True), passive=True)])))
-        if t[i] == "of" and not np.name:
+        if t[i] == "of" and not np.name and np.pron not in ("i", "he", "she", "it", "we", "you", "they"):
             found += [(end, c + (0.6 if owner.items and not owner.items[0].det and owner.items[-1].det == "a" else 0), np.but(owner=owner, of=True)) for end, c, owner in self.np(i + 1) if not np.owner]
         elif t[i] in PREPS and t[i] not in ("as", "like") and (not np.pron or np.pron in ("everyone", "someone", "nobody", "something", "nothing", "everything")):
             head = np.words[-1][0] if np.words else ""
@@ -1263,7 +1265,7 @@ class English:
                 np = np.but(number="few" if t[i + 1] in ("few", "little") else "many", very=DEGREES[w])
                 i += 1
             elif w in ("many", "much", "most", "several", "more"):
-                np = np.but(number="most" if w == "most" else "many", more=w == "more" or None)
+                np = np.but(number="most" if w == "most" else "many", more=w == "more" or None, told=w in ("many", "much", "several") or None)
             elif w in ("few", "little", "less", "fewer") and not (w == "little" and i > start):
                 np = np.but(number="few", more=w in ("less", "fewer") or None)
             elif w == "both":
@@ -1738,6 +1740,7 @@ class English:
                 c += 0.5
             c += 0 if self.folk(who) or who.pron or who.name else 0.02
             c += 0.4 if w == "her" and who.owner and verb in ("tell", "teach", "show", "give", "offer", "send", "bring", "ask") and end == len(t) else 0  # he told her funny stories
+            c += 0.6 if w == "her" and who.owner and verb in ("make", "let", "see", "hear", "watch") and len(who.words or []) == 1 and self.is_verb(t[end - 1]) and t[end - 1] not in ("face", "hand", "book", "name", "picture", "dress", "work", "back", "bed", "room") else 0  # it made her cry
             if end < len(t) and (verb, t[end]) in PHRASES and not (t[end] in ("on", "in", "over") and end + 1 < len(t) and t[end + 1] not in (",", "and", "but") and t[end + 1] not in SUBS):  # give it back
                 yield end + 1, c - 0.2, bare.but(verb=PHRASES[verb, t[end]], obj=who), gap
             c += 0.15 if verb in ("call", "name", "name-it") and len(who.words or []) > 1 else 0  # called the light day
@@ -1748,7 +1751,7 @@ class English:
                 if gap:
                     yield end, c, bare.but(to=who, obj=GAP), False
             if verb in BUY and end < len(t) and (who.pron or who.name or who.items or self.folk(who)):  # he bought her a ring
-                yield from ((end2, c + c2 + 0.05, bare.but(obj=what, pps=[("for", who)]), gap) for end2, c2, what in self.np(end) if not what.pron or what.pron in ("something", "nothing", "everything"))
+                yield from ((end2, c + c2 + 0.05, bare.but(obj=what, pps=[("for", who)]), gap) for end2, c2, what in self.np(end) if (not what.pron or what.pron in ("something", "nothing", "everything")) and t[end:end2] not in (["asleep"], ["awake"], ["alone"], ["alive"], ["dead"], ["empty"]))
             if verb in CALL and end < len(t):
                 for end2, c2, item in self.what(end):
                     if item[0] in ("is", "who"):
@@ -1891,8 +1894,8 @@ class English:
                         found += [(end2, c + c2, more.but(so=deed), gap) for end2, c2, deed in self.claim(end + 1)]
             if v in ("more", "less") and t[j + 1:j + 2] == ["than"]:  # he listens more than he speaks
                 found += [(end, c + 0.1, claim.but(rather=(v, deed)), gap) for end, c, deed in self.claim(j + 2)]
-            if v in ("more", "less") and claim.obj is not None and (j + 1 == len(t) or t[j + 1] in (",", "and", "but")):  # he loves her more
-                found.append((j + 1, 0.05, claim.but(degree="excess" if v == "more" else "deficit"), gap))
+            if v in ("more", "less", "little", "much") and (claim.obj is not None and v in ("more", "less") or claim.obj is None and claim.verb in ("know", "understand", "learn", "forget", "remember", "say", "see", "hear")) and (j + 1 == len(t) or t[j + 1] in (",", "and", "but")):  # he loves her more
+                found.append((j + 1, 0.05, claim.but(degree="excess" if v in ("more", "much") else "deficit"), gap))
             if v == "more" and claim.obj is not None and t[j + 1:j + 2] == ["than"]:
                 found += [(end, c, claim.but(than=who), gap) for end, c, who in self.than(j + 2)]
             if v == "than":
@@ -2254,7 +2257,7 @@ class English:
             if base := word if " " in better[2] else next((b for b, form in self.forms(word) if form == "er"), None):
                 text = f"{better[1]} {better[2]} to {better[3]}, and it is less {base} to {better[4]}{better[5]}"
         if rather := re.fullmatch(r"(.*?\b(\w+))(?: would|'d) rather (?!not )(.+?)(?: than (.+?))?([.!?]*)", text):  # I would rather die than live
-            text = f"{rather[1]} want to {rather[3]}" + (f", and {rather[2]} do not want to {rather[4]}" if rather[4] else "") + rather[5]
+            text = f"{rather[1]} want to {rather[3]}" + (f", and {rather[2].lower() if rather[2] in ("He", "She", "We", "They", "You", "It") else rather[2]} do not want to {rather[4]}" if rather[4] else "") + rather[5]
         if choice := re.fullmatch(r"(?:which|what|who)(?: one| of them)? ((?:do|does|did|would|will|can|should) .+?),? ((?:the |a |an |my |your )?[\w'-]+) or ((?:the |a |an |my |your )?[\w'-]+)\?", text, re.I):  # which do you prefer, tea or coffee?
             text = f"{choice[1]} {choice[2]} or {choice[3]}?"
         if choice := re.fullmatch(r"(?:which|what|who)(?: one| of them)? (is|are|was|were) (more [\w-]+|\w+er|better|worse)(?: one)?, (.+?) or (.+?)\?", text, re.I):  # which is bigger, the sun or the moon?

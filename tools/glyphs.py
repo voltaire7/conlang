@@ -428,11 +428,11 @@ def texts():
     return out
 
 
-def checked(row):
-    """What is wrong with a row of signs: a link needs something on the side that its arrow shows."""
+def checked(row, phrase=False):
+    """What is wrong with a row of signs: a link needs something on the side that its arrow shows. A deed can wait for it: to sign a paper is "put name in>"."""
     kind, out = signs().kind, []
     for k, sign in enumerate(row):
-        if sign.endswith(">") and k + 1 == len(row):
+        if sign.endswith(">") and k + 1 == len(row) and not phrase:
             out.append(f"ends with {sign}, which has to link something")
         if k == 0 and sign + ">" in kind:
             out.append(f"begins with {sign}, which has to link something")
@@ -468,7 +468,7 @@ def check():
             wrong.append(f"{name} has a sign, so it needs no phrase")
         if unknown := [sign for sign in row if sign not in every.shape]:
             wrong.append(f"{name} is made of {', '.join(unknown)}, which {'have' if unknown[1:] else 'has'} no sign")
-        wrong += [f"the phrase for {name} {what}" for what in checked(row)]
+        wrong += [f"the phrase for {name} {what}" for what in checked(row, True)]
         if not 2 <= len(row) <= LONGEST:
             wrong.append(f"{name} should be 2 to {LONGEST} signs")
         if every.meant[row] != name:

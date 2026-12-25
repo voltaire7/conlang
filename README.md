@@ -190,8 +190,7 @@ To add a word, put a line into `words/phrases.txt`, or give it lines of its own 
 - **The deeper signs of mathematics get their meaning from axioms**, and not from their lines, as in other mathematics.
 - **No complete foundation is written out yet**, such as all of Peano's arithmetic or set theory.
 - **The physics is only a beginning.** Amounts, temperatures and speeds are only compared, and there are no measured numbers. So it can't say how strong a force is, that gravity gets weaker further away, or which way something is pushed.
-- **Words for what can be done to something are off.** *Washable* is *wash easy*, and by the lines the thing would wash something easy. About 100 phrases are like that.
-- **Texts use about 950 of the 12,098 glyphs**, and names use 250 more. The others mean something, but no text needs them yet. Only 1,143 glyphs follow one thing from side to side, and most words need one of those.
+- **Texts use about 820 of the 12,098 glyphs**, and names use 250 more. The others mean something, but no text needs them yet. Only 1,143 glyphs follow one thing from side to side, and most words need one of those.
 - **It only finds some contradictions.** It doesn't know that a stone can't sing.
 - **Texts repeat some signs**, such as *have* and *belong*, and proofs repeat many.
 - **No person has read or heard it yet.**

@@ -86,14 +86,14 @@ fourth
 thing, object, something, item
 someone, somebody, self : folk
 everything, all, universe
-make, cause, bring, produce, generate, production : two
+make, cause, produce, generate, production : two
 tool, means, instrument, device : two
 place, site, location, around, surrounding, environment : two
 in, within, inside : two
 have, hold, contain, own, possess : two
 without, lack : two
 same, identical, alike, match : two
-different, other, dissimilar, disparate, difference : two
+different, other, another, dissimilar, disparate, difference : two
 big, large, great, spacious, sizable, considerable
 small, little, tiny, slight
 many, much, plenty, numerous : two
@@ -276,7 +276,7 @@ duration
 temporary
 permanent
 eternity
-come-from, stem-from : two
+stem-from : two
 last-one, final : two
 second-one : two
 third-one : two
@@ -415,7 +415,7 @@ innocent : two
 guilty, guilt : two
 wise, wisdom, sagacious
 care, tender, tend : two
-sad, unhappy, sorrow
+sad, unhappy, sorrow, sadness
 ashamed, shame
 reason, cause-of, why : two
 surprised, astonished : two
@@ -474,7 +474,7 @@ generous, generosity : two
 kind-hearted, nice, friendly, sociable : two
 honest, sincere, frank, honesty
 dishonest
-loyal, faithful : two
+loyal, loyalty, faithful : two
 stupid, foolish, dumb
 genius : two
 ignorant, ignorance, clueless, uninformed
@@ -664,7 +664,7 @@ hurry, rush, haste : two
 press, squeeze : two
 catch, grab, seize : two
 hold-on, grip : two
-bring-along, deliver : two
+bring-along, bring, deliver : two
 send, mail : two
 lift, raise : two
 lower : two
@@ -1484,7 +1484,7 @@ any : two
 both-of
 some
 most : two
-one-more, another : two
+one-more : two
 such : two
 in-front-of : two
 against, oppose : two
@@ -5212,7 +5212,6 @@ detain : two
 graze : two
 
 ## Qualities
-hidden, concealed : two
 formidable, fearsome : two
 ferocious : two
 obnoxious, insufferable : two
@@ -8591,4 +8590,6 @@ pacifist : two
 tightrope : two
 crybaby : two
 sidekick : two
+blackbird : folk animal two
+koala : folk animal two
 lookalike, doppelganger : two
