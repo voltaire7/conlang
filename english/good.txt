@@ -6,3 +6,4 @@
 
 nothing = {}
 one = {nothing}
+two = {nothing, one}
