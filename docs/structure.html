@@ -87,14 +87,14 @@ function build() {
 // Follows from the definitions, and is never listed. A stone is an object, because it's a "hard
 // inanimate object". A triangle is a shape, because "three connected points" has all of
 // "connected points". So the less a definition says, the more a word could be.
-const NOT = new Set(["opposite", "no", "not", "less", "without", "zero", "but"]), FIRST = new Set(["update", "calculate", "add"]), SKIP = new Set(["a", "an", "the"]);
+const NOT = new Set(["opposite", "no", "not", "less", "without", "zero", "but"]), FIRST = new Set(["update", "calculate", "add"]), SKIP = new Set(["a", "an", "the"]), CUT = new Set(["in", "and", "every", "all", "without"]);
 let could, kinds;
 /** A definition as {the word it's about, whether it's many of them, all its words, what it denies}. */
 function shapeOf(says) {
   const all = says.toLowerCase().match(/[a-z][a-z-]*|,/g) ?? [], about = [];
-  for (const one of all) { if (SKIP.has(one) && !about.length) continue; if (one === "," || small.has(one)) break; about.push(one); }
+  for (const one of all) { if (SKIP.has(one) && !about.length) continue; if (one === "," || CUT.has(one) || small.has(one)) break; about.push(one); }
   const last = FIRST.has(about[0]) ? about[0] : about.at(-1), head = last && known(last);
-  return { head, many: Boolean(head) && (head !== last && last.endsWith("s") || about.includes("many")), denied: about.some((one) => NOT.has(one)) || all[all.indexOf(about.at(-1)) + 1] === "and", parts: parts(says), not: all.filter((one) => NOT.has(one)).sort().join(" "), join: all.filter((one) => small.has(one) && !SKIP.has(one)) };
+  return { head, many: Boolean(head) && (head !== last && last.endsWith("s") || about.includes("many")), denied: about.some((one) => NOT.has(one)) || all[all.indexOf(about.at(-1)) + 1] === "and", parts: parts(says), not: all.filter((one) => NOT.has(one)).sort().join(" "), join: all.filter((one) => (CUT.has(one) || small.has(one)) && !SKIP.has(one)) };
 }
 /** The words that each definition of a word is a kind of. Behind the first step, only a word's first
  *  definition counts, so that its meanings don't get mixed up. */
@@ -112,7 +112,7 @@ function relate() {
 }
 
 // ---- The table ----
-const HEADS = [["name", "Word", ""], ["says", "Definition", ""], ["state", "Status", "wide"], ["level", "Levels", "n wide", "Levels above point, step, same and opposite"], ["could", "Could be", "n", "Words that it could mean"], ["used", "Used in", "n wide", "Definitions that use it"]];
+const HEADS = [["name", "Word", ""], ["says", "Definition", ""], ["state", "Status", "wide"], ["level", "Levels", "n wide", "Levels above the foundation"], ["could", "Could be", "n", "Words that it could mean"], ["used", "Used in", "n wide", "Definitions that use it"]];
 function rows() {
   const look = $("#find").value.trim().toLowerCase(), topic = $("#topic").value;
   let some = [...first].filter((name) => !words.has(name)).map((name) => ({ name, says: "", topic: "First words" })).concat([...small].map((name) => ({ name, says: "", topic: "Joining words" })), [...numbers].filter((name) => !words.has(name)).map((name) => ({ name, says: "", topic: "Number words" })), [...words].map(([name, { topic, some }]) => ({ name, says: some.join(" | "), topic })));

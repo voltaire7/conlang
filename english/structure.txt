@@ -9,55 +9,60 @@
 # Every word in a definition has a definition too, down to the foundation. Those in SMALL in
 # tools/structure.py, such as "of" and "with", only join the others.
 #
-# The foundation is built like Euclid's Elements: first words, what you may do, and what is
-# always true.
+# The foundation is set theory (Zermelo and Fraenkel), written like Euclid's Elements: first
+# words, what you may do, and what is always true. Everything is a set, numbers too.
 
 ## First words
 # Not explained at all. What you may do with them, and what is always true, is what they mean.
-point
-step
+# The first three are about sets, and the other three are logic, which every definition needs.
+set
+in
 same
-opposite
+not
+and
+every
 
 ## What you may do
-Take a point.
-Take a step from a point.
-Take one step after another, and call it one step.
-Stay where you are. That's a step, too.
-Turn a step around.
-Take points together, and call them one point.
+Start with the empty set.
+Put two sets into a new one.
+Take everything in the sets of a set, as one set.
+Take every part of a set, as one set.
+Pick out of a set what fits a description.
+Swap every point of a set for another one.
+Take the next, and the next, without end, and all of them as one set.
+Out of sets that aren't empty, pick one point each.
 
 ## What is always true
-What is the same as the same thing is the same.
-The same step from the same point leads to the same point.
-It makes no difference which steps you take together first.
-Staying changes nothing.
+Two sets are the same if every point in one is in the other, and the other way around.
+Sets don't go in circles: none is in itself.
 
 ## Rules you can add
-# These kinds of mathematics all take points and steps, and add rules of their own.
-Counting (Peano) | One point to start from, and one step from each point. You never come back, and nothing else exists.
-Collections (set theory) | A step means "is in". If the same points are in two collections, it's one collection. More rules say which collections there are.
-Structure (category theory) | No further rules. Points and steps are all there is, and a point is only known by its steps.
+# These kinds of mathematics can all be built from sets. Each only adds what its sets are like.
+Counting (Peano) | Zero, and one next for every number. Here that isn't a rule any more, it follows.
+Collections (set theory) | The foundation itself. Nothing is added.
+Structure (category theory) | Points, and pairs of points as steps. A point is only known by its steps. It can also be a foundation of its own, without sets.
 Symmetry (groups) | Every step can be undone.
 Flat space (Euclid) | The order of steps makes no difference: ahead, left, back and right, and you're where you began.
 Curved space (not Euclid) | The order does make a difference: ahead, left, back and right, and you're somewhere else.
 
 ## The ladder of numbers
 # name | what is new | the question that needed it | what gets lost
-Natural numbers | steps from a start | How many sheep are there? |
-Integers | steps back | What is 1 − 2? | There is no start any more.
-Fractions | parts of a step | What is 1 : 2? | No number has a next one.
-Real numbers | no gaps | How long is the diagonal of a square? | You can't write them all into one list.
-Complex numbers | turns | What times itself is −1? | None is more or less than another.
-Quaternions | turns in space | How do you turn a ball? | a × b isn't always b × a.
+Natural numbers | sets of all numbers before | How many sheep are there? |
+Integers | two numbers, as a difference | What is 1 − 2? | There is no smallest one any more.
+Fractions | two integers, as a ratio | What is 1 : 2? | No number has a next one.
+Real numbers | sets of fractions | How long is the diagonal of a square? | You can't write them all into one list.
+Complex numbers | two real numbers | What times itself is −1? | None is more or less than another.
+Quaternions | four real numbers | How do you turn a ball? | a × b isn't always b × a.
 
 ## What follows
 # Short proofs, from the definitions and the rules above.
-1 + 1 = 2 | One is a step. A sum is steps after steps. So 1 + 1 is a step after a step, and that's what two is.
--1 × -1 = 1 | Times -1 is a half turn: you face the opposite way. Do it twice, and you face the same way as before.
+1 + 1 = 2 | Plus one means: the next. One is the next of zero, and two is the next of one. So 1 + 1 is the next of one, and that's two.
+2 is less than 3 | Less means: in the other number. 3 is the set of 0, 1 and 2, so 2 is in it.
+-(-1) = 1 | -1 is the difference 0 − 1, two numbers in order. The opposite swaps them: 1 − 0, and that's 1.
 i × i = -1 | Times i is a quarter turn. Do it twice, and it's a half turn, which is -1.
 The square root of 2 is no fraction | Say it's a : b, with both as small as they can be. Then a × a is 2 × b × b, so a is even. Say a is 2 × c. Then b × b is 2 × c × c, so b is even, too. But then both could be smaller.
-The ladder ends | Eight dimensions work as well, the octonions. But there it makes a difference which steps you take together first, and that breaks what is always true.
+There's no set of everything | Say there is one. Pick out of it all sets that aren't in themselves. Is the new set in itself? If it is, it isn't, and if it isn't, it is. So there was no set of everything.
+The ladder ends | Eight real numbers work as well, the octonions. But there (a × b) × c isn't always a × (b × c), so you can't take steps together as you like any more.
 
 ## The rainbow
 # colour | how far from the least visible energy to double that energy
@@ -86,14 +91,26 @@ Teacher | the line is straight. the dimensions are curved. a straight line there
 Student | the same lights above again, after many days -> one ball in a cycle around a larger ball -> a straight line in four dimensions, curved by the energy of the larger ball
 Teacher | yes.
 
+## Sets
+point = in a set | one number per dimension
+no = not
+all = every
+without = not with
+empty = without points
+nothing = empty set
+pair = set of a point, and set of both
+step = pair of points
+opposite = same pair in the other order
+next = set of a point and every point in it
+
 ## Mathematics
-different = opposite of same
-order = one step after another | structure without chaos
+different = not same
+order = set of pairs | structure without chaos
 back = opposite step
 repeat = step after the same step
-number = repeated steps | how many
-more = after a number
-less = before a number
+number = point in every set with zero and every next | how many
+more = opposite of less
+less = in the other number
 many = more than one
 smallest = without less
 change = step to a different point | step
@@ -101,11 +118,10 @@ direction = same step from every point
 new = different from all before
 dimension = new direction
 gap = no point
-real = without gaps
-collection = many as one
-set = collection of points | points as one
-object = collection of points | set
-function = step from every point of a set | goal of an object
+real = with a real-number for every point
+collection = set | many as one
+object = set of points | set
+function = set of pairs, with one second for every first | goal of an object
 line = one real dimension | one dimension | two connected points
 plane = two real dimensions | two dimensions | flying hollow object
 curve = line with changing direction
@@ -114,32 +130,50 @@ positive = more than zero
 negative = less than zero
 
 ## Numbers
-zero = step to the same point
-one = step from zero
-two = step from one
-integer = number or opposite number
-sum = steps after steps
-difference = steps after opposite steps
+zero = empty set | step to the same point
+one = next of zero
+two = next of one
+three = next of two
+four = next of three
+five = next of four
+six = next of five
+seven = next of six
+eight = next of seven
+nine = next of eight
+ten = next of nine
+first = without points before
+second = next after first
+third = one per three | next after second
+fourth = one per four | next after third
+fifth = one per five | next after fourth
+sixth = one per six | next after fifth
+seventh = one per seven | next after sixth
+eighth = one per eight | next after seventh
+ninth = one per nine | next after eighth
+tenth = one per ten | next after ninth
+integer = two numbers as a difference | number or opposite number
+sum = repeated next
+difference = opposite of a sum
 product = repeated sum
 power = repeated product | energy per duration
-part = step that repeats to one step | set in a set
+part = set with every point in another set
 ratio = opposite of a product | number per number
-fraction = ratio of two integers | part
+fraction = two integers as a ratio | part
 root = opposite of a power | part of a plant below the ground
-real-number = point on a real line | number without gaps
+real-number = set of all fractions less than it | number without gaps
 irrational = real-number, but no fraction
-root-of-two = distance across a square
+root-of-two = root of two | distance across a square
 pi = distance around a circle per distance across
 e = one after growing by its own size
 turn = change of direction
 half-turn = turn to the opposite direction
 quarter-turn = turn that repeats to a half-turn
 imaginary-unit = quarter-turn | root of negative one
-complex-number = distance and turn | point in a plane
-quaternion = distance and turn in space
+complex-number = two real-numbers as a point | distance and turn | point in a plane
+quaternion = four real-numbers as a point | distance and turn in space
 end = point without a step after it
 infinite = without end
-infinity = steps without end
+infinity = set of all numbers | steps without end
 prime = number that is no product
 even = product with two
 odd = even and one more
@@ -153,12 +187,12 @@ probability = fraction of events
 make = change to
 
 ## Space and time
-space = three real dimensions | three dimensions | distance between objects
+space = three real dimensions | three dimensions | all points with three coordinates | distance between objects
 straight = without change of direction
 near = at less distance
 far = at more distance
 flat = steps in any order to the same point
-curved = opposite of flat
+curved = not flat
 euclidean-space = flat space
 spherical-space = space curved like a sphere
 hyperbolic-space = space curved the opposite way
@@ -221,8 +255,8 @@ gluon = quantum of the strong-force
 gravity = curved space-time
 
 ## Relations
-merge = two sets to one set
-overlap = two sets with some same points
+merge = set of all points in two sets | two sets to one set
+overlap = set of all points in both sets
 share = one point in many sets
 whole = all parts
 connection = step between points
@@ -310,7 +344,7 @@ wolf = animal that hunts in packs | animate object
 rule = function
 calculate = steps of a function
 equal = same
-add = one step more
+add = next | one step more
 lifespan = energy as a number of steps
 reorder = same points in a different order
 animate = reordering itself
@@ -319,7 +353,7 @@ animate-object = calculate rule on set | set that reorders itself
 inanimate-object = set without a rule | set that keeps its order
 keep = the same after every step
 hard = without change of shape
-soft = opposite of hard
+soft = not hard
 hot = with more heat
 cold = with less heat
 large = with more size
@@ -363,7 +397,6 @@ fall = motion down
 ahead = in the same direction
 left = quarter-turn
 right = opposite quarter-turn
-next = one step after
 again = repeated
 pull = force towards itself
 sun = near star
