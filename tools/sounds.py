@@ -120,6 +120,60 @@ class Sounds:
         return [a + b for a in STARTS for b in ENDS] + [a + WEAK for a in STARTS]
 
 
+# ---- Names ----
+# A name that is no word gets a glyph that is no word either: the one that sounds most like it.
+# Latis has no m, n or h, so they become the nearest sounds that it has.
+
+SPELLED = [("tch", "ch"), ("sch", "ch"), ("ph", "f"), ("th", "t"), ("sh", "ch"), ("ck", "k"), ("qu", "kw"), ("wh", "w"), ("kn", "n"), ("x", "ks"), ("c(?=[eiy])", "s"), ("c(?!h)", "k"), ("q", "k"), ("m", "b"), ("n", "d"), ("(?<![c])h", ""),
+           ("ee|ea|ie", "i"), ("oo|ou", "u"), ("ay|ey|ei", "e"), ("aw|ow", "au"), ("oy", "oi"), ("(?<=[a-z])y$", "i"), ("(?<=[bcdfgjklprstvwz])y(?=[bcdfgjklprstvwz])", "i"), ("(?<=[aeiou][bdfgjklprstvwz])e$", "")]
+SOUND = re.compile("ch|ai|oi|au|[a-z" + WEAK + "]")
+OPEN = {"a", "e", "i", "o", "u", "ai", "oi", "au", WEAK}
+
+
+def heard(name):
+    """The sounds of a name, as Latis can say them."""
+    text = re.sub(r"[^a-z]", "", name.lower())
+    for old, new in SPELLED:
+        text = re.sub(old, new, text)
+    return SOUND.findall(re.sub(r"(.)\1", r"\1", text))
+
+
+def unlike(one, two):
+    """How different two sounds are, from 0 to 1."""
+    if one == two:
+        return 0
+    if (one in OPEN) != (two in OPEN):
+        return 1.4
+    if one in OPEN:
+        return 0.35 if WEAK in (one, two) or one[0] == two[0] else 0.6
+    return 0.25 if any({one, two} == set(pair) for pair in CONSONANTS) else 0.7
+
+
+@cache
+def nameless():
+    """The glyphs that follow one thing from side to side and have no word: (their sounds, the glyph)."""
+    signs, through, sounds = glyphs.signs(), glyphs.shape_of("4-5 5-6"), Sounds()
+    return [(SOUND.findall("".join(sounds.glyph(shape))), shape) for shape in glyphs.shapes() if through <= shape and shape not in signs.name]
+
+
+@cache
+def named(name):
+    """The glyph for a name. "Lena2" is the second best one for Lena, if somebody else already has the first."""
+    said, rank = heard(name), int(re.sub(r"\D", "", name) or 1) - 1
+
+    def far(some):
+        last = [0.5 * k for k in range(len(some) + 1)]
+        for i, one in enumerate(said, 1):
+            now = [last[0] + 0.5]
+            for k, two in enumerate(some, 1):
+                now.append(min(last[k] + 0.5, now[-1] + (0.2 if two == WEAK else 0.5), last[k - 1] + unlike(one, two)))
+            last = now
+        return last[-1]
+
+    some = sorted(nameless(), key=lambda one: (far(one[0]), glyphs.code_of(one[1])))
+    return some[rank % len(some)][1]
+
+
 def mark(sounds):
     """What the recording was made from, so that it can't go out of date unseen."""
     return "latis-" + hashlib.sha256(" ".join(sounds.all()).encode()).hexdigest()[:16]

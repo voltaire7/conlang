@@ -24,9 +24,12 @@ const keyAt = new Map(data.glyphs.map(([, lines], i) => [lines, String.fromCharC
 const signs = new Map(data.signs.map(([name, kind, says, key]) => [name, { name, kind, says, key }]));
 words.forEach((w) => { if (!byCode.has(w.code) || signs.has(w.name)) byCode.set(w.code, w); });
 /** How a sign is shown: "in>" as "in→", "in" as "←in", and "bite<", which is bite in the mirror, as "←bite". */
+/** Names in a text: glyphs that are no word, and who they stand for. */
+const called = new Map(Object.entries(data.called));
 const written = (name) => ((signs.has(`${name}>`) || name.endsWith("<") ? "←" : "") + name.replace(/>$/, "→").replace(/<$/, "")).replace(/(?<=\w)-(?=\w)/g, " ");
 const caption = (key) => [...glyphOf(key)[3]].map((c) => data.says[c.charCodeAt(0) - 0x100]).join(" ");
 const kindOf = (key) => signs.get(glyphOf(key)[0])?.kind;
+const labelOf = (key) => called.get(key) ?? (signs.has(glyphOf(key)[0]) || glyphOf(key)[0] ? written(glyphOf(key)[0]) : "no word");
 const nameOf = (key) => { const name = glyphOf(key)[0]; return signs.has(name) ? written(name) : ""; };
 
 const lineOf = (c) => data.lines[c.charCodeAt(0) - 97];
@@ -141,7 +144,7 @@ function wordsIn(code) {
   const keys = [...code], out = [], edge = (k) => k < 0 || k >= keys.length || ["Grammar", "Links", undefined].includes(kindOf(keys[k]));
   while (out.length < keys.length) {
     const at = out.length, n = [4, 3, 2].find((n) => at + n <= keys.length && edge(at - 1) && edge(at + n) && byCode.has(code.slice(at, at + n))) ?? 1, w = byCode.get(code.slice(at, at + n));
-    for (const key of keys.slice(at, at + n)) out.push({ w: n > 1 ? w : undefined, key, said: `${written(glyphOf(key)[0])}${n > 1 ? `, in ${w.name}` : ""}` });
+    for (const key of keys.slice(at, at + n)) out.push({ w: n > 1 ? w : undefined, key, said: `${labelOf(key)}${n > 1 ? `, in ${w.name}` : ""}` });
   }
   return out;
 }
@@ -149,7 +152,7 @@ function wordsIn(code) {
 const open = ({ w, key }) => { const word = w ?? byCode.get(key); if (word) show(word); else load(key); };
 /** A row of signs in words, as buttons. */
 const spelled = (code) => [...code].map((key) => {
-  const button = el("button", { type: "button", className: "word", textContent: written(glyphOf(key)[0]) });
+  const button = el("button", { type: "button", className: "word", textContent: labelOf(key) });
   button.addEventListener("click", () => open({ key }));
   return button;
 });
@@ -559,6 +562,7 @@ const small = (says) => (says?.length ? [el("small", { textContent: says.join(" 
 function tell(result) {
   if (playing?.button === $("#listen")) hush();
   now = result;
+  result.names.forEach(([name, key]) => called.set(key, name));
   const rows = result.lines.flatMap(([, some]) => some), marks = [];
   const over = (s, i, own) => {
     document.querySelectorAll("#write .on").forEach((n) => n.classList.remove("on"));
@@ -581,7 +585,7 @@ function tell(result) {
     ...result.grammar.map((error) => el("p", { className: "error" }, el("b", { textContent: "Grammar: " }), error)),
     ...result.clash.map((error) => el("p", { className: "error" }, el("b", { textContent: "Contradiction: " }), error)),
     ...result.sums.map(([english, above, below, note]) => el("div", { className: "sum" }, lawOf(above, below, 11), el("p", {}, el("b", { textContent: `${english} ` }), note))),
-    ...(result.names.length ? [el("p", { textContent: `Names that are no words are numbers: ${result.names.join(", ")}.` })] : []),
+    ...(result.names.length ? [el("p", {}, "Names get a glyph without a word that sounds like them: ", ...result.names.flatMap(([name, , sound], i) => [i ? ", " : "", el("b", { textContent: name }), ` (${sound})`]), ".")] : []),
     ...(result.made.length ? [el("p", { textContent: `Made by rule: ${result.made.join(", ")}.` })] : []),
     ...(result.unknown.length ? [el("p", {}, "Words it doesn’t know, left out: ", el("b", { textContent: result.unknown.join(", ") }), ".")] : []),
     ...((result.doubts ?? []).length ? [el("p", {}, "Not sure about:"), el("ul", {}, ...result.doubts.map(([english, why]) => el("li", {}, el("b", { textContent: english }), ` ${why}.`)))] : []));
@@ -594,7 +598,7 @@ $("#sample").addEventListener("click", () => { $("#source").value = data.samples
 $("#exact").addEventListener("click", () => { exact = !exact; $("#exact").setAttribute("aria-pressed", String(exact)); translate(); });
 $("#listen").addEventListener("click", () => speak($("#listen"), now.lines.flatMap(([, some]) => some), (here) => {
   follow($("#page"), here);
-  $("#spot").textContent = here ? `${written(glyphOf(now.lines.flatMap(([, some]) => some)[here.s][here.cell])[0])}: ${syllable(here.sound)}` : "";
+  $("#spot").textContent = here ? `${labelOf(now.lines.flatMap(([, some]) => some)[here.s][here.cell])}: ${syllable(here.sound)}` : "";
 }));
 $("#save").addEventListener("click", () => {
   const page = $("#page svg").cloneNode(true), pad = 24, w = +page.getAttribute("width") + 2 * pad, h = +page.getAttribute("height") + 2 * pad;

@@ -169,11 +169,25 @@ def table(path):
             yield title, name.strip(), rest.strip()
 
 
+class Shapes(dict):
+    """The lines of every sign. A name such as "Lena" isn't in the list: it gets a glyph without a word that sounds like it."""
+
+    def __missing__(self, name):
+        if not is_name(name):
+            raise KeyError(name)
+        import sounds
+        return sounds.named(name)
+
+
+def is_name(sign):
+    return sign[:1].isupper() and sign != "I" and sign.isalnum()
+
+
 class Signs:
     """The lines of every sign, from glyphs.txt, and the words that are phrases or share a sign, from phrases.txt."""
 
     def __init__(self):
-        self.shape, self.kind, self.says, self.phrase, self.same = {}, {}, {}, {}, {}
+        self.shape, self.kind, self.says, self.phrase, self.same = Shapes(), {}, {}, {}, {}
         for title, name, some in table(SIGNS):
             if name in self.shape:
                 raise Problem(f"{SIGNS.name}: {name} is there twice")
@@ -202,7 +216,7 @@ class Signs:
         return (name,) if name in self.shape else self.phrase.get(name)
 
     def shapes(self, row):
-        if unknown := [name for name in row if name not in self.shape]:
+        if unknown := [name for name in row if name not in self.shape and not is_name(name)]:
             raise Problem(f"no sign is called {', '.join(unknown)}")
         return [self.shape[name] for name in row]
 
@@ -279,7 +293,7 @@ def read_page(page):
         if cell is None:
             out.append([])
         else:
-            out[-1].append(signs().name[cell])
+            out[-1].append(signs().name.get(cell, "?"))
     return [row for row in out if row]
 
 
@@ -373,7 +387,7 @@ def unwritten(text):
     out = []
     for word in text.split():
         sign = back(word[1:]) if word[0] == "←" else word.replace("→", ">")
-        out += [sign] if sign in signs().shape else signs().row(sign) or [sign]
+        out += [sign] if sign in signs().shape or is_name(sign) else signs().row(sign) or [sign]
     return out
 
 
@@ -462,8 +476,8 @@ def check():
     rows = [row for _, lines_ in texts() for row, _ in lines_]
     for row in rows:
         wrong += [f"'{' '.join(row)}' {what}" for what in checked(row)]
-        wrong += [f"'{' '.join(row)}': no sign is called {sign}" for sign in row if sign not in every.shape]
-    if not wrong and read_page(set_out(rows)) != rows:
+        wrong += [f"'{' '.join(row)}': no sign is called {sign}" for sign in row if sign not in every.shape and not is_name(sign)]
+    if not wrong and read_page(set_out(rows)) != [["?" if is_name(sign) else sign for sign in row] for row in rows]:
         wrong.append("the texts don't come back from the grid as they were")
     said = sum(bool(every.inside(shape)) for shape in allowed)
     print(f"{len(allowed)} shapes, and every one says something")

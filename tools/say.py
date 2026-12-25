@@ -63,7 +63,7 @@ class Say:
         self.start()
 
     def start(self):
-        self.names, self.numbered, self.missing, self.voice, self.doer, self.things, self.doubts, self.sums = {}, [], [], None, None, False, [], []
+        self.names, self.sounding, self.missing, self.voice, self.doer, self.things, self.doubts, self.sums = {}, [], [], None, None, False, [], []
         self.last, self.crowd = None, False  # who the sentence before was about, and whether anyone else was in it
 
     # ---- Words ----
@@ -110,13 +110,19 @@ class Say:
     # ---- Things ----
 
     def name(self, name):
-        """Someone called Wolf is "wolf called". A name that is no word is a number: "one called"."""
+        """Someone called Wolf is "wolf called". A name that is no word gets a glyph without a word, which sounds like it."""
         if name not in self.names:
             words = [w for w in self.it.idea(name).split() if w not in MODES]
             known = next((k for k in self.names if k.split()[0] == name.split()[0]), None)
-            self.names[name] = self.names[known] if known else [*[s for w in words for s in self.word(w)], "called"] if words else [*self.number(1 + len(self.numbered)), "called"]
             if not known and not words:
-                self.numbered.append(name)
+                self.sounding.append(name)
+                known, plain, rank = None, re.sub(r"[^A-Za-z]", "", name.split()[0]).capitalize() or "Name", 1
+                taken = [self.signs.shape[some[0]] for some in self.names.values() if glyphs.is_name(some[0])]
+                while self.signs.shape[plain + (str(rank) if rank > 1 else "")] in taken:  # somebody else sounds like that
+                    rank += 1
+                self.names[name] = [plain + (str(rank) if rank > 1 else ""), "called"]
+            else:
+                self.names[name] = self.names[known] if known else [*[s for w in words for s in self.word(w)], "called"]
         return self.names[name]
 
     def meet(self, tree, text):
@@ -616,8 +622,9 @@ class Say:
 
     def problems(self):
         """What a reader should know: names, words that are missing, sums, and where it isn't sure."""
-        for k, name in enumerate(self.numbered, 1):
-            yield f"“{' '.join(self.names[name])}” is {name}"
+        import sounds
+        for name in self.sounding:
+            yield f"{name} has a glyph without a word, which sounds like “{''.join(*sounds.Sounds().say(self.names[name][:1]))}”"
         if some := list(dict.fromkeys([*self.missing, *self.it.unknown])):
             yield f"Words it doesn't know: {', '.join(some)}"
         for shown, above, below, note in self.sums:

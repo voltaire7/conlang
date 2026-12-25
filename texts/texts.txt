@@ -60,7 +60,7 @@ king have daughter want become soldier | The king's daughter wants to become a s
 teacher know who break window | The teacher knows who broke the window.
 I walk to> sea with> friend | I walk to the sea with a friend.
 man cut hand using> knife | The man cut his hand with a knife.
-wolf called find 4 called in> forest | Wolf found Ben in the forest.
+wolf called find Ben called in> forest | Wolf found Ben in the forest.
 
 # The more you write, the more exact it gets
 house | something about a house

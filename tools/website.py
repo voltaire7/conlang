@@ -64,7 +64,7 @@ def translated(text, exact=False):
     it = writer.it
     return {
         "lines": [[english, [code(row) for row in some], [one for row in some for one in glyphs.told(row)]] for english, some in said],
-        "names": [f"“{' '.join(writer.names[name])}” is {name}" for name in writer.numbered],
+        "names": [[name, KEYS[glyphs.signs().shape[writer.names[name][0]]], "".join(VOICE.glyph(glyphs.signs().shape[writer.names[name][0]]))] for name in writer.sounding],
         "made": [f"{word} = {how[1]}" for word, how in it.english.derived.items() if how and re.search(rf"\b{word}", text.lower())],
         "unknown": list(dict.fromkeys([*it.unknown, *writer.missing])),
         "doubts": [[english, "; ".join(why)] for english, why in writer.doubts],
@@ -110,6 +110,7 @@ def data():
         "sums": sums,
         "texts": {title: [[english, [code(row)], glyphs.told(row)] for row, english in some] for title, some in glyphs.texts()},
         "told": {text: glyphs.told(text.split()) for text in THREADS},
+        "called": {KEYS[glyphs.signs().shape[sign]]: sign for _, some in glyphs.texts() for row, _ in some for sign in row if glyphs.is_name(sign)},
         "samples": [[text, translated(text), translated(text, True)] for text in SAMPLES],
     }
 

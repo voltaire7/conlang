@@ -78,6 +78,8 @@ WRITTEN = [  # what each rule of the grammar gives
     ("Three dogs sleep.", "two one dog sleep"),
     ("The king said: \"I am cold.\"", "king say I cold"),
     ("Yesterday I slept.", "yesterday in I sleep"),
+    ("Lena is older than Tom.", "Lena called old more Tom called"),
+    ("A man called Wolf lived here.", "wolf called man home stay in> this place"),
     ("The king gave the woman a book.", "king give woman have book"),
 ]
 GRAMMAR = [  # what the translator says is wrong with the English, and what it should be
@@ -186,6 +188,8 @@ def test_sounds(failures):
     """Every sign comes back from its sound, and the website's recording has the same sounds."""
     failures.extend(f"sounds: {wrong}" for wrong in sounds.check())
     voice = sounds.Sounds()
+    for name in ("Lena", "Tom", "Marie", "Rex", "Anna"):
+        failures.expect(sounds.named(name) not in glyphs.signs().name and sounds.named(name) != sounds.named(name + "2"), f"sounds: {name} should get a glyph without a word, and a second one if that's taken")
     for name, row in glyphs.signs().phrase.items():
         failures.expect(voice.hear(" ".join(map("".join, voice.say(row)))) == list(row), f"sounds: '{name}' doesn't come back")
     return len(glyphs.signs().shape) + len(glyphs.signs().phrase)

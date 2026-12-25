@@ -113,7 +113,7 @@ If a sentence starts with what happens to one thing, it's still about the one fr
 
 *This* is "it". *Man* and *woman* also do for *he* and *she*. *Self* is whoever does it: *woman lose key belong self* is "she lost her key".
 
-*Called* makes a name: *wolf called* is someone called Wolf. The translator writes a name that means nothing as a number, *one called*, *two called*, in the order in which they show up.
+*Called* makes a name: *wolf called* is someone called Wolf. A name that is no word gets a glyph without a word, the one that sounds most like it: Lena is *lada*, and Marie is *buri*. Its lines mean something too, but nothing that people have a word for.
 
 ## What it can't do
 
