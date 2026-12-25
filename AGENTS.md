@@ -10,7 +10,7 @@ These seven rules don't change unless the owner of the project explicitly says s
 4. **Procedural is better than hand-picked.** Opposites and contradictions, for example, follow from the meanings and are never listed.
 5. **Reductionist.** Everything is described as physics and mathematics, built up from the simplest parts. Nothing counts as basic just because humans find it obvious.
 6. **Everything is a noun.** One idea is one sign, so *move* is *movement* and *happy* is *happiness*.
-7. **Proofs and sums are doable with the glyphs only.**
+7. **The language is capable of proofs and sums.**
 
 Everything else about the language can change. How it works now is in `README.md` and `guide/`, and how text looks is in `guide/style.md`.
 
@@ -24,7 +24,7 @@ Every glyph is one 3×3 grid of points, and:
 4. It has 3 to 8 lines, each between two neighbouring points.
 5. It has no closed loops, so it is always open, like a twig.
 6. At most 3 lines meet at a point.
-7. It has at most 2 sharp corners, narrower than a right angle.
+7. **The language is capable of proofs and sums.**
 
 It's fine if accelerando has the same glyph. Anything that draws glyphs must check these rules for every glyph it makes.
 
