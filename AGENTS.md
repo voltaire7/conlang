@@ -9,7 +9,7 @@ These seven rules don't change unless the owner of the project explicitly says s
 3. **Vague by default, and more exact the more you write.**
 4. **Procedural is better than hand-picked.** Opposites and contradictions, for example, follow from the meanings and are never listed.
 5. **Reductionist.** Everything is described as physics and mathematics, built up from the simplest parts. Nothing counts as basic just because humans find it obvious.
-6. **Everything is a noun.** One idea is one sign, so *move* is *movement* and *happy* is *happiness*.
+6. **Everything is a noun.** *Move* is *movement* and *happy* is *happiness*.
 7. **The language is capable of proofs and sums.**
 
 Everything else about the language can change. How it works now is in `README.md` and `guide/`, and how text looks is in `guide/style.md`.
