@@ -22,6 +22,9 @@ class Problem(Exception):
     pass
 
 
+FORMER = []  # what people used to think: (word, its tree then, what it says, until when)
+
+
 def tree(text):
     """'each(moment, place)' as [operation, part, ...], and a plain word as itself."""
     tokens, at = re.findall(r"[\w-]+|[(),]", text), 0
@@ -51,12 +54,17 @@ def tree(text):
 def structures():
     """The foundation as {name: (how many parts, what it says)}, and the words as {word: (branch, its tree, what it says)}."""
     foundation, words, branch = {}, {}, ""
+    FORMER.clear()
     for number, line in enumerate((HERE / "english/structure.txt").read_text().splitlines(), 1):
         if line.startswith("## "):
             branch = line[3:]
         elif line and line[0] != "#":
             what, colon, says = line.partition(": ")
             name, equals, built = what.partition(" = ")
+            if equals and name.endswith(" was"):
+                says, _, until = says.partition(" | ")
+                FORMER.append((name.removesuffix(" was"), tree(built), says, until))
+                continue
             if not colon or bool(equals) == (branch == "Foundation"):
                 raise Problem(f"structure.txt line {number} isn't 'word = structure: sentence'")
             if name.split("(")[0] in foundation or name in words:
@@ -103,6 +111,12 @@ def standing():
             level[name] = None if None in below else 1 + max(below)
         return level[name]
 
+    for name, some, _, _ in FORMER:
+        check(f"{name}, as it was", some)
+        if name not in words:
+            raise Problem(f"{name} only has a structure from the past")
+        if some == words[name][1]:
+            raise Problem(f"{name} is the same now as it was")
     for name, (_, some, _) in words.items():
         check(name, some)
         go(name)
@@ -118,7 +132,8 @@ def page():
     new = {
         "foundation": [[name, says] for name, (_, says) in foundation.items()],
         "words": [[name, branch, some, says, level[name]] for name, (branch, some, says) in words.items()],
-        "missing": missing.most_common(),
+        "former": [list(one) for one in FORMER],
+        "missing": sorted(missing.items(), key=lambda one: (-one[1], one[0])),
         "every": every,
     }
     old = json.loads(path.read_text()) if path.exists() else {}

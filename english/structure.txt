@@ -4,6 +4,8 @@
 #
 # A part is a word, a number, or another operation. A word is built when its structure goes
 # all the way down to the foundation. tools/structure.py checks that and updates the page.
+#
+#   word was = operation(part): what people used to think | until when
 
 ## Foundation
 thing: something, and nothing else is said about it
@@ -86,3 +88,11 @@ cell = least(life): the smallest step of life
 death = opposite(life): the opposite of life
 animal = together(many(cell), motion, eating): cells that move and eat
 wolf = together(animal, hunting, pack): an animal that hunts in a pack
+
+## What people used to think
+# These descriptions still say something. They only don't fit the thing that has the name now.
+atom was = least(matter): the smallest step of matter, which nobody can split | until the electron was found in 1897
+time was = line: a line like any other, the same for everybody | until 1905
+mass was = kept(change): what stays the same, whatever changes | until 1905, when it turned out to be energy
+gravity was = one(force): one of the forces, pulling across empty space | until 1915
+heat was = together(matter, motion): a stuff that flows from hot things into cold ones | until the middle of the 19th century
