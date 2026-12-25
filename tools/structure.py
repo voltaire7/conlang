@@ -2,6 +2,7 @@
 """The structure of every word, in plain English: which are built down to the foundation, and which aren't.
 
   structure.py          check the structures and say how far they are
+  structure.py kinds    which ideas are a more general form of which
   structure.py page     also update the page that shows it (docs/structure.html reads docs/structure.json)
 
 The structures are in english/structure.txt.
@@ -94,7 +95,7 @@ def standing():
         if some[0] not in foundation or not foundation[some[0]][0]:
             raise Problem(f"{name}: '{some[0]}' isn't an operation of the foundation")
         most = foundation[some[0]][0]
-        if len(some) - 1 != most and not (some[0] == "together" and len(some) > 2):
+        if len(some) - 1 != most and not (some[0] in ("together", "both") and len(some) > 2):
             raise Problem(f"{name}: '{some[0]}' has {most} {'part' if most == 1 else 'parts'}, and not {len(some) - 1}")
         for one in some[1:]:
             check(name, one)
@@ -124,6 +125,26 @@ def standing():
     return level, missing
 
 
+def fits(general, special, words):
+    """Whether one structure is another one with something put in where it only says "thing"."""
+    if general in ("thing", special):
+        return True
+    if isinstance(special, str) and special in words:
+        return fits(general, words[special][1], words)
+    if isinstance(special, list) and special[0] in ("both", "with") and any(fits(general, one, words) for one in special[1 : 2 if special[0] == "with" else None]):
+        return True
+    if isinstance(general, str):
+        return general in words and fits(words[general][1], special, words)
+    return isinstance(special, list) and general[0] == special[0] and len(general) == len(special) and all(fits(a, b, words) for a, b in zip(general[1:], special[1:]))
+
+
+def kinds():
+    """{word: the words that are the same idea with less said}. Nobody writes that down: it follows from the structures."""
+    _, words = structures()
+    above = {name: {other for other in words if other != name and fits(other, name, words)} for name in words}
+    return {name: sorted(one for one in some if not any(one in above[other] and other not in above[one] for other in some)) for name, some in above.items()}
+
+
 def page():
     foundation, words = structures()
     level, missing = standing()
@@ -132,6 +153,7 @@ def page():
     new = {
         "foundation": [[name, says] for name, (_, says) in foundation.items()],
         "words": [[name, branch, some, says, level[name]] for name, (branch, some, says) in words.items()],
+        "general": {name: some for name, some in kinds().items() if some},
         "former": [list(one) for one in FORMER],
         "missing": sorted(missing.items(), key=lambda one: (-one[1], one[0])),
         "every": every,
@@ -148,6 +170,8 @@ def main(args):
     print(f"{built} words are built down to the foundation, and {len(level) - built} are started. {len({*Vocabulary().kind, *level})} words in all.")
     if missing:
         print("Missing parts:", ", ".join(name for name, _ in missing.most_common(20)))
+    if args == ["kinds"]:
+        print("\n".join(f"{name} is a kind of {', '.join(some)}" for name, some in kinds().items() if some))
     if args == ["page"]:
         page()
 

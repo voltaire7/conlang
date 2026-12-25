@@ -13,7 +13,10 @@ many(x): any number of x
 one(x): one x out of many
 next(x): the step from one x to the one beside it
 each(x, y): for every x, a y
-together(x, y): finished things, taken as one
+at(x, y): what x has for this y
+together(x, y): made of x and y
+both(x, y): something that is x and is also y
+with(x, y): an x that has y
 opposite(x): x the other way round
 turn(x): a change of x that nobody can see
 kept(x): what stays the same when x happens
@@ -22,8 +25,8 @@ least(x): the smallest step that x can take
 ## Mathematics
 number = many(next(thing)): how many steps you have gone
 line = each(number, thing): a thing for every number
-triple = together(thing, thing, thing): three things taken as one
 circle = turn(many(next(thing))): many steps, and then nothing has changed
+triple = together(circle, circle, circle): three circles taken as one
 
 ## Space and time
 space = together(line, line, line): three lines that cross
@@ -44,10 +47,10 @@ wave = each(place, cycle): at every place, a cycle
 ## Fields
 field = each(event, thing): for every event, a value
 particle = least(field): the smallest step of a field
-electromagnetic-field = each(next(event), turn(circle)): for every step from one event to the next, a turn of the circle
+electromagnetic-field = each(event, next(turn(circle))): for every event, how the circle turns on the way to the next
 photon = least(electromagnetic-field): the smallest step of the electromagnetic field
-gravity = each(next(event), turn(space-time)): for every step from one event to the next, a turn of space-time itself
-strong-force = each(next(event), turn(triple)): for every step from one event to the next, a turn of three things into each other
+gravity = each(event, next(turn(space-time))): for every event, how space-time itself turns on the way to the next
+strong-force = each(event, next(turn(triple))): for every event, how three circles turn into each other on the way to the next
 gluon = least(strong-force): the smallest step of the strong force
 
 ## What is kept
@@ -55,44 +58,49 @@ energy = kept(next(moment)): what stays the same from one moment to the next
 momentum = kept(next(place)): what stays the same from one place to the next
 spin = kept(turn(space)): what stays the same when space is turned
 charge = kept(turn(circle)): what stays the same when the circle is turned
-colour-charge = kept(turn(triple)): what stays the same when the three are turned into each other
-mass = together(energy, rest): the energy of what is at rest
-force = each(moment, next(momentum)): for every moment, a step of momentum
+colour-charge = kept(turn(triple)): what stays the same when three circles are turned into each other
+mass = at(energy, rest): the energy of what is at rest
+force = each(moment, next(thing)): for every moment, a step of something
+push = each(moment, next(momentum)): for every moment, a step of momentum
+interaction = each(event, next(turn(thing))): for every event, how something turns on the way to the next
 
 ## Matter
-electron = together(particle, mass, opposite(charge)): a particle with mass and a negative charge
+electron = with(particle, together(mass, opposite(charge))): a particle with mass and a negative charge
 positron = opposite(electron): the electron the other way round
-quark = together(particle, mass, charge, colour-charge): a particle that also feels the strong force
+quark = with(particle, together(mass, charge, colour-charge)): a particle that also feels the strong force
 proton = together(quark, quark, quark, charge): three quarks, with one charge left over
 neutron = together(quark, quark, quark): three quarks whose charges cancel
 nucleus = together(many(proton), many(neutron)): protons and neutrons taken as one
 atom = together(nucleus, many(electron)): a nucleus and its electrons
 element = each(number, atom): for every number of protons, an atom
-hydrogen = together(element, 1): the element with one proton
-carbon = together(element, 6): the element with six protons
-oxygen = together(element, 8): the element with eight protons
+classical-element = each(number, matter): earth, water, air and fire, and the fifth for the sky
+hydrogen = at(element, 1): the first element
+boron = at(element, 5): the fifth element of the periodic table
+aether = at(classical-element, 5): the fifth element of Aristotle and the Renaissance
+carbon = at(element, 6): the sixth element
+oxygen = at(element, 8): the eighth element
 molecule = together(atom, many(atom)): atoms taken as one
 water = together(hydrogen, hydrogen, oxygen): two hydrogen atoms and one oxygen atom
 matter = many(atom): any number of atoms
 crystal = turn(next(atom)): a step to the next atom, and nobody can see a difference
-diamond = together(crystal, carbon): a crystal of carbon
+diamond = both(crystal, carbon): a crystal that is carbon
 
 ## Heat
-heat = together(energy, many(motion)): energy in many motions at once
+heat = at(energy, many(motion)): the energy of many motions at once
 temperature = each(particle, energy): for every particle, how much energy
 entropy = many(turn(heat)): in how many ways heat could be arranged, and nobody could see it
 
 ## Life
-life = together(matter, opposite(entropy)): matter that works against entropy
+life = both(matter, opposite(entropy)): matter that works against entropy
 cell = least(life): the smallest step of life
 death = opposite(life): the opposite of life
-animal = together(many(cell), motion, eating): cells that move and eat
-wolf = together(animal, hunting, pack): an animal that hunts in a pack
+animal = with(life, together(motion, eating)): life that moves and eats
+wolf = with(animal, together(hunting, pack)): an animal that hunts in a pack
 
 ## What people used to think
 # These descriptions still say something. They only don't fit the thing that has the name now.
 atom was = least(matter): the smallest step of matter, which nobody can split | until the electron was found in 1897
 time was = line: a line like any other, the same for everybody | until 1905
 mass was = kept(change): what stays the same, whatever changes | until 1905, when it turned out to be energy
-gravity was = one(force): one of the forces, pulling across empty space | until 1915
+gravity was = one(push): one of the forces, pulling across empty space | until 1915
 heat was = together(matter, motion): a stuff that flows from hot things into cold ones | until the middle of the 19th century
