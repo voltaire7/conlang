@@ -271,23 +271,28 @@ planet = ball around a star
 sky = space around a planet
 
 ## Life
-life = animate-object with less energy after every step | matter against entropy
+life = calculate rule on set until lifespan equal zero | matter against entropy
 cell = smallest life
-death = life at zero energy | opposite of life
+death = lifespan equal zero | opposite of life
 age = steps since the first one
 neighbour = point one step away
-eat = more energy from matter
+eat = add energy from matter
 animal = life that eats | animate object
 hunt = moving after an animal
 pack = many animals
 wolf = animal that hunts in packs | animate object
 
 ## Objects
+rule = function
+calculate = steps of a function
+equal = same
+add = one step more
+lifespan = energy as a number of steps
 reorder = same points in a different order
 animate = reordering itself
 inanimate = not reordering itself | without life
-animate-object = set that reorders itself | function to the same set in a different order
-inanimate-object = set that keeps its order | function to the same set in the same order
+animate-object = calculate rule on set | set that reorders itself
+inanimate-object = set without a rule | set that keeps its order
 keep = the same after every step
 hard = without change of shape
 soft = opposite of hard
