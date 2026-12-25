@@ -127,7 +127,6 @@ root = opposite of a power
 real-number = point on a real line | number without gaps
 irrational = real-number that is no fraction
 root-of-two = two as the product of one same number | distance across a square
-square = four same steps with quarter-turns, back to the same point
 pi = distance around a circle per distance across it
 e = one that changes by its own size, after one duration
 turn = change of direction
@@ -168,7 +167,6 @@ moment = point in time
 event = point in space-time | place and moment
 distance = number between two points
 duration = distance in time
-circle = points at the same distance from one point
 motion = change of place
 rest = zero motion
 speed = distance per duration
@@ -176,6 +174,25 @@ size = distance in three dimensions | three dimensions
 cycle = repeating change
 wave = moving cycle
 moving = in motion
+
+## Shapes
+shape = line back to the same point
+side = straight line in a shape
+corner = point with a turn
+triangle = shape with three sides
+square = shape with four same sides and four quarter-turns
+rectangle = shape with four quarter-turns
+rhombus = shape with four same sides
+pentagon = shape with five sides
+hexagon = shape with six sides
+polygon = shape with sides
+circle = points at the same distance from one point | shape with the same small turn after every small step
+sphere = points in space at the same distance from one point | points at the same distance from one point
+ball = sphere with all points in it
+oval = points with the same sum of distances from two points
+cube = six same squares in space
+spiral = circle with more and more distance
+small = with less size
 
 ## Energy
 conserved = same after a change

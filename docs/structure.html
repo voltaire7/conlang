@@ -54,6 +54,8 @@ button { cursor: pointer; }
 .ladder p { line-height: 1.4; } .ladder span { display: block; font: 13px var(--sans); color: var(--soft); } .ladder b { display: block; font-weight: 400; font-size: 23px; color: var(--ink); } .ladder svg { display: block; width: 100%; max-width: 260px; fill: var(--ink); } .ladder text { font: 13px var(--sans); fill: var(--soft); text-anchor: middle; }
 .ladder .step { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .ladder .real { fill: none; stroke: var(--soft); stroke-width: 1.6; } .ladder svg circle.step { fill: none; }
 .proofs { margin-top: 16px; } .proofs p { display: grid; grid-template-columns: 260px 1fr; gap: 4px 30px; padding: 13px 0; border-top: 1px solid var(--rule); color: var(--soft); } .proofs b { font-weight: 400; font-size: 20px; color: var(--text); }
+.walk { display: grid; grid-template-columns: 230px 1fr; gap: 34px; align-items: center; margin: 14px 0 26px; } .walk svg, .fewer svg { display: block; width: 100%; fill: var(--ink); } .way { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; } .walk b { font-weight: 400; font-style: italic; font-size: 44px; line-height: 1.1; } .walk p { min-height: 3.2em; color: var(--soft); max-width: 32em; } input[type=range] { width: min(100%, 420px); accent-color: var(--ink); }
+.fewer { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 16px 30px; margin-top: 14px; } .fewer > div { display: grid; grid-template-columns: 78px 1fr; gap: 14px; align-items: center; } .fewer p { color: var(--soft); line-height: 1.35; } .fewer b { display: block; font-weight: 400; color: var(--text); font-size: 20px; }
 .rainbow { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; margin: 26px 0 100px; font: 13px/64px var(--sans); color: var(--soft); } .rainbow i { font-style: normal; } #rainbow { position: relative; height: 64px; border-radius: 8px; }
 #rainbow button { position: absolute; top: 72px; transform: translateX(-50%); font: 14px/1.3 var(--sans); color: var(--soft); text-align: center; } #rainbow button::before { content: ""; position: absolute; left: 50%; top: -20px; width: 2px; height: 17px; background: #fff; } #rainbow b { display: block; font: 22px/1.2 var(--serif); color: var(--text); } #rainbow .orange { transform: translateX(-88%); } #rainbow .orange::before { left: 88%; } #rainbow .yellow { transform: translateX(-12%); } #rainbow .yellow::before { left: 12%; } #rainbow button:hover { color: var(--ink); }
 .mixed { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px 26px; margin-top: 16px; } .mixed button { display: flex; align-items: center; gap: 14px; color: var(--soft); } .mixed i { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--rule); } .mixed b { display: block; font-weight: 400; color: var(--text); } .mixed button:hover b { color: var(--ink); }
@@ -66,7 +68,7 @@ button { cursor: pointer; }
 #field { display: block; width: 100%; margin-top: 18px; cursor: crosshair; }
 #name { min-height: 1.6em; margin-top: 10px; }
 #search { width: min(100%, 340px); margin-top: 14px; padding: 9px 15px; border: 1px solid var(--rule); border-radius: 30px; background: var(--lift); }
-@media (max-width: 560px) { .rainbow { grid-template-columns: 1fr; } .rainbow i { display: none; } #rainbow button { font-size: 11px; } #rainbow b { font-size: 16px; } #rainbow .green { transform: translateX(-28%); } #rainbow .green::before { left: 28%; } #rainbow .yellow { transform: translateX(-24%); } #rainbow .yellow::before { left: 24%; } }
+@media (max-width: 560px) { .walk { grid-template-columns: 130px 1fr; gap: 20px; } .walk b { font-size: 32px; } .rainbow { grid-template-columns: 1fr; } .rainbow i { display: none; } #rainbow button { font-size: 11px; } #rainbow b { font-size: 16px; } #rainbow .green { transform: translateX(-28%); } #rainbow .green::before { left: 28%; } #rainbow .yellow { transform: translateX(-24%); } #rainbow .yellow::before { left: 24%; } }
 @media (max-width: 860px) { .base, .ladder > div, .proofs p { grid-template-columns: 1fr; } .two { grid-template-columns: 1fr; } .shown { position: static; max-height: none; order: -1; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
@@ -95,6 +97,12 @@ button { cursor: pointer; }
   <h2>What follows</h2>
   <p class="soft">Proved with nothing but the definitions and the rules. By hand: no program has checked these yet.</p>
   <div class="proofs" id="proofs"></div>
+
+  <h2>Shapes are walks</h2>
+  <p class="soft">Go a step, turn, and repeat until you’re back. Only the turn is different.</p>
+  <div class="walk"><svg id="walk" viewBox="-60 -60 120 120" aria-hidden="true"></svg><div><b id="walk-name"></b><p id="walk-says" aria-live="polite"></p><input type="range" id="sides" min="2" max="24" value="4" aria-label="How many steps"></div></div>
+  <p class="soft">Leave out a word, and you get a more general shape:</p>
+  <div class="fewer" id="fewer"></div>
 
   <h2>Colours are fractions</h2>
   <p class="soft">From the darkest red to the last violet, the energy of light doubles once. A colour of the rainbow is how far along you are.</p>
@@ -139,6 +147,18 @@ const SKETCHES = [
   { points: [[52, 98], [142, 100], [132, 24], [70, 30], [76, 84]], steps: [[0, 1, 9], [1, 2, 9], [2, 3, 7], [3, 4, 7]], big: 0 },
 ];
 const shape = (tag, told, ...inside) => { const node = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [k, v] of Object.entries(told)) node.setAttribute(k, v); node.append(...inside); return node; };
+/** A walk: so many same steps, and after each one the same turn. */
+const WALKS = { 2: "there and back", 3: "triangle", 4: "square", 5: "pentagon", 6: "hexagon", 8: "octagon", 24: "circle" };
+function drawWalk() {
+  const n = Number($("#sides").value), round = n === 24, corners = Array.from({ length: n }, (_, i) => { const a = Math.PI * (2 * i / n + 0.5 + 1 / n); return [44 * Math.cos(a), 44 * Math.sin(a)]; });
+  $("#walk").replaceChildren(...(round ? [shape("circle", { r: 44, class: "way" })] : [shape("path", { d: `M${corners.join("L")}Z`, class: "way" }), ...corners.map(([x, y]) => shape("circle", { cx: x, cy: y, r: 3.4 }))]));
+  $("#walk-name").textContent = WALKS[n] ?? `${n} sides`;
+  $("#walk-says").textContent = round ? "No end of tiny steps, and a tiny turn after each one. All together it’s still one full turn." : n === 2 ? "A step, half a turn, a step back, and half a turn." : `${n} same steps, and 1/${n} of a full turn after each one${n === 4 ? ": a quarter turn" : ""}.`;
+}
+$("#sides").oninput = drawWalk;
+drawWalk();
+const FEWER = [["square", "four same sides and four quarter turns", "-34,-34 34,-34 34,34 -34,34"], ["rectangle", "four quarter turns", "-46,-26 46,-26 46,26 -46,26"], ["rhombus", "four same sides", "0,-34 46,0 0,34 -46,0"], ["", "four sides", "-40,-20 22,-34 44,18 -20,34"]];
+$("#fewer").replaceChildren(...FEWER.map(([name, says, points]) => el("div", {}, shape("svg", { viewBox: "-52 -40 104 80", "aria-hidden": "true" }, shape("polygon", { points, class: "way" })), el("p", {}, el("b", { textContent: name || "any four corners" }), says))));
 /** A picture for each kind of number. */
 function numbers_(which) {
   const page = shape("svg", { viewBox: "0 0 260 90", "aria-hidden": "true" }), dot = (x, y, r = 4) => page.append(shape("circle", { cx: x, cy: y, r })), line = (d, name = "step") => page.append(shape("path", { d, class: name })), say = (x, y, text) => page.append(shape("text", { x, y }, text));
