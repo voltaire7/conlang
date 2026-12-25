@@ -1,15 +1,15 @@
 # Latis
 
-Latis is a constructed language with two readings in one set of lines. You learn its glyphs by heart, as in Chinese. Later you find out that the lines of each glyph are a small law of nature, and that they say something about the things in the sentence.
+Latis is a constructed language in which a glyph is drawn from what its word means. *Take* means "take", and its lines show what taking is: one side loses what the other gains. You can learn the glyphs by heart, as in Chinese, and understand their lines when you know more about the world. The word stays the same, and you only see further into it.
 
-| Latis | A child reads | The lines say |
+| Latis | It means | How its lines put it |
 |---|---|---|
 | *dog eat meat* | The dog eats the meat. | What the meat loses, the dog gains. |
 | *fire burn wood* | The fire burns the wood. | The fire runs on the wood, and runs down when that's gone. |
 | *man dead* | The man is dead. | The man is gone. |
-| *child remember man* | The child remembers him. | The man stays as it is. |
+| *snow melt* | The snow melts. | The snow fades: the less there is, the slower it goes. |
 
-These are two whole stories and some examples:
+These are two stories and some examples:
 
 ![The house by the sea, written in Latis](pictures/texts.svg)
 
@@ -53,6 +53,8 @@ So a glyph is an equation about what stands on its left and on its right. With *
 [`words/laws.txt`](words/laws.txt) says what each law means in words. Which law a glyph has isn't written down by anyone: [`tools/laws.py`](tools/laws.py) works it out from the lines. It can do that for all 12,098 shapes, so the ones without a word say something too. On the website you can draw one and see.
 
 **The laws are true but vague.** A dog and a cat have the same law, and 908 signs share 67 laws. The lines tell you how a thing behaves, but not which thing it is. That you have to learn.
+
+**The lines shouldn't say anything else than the word.** Where they do, that's a mistake in the glyph and not a second meaning. Some glyphs still have that mistake, and they're listed [below](#what-it-cant-do-yet).
 
 ### The mirror
 
@@ -210,6 +212,7 @@ To add a word, put a line in one of the files in `words/dictionary/`, such as `t
 ## What it can't do yet
 
 - **The lines don't say which thing it is.** They only say what kind of thing, so you have to learn the signs.
+- **Some lines miss what the word means.** *Near* says that something flows until both sides are equal, and *good* says that it stays as it is. Those glyphs need better lines.
 - **About 70 signs are only names.** Most feelings, the numbers from three up, time words and pronouns have lines that say nothing. *Red* and *blue* only pick out one pace of swinging, and the lines don't say which.
 - **Three of the small words are only roughly right.** *If*, *and* and *because* are about amounts that go together. The four rules can't express a strict *if*. Sets aren't in them either.
 - **The laws are the simplest ones.** They're linear. A real rabbit runs, and a real child stops growing.
