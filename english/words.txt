@@ -1,0 +1,8594 @@
+# The English words that the translator knows, by topic. It only uses this to understand English.
+#
+#   word, another word for it : what kind of word it is
+#
+# folk: people and animals. he, she: what someone is called afterwards. part: part of something else. two: it stands between two things, or needs a second one.
+
+## Core words
+nothing, zero, nothing-at-all, null
+change
+stay
+entropy
+alive, creature, being-alive, organism, life
+dead : folk
+pain, painful, sore
+joy, pleasure
+feel
+sleep
+lie
+know, aware, knowledge
+learn
+forget
+remember, memory
+expect
+imagine, imagination
+want : two
+love : two
+child : folk two
+mother : folk two
+animal : folk
+day
+yesterday
+hot
+cold
+old : folk
+slow
+flow
+go
+fear, afraid, scared, anxious
+hear : two
+leave : two
+find : two
+near : two
+young, new, junior : folk
+because, because-of : two
+although, but, however, yet-still : two
+if : two
+merging : two
+isolation
+goal : two
+part : two
+structure
+contradictory : two
+cooperative : two
+directions
+influence : two
+hierarchy, leader, chief, boss, head-of : folk two
+overlapping : two
+half : two
+connections, with, together, joint : two
+sharing : two
+vulnerability
+expansion
+aiming : two
+opposite : two
+movement, motion
+concentration
+attraction : two
+circle
+whole
+chaos
+spreading, spread
+hydrogen
+oxygen
+water : food
+person, human, person-kind : folk
+chimp : folk
+dog : folk
+cat : folk
+you
+Marie
+Rex
+third
+fourth
+
+## Basics
+thing, object, something, item
+someone, somebody, self : folk
+everything, all, universe
+make, cause, bring, produce, generate, production : two
+tool, means, instrument, device : two
+place, site, location, around, surrounding, environment : two
+in, within, inside : two
+have, hold, contain, own, possess : two
+without, lack : two
+same, identical, alike, match : two
+different, other, dissimilar, disparate, difference : two
+big, large, great, spacious, sizable, considerable
+small, little, tiny, slight
+many, much, plenty, numerous : two
+few : two
+long
+short, brief
+far, distant, remote, secluded, far-from, faraway : two
+close : two
+true, real, actually, truly, reality, truth
+false, unreal
+possible
+impossible
+certain, sure
+random, uncertain, hesitant
+chance, luck
+again, repeat, repetition
+often, frequent
+seldom, rare
+always, forever, eternal
+never
+now, present, current, immediate
+then
+soon : two
+begin, start, commence
+end, stop, finish, cease
+exist, be, being, existence
+absent, missing, gone, absence : two
+between, middle-of, amid : two
+absorb, take-in : two
+emit, give-off, release, emission
+give, hand-over, provide : two
+take, get, receive, obtain : two
+keep, retain, retention
+lose : two
+say, speak, express, utter
+sign, signal, mean, symbol, represent, representation, signify, denote : two
+think, thought, ponder : two
+idea, concept, notion : two
+believe, belief : two
+good, fine-quality : two
+bad, evil, awful, lousy : two
+like : two
+hate, loathe, detest, hatred : two
+useful, beneficial, worthwhile, practical : two
+useless : two
+kind, type, sort, category, considerate : two
+group, set, collection, bunch
+one-of, member : two
+power, force : two
+strong, powerful, mighty, strength : two
+weak, feeble : two
+hard, difficult : two
+easy, simple : two
+fast, quick, rapid, swift
+still, motionless, stationary, immobile
+sudden, abrupt
+gradual, steady, gradually
+shape, form, figure : two
+straight, direct : two
+round, circular, rounded
+edge, border, boundary, limit, brink, verge : two
+side, face-of : part two
+surface : two
+centre, center, core, heart-of, central : two
+high, tall, lofty
+top : part two
+low
+bottom : part two
+front : two
+back, rear : two
+end-of, tip : part two
+thin, slim
+line
+point, dot, spot : two
+empty, hollow, vacant, void, deserted
+hole, gap, opening : two
+full, packed
+open
+closed, shut
+sharp : two
+blunt, dull : two
+wide, broad, extensive
+flat, level
+smooth : two
+rough, crude : two
+deep, embedded : two
+shallow, superficial
+narrow
+thick
+heavy, weighty : two
+lightweight : two
+soft
+hard-solid, firm, rigid
+up, upward, rise, climb
+down, downward, fall, drop, sink
+above, over : two
+below, under, beneath : two
+left-side : two
+beside, next-to : two
+across, through : two
+toward, approach, come : two
+away, depart : two
+here
+there
+everywhere, omnipresent, ubiquitous : two
+nowhere : two
+order, tidy, neat
+mess, untidy, disorder
+pattern, regularity
+system
+network, web-of : two
+chain, link : two
+row, queue, series, sequence : two
+pair, couple
+single, only, lone, sole
+double, twice : two
+piece, fragment, bit : part two
+rest, remainder : two
+example, instance : two
+declare, assert, declaration : two
+tiny-bit, particle : two
+descending
+slippery : two
+
+## Time and number
+sometimes
+dawn, sunrise : two
+number, digit
+year
+more-than : two
+evening, dusk, sunset : two
+night
+middle : two
+time
+after-that, later, next : two
+late, delayed
+exactly, precise, exact : two
+first : two
+before-that, earlier, prior : two
+almost, nearly : two
+past : two
+age, era, epoch, period
+square : two
+triangle : two
+moment, instant
+month : two
+week
+hour : two
+minute : two
+second : two
+morning
+noon, midday : two
+afternoon
+midnight : two
+today
+tomorrow
+tonight
+weekend : two
+century
+decade
+millennium
+future : two
+ancient
+modern, modernity
+early
+during, while : two
+until : two
+since : two
+already
+yet, still-now : two
+once
+usually
+daily
+yearly, annual
+birthday : two
+anniversary : two
+schedule, timetable, schedule-it : two
+delay : two
+duration
+temporary
+permanent
+eternity
+come-from, stem-from : two
+last-one, final : two
+second-one : two
+third-one : two
+previous, former : two
+following : two
+recent : two
+simultaneous, simultaneously : two
+sudden-change, crisis : two
+one, unit
+two
+three
+four
+five
+six
+seven
+eight
+nine
+ten
+eleven
+twelve, dozen
+thirteen
+fourteen
+fifteen
+sixteen
+seventeen
+eighteen
+nineteen
+twenty
+thirty
+forty
+fifty
+sixty
+seventy
+eighty
+ninety
+hundred
+thousand
+million
+billion
+infinite, infinity, endless
+sum, total : two
+multiplication : two
+product-number : two
+quarter : two
+third-part : two
+percent, percentage
+average, mean-number : two
+amount, quantity : two
+less-than : two
+enough, sufficient : two
+too-much, plentiful, ample : two
+about, approximately, pertain : two
+at-least : two
+only-just, barely
+even-number : two
+odd : two
+negative : two
+equation : two
+calculate, compute : two
+cube : two
+ball-shape, sphere : two
+circle-shape : two
+angle : two
+length : two
+size
+width
+height
+depth : two
+weight : two
+speed, velocity
+distance : two
+area
+volume-space : two
+eve : two
+dime : two
+inch : two
+mile : two
+step-of-one : two
+meter, metre : two
+weight-unit, gallon, pint, ounce, pound, ton : two
+heat-unit : two
+handful : two
+mouthful : food two
+second-of-two : two
+latter : two
+initial : two
+interval : two
+lifetime
+meantime, meanwhile : two
+midsummer : two
+occasion : two
+occasionally
+overnight
+quarter-year : two
+quota : two
+reminder-day
+springtime
+tick : two
+weekday : two
+weekly
+monthly : two
+hourly : two
+time-right : two
+punctual : two
+premature
+contemporary : two
+historic, historical : two
+old-times : two
+ultimate : two
+annual-report : two
+surplus : two
+shortage, scarcity : two
+scarce : two
+minor : two
+major : two
+moderate : two
+primary : two
+half-hour : two
+teens
+subtraction : two
+division : two
+beginning, origin
+
+## Mind
+mind, consciousness
+see, vision, sight : two
+angry, anger, mad, outraged, enraged, livid, pissed : two
+smart, clever, intelligent, intelligence : two
+habit, custom : two
+secret, mysterious : two
+cruel, mean-hearted, harsh, vicious, ruthless, merciless : two
+freedom, free, liberty : two
+grateful, gratitude, thankful, appreciative : two
+regret, remorse, sorry : two
+innocent : two
+guilty, guilt : two
+wise, wisdom, sagacious
+care, tender, tend : two
+sad, unhappy, sorrow
+ashamed, shame
+reason, cause-of, why : two
+surprised, astonished : two
+surprise, surprising : two
+amazed, wonder, awe : two
+grief, mourning : two
+serious, grave-mood, seriousness
+skill, ability, talent : two
+gentle, mild : two
+despise, contempt : two
+respect, admire : two
+soul, spirit
+emotion, feeling : two
+happy, glad, cheerful, delighted, overjoyed, gladness, jubilant
+rage, fury : two
+terror, horror, panic
+worry, anxiety, nervous : two
+brave, courage, courageous, guts, bravery
+coward, cowardly : two
+calm, peaceful-mind, serene, placid
+excited, thrill, thrilled, excitedness
+bored, boredom
+confused, confusion, puzzled, baffled, perplexed, disoriented
+curious, curiosity, nosy
+interested, interest : two
+proud, pride : two
+embarrassed, awkward, embarrassment : two
+jealous, envy, envious, jealousy : two
+greedy, greed : two
+lust : two
+desire, craving : two
+hope : two
+despair, hopeless : two
+disappointed : two
+satisfied, content, contented, satisfaction
+trust, faith : two
+doubt, suspicion : two
+suspicious, dubious : two
+pity, compassion, sympathy, poor-thing : two
+empathy : two
+indifferent, apathy : two
+lonely, loneliness, solitude
+homesick, nostalgia : two
+trauma
+stress : two
+passion, enthusiasm : two
+patience, patient-mind : two
+impatient : two
+stubborn, obstinate, persistent
+shy, timid, bashful, sheepish : two
+confident, confidence : two
+humble, modest, modesty : two
+arrogant, vain, conceited : two
+selfish, egoist : two
+generous, generosity : two
+kind-hearted, nice, friendly, sociable : two
+honest, sincere, frank, honesty
+dishonest
+loyal, faithful : two
+stupid, foolish, dumb
+genius : two
+ignorant, ignorance, clueless, uninformed
+crazy, insane, madness : two
+sane : two
+lazy, indolent : two
+diligent, hard-working, industrious, hardworking, conscientious : two
+careful, cautious, prudent, attentive, caution : two
+careless, reckless : two
+funny, humorous, hilarious, humour : two
+romantic, sentimental : two
+polite, courteous : two
+rude, impolite, vulgar : two
+aggressive, violent, violence : two
+naive : two
+creative : two
+logical, rational : two
+intuition, instinct : two
+opinion, view : two
+attitude : two
+attention, focus : two
+concentrate : two
+distracted : two
+recognize : two
+realize
+suppose, assume, assumption : two
+fantasy : two
+illusion, hallucination : two
+nightmare
+insight : two
+experience : two
+lie-of, falsehood
+mystery, riddle, puzzle : two
+purpose, aim, intention : two
+motive : two
+will, determination : two
+character, personality : two
+conscience : two
+taste-in, preference : two
+dignity, self-esteem
+honour, honor, glory : two
+fame, famous, renowned, prominent, well-known : two
+reputation : two
+love-affair, romance : two
+friendship : two
+relationship : two
+absent-minded : two
+admiration : two
+attitude-good, optimism, optimistic : two
+pessimism, pessimistic : two
+compassionate : two
+conviction : two
+ego-high, vanity : two
+enthusiastic : two
+gloom
+heroic : two
+hostile, hostility : two
+homely : two
+hospitality : two
+impulse : two
+initiative : two
+insulted : two
+intellectual : two
+intimate : two
+judgment : two
+lunatic : two
+mischief, naughty, mischievous : two
+mood-low
+motivation : two
+nasty : two
+pathetic : two
+persuaded : two
+perspective, viewpoint : two
+prestige : two
+rage-blind : two
+regard : two
+reluctant : two
+sensation
+sensible : two
+sentiment
+stern : two
+stigma
+stimulus : two
+sympathetic : two
+talented : two
+temperament
+trauma-old : two
+unanimous : two
+uneasy-mind : two
+whim : two
+willing : two
+wit : two
+wrath : two
+conscious-less, unconscious
+suspense : two
+turmoil
+hysteria : two
+awe-struck : two
+dreamy
+hatred-self : two
+distress
+optimist : two
+pessimist : two
+talkative : two
+tiptoe
+interesting, interest-it : two
+boring : two
+amaze, amazing : two
+embarrass, embarrassing : two
+worry-it, worrying : two
+inability, unable : two
+torment : two
+dismay : two
+relish : two
+
+## Doing
+bend, fold : two
+do, act, action : two
+join, connect, attach, link-it : two
+show, display : two
+slide, slip : two
+measure : two
+fly, flight
+shape-it, mould-it, form-it : two
+build, construct : two
+push : two
+throw, toss, hurl, fling : two
+eat, devour : two
+dig : two
+touch, contact, adjacent, neighbouring : two
+feel-it : two
+drink : two
+cry, weep, sob : two
+cook : two
+trap, capture : two
+carry : two
+attack, assault : two
+follow : two
+swim
+kill, murder, slay : two
+hunt : two
+return, come-back
+jump, leap, hop
+hide, conceal : two
+pull, drag, yank : two
+breathe, respiration
+walk, step
+ready
+chew : two
+sing : two
+cover, wrap : two
+steal, rob, theft : two
+hit, strike, beat : two
+close-it : two
+turn, rotate, spin
+cut : two
+move, budge : two
+put, lay, set-down, place-it : two
+replace, replacement : two
+test, check, examine : two
+happen, occur, event
+become, turn-into : two
+run
+crawl, creep
+dance
+travel, journey, trip : two
+wander, roam
+arrive, reach, attain, arrival : two
+enter : two
+exit : two
+chase, pursue, pursuit : two
+escape, flee : two
+pass : two
+cross, grumpy : two
+roll
+shake, tremble, vibrate
+swing
+stretch, extend, extend-it, extension, lengthen, elongate : two
+stand
+sit
+lie-down, recline, sprawl
+kneel : two
+lean : two
+wait : two
+rest-up, relax, rest-it : two
+hurry, rush, haste : two
+press, squeeze : two
+catch, grab, seize : two
+hold-on, grip : two
+bring-along, deliver : two
+send, mail : two
+lift, raise : two
+lower : two
+drop-it : two
+kick : two
+punch : two
+slap, smack : two
+bite : two
+scratch : two
+kiss : two
+hug, embrace : two
+laugh, chuckle, giggle, laughter
+tickle : two
+stroke, pet-it : two
+tear-up, rip : two
+split : two
+break : two
+crush, smash, mash : two
+destroy, ruin, demolish, eradicate, messed, destruction : two
+damage, harm, harmful, spoil : two
+fix, repair, mend : two
+create, invent : two
+combine, unite : two
+separate, divide : two
+tie, bind : two
+glue, stick, sticky : two
+mix-it, stir : two
+fill : two
+pour : two
+empty-it, drain : two
+uncover, reveal, expose : two
+open-it : two
+lock : two
+wash, clean-it, bathe : two
+sweep, brush : two
+wipe, dry-it : two
+bake : two
+fry : two
+roast, grill : two
+swallow, gulp : two
+lick : two
+suck : two
+feed : two
+blow : two
+smile : two
+scream, shout, yell, shriek, holler
+whisper
+speak-with, talk, chat, chatter, converse : two
+tell, inform, notify : two
+ask, inquire, inquiry, question, request
+answer, reply, respond : two
+call-out, summon : two
+name-it, call : two
+understand, comprehend, grasp : two
+explain, explanation : two
+describe, descriptive, description : two
+discuss : two
+argue, quarrel : two
+agree, accord, agreement : two
+disagree, contradict, disagreement : two
+promise, swear, vow
+warn : two
+threaten : two
+order-it, command : two
+obey, obedient, submissive : two
+beg, plead : two
+thank : two
+apologize, apology : two
+greet, welcome, hello : two
+insult, vilify, demonize : two
+praise, compliment : two
+blame, accuse : two
+complain, complaint
+lie-to, deceive, trick, fool-it : two
+joke : two
+pray, prayer : two
+curse-at : two
+write : two
+read : two
+draw, paint : two
+count : two
+compare, comparison : two
+look, watch, stare, peek, peep, gaze : two
+notice, spot-it, observe : two
+search, seek, look-for : two
+discover, detect, discovery : two
+listen : two
+smell-it, sniff : two
+taste-it : two
+teach, educate, instruct : two
+study, practise, practice : two
+solve : two
+choose, select, pick, choice, option, alternative : two
+decide, decision : two
+work, labour, labor : two
+try, attempt, strive, endeavor, endeavour : two
+succeed, success, successful : two
+fail, failure : two
+compete, contest, rival, opponent, competitor : two
+win, victory : two
+defeat : two
+play, game : two
+help, assist, aid, assistance, helpful, support : two
+hinder, prevent, block : two
+withstand, resist : two
+protect, defend, guard : two
+fight, struggle : two
+free-it, liberate, rescue, save, release-it, emancipate : two
+trade, exchange, swap, exchange-of : two
+pay : two
+buy, purchase : two
+sell, sale : two
+borrow : two
+lend, loan : two
+share : two
+owe : two
+earn : two
+use, employ : two
+spend, waste : two
+gather, collect, assemble : two
+scatter : two
+store, stock : two
+throw-away, discard, dispose : two
+wear, clothed, clad : worn
+dress : worn two
+undress : two
+sew, sewing : two
+weave, knit : worn two
+bury : two
+plant-it, sow : two
+harvest-it, reap : two
+water-it : two
+milk-it : two
+drive : two
+ride : two
+sail
+stop-it, quit, halt : two
+park : two
+visit : two
+invite : two
+meet, encounter, meeting : two
+marry, wed, marriage : two
+divorce : two
+raise-child, bring-up : two
+guide, lead, lead-the-way, steer : two
+rule-over, govern, control, rule-it : two
+serve, service : two
+manage, tidy-it : two
+organize, arrange : two
+plan : two
+prepare : two
+begin-it, launch : two
+continue, last, go-on, proceed
+finish-it, complete, comprehensive : two
+interrupt : two
+allow, permit, let : two
+forbid, ban, prohibit : two
+force-it, compel : two
+accept, admit : two
+refuse, deny : two
+reject, unwanted : two
+change-it, alter, modify, convert, conversion : two
+improve, enhance : two
+worsen : two
+increase : two
+decrease, reduce, reduction : two
+add, addition : two
+remove, subtract, delete : two
+copy, imitate, mimic : two
+prove : two
+guess : two
+bet, gamble : two
+celebrate, celebration, rejoice
+suffer
+survive
+breed, reproduce : two
+sleep-it, nap, snooze
+snore
+yawn : two
+dream
+haunt : two
+shine
+flow-out, leak, spill : two
+soak : two
+hang : two
+float : two
+dive
+drown
+crash, collide, collision : two
+miss-it : two
+miss-ride : two
+aim-at : two
+shoot, fire-at : two
+stab : two
+hang-out : two
+gossip : two
+boast, brag : two
+nod : two
+wave-at, wave-it : two
+point-at : two
+clap, applaud : two
+knock, bang : two
+ring, chime : worn
+roar, bellow
+glitter, sparkle, twinkle
+surround, encircle : two
+elect, election : two
+pretend, feign : two
+howl
+abuse : two
+accomplish, achieve : two
+accuse-wrong : two
+aspire : two
+assume-role : two
+assure
+attend : two
+broadcast : two
+bump : two
+choke, strangle : two
+chunk : two
+chunk-off : two
+clash : two
+clarify : two
+clear-idea : two
+click : two
+clip : two
+condemn : two
+consequently-do : two
+conserve, conservation : two
+contaminate : two
+correction, correct-it : two
+correspond : two
+counsel : two
+cultivate : two
+curb : two
+dash
+date-someone : two
+define, definition : two
+demonstrate : two
+depress, depressing : two
+derive : two
+descend, descent
+determine : two
+devastate : two
+devote, dedicate : two
+diagnose : two
+disgrace : two
+disgusted : two
+disgust : two
+distinguish : two
+encounter-first : two
+enforce : two
+enlarge : two
+escort : two
+exclaim
+exclude : two
+execute : two
+exhaust, tiring, exhausting, tire-it : two
+express-self, expression
+flourish : two
+gallop : two
+gasp
+gesture : two
+glimpse : two
+graduate, graduation : two
+grin : two
+grind : two
+growl-at : two
+guarantee
+hike
+hint : two
+haul : two
+identify, identification : two
+illustrate, illustration : two
+imply, implication : two
+impose : two
+imprison : two
+improvise : two
+implement : two
+include, inclusion : two
+indicate, indication : two
+infect, infection, contagious : two
+initiate : two
+injure : two
+innovate, innovation : two
+insert : two
+inspire, inspiration : two
+install : two
+interact, interaction : two
+interpret, interpretation : two
+intervene, intervention : two
+interview : two
+intrude : two
+investigate, investigation : two
+involve : two
+isolate : two
+jog : two
+justify, justification : two
+kidnap, abduct : two
+lead-on, mislead : two
+maintain, maintenance : two
+manufacture : two
+march-on : two
+marvel : two
+massage : two
+mate : two
+memorize
+moan
+motivate : two
+mount : two
+mourn : two
+mutter : two
+narrate : two
+navigate, navigation : two
+neglect : two
+negotiate, negotiation : two
+oblige : two
+occupy : two
+omit, skip : two
+orientate, orientation
+originate
+outlaw-it : two
+overlook
+overtake : two
+overwork : two
+participate, participation : two
+patrol : two
+peel : two
+perceive, perception : two
+persist : two
+persuasion : two
+petition : two
+pinch : two
+pledge
+plot : two
+poll : two
+pollute, pollution : two
+portray : two
+postpone : two
+precede : two
+presentation : two
+prevail : two
+probe : two
+promote, promotion : two
+propose, proposal : two
+prosecute : two
+prosper, flourishing, prosperity, prosperous : two
+provoke : two
+qualify, qualification : two
+raid : two
+rally : two
+ram : two
+rape, sexual-assault : two
+reckon : two
+reconcile : two
+recruit : two
+reform : two
+refresh : two
+register-it, registration : two
+rehearse, rehearsal : two
+relate : two
+relieve, relief : two
+renew, rejuvenate : two
+resemble : two
+reserve, reservation : two
+resign, resignation : two
+resolve : two
+restore, undo : two
+restrain, restrict, restriction : two
+resume
+revelation : two
+review : two
+revise : two
+better-make : two
+revolt, rebellion : two
+rinse : two
+riot : two
+rock-gently, sway : two
+rumble : two
+salute : two
+scan : two
+scorn : two
+scramble
+scrap : two
+serve-food : two
+shiver, shudder
+shop-for, shopping, shop-it : two
+shorten : two
+shrink
+shrug : two
+shuffle : two
+siege : two
+sightseeing : two
+simplify : two
+sip : two
+sketch : two
+slam : two
+slump : two
+snap : two
+snatch : two
+sneak : two
+soar
+speculate, speculation : two
+sprinkle : two
+stabilize : two
+stack, stack-up : two
+stall : two
+startle : two
+stew-it : two
+stimulate : two
+stitch : two
+stoop : two
+strain : two
+stray : two
+strengthen : two
+stroll
+fall-near : two
+stumble : two
+stun : two
+submit, submission : two
+subscribe, subscription : two
+substitute : two
+suffocate
+summarize : two
+supplement : two
+suppress : two
+surf
+surrender-it : two
+survey : two
+suspend : two
+tackle : two
+light-hit : two
+tap-it : two
+tolerate, tolerance : two
+torture : two
+tow : two
+trace : two
+transact, transaction : two
+transfer : two
+transform, transformation : two
+transmit, transmission : two
+trigger : two
+trim : two
+tuck : two
+undergo : two
+underestimate : two
+underline : two
+undermine : two
+undertake : two
+unveil : two
+update : two
+upgrade : two
+ventilate, ventilation : two
+violate, violation, breach : two
+wag : two
+whirl-it : two
+wink : two
+withdraw, withdrawal, retreat : two
+wrestle, wrestling : two
+jump-rope : two
+yell-at : two
+recite
+retrain : two
+unite-again, reunion : two
+appreciate : two
+attribute : two
+applause : two
+goal-score : two
+choir : two
+migrate-in, immigration : two
+abstain : two
+adore : two
+grumble
+dwell-on : two
+emit-light : two
+rescue-mission : two
+eliminate : two
+grant : two
+import : two
+export-goods : two
+locate : two
+pitch : two
+bow : two
+turn-off, switch-off : two
+turn-on, switch-on : two
+
+## Nature
+ground, soil-ground, floor-of-earth
+mindless
+lifeless
+light, ray
+dark, darkness, dim
+bright, shining
+solid
+shadow, shade : two
+sound, noise, commotion
+loud, noisy, aloud, deafening
+quiet, silent, silence
+liquid, fluid
+gas, vapour
+air
+wind, breeze
+storm, gale : two
+hurricane, typhoon : two
+tornado, whirlwind : two
+fire, flame, blaze
+burn, ignite : two
+smoke, fumes
+ash, cinder
+spark
+explosion, explode, blast
+heat, warm-up, warm-it : two
+warm, lukewarm : two
+cool, chilly : two
+ice : food
+freeze : food two
+melt, thaw
+boil
+steam : food
+white
+falling
+snow
+hail : food
+frost : food
+rain, shower : food
+drizzle : food
+cloud : food
+fog, mist : food two
+lightning : two
+thunder : two
+colour, color, hue
+sky, heaven : two
+rainbow : two
+sun : two
+dew : food two
+weather : two
+climate : two
+temperature : two
+season
+spring
+summer
+autumn, fall-season : two
+winter
+wet, damp, moist, humid
+dry, arid, parched, drought-stricken
+flood : food two
+land
+drought
+sea, ocean : food
+wave : food
+moon : two
+tide : food two
+current-water, stream-flow
+bubble
+foam, froth : two
+drop-of, droplet
+earth, soil, dirt
+mud
+dust, powder
+stone, rock
+sand : two
+gravel, pebble
+boulder
+crystal
+metal
+clay
+lake : food
+pond, pool : food
+river : food
+stream, brook, creek : food
+waterfall : food
+spring-water, source-water : food
+well : food two
+beach, shore, coast : two
+island : food
+peninsula
+continent
+mountain
+hill
+valley
+cliff : two
+cave, cavern : two
+canyon, gorge : two
+plain, prairie
+desert
+forest, woods
+jungle, rainforest
+swamp, marsh, bog
+meadow, field-grass
+field
+volcano
+lava, magma
+earthquake
+avalanche, landslide
+glacier : food
+iceberg : food
+horizon : two
+space : two
+star : two
+planet, world, globe : two
+comet : food two
+asteroid, meteor : two
+galaxy : two
+orbit : two
+eclipse : two
+gravity : two
+black-hole : two
+vacuum
+atom
+molecule
+electron : part two
+proton
+neutron
+nucleus
+energy : two
+electricity, electric : two
+ion : two
+acid : two
+salt : food
+red
+rust, rusty
+magnet, magnetic : two
+matter, substance, material, stuff, physical : two
+mixture, mix, blend : two
+pure, clean, sheer
+dirty, filthy, polluted
+poison, toxic, venom : two
+oil : two
+gasoline, fuel, petrol : two
+coal : two
+wood, timber
+transparent, clear, clarity
+glass
+paper
+plastic : two
+rubber
+leather : two
+cloth, fabric, textile
+thread, string, yarn
+wool : two
+cotton
+silk : two
+rope, cord, cable : two
+wire
+gold
+diamond
+jewel, gem : two
+pearl : two
+brick
+grey, gray
+concrete, cement : two
+steel : two
+orange-colour
+brown
+bronze
+brass
+nature, natural
+artificial, man-made
+wild
+echo : two
+radiation : two
+ray-x, x-ray : two
+laser : two
+flash
+beam, sunbeam
+opaque
+yellow
+green
+blue
+purple, violet
+black
+pink
+golden
+silver-colour
+colourful, vibrant, colorful : two
+pale, pallid : two
+taste, flavour, flavor : two
+smell, scent, odour, odor, aroma : two
+sweet : two
+bitter : two
+sour : two
+salty : food two
+spicy : two
+perfume, fragrance : two
+abyss, chasm : two
+icy, frosty
+snowball : food
+snowflake : food
+snowman : food two
+snowstorm
+thunderstorm : two
+sunlight, sunshine : two
+moonlight : two
+twilight : two
+raindrop : food
+vapor
+smog : two
+whirl
+whirlpool : food
+ripple : food
+torrent : food
+flash-flood : food two
+splash : food
+spray : food two
+puddle : food
+ditch, trench : two
+countryside, terrain : two
+territory : two
+region
+realm : two
+ravine
+slope-side : two
+ridge
+summit : two
+reef
+sandbank : food two
+grove
+pasture : two
+lawn : two
+vineyard
+quarry : two
+soil-rich : two
+limestone : food
+granite
+lime : two
+ruby : two
+emerald : two
+ivory : two
+cork : two
+charcoal : two
+petrol-crude : two
+ember
+flicker
+glare : two
+glimmer : two
+dazzle : two
+velvet-dark
+scenery : two
+northern : part two
+southern : part two
+western : part two
+moisture : food
+texture : two
+blonde, blond : two
+tone : two
+murmur : food
+hum : two
+growl : two
+rattle : two
+bark-sound : two
+squeak
+rot : food two
+meadowland
+mirror-image : two
+
+## Abstract
+mistake, error, wrong, mistaken : two
+correct, right, proper : two
+positive
+direction
+north
+south
+west : two
+like-this, as, similar, similarity : two
+must, have-to, should, need : two
+strange, weird, unusual, bizarre : two
+about-topic : two
+outside : two
+for, for-sake, sake : two
+yes : two
+no : two
+more
+visible : two
+each, every : two
+role, function : two
+result, effect, outcome, consequence : two
+how : two
+legal, legitimate, lawful : two
+illegal : two
+active : two
+project : two
+safe, safety, secure : two
+foreign : two
+maybe, perhaps, probably
+can, able, could : two
+special, unique : two
+instead : two
+province : part two
+leisure : two
+task : two
+importance, important, significant, matter-it : two
+abroad : two
+personal, private : two
+danger, dangerous : two
+behind : two
+just, only-word
+normal, ordinary, common, usual, regular : two
+extreme : two
+I, me
+we, us : two
+he, she, they, it, him, her, them : two
+this
+that
+who-ask, what, which : two
+where : two
+when : two
+how-many : two
+none : two
+nobody
+also, too, as-well
+so, therefore, thus, consequently, therefore-so : two
+or-else, otherwise : two
+very, extremely
+quite, rather, fairly
+except, besides
+any : two
+both-of
+some
+most : two
+one-more, another : two
+such : two
+in-front-of : two
+against, oppose : two
+by, by-means : two
+from : two
+to : two
+of : two
+problem, trouble, difficulty : two
+solution : two
+advantage, benefit : part two
+disadvantage : two
+success-of, achievement : two
+opportunity : two
+risk : two
+effort : two
+condition, circumstance : two
+situation
+quality, property, feature : two
+equality : two
+inequality : two
+unimportant, trivial : two
+necessary, essential, indispensable, mandatory : two
+unnecessary : two
+complex, complicated, sophisticated
+basic, fundamental, elementary : two
+general-idea, abstract : two
+concrete-thing, specific, particular : two
+perfect, ideal, perfection : two
+progress, development, headway : two
+decline, decay : two
+balance-state, equilibrium, harmony : two
+conflict : two
+unity
+limit-of
+level-of, stage, phase
+method, technique : two
+process, procedure
+activity : two
+movement-social : two
+topic, subject : two
+detail : part two
+base, foundation : two
+source : two
+relation, link-between : two
+influence-of : two
+connection-of : two
+contrast : two
+appearance, look-of : two
+essence, nature-of : two
+universe-all : two
+chaos-of
+order-of : two
+cause-first : two
+accidental : two
+deliberate, intentional : two
+automatic : two
+passive : two
+invisible, unseen : two
+audible : two
+mental
+social : two
+public-open
+moral, ethical, virtue, virtuous : two
+immoral, wicked : two
+traditional : two
+official : two
+international : two
+local, nearby, vicinity : two
+rural : two
+urban : two
+east : two
+position : two
+emergency, urgent : two
+disaster, catastrophe, tragedy : two
+adventure : two
+recycling, recycle : two
+extinct, extinction : two
+evolution, evolve : two
+clone : two
+species : two
+hybrid : two
+instinctive : two
+symmetry : two
+paradox, paradoxical : two
+infinity-sign : two
+recursion
+feedback : two
+vector : two
+dimension : two
+entropy-law
+absolute : two
+altogether : two
+aspect-of : part two
+backward : two
+behalf : two
+caption : two
+characteristic, trait-of : two
+component : part two
+composition : two
+convention : two
+commitment : two
+crossover : two
+curriculum : two
+damage-done : part two
+defense, defence : two
+defensive : two
+delivery : two
+deficit-money : two
+doctrine : two
+domain : two
+downstairs : two
+upstairs : two
+doom : two
+ecology : two
+effective : two
+electronic : two
+engineering : two
+episode : part two
+exception : two
+expense : two
+extent : two
+external : part two
+internal : part two
+extraordinary : two
+fashionable : two
+financial : two
+folly : two
+format : two
+framework : two
+goodwill : two
+groove : two
+guideline : two
+handicap : two
+handwriting : two
+hardship : two
+hazard : two
+homework : two
+horizontal
+vertical : two
+humanity, mankind, humankind
+housework : food two
+imaginary
+impact : two
+impressive : two
+imperial : two
+incentive : two
+incident : two
+incredible : two
+index : two
+individual
+indoor : two
+outdoor, outdoors : two
+industrial : two
+inevitable : two
+inferior : two
+superior, supreme : two
+informal : two
+ingredient : food part two
+issue : two
+intense : two
+layout : two
+legendary : two
+liability : two
+lifestyle : two
+limitation : two
+magnificent : two
+margin : two
+massive : two
+masterpiece : two
+mature
+mechanical : part two
+mechanism
+medium : two
+merit : two
+metallic : two
+misfortune : two
+each-side : two
+mobile, cellphone, smartphone
+way-of-doing, mode : two
+mutual : two
+neutral : two
+nickname : two
+nonsense : two
+norm : two
+nuisance : two
+objective : two
+subjective : two
+offense, offence, misdemeanour : two
+offensive : two
+omen : two
+optional : two
+ordeal : two
+organic : food two
+outbreak : two
+outline : two
+outrage : two
+outstanding : two
+overall : two
+overseas : food two
+overweight : two
+ownership : two
+pace
+pastime : two
+peculiar : two
+peer : two
+pension : two
+performance-art : two
+phenomenon : two
+placement : two
+plea : two
+poisonous : two
+portion : part two
+portrait : two
+posture : two
+precision, accuracy : two
+premium : two
+presence
+primitive : two
+principal, superintendent : two
+priority : two
+profile : two
+profitable : two
+prompt : two
+pronunciation : two
+proportion : two
+prospect : two
+radical : two
+reasonable : two
+reception : two
+recognition : two
+reference : two
+relevant : two
+irrelevant : two
+remedy : two
+representative : two
+reservoir : food two
+resort
+resource : two
+response : two
+restless : two
+revenue : two
+rogue : two
+rim : two
+routine : two
+salvation : two
+sample : part two
+satisfactory : two
+savings : two
+scandal : two
+scenario
+scene-of-crime : two
+scheme : two
+scope : two
+seaside : food two
+seasonal : two
+section, sector, segment : two
+self-control
+sequel : two
+setting
+shipment : two
+simplicity : two
+skilled : two
+sketchy : two
+somehow : two
+somewhat
+somewhere : two
+souvenir : two
+specimen : two
+spontaneous : two
+stability : two
+stake : two
+stale : food two
+stance : two
+standard : two
+statement : two
+static
+status : two
+stereotype : two
+strand : two
+strategy : two
+tactic : two
+stunt : two
+substantial
+subtle : two
+suitable, appropriate : two
+supernatural, otherworldly : two
+suspension : two
+syndrome : two
+synthesis : two
+takeoff
+target : two
+technical : two
+tendency : two
+tension : two
+terminal : two
+territory-dispute : two
+testimony : two
+theme : two
+theoretical : part two
+threshold : two
+thrift : two
+toll : two
+toxin : two
+tragic : two
+transition : two
+tremendous : two
+trend : two
+tribute : two
+triumph : two
+tropical
+typical : two
+underwater : two
+union-of-states : two
+universal : two
+unrest : two
+unstable : two
+unlike-this : two
+upper : two
+uproar : two
+urgency : two
+usage : two
+utility : two
+valid : two
+variation : two
+venue : two
+version : two
+vice : two
+visual : two
+vivid : two
+vocabulary : two
+vocal : two
+vogue : two
+voluntary : two
+vulnerable : two
+warrant : two
+workplace : two
+worldwide, global : two
+zigzag
+squareness : two
+elsewhere : two
+convertible
+commonplace : two
+newsworthy : two
+counterpart : two
+criticism-harsh : two
+inflation : two
+trademark-right : two
+genre : two
+valve : two
+aerial : two
+crux : two
+privacy : two
+privilege-of-birth : two
+according : two
+alley : two
+application : two
+associate : two
+clue : two
+medical : two
+musical : part two
+vanilla : two
+runway, airstrip : two
+list
+main : two
+mention, refer : two
+dear : two
+fewer, less
+several : two
+
+## Science
+curve : two
+layer : two
+surgery : two
+trait : part two
+heredity, inherit : two
+literature : two
+therapy, treatment : two
+fraction, ratio : two
+unknown : two
+symptom : two
+criticism, critique, criticize : two
+set-of-numbers
+sum-of-all
+function-map : two
+variable
+constant, continuous, ongoing
+prime : two
+divisor, factor : part two
+multiple : two
+decimal
+binary : two
+integer, whole-number
+power-of
+root-of : two
+logarithm : two
+minus : two
+plus : two
+times-multiply, multiply : two
+derivative
+integral
+matrix : two
+tensor : two
+scalar : two
+coordinate : two
+axis : two
+origin-point : two
+plane-flat
+parallel : two
+perpendicular : two
+spiral : two
+diameter : two
+radius : two
+polygon : two
+rectangle : two
+pentagon : two
+hexagon : two
+octagon : two
+pyramid : two
+cone : two
+cylinder
+ellipse, oval, elliptical
+diagonal : two
+symmetric : two
+fractal : two
+axiom : two
+theorem : two
+lemma : two
+corollary : two
+proof-of : two
+set-theory
+subset : two
+intersection-of : two
+probability, likelihood
+statistics : two
+graph : two
+node : two
+edge-link : two
+dimensional : two
+infinite-small, infinitesimal
+exponential : two
+linear
+random-variable
+average-value : two
+maximum, peak
+minimum
+total-of-all
+error-amount
+order-of-size
+digit-row
+countable : two
+uncountable : two
+force-physical : two
+mass : two
+inertia : two
+friction : two
+pressure : two
+momentum : two
+vibration
+frequency
+wavelength : two
+amplitude
+quantum : two
+photon : two
+quark : part two
+wave-function
+relativity : two
+spacetime : two
+nuclear : two
+fusion : two
+fission : two
+reactor : two
+isotope : two
+element : two
+compound : two
+catalyst : two
+solution-liquid
+crystal-lattice
+alloy : two
+isolator, insulator : two
+conductor
+voltage
+circuit : two
+semiconductor, chip
+transistor
+lens
+optics
+spectrum : two
+ultraviolet : two
+infrared : two
+thermodynamics : two
+law-of-nature
+hydraulic : two
+gear : two
+axle : two
+pendulum
+vapor-pressure : two
+absolute-zero
+plasma
+antimatter : two
+dark-matter : two
+big-bang
+supernova : two
+nebula : two
+constellation : two
+meteorite : two
+crater : two
+solar : two
+lunar : two
+equator : two
+pole-of-world : two
+atmosphere : two
+climate-change : two
+greenhouse : two
+sediment : two
+fossil
+mineral, ore
+tectonic-plate
+biology-cell-wall : two
+membrane : two
+nucleus-of-cell : two
+protein : two
+enzyme : two
+hormone
+vitamin : two
+fat-food, grease : two
+carbohydrate : two
+fiber, fibre
+antibody : two
+antibiotic : two
+immune : two
+allergy : two
+inflammation : two
+infection-source : two
+diagnosis : two
+pill, tablet : two
+bandage : worn two
+scar : two
+bruise : two
+burn-wound : two
+fracture : two
+paralysis, paralyzed : two
+coma
+seizure
+stroke-illness : two
+heart-attack : two
+diabetes : two
+asthma : two
+arthritis : two
+depression : two
+autism : two
+dementia
+insomnia
+headache : two
+toothache : two
+stomachache : two
+vomit, puke : two
+nausea : two
+itch : two
+pulse, heartbeat : two
+muscle-cramp : two
+digestion, digest : two
+metabolism : two
+circulation
+reproduction : two
+fertile : two
+sterile : two
+embryo : two
+egg-cell, ovum : two
+sperm : two
+puberty
+menopause : two
+aging, ageing
+lifespan
+habitat : two
+ecosystem : two
+food-chain : two
+predator : animal two
+prey : animal two
+parasite : two
+symbiosis : two
+camouflage : two
+migration, migrate : two
+hibernation, hibernate
+domesticated, tame : animal two
+endangered : two
+natural-selection : two
+adaptation, adapt
+dominant : two
+neuron : two
+nervous-system : two
+synapse : two
+reflex : two
+sense-organ : part two
+hearing-sense : two
+input : two
+output : two
+process-data : two
+memory-of-machine : two
+storage : two
+server : two
+client-machine : two
+database : two
+document : two
+folder, directory : two
+copy-of : two
+backup : two
+upload : two
+download : two
+link-of-page : two
+cursor : two
+mouse-of-machine : two
+printer : two
+scanner : two
+cable-of-machine : two
+wireless : two
+online : two
+offline : two
+user : two
+username : two
+account : two
+login : two
+search-engine : two
+game-of-machine : two
+virus-of-machine : two
+hacker : two
+training : two
+prediction, predict, forecast
+classification, classify : two
+loop
+condition-if
+function-code : two
+parameter : two
+bit-of-data : two
+byte : two
+pixel : two
+resolution : two
+bandwidth : two
+signal-noise : two
+token : two
+embedding : two
+weight-of-network : two
+gradient
+attention-of-network : two
+language-model : two
+chatbot : two
+noun : two
+verb : two
+adjective : two
+adverb : two
+pronoun : two
+preposition : two
+conjunction : two
+article : two
+prefix : two
+suffix : two
+root-word : two
+syllable : two
+vowel : two
+consonant : two
+tense, stressed : two
+past-tense : two
+future-tense : two
+plural : two
+singular : two
+case-of-word : two
+subject-of : two
+object-of : two
+clause : two
+paragraph : two
+comma : two
+full-stop, period-sign : two
+question-mark : two
+quotation-mark : two
+synonym : two
+antonym : two
+homonym : two
+metaphor : two
+simile : two
+irony, sarcasm
+hyperbole, exaggerate
+proverb, saying
+rhyme : two
+verse, stanza : two
+prose
+fiction
+non-fiction : two
+biography : two
+autobiography : two
+essay : two
+summary, abstract-of
+etymology : two
+linguistics : two
+semantics : two
+syntax : two
+phonetics : two
+translation-machine : two
+
+## Life
+plant
+tree
+grass
+skin : part two
+leg : part two
+insect, bug : folk animal two
+beautiful, pretty, lovely, gorgeous, beauty : two
+mouth : part two
+livestock : folk animal two
+seed, grain
+fruit
+berry
+tooth : two
+mammal : folk animal
+elephant : folk animal
+eye : part two
+body
+blind : two
+hair : part two
+food, meal : food two
+bush, shrub
+flower, blossom
+leaf : part two
+root : part two
+branch, twig : part two
+trunk, stem, stalk : part two
+exterior-part, outer : two
+bark : part two
+nut : two
+vegetable : two
+herb : two
+moss
+fern : two
+algae, seaweed
+mushroom, fungus
+mould, mold : two
+thorn : part two
+weed : two
+crop, harvest : food two
+hay, straw
+garden : two
+orchard
+farm : two
+oak : two
+pine : two
+birch : two
+willow : food two
+olive : two
+rose : two
+tulip : two
+sunflower : two
+bread : food two
+wheat : food two
+rice : food two
+corn, maize
+drink-of, beverage : food two
+alcohol : food two
+barley : food two
+rye : two
+oat : two
+bean : two
+pea : two
+milk : food two
+soybean, soy : food two
+lentil : two
+potato : two
+tomato
+carrot : two
+tear : food two
+onion : food two
+garlic : two
+cabbage : two
+raw : food two
+lettuce : food two
+spinach : two
+cucumber
+pumpkin : two
+spice : two
+pepper : two
+apple
+pear
+plum
+cherry
+peach
+strawberry
+blueberry
+wine : food two
+grape : food two
+raisin : two
+banana
+juice : food two
+orange : food two
+lemon : food two
+melon
+watermelon : food
+coconut : two
+pineapple : two
+tobacco : two
+awake, wake, sleepless
+coffee : food two
+tea : food two
+cocoa : two
+beast : folk animal
+wing : part two
+bird : folk animal two
+fish : folk animal
+reptile : folk animal two
+amphibian : folk animal two
+worm : folk animal
+spider : folk animal two
+pet : folk animal two
+puppy, pup : folk pet
+kitten : folk pet
+wolf : folk animal two
+fox : folk animal two
+horse : folk animal two
+pony, foal : folk two
+donkey, ass : folk animal two
+mule : folk two
+zebra : folk animal two
+cow, cattle : folk animal two
+female : two
+male : two
+bull, ox : folk animal he two
+calf : folk two
+goat : folk animal
+sheep : folk animal two
+lamb : folk two
+fat, obese, chubby
+pig, hog : folk animal
+chicken, hen : folk animal two
+rooster, cock : folk animal two
+chick : folk animal two
+duck : folk animal two
+goose : folk animal two
+turkey : folk animal two
+swan : folk animal two
+eagle : folk animal two
+hawk, falcon : folk animal two
+owl : folk animal two
+crow, raven : folk animal two
+sparrow : folk animal two
+pigeon, dove : folk animal two
+parrot : folk animal two
+penguin : folk animal two
+ostrich : folk animal two
+nest : two
+beehive, hive : folk two
+mouse : folk animal two
+rat : folk animal
+rabbit, bunny : folk animal
+hare : folk animal
+squirrel : folk animal two
+hedgehog : folk animal two
+bat : folk animal two
+bear : folk animal two
+panda : folk animal
+lion : folk animal two
+alone, solitary
+tiger : folk animal two
+leopard : folk animal two
+giraffe : folk animal two
+hippo : folk animal
+head : part two
+horn : part two
+rhino : folk animal two
+camel : folk animal two
+deer : folk animal
+reindeer : folk animal two
+kangaroo : folk animal two
+monkey : folk animal two
+ape, gorilla : folk animal two
+whale : folk animal
+dolphin : folk animal two
+seal : folk animal
+shark : folk two
+salmon : folk
+tuna : folk
+goldfish : folk
+eel : folk
+octopus : folk animal two
+jellyfish : folk animal two
+shell : part two
+crab : folk animal two
+snail : folk animal two
+snake : folk animal two
+lizard : folk animal two
+crocodile, alligator : folk animal two
+turtle, tortoise : folk animal two
+dinosaur : folk animal two
+dragon : folk animal two
+frog, toad : folk two
+bee : folk animal two
+ant : folk animal two
+fly-insect : folk animal two
+mosquito : folk animal two
+butterfly : folk animal two
+moth : folk animal two
+beetle : folk animal two
+flea : folk animal two
+herd, flock : folk
+feather : part two
+tail : part two
+foot : part two
+claw, paw : part two
+beak : part two
+fur : two
+egg : two
+bone : two
+interior-part, inner : two
+track, trail, footprint, tracking : two
+flesh, muscle : part two
+skeleton : two
+blood
+vein : two
+face : two
+ear : part two
+nose : part two
+lip : two
+tongue : part two
+throat, neck : two
+cheek : part two
+chin : part two
+forehead : part two
+brow : two
+beard : two
+arm : part two
+shoulder : part two
+elbow : part two
+hand : part two
+wrist : part two
+finger : part two
+thumb : two
+fist : two
+nail-of-finger, fingernail : part two
+heart : part two
+chest : part two
+breast, boob, tit, bosom : food part two
+belly, stomach, abdomen, tummy : food part two
+back-of-body, spine, spinal : part two
+hip : part two
+knee : part two
+toe : part two
+heel : part two
+brain : two
+lung : part two
+liver : part two
+organ : part two
+urine
+kidney : two
+nerve : part two
+gene, dna
+cell : two
+womb : part two
+sweat : food
+excrement, shit
+spit, saliva : food two
+breath : two
+health, healthy : two
+sick, ill, disease, illness, unwell, ailment : folk two
+medicine, drug, cure, medication, medications : two
+wound, injury, hurt : two
+heal, recover, recovery : two
+fever : two
+cough
+sneeze
+cold-illness, flu : two
+virus : two
+bacteria, germ : two
+grow, growth
+cancer : two
+plague, epidemic : two
+vaccine : two
+deaf : two
+mute
+lame
+bald : two
+naked, nude, undressed, unclothed : worn
+skinny, slender
+ugly : two
+tired, weary : two
+hungry, hunger : two
+thirsty, thirst : two
+pregnant, pregnancy : two
+birth, born : two
+death, die, perish
+old-age, elderly
+adult, grown-up : folk
+baby, infant : folk two
+sex-act : two
+sex, gender : two
+cake : food two
+cookie, biscuit : food two
+pie : food two
+sandwich : food two
+noodle, pasta : food two
+flour
+dough : food two
+sugar : food two
+honey : food two
+chocolate : food two
+candy : food two
+butter : food two
+cheese : food two
+yogurt, yoghurt : food two
+cream : food two
+ice-cream : food two
+meat : food two
+beef : food two
+pork : food two
+ham, bacon : food two
+sausage : food two
+soup, stew : food two
+sauce : food two
+salad : food two
+dessert : food two
+breakfast : food two
+lunch : food two
+dinner, supper : food two
+feast, banquet : food two
+snack : food two
+beer : food two
+drunk, intoxicated, tipsy : food two
+sober : two
+delicious, tasty, yummy : two
+disgusting, gross, foul : two
+ripe
+rotten, spoiled : food two
+fresh : food two
+recipe : food two
+diet : food two
+mortal
+immortal, undying
+blooming
+bud
+petal : part two
+vine
+ivy
+cactus : two
+bamboo
+maple : food two
+fir : two
+lily
+lavender : two
+orchid : two
+daisy
+ginger : two
+mustard : two
+mint : two
+chili : two
+turnip : two
+radish : two
+broccoli : two
+squash : food two
+fig : two
+grapefruit : two
+walnut : two
+peanut : two
+cereal : food two
+cider : food two
+liquor, whiskey, booze : food two
+soda : food two
+lemonade : food two
+vinegar : food two
+gravy : food two
+jam, jelly : two
+syrup : food two
+spaghetti : food two
+pizza : food two
+hamburger, burger : food two
+steak : food two
+pancake : food two
+waffle : food two
+toast : food two
+muffin : food two
+donut : food two
+pastry : food two
+popcorn : two
+porridge : food two
+pudding : food two
+omelet : food two
+pickle : two
+seafood : food two
+yolk : part two
+yeast : food two
+marshmallow : food two
+chewing-gum, gum : food two
+delicacy : two
+cuisine : food two
+vegetarian : two
+beaver : folk animal two
+buffalo : folk animal
+canary : folk animal two
+elk, moose : folk
+hamster, gerbil : folk animal two
+jaguar, panther : folk animal two
+ladybug : folk animal two
+grasshopper, cricket : folk animal two
+lobster : folk animal
+shrimp : folk animal two
+oyster : folk animal two
+squid : folk animal two
+starfish : folk animal two
+mole : folk animal
+nightingale : folk animal two
+robin : folk animal two
+otter : folk animal two
+peacock : folk animal two
+quail : folk animal two
+raccoon : folk animal two
+skunk : folk animal two
+stork : folk animal two
+trout : food two
+vulture : folk animal two
+wasp : folk animal two
+woodpecker : folk animal two
+scorpion : folk animal two
+seagull, gull, seabird : folk animal two
+tumor : two
+swarm : two
+wildlife : folk animal two
+hoof : two
+whisker : two
+moustache, mustache : two
+eyebrow : two
+eyelash : two
+eyelid : part two
+limb : part two
+ankle : part two
+thigh : part two
+jaw : part two
+nostril : part two
+skull : two
+rash : two
+ulcer : food two
+wart : two
+freckle : two
+wrinkle : two
+ache
+numb, numbness
+fatigue : two
+joint-body : part two
+sprain : two
+corpse
+newborn : folk two
+virgin, virginity : two
+sexual : two
+nutrition : food two
+vital : two
+vitality : two
+hygiene, sanitation : two
+suicide
+massacre, slaughter : two
+transplant : two
+genetics : two
+limp : two
+dairy : food two
+fluff : two
+poultry : animal food two
+pest : folk animal two
+vegetation, flora, greenery : two
+coral : folk animal
+marine : food two
+
+## Things
+vehicle
+home : two
+cup, mug : two
+net : two
+house, building, dwelling : two
+mask : worn two
+machine : two
+boat
+engine, motor
+car, automobile
+road, path, way, route, manner : two
+data, information : two
+room, chamber, hall, auditorium : two
+train
+plane, airplane, aircraft, aeroplane
+pipe, tube
+shoe, boot : worn two
+wheel
+bicycle, bike : two
+map : two
+lock-thing : two
+box, case, chest-box : two
+plate, dish : two
+bowl : two
+television, tv : two
+hut, cabin, cottage : two
+palace, castle : two
+tower, skyscraper : two
+apartment, flat-home, condo, condominium : two
+tent : worn two
+barn, stable : two
+wall : two
+fence, hedge : two
+roof : two
+ceiling : part two
+floor : part two
+door, gate : part two
+window : two
+corner : part two
+stairs, ladder
+elevator, lift-machine : two
+kitchen : two
+bathroom : two
+bedroom : two
+living-room : two
+toilet, restroom, loo
+basement, cellar : two
+attic, loft : two
+garage : two
+balcony, terrace : two
+yard, courtyard, backyard : two
+chimney : two
+furniture : two
+table, desk : two
+chair, seat : two
+bench : two
+sofa, couch : two
+bed : two
+pillow, cushion : two
+blanket : worn two
+curtain : worn two
+carpet, rug : worn
+lamp
+wax : two
+candle : two
+torch : two
+mirror : two
+shelf : two
+cupboard, closet, cabinet : two
+bag, sack : worn two
+basket : two
+barrel : two
+bottle, jar : two
+glass-cup : two
+spoon : two
+fork : two
+pot, pan, kettle : two
+oven, stove : two
+fridge, refrigerator : two
+soap : two
+towel : worn two
+broom : two
+bucket : two
+rubbish, garbage, trash : two
+key : two
+clock, watch-clock : two
+calendar : two
+bathtub, tub : two
+tap, faucet : two
+clothes, clothing, garment : worn two
+shirt, blouse : worn two
+trousers, pants : worn two
+skirt : worn two
+dress-clothes, gown : worn two
+coat, jacket : worn two
+sweater : worn two
+suit : worn two
+uniform : worn two
+sock, stocking : worn two
+hat, cap : worn two
+helmet : worn two
+glove : worn two
+scarf : worn two
+belt : worn two
+tie-clothes, necktie : worn two
+button : worn two
+pocket : worn two
+ring-jewel : two
+necklace : two
+crown : two
+glasses, spectacles : worn two
+umbrella : two
+purse, wallet : two
+veil : worn two
+costume : worn two
+tool-hand : two
+hammer : two
+nail : two
+screw : two
+saw : two
+axe : two
+scissors : two
+needle : two
+shovel, spade : two
+plough, plow : two
+rake : two
+hook : two
+fishing-rod : two
+brush-tool : two
+pen : two
+pencil : two
+ink : two
+paint-liquid
+stamp : two
+envelope : two
+robot : folk two
+pump : two
+lever : two
+spring-coil : two
+chain-metal : two
+ladder-rope : two
+trap-tool : two
+ruler : two
+scale, balance : two
+thermometer : two
+telescope : two
+microscope : two
+compass : two
+camera : two
+battery : two
+bus : two
+truck, lorry : two
+taxi, cab : two
+motorcycle, motorbike
+tram, subway, metro : two
+helicopter : two
+rocket : two
+satellite : two
+ship, vessel
+submarine
+raft : two
+sail-cloth : worn
+anchor : two
+cart, wagon : two
+sled, sleigh : two
+ambulance : two
+highway, motorway : two
+bridge : two
+tunnel : two
+crossroads, junction, intersection : two
+railway, railroad : two
+ticket : two
+traffic : two
+accident : two
+computer : two
+software, program, app, programme, freeware : two
+file : two
+code : two
+bug-error : two
+screen, monitor : two
+keyboard : two
+phone, telephone : two
+internet, web : two
+website : two
+email : two
+password : two
+algorithm : two
+artificial-intelligence, ai : two
+neural-network : two
+radio : two
+recording, record
+electric-light, bulb : two
+cable-electric : two
+switch
+sensor : two
+virtual : two
+video : two
+model : two
+bible : two
+cloak, cape : worn two
+airline, airway : two
+album : two
+apron : worn two
+aquarium
+arch : two
+badge : worn two
+balloon
+ballot : two
+bakery : two
+grocery, grocer, grocery-store : two
+basin : two
+basement-floor : two
+belongings : two
+bolt : two
+booth : two
+box-paper, packet, parcel : two
+briefcase : two
+browser : two
+cannon : two
+canoe : two
+caravan : two
+carriage : two
+cartoon : two
+catalog : two
+cigar : two
+container, tank : two
+corridor, hallway : two
+coupon : two
+crane : two
+crayon : two
+crust : part two
+crutch : two
+diaper : worn two
+doorbell : two
+doorway : two
+driveway : two
+dungeon : two
+encyclopedia : two
+extension-cord
+ferry : two
+firework : two
+flashlight, lantern : two
+folder-paper
+furnace : two
+gym, gymnasium : two
+handkerchief, tissue : worn two
+hardware : two
+harp
+headphones, headphone, headset, earphone : two
+hood : worn two
+hose
+idol : two
+igloo : two
+jeans : worn two
+jet
+jewelry : two
+kennel : two
+kit : two
+knob : two
+label, tag : two
+laboratory : two
+lace : worn two
+lane : part two
+laptop : two
+laundry : worn two
+leaflet
+leash : two
+lighthouse : two
+linen : worn two
+lipstick : two
+litter : two
+lobby : two
+locomotive : two
+logo : two
+lounge : two
+lumber : two
+machinery : two
+mailbox : two
+mall : two
+mansion : two
+manual : two
+marker : two
+mat
+mattress : part two
+maze : two
+medal : two
+menu : two
+microphone : two
+microwave : two
+monastery : two
+monument, memorial : two
+motel : two
+napkin : worn two
+nightgown, pajamas : worn two
+notebook : two
+nursery : two
+nylon : two
+oar, paddle : two
+ointment : two
+orphanage : two
+outfit : worn two
+outlet : two
+overcoat : two
+pad
+panel : part two
+parachute : worn
+passport : two
+pavement, sidewalk : two
+pedal : part two
+petrol-station : two
+pier : two
+plank
+plaster : two
+platform, stage-floor
+platter, tray : two
+playground : two
+postage : two
+postcard : two
+poster : two
+propeller
+puppet : two
+quilt : two
+rack : two
+radar : two
+radiator : two
+railing : two
+raincoat : worn two
+ramp : two
+razor : two
+recorder : two
+rein : two
+rooftop : two
+rug-prayer : two
+salon : two
+sandal : two
+saucer : two
+scarecrow
+scooter
+scroll
+seam : worn two
+sewage : two
+shampoo : two
+shawl : worn two
+shoelace : two
+shuttle : two
+silverware : two
+siren : two
+skate : two
+ski : two
+skateboard : two
+sleeve : worn part two
+slot : two
+spacecraft, spaceship : two
+spike : two
+sponge
+staircase : two
+staple : two
+stool : two
+strap : two
+studio : two
+suitcase : worn two
+suite : two
+sunglasses : two
+swimsuit : worn two
+tablecloth : worn two
+tack : two
+tape : two
+teacup : two
+teapot : two
+teddy : two
+telegram : two
+textbook : two
+tile : two
+timer : two
+toothbrush : two
+toothpaste : two
+tractor : two
+trailer : two
+transport, transportation : two
+trophy : two
+typewriter : two
+underwear : worn two
+utensil : two
+vault : two
+velvet : worn
+vest : worn two
+wallpaper : two
+wardrobe : worn two
+warehouse : two
+waterproof : two
+wedge : two
+wharf : two
+wheelbarrow : two
+wheelchair : two
+wig : two
+windmill
+woolen : worn two
+workbook : two
+workshop : two
+wreath
+wrench : two
+yacht : two
+zipper : worn two
+den : two
+hatch : two
+haystack : two
+attic-window, skylight : two
+magnifier, magnifying-glass : two
+lawnmower, mower : two
+barbecue : two
+brake : two
+canned, can-tin : two
+dart : two
+raspberry
+valentine : two
+pants-short, shorts : two
+pawnshop : two
+landmark : two
+stump : part two
+counter : two
+pant
+ranch : two
+rag : worn
+heater, heating : two
+locker : worn two
+slipper : two
+dresser : worn two
+escalator : two
+opener : two
+pigment
+
+## Elements
+carbon
+zinc
+helium
+lithium
+beryllium
+boron
+nitrogen
+fluorine
+neon
+sodium
+magnesium
+aluminium
+silicon
+phosphorus
+sulfur
+chlorine
+argon
+potassium
+calcium
+scandium
+titanium
+vanadium
+chromium
+manganese
+iron
+cobalt
+nickel
+copper
+gallium
+germanium
+arsenic
+selenium
+bromine
+krypton
+rubidium
+strontium
+yttrium
+zirconium
+niobium
+molybdenum
+technetium
+ruthenium
+rhodium
+palladium
+silver
+cadmium
+indium
+tin
+antimony
+tellurium
+iodine
+xenon
+caesium
+barium
+lanthanum
+cerium
+praseodymium
+neodymium
+promethium
+samarium
+europium
+gadolinium
+terbium
+dysprosium
+holmium
+erbium
+thulium
+ytterbium
+lutetium
+hafnium
+tantalum
+tungsten
+rhenium
+osmium
+iridium
+platinum
+mercury
+thallium
+lead-metal
+bismuth
+polonium
+astatine
+radon
+francium
+radium
+actinium
+thorium
+protactinium
+uranium
+neptunium
+plutonium
+americium
+curium
+berkelium
+californium
+einsteinium
+fermium
+mendelevium
+nobelium
+lawrencium
+rutherfordium
+dubnium
+seaborgium
+bohrium
+hassium
+meitnerium
+darmstadtium
+roentgenium
+copernicium
+nihonium
+flerovium
+moscovium
+livermorium
+tennessine
+oganesson
+
+## People
+people, folk : folk two
+city : two
+law, rule, regulation, dominate, statute : two
+music : two
+science : two
+word, term, verbal, spoken : two
+name, title : two
+god, deity, divine : folk
+letter : two
+picture, painting, drawing, image : two
+money, cash, currency, fund : two
+ghost : folk two
+weapon : two
+bullet : two
+friend, pal, buddy, chum : folk two
+meaning, sense : two
+school : two
+prison, jail, cell-prison : two
+prisoner : folk two
+language : two
+license, permission : two
+story, tale, narrative
+rich, wealthy, wealth, affluent : folk two
+war : two
+soldier, warrior : folk two
+judge : folk two
+text : two
+crowd, mob : folk two
+news, report
+toy : two
+ball : two
+ritual, ceremony
+bank : two
+sport : two
+country, nation, state : two
+goods, product : two
+crime : two
+hero, heroine : folk two
+enemy, foe : folk two
+guest, visitor : folk two
+woman, lady : folk two
+man, guy : folk two
+boy, lad : folk two
+girl, maiden, lass : folk two
+kid, youngster : folk
+teenager, youth : folk
+population : folk two
+baby-person : folk two
+senior : folk
+father : folk two
+parent : folk two
+son : folk he two
+daughter : folk she two
+sibling : folk two
+brother : folk he two
+sister : folk she two
+twin : folk two
+grandparent : folk two
+grandfather : folk two
+grandmother : folk two
+grandchild, grandkid : folk two
+uncle : folk he two
+aunt : folk she two
+cousin : folk two
+nephew : folk he two
+niece : folk she two
+ancestor, forefather : folk two
+descendant, offspring : folk two
+family, clan : folk two
+relative, kin : folk two
+spouse, partner : folk two
+husband : folk he two
+wife : folk she two
+bride : folk she two
+groom : folk he two
+widow : folk two
+orphan : folk two
+bachelor : folk two
+lover, sweetheart : folk two
+stranger : folk
+neighbour, neighbor : folk two
+host : folk two
+colleague, coworker : folk two
+companion : folk two
+crew, team : folk two
+member-of, participant : folk two
+follower, disciple : folk two
+villain : folk two
+victim : folk two
+witness : folk two
+genius-person : folk two
+fool, idiot : folk
+gentleman : folk two
+job, profession, career, occupation : two
+worker, employee, labourer : folk two
+employer : folk two
+teacher : folk two
+student, pupil : folk
+university, college : two
+professor : folk two
+scientist, researcher : folk two
+doctor, physician : folk two
+nurse : folk two
+surgeon : folk two
+dentist : folk two
+farmer : folk two
+gardener : folk two
+fisherman : folk two
+hunter : folk two
+butcher : folk two
+baker : folk two
+cook-person, chef : folk two
+waiter, waitress : folk two
+builder : folk two
+carpenter : folk two
+engineer : folk two
+mechanic : folk two
+smith, blacksmith, welder : folk two
+tailor : folk two
+merchant, trader, dealer, businessman : folk two
+seller, shopkeeper : folk two
+buyer, customer, client : folk two
+driver, chauffeur : folk two
+pilot : folk two
+sailor : folk
+captain : folk two
+officer : folk two
+general : folk two
+police, cop : folk two
+guard-person, watchman : folk two
+lawyer, attorney : folk two
+politics, political : two
+politician : folk two
+king, monarch, emperor, royal : folk he two
+queen, empress : folk she two
+prince : folk he two
+princess : folk she two
+president : folk two
+government, authority : folk two
+minister : folk two
+mayor : folk two
+servant, maid : folk two
+slave : folk two
+master, lord : folk two
+priest : folk
+monk, nun : folk two
+saint : folk
+prophet : folk two
+art : two
+artist : folk two
+musician : folk two
+singer : folk two
+dancer : folk
+painter : folk two
+drama, comedy : two
+actor, actress : folk two
+writer, author : folk two
+poem, poetry : two
+poet : folk two
+journalist, reporter : folk
+photo, photograph : two
+photographer : folk two
+film, movie : two
+director : folk two
+philosophy : two
+philosopher : folk two
+history
+historian : folk
+translator, interpreter : folk two
+clerk, secretary : folk two
+expert, specialist : folk two
+beginner, amateur : folk
+athlete, sportsman : folk two
+champion, winner, champ : folk two
+loser : folk two
+thief, robber, burglar : folk two
+murderer, killer : folk two
+criminal : folk two
+spy : folk two
+pirate, buccaneer : folk two
+beggar : folk two
+refugee, exile : folk
+immigrant : folk two
+citizen : two
+passenger : folk
+tourist : folk two
+leader-of-team, coach : folk two
+magic, spell-magic : two
+witch, wizard, magician, sorceress, enchantress : folk two
+clown : folk two
+assistant, helper : folk two
+volunteer : folk two
+owner : folk two
+millionaire : folk two
+society, community, public : two
+kingdom, empire, monarchy : two
+republic : two
+democracy : folk two
+dictatorship, tyranny : two
+dictator, tyrant : folk two
+party-political : folk two
+vote : two
+right-to, privilege : two
+duty, obligation : two
+justice, fair, just-right : two
+injustice, unfair : two
+court, trial : folk two
+punishment, punish, penalty : two
+reward, prize, award : two
+fine-payment : two
+arrest : two
+evidence, proof : two
+contract, treaty, deal : two
+peace, peaceful : two
+battle : two
+army, military : folk two
+navy : folk two
+sword : two
+knife : two
+spear : two
+bow-weapon : two
+arrow : two
+gun, pistol, rifle, firearm : two
+bomb : two
+shield, armour, armor : two
+invasion, invade : two
+conquer, conquest : two
+revolution, uprising : two
+rebel : folk two
+protest, demonstration : folk two
+strike-action : two
+border-of-country, frontier : two
+flag, banner : worn two
+capital : two
+town : two
+village : two
+suburb, outskirts : two
+street : two
+square-place, plaza : two
+market : two
+shop, store-place : two
+supermarket : two
+restaurant, cafe : two
+bar, pub : two
+hotel, inn : two
+office : two
+factory, plant-factory : two
+class, lesson, course : two
+exam, quiz : two
+grade, mark : two
+diploma, degree : two
+book, volume : two
+library : two
+hospital, clinic : two
+pharmacy : two
+museum : two
+theatre, theater : two
+cinema : two
+church : two
+temple, shrine
+religion, religious : two
+mosque : two
+cemetery, graveyard : two
+grave, tomb : two
+zoo : two
+park-place : two
+stadium : two
+station : two
+airport
+harbour, port, harbor
+post-office : two
+farmhouse : two
+coin : two
+note-money, banknote : two
+price, cost, value, worth : two
+expensive, costly : two
+cheap : two
+poor, poverty, impoverished, destitute, penniless : folk two
+economy : two
+business, company : two
+industry : two
+profit, gain : two
+loss : two
+debt : two
+tax : two
+salary, wage, income : two
+rent : two
+gift, present-gift : two
+invest : two
+insurance : two
+advertisement, advertise, advert : two
+budget : two
+bankrupt : two
+auction : two
+devil, demon : folk two
+angel : folk two
+paradise, afterlife
+hell
+sin : two
+holy, sacred : folk two
+miracle
+fate, destiny : two
+karma : two
+reincarnation, rebirth : two
+enlightenment, nirvana : two
+meditation, meditate
+wedding : two
+funeral : two
+festival, holiday, vacation
+sacrifice : two
+bless : two
+curse : two
+myth, legend : two
+superstition : two
+atheist : folk two
+culture, civilization : two
+tradition : two
+sentence, phrase : two
+grammar : two
+alphabet, script : two
+page : two
+chapter : part two
+novel : two
+diary, journal : two
+dictionary : two
+newspaper, magazine
+message : two
+mail-letter, post : two
+speech, lecture : two
+conversation, dialogue : two
+translate, translation : two
+accent, dialect : two
+rumour, rumor, supposedly
+slogan, motto : two
+quote, citation, quotation : two
+song
+melody, tune : two
+rhythm, beat-of-music
+concert : two
+instrument-music
+drum : two
+guitar, violin, fiddle, violin-old : two
+piano : two
+flute : two
+trumpet : two
+bell : two
+orchestra, band : folk two
+statue, sculpture : two
+design : two
+style, fashion : two
+decoration, ornament : two
+football, soccer : two
+basketball : two
+tennis : two
+race : two
+chess : two
+score : two
+doll : two
+kite : two
+card : two
+party : two
+picnic : two
+theory, hypothesis : two
+experiment : two
+mathematics, math, maths : two
+geometry : two
+physics : two
+chemistry : two
+biology : two
+medicine-science, pharmacology : two
+astronomy : two
+psychology : two
+logic : two
+technology : two
+education : two
+patient, tolerant : folk two
+traveller, migrant : folk two
+peasant : folk two
+academy : two
+agency : two
+agent : folk two
+associate-person : folk two
+audience, spectator : folk two
+barber, hairdresser : folk two
+bishop : folk two
+campus : two
+casino : two
+cathedral : folk two
+census : two
+championship : two
+chapel : two
+chemist : folk two
+chorus : part two
+classmate : folk two
+cobbler, shoemaker : folk two
+commerce : two
+commission : two
+communist, communism, marxist : folk two
+socialist, socialism : two
+congress : folk two
+corporation, conglomerate : two
+cowboy : folk two
+cyclist : folk two
+criticism-art, critic : folk two
+currency-dollar, dollar, euro, bucks : two
+cultural : part two
+darling : folk two
+democratic : two
+deputy : two
+designer : folk two
+dining-room : two
+diploma-work, thesis : two
+donor : folk two
+drummer : folk two
+duel : two
+two-people : folk two
+duke : two
+dynasty : folk two
+economics : two
+economic : two
+educator : folk two
+electrician : folk two
+exorcist : folk two
+expert-witness : folk two
+faculty : folk two
+fairy : folk two
+fatherland, homeland : two
+federal : two
+firefighter, fireman : folk two
+florist : folk two
+folk-tale, fable : two
+forum : two
+geography : two
+governor : folk two
+grandma : folk two
+grandpa : folk two
+guardian : folk two
+gymnast : folk two
+heir, heiress : folk two
+heritage : two
+hermit : folk two
+hiker : folk
+hobby : two
+hockey : two
+horseman : folk two
+hostage : folk two
+hostess : folk she two
+household : folk two
+housewife : folk two
+housing : two
+hymn, psalm : two
+inhabitant, resident : folk two
+inn-keeper : folk two
+institute, institution : two
+intruder : folk two
+janitor : folk two
+jazz : two
+jeweler : folk two
+journalism : two
+jury : folk two
+karate : two
+kindergarten : two
+kindred : folk two
+landlord : folk two
+lawsuit : folk two
+leadership : folk two
+legislation : two
+liberal : two
+librarian : folk two
+lifeguard : folk two
+literacy : two
+literary : part two
+locksmith : folk two
+lottery : two
+lyrics : two
+mailman, postman : folk two
+majesty : folk two
+manufacturer : two
+martial : two
+mason : folk two
+mathematician : folk two
+media : two
+medieval : two
+membership
+mermaid : folk two
+messenger : folk two
+mime : folk two
+miller : folk two
+miner : folk two
+ministry : part two
+mission : two
+missionary : two
+mistress : folk she two
+mortgage : two
+mythology : two
+nanny : folk two
+narrator : folk two
+nationality : two
+national : two
+native : two
+neighborhood, neighbourhood : part two
+newcomer : folk
+nobility : two
+nomad : folk two
+novelist : folk two
+opera : two
+outlaw : two
+outsider : folk two
+parenthood : two
+parliament : folk two
+partnership : two
+patriot : folk two
+patron : two
+physicist : folk two
+pianist : folk two
+pilgrim : folk two
+pioneer : folk two
+plantation : two
+plumber : folk two
+poetic : part two
+policeman : folk two
+policy : folk two
+pope : folk two
+porter : folk two
+potter : folk two
+presidency : two
+priesthood : folk two
+producer : folk two
+professional : two
+psychologist, psychiatrist : folk two
+publish, publication : two
+publisher : two
+racism, racist : two
+race-of-people : folk two
+racial : two
+receptionist : folk two
+referee, umpire : two
+refuge : two
+retail : two
+robbery, mug-it : two
+rookie : folk two
+rower : folk two
+runaway : folk two
+runner-up : two
+salesman : folk he two
+sanctuary : folk two
+scholar : folk two
+scholarship : two
+schoolboy : folk two
+schoolgirl : folk two
+scout : folk two
+sculptor : folk two
+senate : folk two
+senator : folk two
+sergeant : folk two
+sermon : folk two
+session : two
+settlement-new : two
+shareholder : folk two
+shepherd : two
+sheriff : folk two
+siblinghood : two
+slavery : two
+slang : two
+slum, ghetto : part two
+sociology, anthropology : two
+southern-people : folk two
+sovereign : folk two
+spa : two
+spiritual
+spokesman : folk two
+sponsor : folk two
+stepmother : two
+stepfather : two
+storyteller : folk two
+surfer : folk
+symphony : folk two
+tariff : two
+teamwork : two
+technician : folk two
+teenage : two
+tenant, lessee : folk two
+terrorism, terrorist : two
+theology : two
+therapist : folk two
+tourism : two
+tournament : two
+trainer : folk two
+trademark : two
+treasurer : folk two
+tribe-member : two
+trio : folk two
+truce : two
+tutor : folk two
+undergraduate : folk two
+union-of-workers : folk two
+vampire : two
+vandal : folk two
+vendor : two
+verdict : folk two
+veteran : two
+veterinarian, vet : folk two
+victorious : two
+viewer : folk two
+villager : folk two
+violinist : folk two
+visa : two
+volleyball : two
+warranty : two
+welfare : folk two
+wholesale : two
+woodcutter : folk two
+wrestler : two
+yoga : two
+zoology : two
+headline : two
+headquarters : two
+golf : two
+baseball : two
+boxing : two
+gymnastics : two
+marathon : two
+cartoonist : folk two
+bestseller : two
+expatriate : two
+exile-it : two
+grandson : folk two
+granddaughter : folk two
+agriculture : two
+farming : two
+fishing : two
+dining : two
+pedestrian : folk
+protester : folk two
+ransom : two
+rap : two
+solo : two
+ward : part two
+unemployment, unemployed, jobless, workless : two
+pastor : folk two
+vocation : two
+
+## More words
+addicted, addiction : two
+need-of, necessity : two
+awful-smell, stink, stench, stinky, smelly : two
+broken
+advice, advise, recommend, suggest, prescribe, suggestion : two
+convince, persuade, convincing : two
+board
+donate, donation : two
+extinguish : two
+camp, camping
+formal, formality : two
+annoy, irritate, bother, annoying, harass, pester, irk, vex : two
+able-bodied : two
+absurd, ridiculous : two
+abundant, abundantly, abundance : two
+academic : two
+access : two
+accompany : two
+accurate : two
+acknowledge
+acquire, gain-it : two
+additional, extra, spare : two
+adequate : two
+adjust, modification
+admission : two
+adopt : two
+advance, forward : two
+affair : two
+affect : two
+afford : two
+agenda : two
+alarm : two
+alert : two
+alien : two
+alike-looking : two
+ally, alliance : two
+ambition, ambitious : two
+ambush : two
+amuse, entertain, amusing, entertaining : two
+analysis, analyze, analyse : two
+announce, announcement
+anonymous, nameless, unnamed : two
+antique : two
+anticipate, anticipation : two
+apparent : two
+appeal : two
+appetite : two
+appoint : two
+appointment : two
+approve, approval : two
+architecture : two
+architect : two
+archive : two
+arena : two
+arise
+armchair : two
+aspect : two
+assembly : two
+assess, evaluate : two
+asset : two
+assign, hire : two
+association : two
+atmosphere-mood : two
+attempt-again, retry : two
+attract, seduce : two
+attractive, sexy : two
+authentic, genuine
+available : two
+avenue : two
+average-kind : two
+avoid, dodge, refrain : two
+background : two
+backpack : two
+bait : food two
+ban-sign : two
+barrier, obstacle : two
+basic-need
+bay, gulf : food two
+beam-of-wood : two
+bedtime
+behave, behaviour, behavior : two
+belong : two
+betray, treason : two
+bias, prejudice : two
+bitter-feeling, resentment, resentful : two
+blade : two
+bleed : two
+blink : two
+blizzard
+blossom-time
+blush : two
+body-language : two
+boil-over
+bold, daring
+bond : two
+bonus : two
+boom
+boost
+bounce
+bow-down : two
+bracelet : two
+braid : two
+brand : two
+breakthrough : two
+breathtaking, spectacular : two
+breed-of-animal : two
+brief-news, bulletin
+brilliant : two
+brochure : two
+broke : two
+brutal : two
+bully : two
+bumpy, uneven
+bundle : two
+burden : two
+burnt : two
+burst
+busy : two
+cage : two
+calculator : two
+campaign : two
+canal : food
+cancel : two
+candidate : two
+canvas : worn two
+capable : two
+capacity
+cargo, freight, load : two
+carve : two
+cash-desk : two
+casual : two
+category-of : two
+cautionary, warning : two
+ceasefire : two
+celebrity : two
+ceramic, porcelain, pottery
+certificate : two
+challenge : two
+champagne : food two
+channel : two
+charity : two
+charm, charming : two
+charge-price : two
+chart : two
+cheat : two
+checkmate : two
+cheer
+chemical : two
+childhood : two
+chill
+chore : two
+circus : two
+civil : two
+claim : two
+mine-own : two
+classic : two
+classroom : two
+clay-pot : two
+clean-up : two
+clever-trick : two
+climate-zone : two
+climax
+cling : two
+clumsy, amateurish : two
+cluster : two
+coal-mine, mine : two
+coarse : two
+coast-guard : food two
+cocktail : food two
+coffin, casket : two
+cold-hearted, heartless : two
+collapse : two
+collar : worn two
+colony : two
+column, pillar
+comb : two
+combat : two
+comfort, comfortable, cosy, cozy
+comment, remark
+commercial : two
+committee, council : two
+common-sense : two
+communicate, communication, convey : two
+commute : two
+compact
+compass-point : two
+compatible : two
+compensation, compensate : two
+competent : two
+complicate : two
+compose : two
+compromise : two
+conceive : two
+conclude, conclusion : two
+state-good, condition-good : two
+conduct : two
+conference : two
+confess, confession : two
+confirm
+confront : two
+congratulate, congratulations : two
+connected : two
+conquest-of : two
+consent : two
+conservative : two
+consider : two
+consist : two
+conspiracy : two
+constitution : two
+consult : two
+consume : two
+contaminated : two
+contempt-look : two
+context : two
+contribute, contribution : two
+convenient : two
+cooperate, cooperation : two
+cope : two
+core-memory : two
+corporate : two
+corrupt, corruption : two
+cosmetics, makeup : two
+cosmos
+count-down : two
+counter-table : two
+couple-in-love : two
+courtesy : two
+craft, handicraft : two
+crack : two
+cradle : two
+crane-machine : two
+crash-of-market : two
+crave : two
+crazy-idea : two
+credit : two
+creek-bed : food
+creepy : two
+crew-member : food two
+cripple : two
+crisp, crispy
+critical : two
+crooked : two
+crowded : two
+crucial : two
+cruise : food two
+crumb : food two
+cube-of-ice : food two
+cult : two
+cunning, sly : two
+cure-all : two
+curl, curly : two
+curved : two
+custom-made
+cute : two
+cycle
+dam : food two
+dangle : two
+date-meeting : two
+dawn-of-time
+daydream
+daylight
+dead-end : two
+deadline : two
+deaf-mute : two
+dealbreaker : two
+debate : two
+decent : two
+decorate : two
+dedicated : two
+deed : two
+defect, flaw, fault : part two
+defiant : two
+definite
+delegate : two
+delicate, fragile, flimsy, frail : two
+delight, delightful
+delirious : two
+demand : two
+demolition : two
+dense, density : two
+depart-from : two
+department : part two
+depend, dependent : two
+deposit : two
+deprived, deprive : two
+deserve, worthy : two
+desirable : two
+desperate, frantic, desperation : two
+destination : two
+destiny-of-all
+detective : two
+detergent : two
+deteriorate : two
+device-for-ears : two
+devoted, devotion : two
+diagram : two
+dialogue-in-play : two
+dice : two
+dictate : two
+differ : two
+dilemma : two
+dim-light
+dine : two
+dip : food two
+diplomat, diplomacy : two
+disability, disabled : two
+disagreeable, unpleasant : two
+disappear, vanish : two
+discipline : two
+discount : two
+discourage : two
+discrimination : two
+disguise : worn two
+dishwasher : food two
+disk, disc
+dismiss, sack-worker : two
+disposal : two
+dispute : two
+dissolve : two
+distort : two
+distribute, distribution : two
+district : part two
+disturb : two
+diverse, various, diversity, variety : two
+dizzy, dizziness : two
+dock : food two
+dome : two
+domestic : two
+dose : two
+double-check : two
+downtown : two
+draft : two
+drain-pipe, sewer : food
+dramatic : two
+drawer : two
+dread
+dreary, grim
+drift : two
+drill : two
+drip
+drunk-driver : food two
+dry-cleaning : food two
+due : two
+dull-pain
+dumbfounded, speechless : two
+dune : two
+durable, sturdy, robust : two
+dwarf : two
+dwell, reside, live, inhabit
+dye : two
+dynamic : two
+eager, keen : two
+earring : two
+earthly : two
+ease : two
+eastern : two
+eat-out : two
+eccentric : two
+eco-friendly : two
+edible : two
+edit : two
+efficient, efficiency : two
+ego
+elaborate : two
+elastic : two
+elegant, elegance : two
+eligible : two
+embark : food
+embassy : two
+emerge : two
+emotional
+emphasis, emphasize, stress-word : two
+enable : two
+enchanted : two
+encourage, encouragement, cheer-it : two
+endure : two
+energetic : two
+engage : two
+engagement-promise : two
+enjoy : two
+enormous, huge, giant, gigantic, immense, colossal
+enrol, enroll, register : two
+ensure : two
+enterprise : two
+entire
+entrance, entry : two
+environmentalist : two
+envoy : two
+equip, equipment : two
+era-of-ice : food
+erase : two
+errand : two
+erupt, eruption
+worse-get : two
+escalate : two
+essential-oil : two
+establish : two
+estate : two
+estimate : two
+eternal-love : two
+ethics : two
+etiquette : two
+evacuate : two
+even-so : two
+event-of-chance
+eventually
+everyday : two
+evident, obvious : two
+evil-spirit : two
+exact-copy : two
+exaggeration
+excellent, superb : two
+exceptional : two
+excuse : two
+executive : two
+exhausted, exhaustion, weariness : two
+exhibit, exhibition : two
+exotic : two
+expand
+expedition : two
+expire
+explore, exploration : two
+export : two
+express-train
+fabulous : two
+facade : two
+facility : two
+faint : two
+fair-event : two
+fairytale : two
+fake
+fall-in-love : two
+fall-asleep
+familiar : two
+famine : two
+fan-of : two
+fancy : two
+fantastic : two
+farewell, goodbye, bye : two
+interesting-to : two
+fascinating, fascinate : two
+fatal, lethal, deadly : two
+fatherhood : two
+fathom : two
+favour, favor : two
+favourite, favorite : two
+feature-film : two
+fee : two
+fellow : two
+feminine : two
+fence-off : two
+fertilizer, fertiliser : two
+fetch : two
+fiance : two
+fidelity : two
+fierce : two
+fight-back : two
+figure-of-speech : two
+filter : two
+finance : two
+fingerprint : two
+fireplace
+fireworks : two
+first-aid : two
+fist-fight : two
+fit : two
+flame-thrower : two
+flavourful : two
+flaw-less : two
+flee-in-panic : two
+fleet : food two
+flexible, flexibility : two
+flirt : two
+flock-of-birds : two
+flu-shot : two
+fluent, eloquent, articulate
+fluffy : two
+flush : food two
+foe-of-all : two
+foggy : food two
+folk-song : two
+fond : two
+foolishness
+footstep : two
+footwear : worn two
+force-field : two
+forecast-weather : two
+foresee : two
+forgive, forgiveness, pardon : two
+formation : two
+former-spouse, ex : two
+formula : two
+fortress, fort : two
+fortunate, lucky : two
+fortune : two
+foster : two
+foul-play : two
+founder : two
+fountain : food two
+fraction-of-time
+frame : two
+fraud : two
+freelance : two
+frequentation : two
+freshman : two
+fridge-magnet : two
+fright
+fringe : two
+front-line, frontline, battlefront : two
+frown : two
+frozen : food
+frugal, thrifty : two
+frustrated, frustration : two
+fulfil, fulfill, fulfillment : two
+fun : two
+functional : two
+fundraiser : two
+funny-face : two
+furious : two
+fuse : two
+fuss : two
+futuristic
+composer : two
+editor : two
+explorer : two
+
+## Society
+addict, junkie : two
+bookkeeper : two
+analyst : two
+auditor : two
+economist : two
+entrepreneur : two
+investor, stakeholder : two
+creditor, lender : two
+debtor : two
+taxpayer : two
+retailer : two
+wholesaler, supplier : two
+consumer : two
+applicant : two
+trainee, intern, apprentice : two
+supervisor, foreman : two
+bureaucrat, civil-servant : two
+consultant, adviser, advisor : two
+spokesperson, spokeswoman : two
+coordinator, organizer : two
+inspector : two
+contractor : two
+craftsman, artisan : two
+bricklayer : two
+roofer : two
+landscaper : two
+caretaker, custodian : two
+policewoman, constable : she two
+marshal : two
+security-guard : two
+prison-guard, jailer, warden : two
+bailiff : two
+barrister, solicitor : two
+magistrate : two
+juror : two
+plaintiff, claimant : two
+bystander : two
+culprit, perpetrator, wrongdoer : two
+accomplice : two
+pickpocket : two
+fraudster, swindler, scammer : two
+gangster, mobster : two
+hitman, assassin : two
+kidnapper : two
+rapist : two
+arsonist : two
+smuggler : two
+fugitive : two
+inmate : two
+hostage-taker, captor : two
+captive, detainee : two
+rioter, looter : two
+sit-in : two
+campaigner : two
+reformer : two
+dissident : two
+insurgent, guerrilla : two
+militant : two
+congressman, legislator, lawmaker : two
+statesman : two
+nominee, contender : two
+electorate : two
+constituent, constituency : two
+councillor, councilman : two
+chancellor, premier : two
+vice-president : two
+first-lady : two
+commonwealth : two
+sultan, emir : two
+tsar, kaiser : two
+pharaoh : two
+baron, earl : two
+duchess, countess, baroness : two
+aristocracy : two
+forerunner : two
+adventurer : two
+settler, colonist : two
+expat : two
+aborigine : two
+compatriot, countryman : two
+townsman : two
+city-dweller, urbanite : two
+passer-by, passerby : two
+commuter : two
+motorist : two
+hitchhiker : two
+climber : two
+airman : two
+cosmonaut : two
+skipper : food two
+admiral : food two
+commander : two
+colonel, brigadier : two
+lieutenant, corporal : two
+cadet : two
+sniper, marksman : two
+paratrooper : two
+infantry : two
+cavalry : two
+artillery : two
+platoon, squad : two
+regiment, battalion, brigade : two
+militia : two
+mercenary : two
+warlord : two
+conqueror : two
+prisoner-of-war : two
+war-hero : two
+casualty : two
+refugee-camp
+airstrike, bombing, bombardment : two
+armistice : two
+peace-treaty : two
+peacekeeper : two
+counterattack : two
+battlefield : two
+bunker, bomb-shelter : two
+stronghold, citadel : two
+barracks, garrison : two
+outpost : two
+minefield : two
+grenade : two
+torpedo : food two
+warhead : part two
+ammunition, ammo : two
+handgun, revolver : two
+shotgun : two
+machine-gun : two
+cartridge : two
+dagger : two
+lance : two
+battle-axe : two
+crossbow : two
+warship, battleship : food two
+u-boat : food two
+fighter-jet, bomber : two
+boot-camp : two
+conscription : two
+desertion, mutiny : two
+espionage : two
+censorship : two
+surveillance : two
+war-crime, atrocity : two
+colonialism, imperialism : two
+settlement : two
+independence-day : two
+insurrection : two
+coup, takeover : two
+martial-law : two
+curfew : two
+embargo, sanction : two
+checkpoint : two
+passport-control, border-control : two
+amnesty : two
+bill-of-rights : two
+ordinance, decree : two
+bylaw : two
+ruling : two
+affidavit : two
+subpoena, summons : two
+bail : two
+probation : two
+death-penalty, capital-punishment : two
+life-sentence : two
+felony, misdemeanor : two
+manslaughter, homicide : two
+burglary, heist : two
+shoplifting : two
+forgery : two
+money-laundering, embezzlement : two
+bribery : two
+vandalism, graffiti : two
+arson : two
+harassment, stalking : two
+domestic-violence : two
+child-abuse : two
+human-trafficking, slave-trade : two
+black-market : two
+cartel, syndicate : two
+prostitution : two
+prostitute, whore, hooker : two
+pimp : two
+drug-dealer : two
+heroin, opium, morphine : two
+amphetamine : two
+cannabis : two
+nicotine : two
+alcoholic, drunkard : food two
+alcoholism : food two
+homelessness : two
+overpopulation : two
+gentrification : two
+suburbia : two
+city-centre : two
+footpath : two
+boulevard : two
+alleyway, cul-de-sac : two
+overpass, flyover : two
+railway-track : two
+tollbooth : two
+gas-station : two
+taxi-driver, cabbie : two
+lorry-driver, trucker : two
+cockpit : two
+rucksack : two
+itinerary : two
+road-trip : two
+safari : two
+excursion : two
+layover, stopover : two
+traffic-jam, gridlock : two
+detour : two
+speed-limit : two
+seat-belt : two
+airbag : two
+windscreen : two
+steering-wheel : two
+gearbox : two
+exhaust-pipe
+minivan : two
+limousine, limo : two
+bulldozer, excavator : two
+forklift : two
+kayak : food two
+lifeboat : food two
+speedboat : food
+sailboat : food
+shipyard : two
+helmsman, navigator : food two
+hot-air-balloon : two
+spacesuit : two
+spacewalk : two
+satellite-dish, antenna : two
+observatory : two
+methodology, scientific-method : two
+data-set : two
+spreadsheet : two
+statistic : two
+causality : two
+paradigm : two
+patent : two
+copyright : two
+prototype : two
+high-tech : two
+operating-system : two
+user-interface : two
+touchscreen : two
+workstation : two
+router, modem : two
+wifi, wi-fi, bluetooth : two
+broadband : two
+hyperlink, web-link : two
+webpage, homepage : part two
+social-media, social-network : two
+blogger, vlogger : two
+podcast : two
+newsletter : two
+spam : two
+malware, spyware : two
+antivirus : two
+firewall : two
+log-in : two
+emoji, emoticon : two
+hashtag : two
+selfie : two
+screenshot : two
+video-call : two
+voicemail : two
+ringtone : two
+text-message : two
+cell-phone : two
+telephone-booth, phone-booth : two
+stereo-system, sound-system : two
+turntable, record-player : two
+soundtrack : two
+playlist
+video-game : two
+gamer : two
+joystick, gamepad : two
+virtual-reality : two
+autopilot : two
+solar-panel : two
+wind-turbine, turbine : two
+power-plant, power-station : two
+nuclear-power : two
+nuclear-weapon, atomic-bomb : two
+renewable-energy : two
+fossil-fuel : two
+petroleum, crude-oil : two
+greenhouse-gas, carbon-dioxide
+global-warming : two
+deforestation : two
+landfill, garbage-dump : two
+fallout : two
+oil-spill : food two
+pesticide, insecticide : two
+manure
+biotechnology : two
+geologist
+geology : two
+biologist : two
+archaeologist : two
+archaeology : two
+anthropologist, sociologist : two
+linguist : two
+neuroscience, neurology : two
+psychiatry : two
+biochemistry : two
+meteorology : two
+meteorologist : two
+forensics : two
+robotics : two
+electronics : two
+algebra, calculus : two
+arithmetic : two
+decimal-point : two
+odd-number : two
+prime-number : two
+denominator : two
+square-root : two
+exponent : two
+coordinates : two
+circumference : two
+parallelogram, rhombus : two
+right-angle : two
+trillion
+half-dozen : two
+hectare, acre : two
+kilowatt, watt : two
+centigrade, celsius : food two
+decibel : two
+light-year : two
+milestone : two
+stopwatch : two
+hourglass : two
+sundial : two
+timeline : two
+countdown : two
+due-date : two
+fortnight
+midweek : two
+new-year : two
+leap-year : two
+prehistory
+antiquity, ancient-times
+middle-ages, medieval-times : two
+renaissance : two
+dark-ages
+aftermath, repercussion : two
+prelude, preamble : two
+interlude, intermission : two
+finale : two
+turning-point : two
+upbringing : two
+adulthood
+adolescence
+infancy, babyhood : two
+funeral-home, morgue, mortuary : two
+hearse
+cremation : two
+gravestone, tombstone : two
+crypt, mausoleum : two
+mourner : two
+condolence : two
+obituary : two
+autopsy : two
+euthanasia : two
+suicide-note : two
+
+## Everyday
+sting, prick : two
+march : two
+solemn
+likely, inclined, probable
+tour : two
+mood
+strict : two
+noble, aristocrat, nobleman : two
+research : two
+threat : two
+handle : part two
+list-of-things
+confuse, confusing : two
+paste : two
+mill
+voice
+precious, valuable : two
+rub : two
+address : two
+aside : two
+bare : worn two
+bargain : two
+bath : food two
+bill : two
+chalk : two
+charge : two
+cigarette
+club : two
+concern : two
+conscious
+dare : two
+date-of-day, date
+deck : food two
+develop : two
+disappoint, disappointing : two
+excite, exciting : two
+exercise : two
+fact
+fade
+fan : two
+frighten, terrify, scare, frightening, scary, intimidate : two
+gallery : two
+gang : folk two
+generation : two
+glance : two
+grace : two
+grand : two
+handsome, good-looking : he two
+harmless : two
+hasty : two
+heap, pile : two
+helpless : two
+hesitate : two
+horrible : two
+identity
+idle : two
+ignore : two
+impress : two
+independent : two
+insist : two
+inspect : two
+introduce : two
+invention : two
+jug : two
+knight : folk two
+knot : two
+landscape : two
+lap : two
+liar : folk
+lid : two
+lively
+loaf : food two
+log
+tight : two
+loose : two
+luggage, baggage : two
+lump
+luxury, luxurious : two
+majority : two
+marble : two
+mercy : two
+minority : two
+misery, miserable
+monster : two
+note-written : two
+oath : two
+objection : two
+offend : two
+offer : two
+operate : two
+original : two
+pack : two
+package : two
+palm : two
+parade : two
+passage : two
+patch : worn two
+pause
+penny : two
+perform : two
+pin : two
+pit : two
+pleasant : two
+plug : two
+pole
+polish : two
+popular : two
+porch : two
+possession : two
+preach : two
+preserve : two
+principle : two
+print : two
+procession
+pronounce : two
+rail
+range : two
+rank : two
+react, reaction : two
+receipt : two
+reflect, reflection
+reign : two
+rely, reliance : two
+remarkable : two
+remind, reminder : two
+responsible : two
+retire : two
+revenge, retaliate, avenge : two
+reverse : two
+rib : two
+ribbon : worn
+robe : worn two
+rod : two
+saddle : two
+satisfy, satisfying, please-it : two
+savage : two
+scene : two
+scold : two
+scrape : two
+sensitive : two
+settle
+severe, tough : two
+shave : two
+shed : two
+sheet
+shelter : two
+shift : two
+shock : two
+shove : two
+sigh
+signature : two
+silly, idiotic : two
+sleepy, drowsy, groggy
+slice : two
+slope
+spell : two
+splendid : two
+staff : folk two
+stain : part two
+stair : two
+starve, starvation : two
+steep : two
+stiff : two
+strip : two
+stripe
+sunny : two
+supply : two
+surrender, capitulate : two
+suspect : two
+swell
+tease, mock : two
+temper : two
+tempt : two
+terrible, dire, frightful, dreadful, atrocious, abysmal, appalling, diabolical, fiendish, nefarious : two
+thorough : two
+throne : two
+traitor : folk two
+treasure : two
+treat : food two
+tribe : folk two
+troop : folk two
+twist : two
+tyre, tire : two
+underground, subterranean
+upset : two
+urge : two
+vague
+van : two
+vase : two
+vast
+venture : two
+voyage : food two
+waist : two
+weigh : two
+whip : two
+whistle : two
+wilderness : two
+wither
+wonderful, awesome, terrific, marvelous : two
+worship : two
+wreck, shipwreck : food
+yield : two
+zone : two
+handle-it : two
+heap-it, pile-it : two
+knot-it : two
+load-it : two
+pin-it : two
+plug-it : two
+shelter-it : two
+slice-it : two
+spell-it : two
+stain-it : two
+strip-it : worn two
+whip-it : two
+whistle-it : two
+wreck-it : two
+smoke-it
+monday
+tuesday
+wednesday
+thursday
+friday
+saturday
+sunday
+january : two
+february : two
+march-month : two
+april : two
+may-month : two
+june : two
+july : two
+august : two
+september : two
+october : two
+november : two
+december : two
+dislike : two
+distrust : two
+disobey : two
+disapprove : two
+bin : two
+cheque : two
+litre : food two
+second-hand
+allergic : two
+blackboard, chalkboard
+hide-and-seek : two
+flowerpot
+free-space
+sandcastle : two
+fine-money : two
+market-stall : two
+windowsill : two
+toaster : food two
+mop
+socket : two
+lighter : two
+crossing : two
+roundabout : two
+remote-control : two
+boyfriend : he two
+girlfriend : she two
+seatbelt : two
+screwdriver : two
+cashier : two
+leftovers : food two
+vacuum-cleaner, hoover : two
+car-hood : two
+unexpected-thing
+kilo, kilogram : two
+gram : two
+kilometre, kilometer : two
+centimetre, centimeter : two
+shower-bath : food two
+charger : two
+bus-stop : two
+crack-it : two
+halve : two
+bookshop, bookstore : two
+drone : two
+repairman, repairwoman, handyman : two
+roommate, flatmate, housemate : two
+nectar : food two
+loudspeaker, amplifier : two
+change-money : two
+parking-lot, car-park : two
+
+## Senses
+ride-in, take-a-ride : two
+ask-for, order-food : two
+stick-wood
+call-it : two
+bark-it
+get-up, get-out-of-bed
+wristwatch, pocket-watch : two
+matchstick, match-fire
+train-it, drill-it : two
+land-it, touch-down
+fall-for : two
+give-up : two
+free-of-cost, gratis : two
+set-it, lay-out : two
+put-on : worn
+take-off : worn two
+turn-down : two
+turn-up : two
+break-down
+give-back : two
+put-back : two
+bring-back, retrieve : two
+take-back : two
+calm-down, calm-it : two
+slow-down, slow-it, decelerate : two
+speed-up : two
+knock-down : two
+let-in : two
+repay : two
+grow-up
+credit-card, bank-card : two
+drinking-glass : food two
+right-side : part two
+accustomed : two
+fill-in : two
+sign-it : two
+call-up, phone-it, telephone-it : two
+wake-it, rouse : two
+tip-money : two
+money-unit : two
+
+## Verbs
+inject, injection : two
+charge-up : two
+apply : two
+balance-it : two
+bully-it : two
+challenge-it : two
+chop : two
+clear-it : two
+comfort-it : two
+curl-it : two
+cycle-it : two
+decline-it : two
+distract : two
+excuse-it : two
+face-it : two
+fancy-it : two
+frame-it : two
+grate : two
+influence-it : two
+iron-it : worn two
+judge-it : two
+label-it : two
+limit-it : two
+list-it : two
+mark-it : two
+mind-it : two
+nail-it : two
+note-it : two
+object-it : two
+overcome : two
+pat : two
+poison-it : two
+post-it : two
+present-it : two
+program-it : two
+pump-it : two
+report-it : two
+rock-it : two
+row-it : two
+scrub : two
+signal-it : two
+sort-it : two
+spit-it : two
+spray-it : two
+sprint
+squash-it : two
+suit-it, well-dressed, dapper : worn two
+sweat-it
+switch-it : two
+tame-it, domesticate : two
+tick-it : two
+time-it : two
+tip-it : two
+trouble-it : two
+tug : two
+tumble
+type-it : two
+upset-it : two
+value-it : two
+whine
+wriggle : two
+zip : worn two
+record-it : two
+experience-it
+double-up
+double-it : two
+photograph-it : two
+give-birth : two
+burgle : two
+film-it : two
+flood-it : two
+queue-it : two
+score-it : two
+stamp-it : two
+seal-it : two
+burst-it : two
+long-for : two
+exceed : two
+extract : two
+forge : two
+groan
+highlight : two
+interfere : two
+mumble
+nag : two
+obsess, obsession : two
+overhear : two
+persecute : two
+pierce : two
+plunge
+regulate : two
+revive, resuscitate : two
+revolve
+smuggle : two
+soothe : two
+specify : two
+stagger : two
+sue : two
+supervise, oversee : two
+sustain : two
+testify : two
+thrive, thriving : two
+vary
+verify : two
+sprout
+exploit : two
+accelerate, acceleration : two
+cherish : two
+abandon : two
+commit-crime : two
+sentence-it : two
+convict : two
+humiliate, degrade : two
+overwhelm : two
+misunderstand, misinterpret : two
+accommodate : two
+amputate, amputation : two
+hack : two
+renovate : two
+manipulate : two
+vaccinate : two
+quarantine : two
+babysit : two
+evict : two
+abolish : two
+prank : two
+flip : two
+crouch
+dial : two
+mow : two
+pose : two
+refund : two
+bribe : two
+clog : two
+brainwash : two
+buzz : two
+rustle : two
+proofread : two
+majorize : two
+flatter : two
+detain : two
+graze : two
+
+## Qualities
+hidden, concealed : two
+formidable, fearsome : two
+ferocious : two
+obnoxious, insufferable : two
+unsightly : two
+ravishing : two
+graceful : two
+ungainly : two
+nimble, limber : two
+slick : two
+serrated : two
+pointy : two
+bony : two
+lanky : two
+petite : she two
+burly : he two
+balding : two
+wrinkled, wrinkly : two
+tanned : two
+armoured, armored : two
+tattered : worn
+posh : two
+tacky, gaudy : two
+drab : two
+murky, turbid : food
+noiseless
+hoarse, husky : two
+melodious : two
+rhythmic
+stinking : two
+tangy : two
+savoury : food two
+succulent, luscious : food two
+crusty : food two
+gooey, slimy, mushy : two
+lush, verdant : two
+fruitful : two
+hilly : two
+stony : two
+swampy, marshy
+frigid : food
+gusty
+starry : two
+moonlit : two
+subtropical : two
+incessant, ceaseless, unending
+transient
+lengthy
+untimely : two
+timeless, ageless : two
+bygone : two
+geriatric : two
+infantile, childlike : two
+motherly : two
+brotherly : two
+virile : two
+ladylike : two
+girlish, girly : two
+boyish : two
+androgynous : two
+divorced : two
+fatherless : two
+motherless : two
+friendless : two
+opulent : two
+overpriced : two
+unpaid : two
+overworked : two
+meticulous, painstaking : two
+sloppy, slipshod : two
+unkempt, disheveled : two
+disorganized : two
+multipurpose : two
+handy : two
+unwieldy : two
+wearable : worn two
+drinkable, potable : food two
+inedible : food two
+airtight : two
+washable : food two
+disposable : two
+reusable : two
+recyclable : two
+renewable
+sustainable
+noxious : two
+hereditary, inherited : two
+congenital, inborn : two
+feverish : two
+queasy : food two
+giddy : two
+wakeful
+bloody, gory
+bloodthirsty : two
+wounded : two
+deafblind : two
+nearsighted, myopic : two
+farsighted : two
+demented : two
+absentminded
+watchful : two
+oblivious, unaware
+shrewd : two
+astute : two
+brainy : two
+dimwitted, moronic : two
+unimaginative : two
+humorless, humourless : two
+compliant, compliance : two
+bossy, domineering, overbearing : two
+meek : two
+valiant, gallant : two
+gutsy : two
+unwavering : two
+indecisive : two
+relentless
+unambitious : two
+motivated : two
+ardent : two
+avid : two
+unwilling, averse : two
+amorous : two
+melancholic, melancholy, mournful, somber
+wretched : two
+forlorn : two
+inconsolable : two
+jovial : two
+blissful, euphoric
+discontented, dissatisfied
+surly, grouchy : two
+quarrelsome, argumentative : two
+peaceable : two
+edgy : two
+panicky : two
+superstitious : two
+distrustful : two
+insincere : two
+heartfelt, earnest : two
+callous, pitiless : two
+sadistic : two
+malicious, malevolent, spiteful : two
+devilish, demonic, satanic : two
+angelic, saintly : two
+godly, pious, devout : two
+ungodly, irreligious : two
+godlike
+omniscient : two
+haunted : two
+bewitched : two
+cursed : two
+blessed : two
+unlucky, unfortunate, hapless : two
+boastful
+unselfish : two
+philanthropic, magnanimous : two
+unwelcoming : two
+gregarious : two
+unsociable : two
+garrulous : two
+taciturn, reticent : two
+incoherent, garbled
+discourteous, insolent : two
+lewd : two
+prudish, puritan : two
+lustful, horny : two
+celibate, chaste : two
+promiscuous : two
+noticeable, discernible : two
+imperceptible, unnoticeable : two
+conspicuous, glaring : two
+unobtrusive : two
+exposed : two
+unrecognizable : two
+acclaimed : two
+eponymous : two
+myriad : two
+copious : two
+superfluous, redundant, needless : two
+involuntary, unintentional, inadvertent : two
+premeditated : two
+unplanned, impromptu : two
+preventable, avoidable : two
+unforeseen : two
+unparalleled, unrivaled, matchless : two
+incomparable : two
+analogous : two
+coherent : two
+incomprehensible, unintelligible : two
+unmistakable : two
+equivocal : two
+nonsensical : two
+empirical : two
+speculative : two
+unproven, unverified : two
+mythological : two
+unnatural : two
+homegrown : food two
+handmade, handcrafted : two
+bespoke : two
+secondhand : two
+dilapidated : two
+derelict, uninhabited : two
+populated, inhabited : two
+overcrowded : two
+minimalist : two
+rudimentary : two
+cordless : two
+handheld : two
+oblique : two
+bent : two
+winding, sinuous, meandering : two
+asymmetric : two
+abyssal : two
+boundless, limitless, unlimited : two
+measurable : two
+immeasurable : two
+microscopic : two
+oversized, outsize : worn two
+hefty, ponderous : two
+weightless : two
+lowermost
+innermost : two
+outermost : two
+outlying : two
+neighboring, adjoining : two
+overhead : two
+uphill
+downhill
+upstream : food two
+downstream : food two
+clockwise : two
+counterclockwise, anticlockwise : two
+
+## More everyday
+scientific : two
+classical : two
+diplomatic : two
+ethnic : two
+regional : part two
+digital : two
+electrical : two
+agricultural : two
+athletic : two
+environmental : two
+biological : two
+artistic : two
+linguistic : two
+genetic : two
+atomic : two
+coastal : two
+mathematical : two
+educational : two
+barefoot : two
+armed : two
+gay : two
+bilingual : two
+illiterate : two
+old-fashioned : two
+part-time : two
+full-time : two
+long-term
+homemade : two
+controversial : two
+biased : two
+unbiased : two
+passionate : two
+competitive : two
+supportive : two
+influential : two
+abusive : two
+sarcastic : two
+paranoid : two
+addictive : two
+ticklish : two
+gullible : two
+gifted : two
+realistic : two
+unrealistic : two
+psychological : two
+infectious : two
+protective : two
+secretive : two
+knowledgeable : two
+charismatic : two
+destined : two
+doomed : two
+secular : two
+ambidextrous : two
+claustrophobic : two
+nauseous : food two
+widespread : two
+mountainous : two
+humanitarian : two
+stranded : two
+heartbroken : two
+self-confident, self-assured, assertive
+notorious, infamous : two
+windshield
+coronavirus : two
+pandemic : two
+poker : two
+hijab : two
+couscous : food two
+tattoo : two
+medlar : two
+campfire : two
+campsite : two
+junk : two
+centipede : animal two
+hyena : animal two
+ewe : two
+gazelle
+jackal : pet
+cockroach : animal two
+dung : two
+comic : two
+infrastructure : two
+haircut : two
+hairstyle : two
+alibi : two
+saxophone : two
+clarinet : two
+trombone : two
+cello : two
+banjo : two
+oboe : two
+harmonica : two
+hometown : two
+blog : two
+sushi : food two
+ramen : food two
+curry : food two
+tofu : food two
+ketchup : food two
+vodka : food two
+tequila : food two
+whisky : food two
+rum : food two
+bartender : two
+guitarist : two
+songwriter : two
+pharmacist : two
+accountant : two
+banker : two
+comedian : two
+astronaut : two
+astronomer : two
+golfer : two
+boxer : two
+babysitter : two
+bodyguard : two
+billionaire : two
+defendant : two
+civilian : two
+activist : two
+ambassador : two
+chairman : two
+dormitory : two
+honeymoon : two
+dinar : two
+yen : food two
+debris : two
+bouquet : two
+racket : two
+semester : two
+aisle : two
+documentary : two
+regime : two
+asylum : two
+ballet : two
+zombie
+pizzeria : food two
+aspirin : two
+firewood : two
+eyesight : two
+headlight : two
+paperwork : two
+ideology : two
+genocide : two
+cocaine : two
+recession : two
+prescription : two
+scam : two
+edition : two
+binoculars : two
+propaganda : two
+cardboard : two
+sunscreen : two
+bun : food two
+goddess : two
+parole : two
+nightclub : two
+rugby : two
+capitalism : two
+diarrhea
+punctuation : two
+pantry : food two
+lockdown : two
+malaria : two
+kanji : two
+cupcake : food two
+marijuana : two
+hangover : food two
+badminton : two
+missile : two
+calorie : food two
+patio : two
+grudge : two
+manuscript : two
+workout : two
+subtitle : two
+astrology : two
+pollen
+cinnamon : two
+teammate : two
+surname : two
+legacy : two
+corpus : two
+freak : two
+acquaintance
+foreigner : two
+prom : two
+sir : two
+shortcut : two
+heather
+loquat : two
+chopstick : two
+handcuffs : two
+goggles : two
+zodiac : two
+self-defense
+anthem : two
+altar : two
+lunchtime : food two
+bookcase : two
+compartment : part two
+mentor : two
+infidelity : two
+expertise : two
+citizenship : two
+abortion : two
+
+## Nature and body
+altitude, elevation : two
+mudflat : food two
+cove : food two
+lagoon : food two
+strait : food
+delta : food two
+estuary : food
+rapids : food part two
+swampland, wetland : two
+glade, clearing : two
+woodland : two
+thicket, undergrowth : two
+crest : food two
+pinnacle
+foothill, hillside
+plateau
+pothole : two
+rift : two
+silt : food two
+topsoil, compost : two
+sandstone : two
+slate : two
+quartz
+amber : two
+jade : two
+topaz : two
+opal : two
+gemstone : two
+downpour : food two
+rainfall : food two
+snowfall : two
+gust : two
+cyclone : food two
+tsunami : food two
+humidity : food two
+heatwave : two
+aurora : two
+skyline : two
+biodiversity : two
+fauna : two
+foliage : two
+sapling, seedling
+lotus, water-lily : food two
+poppy
+bramble : two
+reed : food
+walrus : animal food two
+badger : animal two
+weasel : animal two
+ferret : animal two
+sloth : animal
+antelope : animal two
+bison : animal
+cheetah : pet
+hippopotamus : animal food
+rhinoceros : animal two
+gibbon : two
+baboon : two
+stallion : two
+mare : two
+piglet
+pheasant : animal two
+partridge : animal two
+flamingo : animal food two
+pelican : animal food two
+plumage : two
+wingspan : two
+talon : part two
+snout, muzzle : two
+fang, tusk : two
+mane : two
+cub : two
+cocoon : two
+caterpillar : animal two
+larva : animal two
+dragonfly : animal food two
+hornet : animal two
+earthworm
+slug : two
+clam : animal two
+mussel : animal food two
+herring : food two
+sardine : two
+mackerel : food two
+fishery : two
+chameleon : two
+tadpole : food two
+mammoth : two
+mascot : animal two
+vermin : animal two
+torso : part two
+pelvis : two
+rib-cage : two
+vertebra : two
+forearm : part two
+knuckle : two
+fingertip : two
+high-five : two
+armpit : part two
+eyeball : part two
+retina : part two
+teardrop : food two
+ponytail : two
+pimple, acne : two
+blister : two
+eczema : two
+artery, blood-vessel : two
+bloodstream : two
+bone-marrow, marrow : two
+cartilage : two
+tendon : two
+ligament : two
+gland : part two
+insulin : food two
+adrenaline : two
+testosterone : he two
+estrogen : she two
+bile : food two
+intestine, bowel : food two
+bladder : two
+uterus : two
+fetus : two
+umbilical-cord : food two
+placenta : food two
+genitals, genitalia : part two
+semen : he two
+menstruation : two
+stamina, endurance : two
+agility, agile : two
+dexterity : two
+physique : two
+complexion : two
+vertigo : two
+migraine : two
+stomach-ache : food two
+heartburn : food two
+backache : two
+sleeping-pill : two
+hiccup : two
+concussion : two
+dehydration, dehydrated : two
+malnutrition : two
+obesity : two
+anorexia, eating-disorder : two
+diabetic : food two
+pneumonia : two
+bronchitis : two
+tuberculosis : two
+hepatitis : two
+influenza : two
+measles : two
+smallpox : two
+cholera : food two
+hypertension : two
+heart-failure, cardiac-arrest : two
+blood-clot, clot : two
+lesion : part two
+swelling : part two
+abscess : two
+cancerous, malignant : two
+benign : two
+epilepsy : two
+amnesia : two
+deficiency : two
+biopsy : two
+penicillin : two
+antidote : two
+anesthetic, anesthesia : two
+sedative, tranquilizer : two
+painkiller : two
+steroid : two
+antiseptic, disinfectant : two
+balm : two
+eye-drops, eyedrops : two
+inhaler : two
+stretcher : two
+prosthesis, artificial-limb : two
+chemotherapy : two
+radiotherapy : two
+blood-transfusion, transfusion : two
+checkup : two
+first-aid-kit : two
+intensive-care : part two
+maternity-ward : part two
+operating-room : two
+waiting-room : two
+midwife : two
+paramedic, medic : two
+scalpel : two
+pediatrician : two
+veterinary : two
+optician : two
+
+## Science and body
+grassland
+genome : two
+chromosome : part two
+amino-acid : food part two
+collagen : food two
+photosynthesis : food two
+mutant : animal
+capillary : two
+aorta : two
+collarbone, clavicle : two
+femur : two
+sinew : two
+diaphragm : two
+groin : part two
+buttocks : part two
+cornea : part two
+iris : part two
+eardrum : part two
+earlobe : part two
+molar : two
+enamel : two
+nipple : food part two
+foetus : two
+ovary : two
+prostate : two
+testicle : two
+gallbladder : two
+spleen : two
+thyroid : two
+lymph : two
+dopamine : two
+serotonin : two
+melatonin
+cortisol : two
+cortex : part two
+subconscious
+constipation : food two
+diarrhoea : two
+hernia : two
+hemorrhage : two
+aneurysm : two
+thrombosis : two
+leukemia : two
+melanoma : two
+meningitis : two
+osteoporosis : two
+sclerosis : two
+schizophrenia : two
+bipolar-disorder : two
+paranoia : two
+psychosis : two
+dyslexia : two
+insomniac : two
+amnesiac : two
+tetanus : two
+leprosy : two
+polio : two
+typhoid : food two
+syphilis : two
+herpes : two
+rabies : two
+rabid : animal two
+anemia : two
+frostbite : two
+hypothermia : two
+heatstroke : two
+sunburn : two
+zit : two
+dandruff : two
+incision : two
+suture : two
+laxative : two
+stimulant : two
+opiate : two
+methamphetamine, meth : two
+placebo : two
+antidepressant : two
+antihistamine : food two
+ultrasound
+defibrillator : two
+prosthetic : two
+cardiologist : two
+neurologist : two
+dermatologist : two
+gynecologist : two
+oncologist : two
+pathologist : two
+caregiver : two
+physiology : two
+cardiology : two
+oncology : two
+pathology : two
+toxicology : two
+immunology : two
+epidemiology : two
+botany : two
+paleontology : two
+entomology : two
+ornithology : two
+geophysics : two
+astrophysics : two
+cosmology : two
+metallurgy : two
+topology : two
+trigonometry : two
+quadratic : two
+polynomial : two
+quotient : two
+numerator : two
+vertex : two
+prism : two
+hemisphere : two
+crescent : two
+celestial : two
+orbiter : two
+extraterrestrial : two
+polymer : two
+chloride : food two
+oxide : two
+ammonia : two
+methane : food two
+propane : two
+ethanol : food two
+hydrocarbon : two
+nitrate : food two
+asbestos : two
+basalt
+obsidian
+sapphire : two
+amethyst : two
+aquifer : food
+geyser : food
+stalactite : two
+sinkhole : two
+archipelago : food two
+fjord : food
+isthmus
+atoll : food
+incline
+embankment : food two
+tundra
+steppe
+savanna, savannah : two
+wildfire : two
+deluge : food two
+hailstorm : food two
+sleet : food two
+monsoon : food two
+nightfall : two
+daybreak : two
+starlight : two
+daytime
+afterglow : two
+solstice : two
+equinox : two
+greenhouse-effect : two
+scavenger : animal two
+herbivore : animal
+carnivore : animal food two
+omnivore : animal
+vertebrate : animal two
+invertebrate : animal two
+rodent : animal two
+marsupial : animal two
+primate : animal two
+crustacean : animal food two
+chimpanzee : two
+orangutan : two
+coyote : two
+porcupine : animal two
+armadillo : animal two
+anteater : animal two
+caribou
+manatee : animal food two
+fawn
+duckling : food two
+cygnet : two
+bobcat : pet two
+lynx : pet two
+cougar, puma : pet
+greyhound : pet
+poodle : pet two
+bulldog : pet two
+hound : pet two
+magpie : animal two
+finch : animal two
+lark : animal two
+hummingbird : animal two
+kingfisher : animal two
+grouse : animal two
+heron : animal food two
+albatross : animal food two
+cuckoo : animal two
+starling : animal two
+antler : two
+udder : food two
+fin : two
+gill : two
+blubber : two
+tentacle : two
+anthill : two
+termite : animal two
+ladybird : two
+firefly : animal two
+locust : two
+louse, lice : animal food two
+maggot : two
+leech : food two
+tarantula : two
+cobra : two
+python : two
+boa : two
+rattlesnake : two
+viper : two
+adder : two
+iguana : two
+gecko : two
+newt : food two
+salamander : food two
+cod : food two
+anchovy : food
+carp : food
+catfish : two
+piranha : two
+stingray : two
+seahorse : two
+sea-urchin : animal food two
+prawn : animal food two
+coral-reef : food two
+plankton : animal food two
+kelp
+clover : two
+nettle : two
+thistle : two
+dandelion : two
+daffodil
+jasmine : two
+magnolia
+sap : two
+acorn : two
+spruce : two
+elm : two
+poplar : two
+eucalyptus : two
+redwood, sequoia
+fungi : two
+probiotic : food two
+pathogen : two
+microbe, microorganism
+
+## Home and work
+tortilla : food two
+burrito : food two
+taco : food two
+casserole : food two
+lasagna : food two
+macaroni : food two
+meatball : food two
+meatloaf : food two
+hot-dog, hotdog : food two
+cheeseburger : food two
+kebab : food two
+skewer : food two
+caviar : two
+omelette : food two
+eggshell : part two
+broth : food two
+oatmeal : food two
+maple-syrup : food two
+brownie : food two
+cheesecake : food two
+patisserie : food two
+gingerbread : food two
+custard : food two
+caramel : food two
+toffee : food two
+ice-cube : food two
+milkshake : food two
+smoothie : food two
+espresso : food two
+latte : food two
+caffeine : two
+decaf : food two
+herbal-tea : food two
+gin : food two
+brewery, distillery : food two
+tap-water : food two
+mineral-water : food
+almond : two
+hazelnut : two
+cashew : two
+pistachio : two
+sesame : food two
+chickpea : two
+kale : two
+celery : two
+asparagus : two
+cauliflower : two
+beet : two
+zucchini, eggplant : two
+chilli : two
+jalapeno : two
+garlic-bread : food two
+blackberry : two
+cranberry : two
+apricot : food two
+kiwi : two
+papaya
+basil : two
+oregano : food two
+thyme : food two
+rosemary : two
+dill : two
+cumin : two
+turmeric : two
+mayonnaise, mayo : food two
+seasoning : food two
+nutrient : food part two
+dietary-fiber : food part two
+gluten : food two
+starch : food two
+cholesterol : two
+halal, kosher : food two
+leftover : food two
+takeout, takeaway : food two
+appetizer : food two
+main-course : food two
+side-dish : food two
+buffet : food two
+snack-bar, kiosk : food two
+catering : two
+cafeteria, canteen : two
+cookbook : food two
+chopsticks : two
+spatula : food two
+whisk : two
+blender, mixer : food two
+frying-pan, skillet : food two
+saucepan, cooking-pot : food two
+corkscrew : two
+bottle-opener : two
+placemat : two
+coaster : two
+teaspoon : two
+tablespoon : food two
+doorknob, door-handle : part two
+doorstep : two
+foyer : two
+veranda : two
+front-yard : two
+hearth : two
+plumbing : two
+spigot : food two
+showerhead : food part two
+thermostat : two
+space-heater : two
+light-switch
+power-outlet : two
+chandelier : two
+candlestick : two
+pillowcase, bed-sheet : worn two
+duvet, comforter : two
+bunk-bed : two
+crib : two
+hammock : worn two
+sleeping-bag : two
+nightstand : two
+walk-in-closet : worn two
+coat-hanger, hanger : worn two
+coat-rack : two
+recliner : two
+rocking-chair : two
+footstool : two
+filing-cabinet : two
+tabletop : part two
+houseplant : two
+doormat : two
+window-pane, windowpane : part two
+penthouse : two
+studio-apartment : two
+bungalow : two
+villa : two
+chateau : two
+log-cabin : two
+shack : two
+treehouse : two
+homeowner : two
+housekeeping : two
+housekeeper : two
+interior-design : two
+scaffolding, scaffold : two
+brickwork : two
+plywood : two
+asphalt : two
+paintbrush : two
+sandpaper : two
+chainsaw : two
+crowbar : two
+pliers : two
+tweezers : two
+toolbox, toolkit : two
+sewing-machine : two
+knitting-needle : two
+sweatshirt : two
+hoodie : two
+cardigan : two
+tank-top : two
+blazer : two
+tuxedo : two
+leggings, tights : she two
+bikini, swimwear : food two
+lingerie, panties : two
+boxers, briefs : two
+sneakers, trainers : two
+high-heels : two
+flip-flop : two
+beanie : two
+chinstrap : two
+headband : worn two
+turban : worn two
+evening-gown : two
+bathrobe : food two
+denim : worn two
+satin : worn two
+polyester : worn two
+embroidery : worn two
+cuff : two
+buckle : two
+brooch : worn she two
+pendant : two
+locket : two
+bangle : two
+wedding-ring : two
+tiara : two
+hairbrush : two
+hairdryer, hair-dryer : two
+shaving-cream : two
+deodorant : food two
+mascara : two
+eyeliner : two
+eyeshadow : two
+nail-polish : two
+toiletries : two
+dental-floss, floss : two
+tampon, sanitary-pad : two
+
+## More verbs
+commit-to : two
+nominate, designate, nomination : two
+approximate, approximation : two
+collaborate, collaboration : two
+compile, compilation : two
+consolidate, unify, merge : two
+allocate, allot, allocation : two
+utilize : two
+activate : two
+deactivate : two
+intensify, heighten : two
+accumulate, amass, hoard : two
+deplete, use-up : two
+replenish, refill : two
+diminish, dwindle : two
+fluctuate : two
+impede, hamper : two
+obstruct, thwart : two
+evade, elude : two
+lurk : two
+besiege, blockade : two
+infiltrate : two
+overthrow, topple, oust : two
+overpower, subdue : two
+ridicule, taunt : two
+entice, lure : two
+cuddle, snuggle : two
+caress : two
+behead, decapitate : two
+mistreat, maltreat : two
+eavesdrop : two
+spy-on : two
+confiscate : two
+hijack : two
+loot, plunder : two
+embezzle, defraud, swindle : two
+counterfeit, forge-it : two
+blackmail : two
+sabotage : two
+vandalize : two
+shatter : two
+crumple : two
+shred : two
+puncture : two
+engrave : two
+grate-it, mince : food two
+prune : two
+dig-up, excavate, unearth : two
+drench : two
+dunk : two
+splatter : two
+leak-out, seep : two
+squirt : two
+gush, pour-out : two
+evaporate : two
+condense : two
+dilute : food two
+simmer : two
+garnish : food two
+gobble : two
+nibble, munch : two
+inhale
+exhale
+squint : two
+scowl : two
+smirk : two
+wail : food two
+babble : two
+stutter, stammer : two
+gloat : two
+overstate : two
+rephrase, paraphrase : two
+reiterate, restate : two
+expand-on : two
+recount, retell : two
+chant : two
+proclaim, herald : two
+denounce : two
+reproach, rebuke, reprimand : two
+beg-for, implore : two
+enquire
+interrogate : two
+dissuade : two
+insinuate, allude : two
+presume, presuppose : two
+deduce, infer : two
+contemplate, muse, ruminate, mull : two
+envision, envisage, visualize : two
+brainstorm : two
+overthink : two
+misjudge : two
+condone : two
+underrate : two
+overestimate, overrate : two
+prioritize : two
+dither : two
+master-it : two
+memorise
+tutor-it : two
+enlighten : two
+reawaken
+console, reassure : two
+pamper : two
+nurture : two
+breastfeed : food two
+raise-money, fundraise : two
+bestow, confer : two
+dispense : two
+reimburse : two
+overcharge : two
+underpay : two
+haggle : two
+outbid : two
+auction-off : two
+squander, wasteful, extravagant : two
+economize : two
+lease, rent-out : two
+subsidize : two
+tax-it : two
+relocate : two
+immigrate, emigrate : two
+populate : two
+colonize : two
+vacate : two
+forsake : two
+banish, deport : two
+extradite, extradition : two
+incarcerate : two
+acquit, exonerate : two
+litigate, litigation : two
+legislate : two
+legalize, legitimize : two
+censor : two
+authorize, empower : two
+veto, overrule : two
+revoke, repeal, rescind : two
+enact : two
+ratify : two
+amend, amendment : two
+mediate : two
+make-up-with : two
+befriend : two
+disclose, divulge, disclosure : two
+camouflage-it : two
+impersonate : two
+emulate : two
+duplicate, replicate : two
+plagiarize : two
+customize, tailor-it : two
+modernize, update-it, modernise : two
+refurbish, revamp : two
+resurrect, resurrection : two
+fortify, reinforce, bolster : two
+put-together : two
+dismantle, disassemble : two
+tear-down : two
+detach, disconnect, unplug : two
+affix : two
+entangle, intertwine : two
+unravel, untangle : two
+clasp, clutch : two
+hoist : two
+lug : two
+shovel-it, scoop : two
+disperse : two
+align, alignment : two
+rearrange, reshuffle : two
+reverse-it, invert : two
+swivel, twirl : two
+tilt, tip-over : two
+wobble : two
+quiver
+flutter : two
+hover
+glide : two
+swoop : two
+plummet : two
+trip-over : two
+strut : two
+stride
+trek : two
+trot : two
+pounce : two
+squat : two
+slouch : two
+stretch-out, reach-out : two
+fidget, squirm
+doze : two
+awaken, arouse
+oversleep
+groom-it, preen : two
+shave-off : two
+dress-up : worn two
+strip-off : worn two
+launder : food worn two
+wax-it : two
+smear : two
+decompose : food two
+corrode : two
+wilt : two
+bloom : two
+germinate
+copulate : two
+fertilize : two
+mutate, mutation
+persevere, persist-on : two
+surmount : two
+excel, outdo, surpass : two
+outnumber : two
+outweigh : two
+outlive, outlast : two
+falter : two
+relapse : two
+pass-out : two
+hallucinate : two
+yearn : two
+idolize, revere : two
+resent, begrudge : two
+sympathize : two
+empathize : two
+lament, grieve : two
+savor : two
+disregard : two
+put-up-with : two
+indulge : two
+abstain-from : two
+carry-on : two
+launch-it, instigate : two
+terminate, discontinue, termination : two
+finalize : two
+defer : two
+expedite, hasten : two
+reschedule : two
+synchronize, sync : two
+enlist, sign-up : two
+lay-off : two
+entrust : two
+administer : two
+monitor-it : two
+scrutinize : two
+validate, authenticate : two
+calibrate, fine-tune : two
+quantify : two
+appraise, pricing : two
+categorize, sort-out : two
+itemize, enumerate : two
+stress-it : two
+annotate : two
+transcribe : two
+abbreviate : two
+scribble, doodle : two
+sketch-it : two
+televise : two
+subscribe-to : two
+type-in, key-in : two
+click-it : two
+scroll-down : two
+encrypt, encode, encryption : two
+decipher, decode, decrypt : two
+debug : two
+reboot, restart : two
+automate, automation : two
+hack-into : two
+overload : two
+recharge : two
+detonate, blow-up : two
+insulate : two
+irrigate, irrigation : food two
+defrost : food two
+refrigerate, chill-it : two
+upholster : worn two
+
+## More qualities
+upcoming, forthcoming, impending, imminent : two
+underway
+preceding : two
+preliminary : two
+overdue : two
+outdated, obsolete, antiquated : two
+brand-new
+present-day : two
+prehistoric
+everlasting, perpetual
+interim, provisional : two
+momentary, fleeting
+instantaneous
+concurrent : two
+consecutive, successive : two
+intermittent, sporadic
+recurring, recurrent, repetitive : two
+nocturnal, nightly : two
+biennial
+belated : two
+hurried : two
+sluggish, lethargic : two
+brisk : two
+isolated : two
+bottommost : two
+topmost, uppermost : two
+peripheral, marginal : two
+lateral, sideways : two
+upright
+slanted
+inverted, upside-down : two
+onward : two
+homeward : two
+seaward : two
+offshore : food two
+inland
+submerged
+airborne
+suburban : two
+metropolitan, municipal, civic : two
+nationwide, statewide : two
+intercontinental, transatlantic : two
+provincial, territorial : two
+indigenous, aboriginal, native-born : two
+northward : two
+southward : two
+eastward : two
+westward : two
+northeast, northeastern : two
+northwest, northwestern : two
+southeast, southeastern : two
+southwest, southwestern : two
+monumental, gargantuan : two
+miniature, minuscule : two
+pocket-sized : two
+bulky, cumbersome : two
+plump
+stout, stocky : two
+muscular, brawny : two
+scrawny
+towering
+bottomless : two
+curvy : two
+twisted : two
+spiky : two
+jagged, ragged : two
+rugged : two
+congested
+roomy : two
+cramped, confined : two
+compressed : two
+sparse, scant : two
+scattered : two
+excessive, inordinate : two
+insufficient, inadequate : two
+dual, twofold : two
+triple, threefold : two
+innumerable, countless : two
+partial
+incomplete, unfinished : two
+intact, unharmed, unscathed : two
+shattered, smashed : two
+defective, faulty, flawed : two
+worn-out, shabby : two
+spotless, immaculate, pristine
+grimy
+tainted : two
+hygienic, sanitary : two
+dusty
+muddy
+sandy : two
+rocky : two
+grassy, leafy : two
+wooded, forested : two
+oily, greasy : two
+foamy, frothy : two
+soggy, soaked, sodden
+watery : food
+juicy : two
+creamy : two
+crunchy : two
+chewy : two
+tart, acidic : two
+savory, salted : food two
+bland, tasteless : two
+delectable : two
+mouldy : food two
+uncooked : two
+overcooked : food two
+scorching, sweltering
+tepid : food
+cloudy, overcast : two
+windy, breezy : two
+stormy, turbulent : two
+misty, hazy : two
+snowy : two
+gloomy, bleak, dismal : two
+radiant, luminous, dazzling : two
+glossy : two
+see-through : two
+translucent
+inaudible, soundless : two
+tangible, palpable : two
+intangible : two
+muffled
+melodic, harmonious : two
+shrill, piercing : two
+fragrant, scented, aromatic : two
+colourless, colorless
+crimson, scarlet
+turquoise, teal, aqua
+navy-blue, indigo
+beige
+brunette : two
+redhead : two
+hairless : two
+bearded : two
+stunning, exquisite : two
+adorable, lovable : two
+hideous, grotesque : two
+majestic : two
+picturesque, scenic : two
+ornate, lavish : two
+rustic : two
+stylish, trendy, chic : two
+glamorous : two
+orderly
+messy, cluttered : two
+chaotic, disorderly
+systematic, methodical : two
+arbitrary, haphazard : two
+ambiguous, unclear
+blurry, blurred : two
+explicit, unambiguous
+implicit, tacit : two
+self-evident, blatant : two
+inconspicuous : two
+intricate : two
+straightforward, uncomplicated : two
+effortless : two
+strenuous, arduous, laborious : two
+demanding : two
+feasible, workable, viable : two
+unattainable : two
+unlikely, improbable : two
+unavoidable, inescapable : two
+unpredictable, erratic : two
+predictable, foreseeable : two
+reliable, dependable, trustworthy : two
+unreliable, untrustworthy : two
+credible, believable, plausible, credibility : two
+unbelievable, implausible : two
+bona-fide : two
+phony, bogus : two
+fictional, fictitious
+mythical : two
+factual
+hypothetical : two
+pragmatic : two
+futile, pointless : two
+worthless, valueless : two
+invaluable, priceless : two
+pricey : two
+affordable, inexpensive : two
+lucrative : two
+economical : two
+privileged : two
+needy : two
+insolvent : two
+advantageous : two
+detrimental, damaging : two
+innocuous : two
+hazardous, perilous : two
+venomous : two
+transmissible : two
+curable, treatable : two
+incurable : two
+flammable, combustible : two
+volatile
+radioactive : two
+watertight
+fireproof : two
+bulletproof : two
+soundproof
+unbreakable, indestructible : two
+breakable, brittle : two
+stretchy : two
+pliable, supple : two
+inflexible
+portable, movable : two
+adjustable, adaptable, versatile : two
+irreversible : two
+reversible : two
+replaceable, interchangeable : two
+irreplaceable : two
+incompatible : two
+akin : two
+indistinguishable : two
+distinctive : two
+varied, assorted : two
+homogeneous : two
+unrelated : two
+pertinent, applicable : two
+compulsory, obligatory : two
+illicit, taboo : two
+permissible : two
+unlawful, unconstitutional : two
+exempt : two
+invalid : two
+accountable, liable, accountability : two
+unaccountable : two
+unofficial : two
+confidential, classified : two
+prestigious, esteemed, illustrious : two
+respectable, reputable : two
+lowly : two
+almighty, omnipotent : two
+powerless : two
+prevailing : two
+subordinate : two
+autonomous, self-governing : two
+self-reliant : two
+authoritarian, totalitarian, dictatorial : two
+tyrannical, oppressive : two
+rebellious, disobedient : two
+docile : two
+patriotic : two
+nationalist : two
+traditionalist : two
+extremist : two
+sexist : two
+prejudiced, bigoted : two
+open-minded : two
+narrow-minded : two
+impartial : two
+unjust : two
+unethical : two
+sinister, villainous : two
+barbaric : two
+inhumane : two
+merciful, humane : two
+benevolent, caring : two
+thoughtful, tactful : two
+inconsiderate, thoughtless, tactless : two
+selfless, altruistic : two
+avaricious : two
+stingy, miserly : two
+hospitable : two
+inhospitable : two
+unfriendly, aloof : two
+outgoing, extroverted : two
+antisocial, introverted, withdrawn
+chatty
+tongue-tied
+ironic : two
+outspoken, candid
+truthful
+deceitful, deceptive : two
+hypocritical : two
+steadfast : two
+disloyal, unfaithful, treacherous : two
+fearless
+audacious : two
+wary, vigilant : two
+apprehensive, uneasy : two
+jittery
+panicked, petrified
+relaxed, laid-back, easygoing : two
+fidgety
+tranquil : two
+frenzied, hysterical : two
+impulsive : two
+hot-tempered, irritable, cranky, testy : two
+infuriated : two
+vengeful, vindictive : two
+belligerent : two
+nonviolent : two
+headstrong
+determined, resolute, tenacious : two
+driven : two
+unmotivated, apathetic : two
+zealous : two
+fervent : two
+uninterested : two
+inquisitive
+observant : two
+inattentive : two
+forgetful
+bewildered : two
+well-informed : two
+educated : two
+ingenious : two
+crafty : two
+goofy : two
+level-headed : two
+irrational, unreasonable, illogical : two
+deranged : two
+delusional : two
+grown
+immature, childish
+youthful : two
+aged
+experienced, seasoned : two
+inexperienced, unskilled : two
+proficient, adept : two
+incompetent, inept : two
+productive, productivity : two
+inefficient, unproductive : two
+occupied : two
+tireless : two
+worn-down : two
+breathless
+famished, starving : two
+bedridden : two
+handicapped : two
+crippled : two
+unhealthy : two
+sporty : two
+sickly : two
+painless
+infertile, barren : two
+expectant : two
+unborn : two
+deceased, departed
+living
+unmarried : two
+separated : two
+widowed : two
+engaged, betrothed : two
+orphaned : two
+childless : two
+maternal : two
+paternal, fatherly : two
+masculine, manly : two
+womanly : two
+heterosexual : two
+homosexual, lesbian : two
+bisexual : two
+transgender : two
+affectionate : two
+erotic, sensual : two
+masked : two
+veiled : worn two
+hooded : worn two
+winged : two
+horned : two
+furry, hairy : two
+feathered : two
+scaly : two
+toothless : two
+headless : two
+well-armed : two
+unarmed, defenseless, defenceless : two
+triumphant : two
+defeated, vanquished : two
+undefeated, unbeaten : two
+ill-fated : two
+hopeful, promising : two
+jolly, merry
+gleeful, elated, ecstatic, joyous
+sorrowful
+devastated : two
+lonesome
+nostalgic : two
+tearful, weepy : food two
+grieving, bereaved : two
+remorseful : two
+blameless : two
+thankless, ungrateful : two
+covetous : two
+smug : two
+haughty, pompous : two
+unassuming : two
+narcissistic : two
+self-conscious, insecure : two
+flawless, faultless, impeccable : two
+imperfect : two
+mediocre, run-of-the-mill : two
+first-rate : two
+vile, repulsive : two
+catastrophic, disastrous, calamitous : two
+heartbreaking
+comical, witty : two
+ludicrous, preposterous : two
+uncanny, eerie, spooky : two
+quirky : two
+uncommon, atypical : two
+unfamiliar : two
+recognizable : two
+unprecedented : two
+revolutionary, groundbreaking
+innovative, inventive : two
+imaginative
+conceptual : two
+symbolic, emblematic : two
+literal : two
+written, textual : two
+handwritten : two
+illegible, unreadable : two
+legible, readable : two
+printed : two
+multilingual : two
+alphabetical : two
+numerical
+statistical : two
+spherical : two
+rectangular : two
+triangular : two
+cylindrical, tubular : two
+conical : two
+symmetrical : two
+asymmetrical, lopsided : two
+geometric : two
+criminology : two
+
+## Frequent words
+marketing : two
+dating : two
+coverage : two
+funding, financing : two
+mining : two
+personnel, workforce : two
+debut, premiere : two
+introduction : two
+shipping : food two
+healthcare : two
+administration : two
+commissioner : two
+strategic : two
+bureau : two
+crap, bullshit : two
+elite : two
+findings : two
+banking : two
+consumption : two
+progressive : two
+constitutional : two
+residential : two
+teen, juvenile
+legislative : two
+nursing : two
+arsenal : two
+footage : two
+collective : two
+equity : two
+accounting : two
+default : two
+franchise : two
+integrated : two
+lighting : two
+experimental : two
+intent : two
+earnings : two
+firing : two
+quest : two
+sized : two
+acquisition : two
+backed : two
+controversy : two
+federation : two
+fiscal : two
+mainstream : two
+conventional : two
+focusing : two
+powered : two
+naval : food two
+backing : two
+certified : two
+charter : two
+coalition : two
+graphic, graphical : two
+ranger : two
+serial : two
+ultra : two
+custody : two
+integrity : two
+magical : two
+streaming : two
+advocate, proponent : two
+arc : two
+operational : two
+playoff : two
+chronic : two
+incorporated : two
+transit : two
+bulk : two
+commentary : two
+graphics : two
+ranking : two
+respective : two
+animation : two
+gospel : two
+grid : two
+parliamentary, congressional : two
+proceedings : two
+structural : two
+vintage : two
+aviation : two
+beloved : two
+colonial : two
+licensed : two
+tweet, retweet : two
+underlying : two
+desired : two
+icon : two
+legislature : two
+sporting : two
+casting : two
+portfolio : two
+protocol : two
+screening, showing : two
+aboard, onboard
+blank : two
+judicial : two
+provision : two
+accordance : two
+haven : two
+iconic : two
+mere : two
+sterling : food two
+authorized : two
+electoral : two
+entity
+feminist : two
+feminism : two
+interface : two
+occasional : two
+oriented : two
+alternate : two
+artwork : two
+cognitive : two
+dental : two
+editorial : two
+generic : two
+minimal : two
+molecular : two
+overview : two
+parish : two
+array : two
+breakdown : two
+consensus : two
+derby : two
+facial : two
+jurisdiction : two
+monetary : two
+rental : two
+titled : two
+roster : two
+setup : two
+allegation : two
+dump : two
+duo : two
+glorious : two
+hub : two
+micro
+viral : two
+administrator : two
+allied : two
+ninth : part two
+optical : two
+outlook : two
+span : two
+specialized, specialised : two
+demo : two
+halfway : two
+hull : food two
+intensive : two
+interactive : two
+streak : two
+technological : two
+bout : two
+bowling : two
+comeback : two
+median : two
+surgical : two
+warfare : two
+audit : two
+bust : two
+induced : two
+intermediate : two
+lineup : two
+pipeline : two
+spite : two
+thermal : two
+deploy, deployment : two
+elevated : two
+hype : two
+tribal : two
+aesthetic, aesthetics : two
+continental : two
+gauge : two
+gut : food two
+innings : part two
+premises : two
+superman : two
+aluminum : two
+reasoning : two
+stark : two
+upside : part two
+acute : two
+documented : two
+institutional, organizational : two
+jerk : two
+magnitude
+portal : two
+affiliate : two
+centered : two
+facilitate : two
+feat : two
+founding : two
+instrumental : two
+interstate : two
+offset : two
+projected : two
+quarterly
+resistant : two
+acoustic : two
+gig : two
+intake : two
+referendum : two
+certification : two
+configuration : two
+geographic, geographical : two
+inclusive : two
+mandate : two
+manga, anime : two
+memorable : two
+tactical : two
+tuition : two
+architectural : two
+commissioned : two
+detention : two
+maritime : food two
+packaging : two
+polar : food two
+preview : two
+processed : food two
+rapper : two
+touchdown : two
+tab : part two
+documentation : two
+dramatically
+mainland
+philosophical : two
+rhetoric : two
+specification : two
+synthetic : two
+tracked : two
+vegan : two
+aggregate : two
+anatomy : two
+composite : two
+fare : two
+generator : two
+modeling, modelling : worn two
+optimal : two
+postal : two
+profound : two
+recipient : two
+vibe : two
+automotive : two
+discharge : two
+guild : two
+incoming : two
+merchandise : two
+prone : two
+sonic
+tenure : two
+affection : two
+biblical : two
+demographic : two
+hooked : two
+notification : two
+showcase : two
+subsidiary : two
+tenth : part two
+automated : two
+batch : two
+charitable : two
+meme : two
+recreational : two
+thriller : two
+advocacy : two
+aggression : two
+chrome
+coordination : two
+discretion : two
+esteem : two
+pharmaceutical : two
+progression : two
+shaft : two
+spotlight : two
+adverse : two
+bastard : two
+cellular : two
+conditioning : two
+contracted : two
+destructive : two
+midst : two
+module : part two
+seated
+solidarity : two
+specialty, speciality : two
+abbey : two
+header : two
+leverage : two
+lining : worn two
+mapping : two
+metric : two
+proximity : two
+selective : two
+tribunal : two
+billboard : two
+damned
+endorse : two
+glen, vale, dale
+ninja : two
+problematic : two
+processor : part two
+prospective : two
+psychiatric : two
+saga : two
+unified : two
+autonomy : two
+behavioral, behavioural : two
+carnival : two
+commodity : two
+correspondent : two
+fellowship : two
+handbook : two
+judiciary : two
+legion : two
+logistics : two
+mindset : two
+nonprofit : two
+pickup : two
+relay : two
+rig : food two
+sovereignty : two
+thrust : two
+trilogy : two
+bra : food two
+brotherhood : two
+geothermal : two
+incorporate : two
+niche : two
+obscure : two
+therapeutic : two
+timely : two
+atmospheric : two
+bracket : two
+branded : two
+cardiac : two
+gel : two
+marina : food two
+monopoly : two
+trustee : two
+borough : part two
+diagnostic : two
+differential : two
+discourse : two
+gateway : two
+imagery : two
+inherent, innate : two
+isle : food
+nationalism : two
+oversight : two
+refined : two
+staged : two
+startup : two
+superstar : two
+telecommunication, telecom : two
+toddler : two
+zoom : two
+archbishop : two
+bibliography : two
+bot : two
+congregation : two
+dividend : two
+evolutionary : two
+geological : two
+guru : two
+marketplace : two
+premise : two
+redemption : two
+structured
+surge : two
+bash : two
+boycott : two
+coding : two
+dioxide : two
+kindle : two
+manor : two
+memo : two
+partisan : two
+prolonged
+promo : two
+respiratory : two
+atlas : two
+constraint : two
+decisive : two
+decorative : two
+definitive : two
+font, typeface : two
+freestyle : two
+messaging : two
+practitioner : two
+psychic : two
+reproductive : two
+righteous : two
+rivalry : two
+tutorial : two
+vent : two
+belle : two
+capitalist : two
+faction : two
+fascist : two
+fixture : two
+goalkeeper, goalie : two
+inconsistent : two
+oppression : two
+projection : two
+receptor : part two
+traumatic
+apparatus : two
+avenger : two
+bliss
+buffer : two
+collaborative : two
+constructive : two
+cosmic : two
+disco : two
+ecological : two
+foremost : two
+notch : two
+omega : two
+parental : two
+parody, satire, spoof : two
+phantom : two
+precedent : two
+prevalent : two
+respondent : two
+traction : two
+turnover : two
+variant : two
+audition : two
+comparative : two
+complement : two
+continuity : two
+drainage : two
+favored, favoured : two
+ideological : two
+incumbent : two
+insider : two
+memoir : two
+outrageous : two
+prop : two
+registry : two
+seating : two
+seminar : two
+theological : two
+undercover : two
+brewing : food two
+bypass : two
+cane : two
+cedar, cypress : two
+feud : two
+heath, moor
+heavenly : two
+horrific, horrid : two
+logging : two
+neural : two
+payroll : two
+phenomenal : two
+photographic : two
+queer : two
+spatial : two
+stellar : two
+turf : two
+bum : two
+conception : two
+cue : two
+flagship : food two
+glucose : food two
+gore : two
+halo : two
+sidelong : two
+lifelong
+merger : two
+mesh : two
+grout : two
+sampling : two
+auxiliary : two
+beacon : food two
+bounty : two
+briefing : two
+clergy : two
+credentials : two
+enclosed : two
+expenditure : two
+pulmonary : two
+potent : two
+psycho, maniac : two
+scrutiny : two
+storyline, plotline
+stud : two
+subsidy : two
+systemic
+tempo : two
+aerospace : two
+analog, analogue : two
+arcade : two
+bacterial : two
+coil : two
+contention : two
+covenant, pact : two
+flex : two
+longtime : two
+paramount : two
+positioning : two
+proxy : two
+quantitative : two
+retro : two
+schooling : two
+arbitration : two
+artifact, relic : two
+bilateral : two
+brace : two
+deluxe : two
+ensemble : two
+integrate, integration : two
+jeep : two
+occupational : two
+onset : two
+reconciliation : two
+sponsorship : two
+
+## Even more verbs
+await : two
+comprise : two
+minimize : two
+maximize : two
+optimize : two
+penetrate : two
+salvage : food two
+conform, comply : two
+overlap : two
+dissipate : two
+convene : two
+mobilize : two
+appease, placate, pacify : two
+assassinate, assassination : two
+annihilate, obliterate, exterminate : two
+decimate : two
+pillage, ransack : two
+ravage : two
+taint : two
+purify : two
+cleanse : two
+sterilize, sanitize : two
+scour : two
+varnish : two
+engulf, envelop : two
+enclose : two
+encompass : two
+intersect : two
+diverge : two
+converge : two
+coincide, coincidence : two
+correlate, correlation : two
+differentiate, distinction : two
+juxtapose : two
+characterize, depict : two
+exemplify : two
+epitomize : two
+elicit, evoke : two
+instill, imbue : two
+induce : two
+incite : two
+galvanize : two
+covet : two
+abhor : two
+disdain : two
+belittle, demean : two
+deride : two
+heckle : two
+berate, chastise : two
+admonish : two
+coerce : two
+extort : two
+defame, slander : two
+glorify, exalt : two
+commend : two
+molest, grope : two
+throttle : two
+smother : two
+impale : two
+maim, mutilate : two
+bludgeon : two
+lash, flog : two
+thrash, pummel : two
+jab, poke, prod, nudge : two
+lob : two
+pluck : two
+wring : food two
+knead : food two
+fumble, bungle : two
+grapple : two
+trample, stomp : two
+capsize : food two
+derail : two
+swerve, veer : two
+skid : two
+careen : two
+propel : two
+hitch : two
+disembark, alight : food two
+trespass : two
+encroach : two
+infringe : two
+abide : two
+adhere : two
+fasten : two
+unfasten : two
+unwrap : two
+unpack : two
+unload : two
+unfold : two
+unleash : two
+loosen : two
+tighten : two
+flatten : two
+sharpen : two
+soften : two
+harden, solidify : two
+stiffen : two
+thicken : two
+whiten, bleach : two
+blacken : two
+darken : two
+brighten, illuminate : two
+sweeten : two
+moisten, dampen : two
+saturate : food two
+widen, broaden : two
+deepen : two
+lessen, curtail : two
+magnify : two
+amplify : two
+inflate : two
+deflate : two
+bloat : two
+quadruple : two
+subdivide : two
+segregate, segregation : two
+expel : two
+extricate : two
+apprehend : two
+indict, indictment : two
+perjure : two
+bequeath : two
+absolve : two
+penalize : two
+stockpile : two
+apportion : two
+redistribute : two
+reallocate : two
+reclaim : two
+recoup : two
+relinquish, waive : two
+renounce, repudiate : two
+retract, recant : two
+rebut, refute, debunk : two
+corroborate, substantiate : two
+falsify, fabricate : two
+simulate, simulation : two
+dupe, hoodwink : two
+elope : two
+woo : two
+cuckold : two
+impregnate : two
+abort : two
+baptize, christen : food two
+circumcise : two
+anoint : two
+repent, atone : two
+levitate : food two
+teleport
+conjure : two
+hypnotize : two
+foretell, prophesy : two
+commemorate
+reminisce : two
+memorialize : two
+conjecture : two
+postulate, hypothesize, theorize : two
+extrapolate : two
+interpolate : two
+cram : two
+skim : two
+peruse : two
+browse : two
+gawk, gape : two
+ogle, leer : two
+pinpoint : two
+forage, scavenge : food two
+bombard : two
+encamp : two
+enslave : two
+conscript : two
+disarm : two
+demilitarize : two
+disband
+secede : two
+annex, annexation : two
+reunite : two
+estrange : two
+bicker, squabble : two
+contend : two
+vie : two
+languish : two
+shrivel
+ripen
+ferment : food two
+marinate : food two
+saute, stir-fry : food two
+braise : food two
+guzzle : two
+swig : food two
+slurp : food two
+belch, burp : two
+fart : two
+urinate, pee, piss
+defecate, poop
+ejaculate : two
+masturbate : two
+drool, dribble : food two
+gag : food two
+wheeze : two
+snarl : two
+meow
+purr
+hiss : two
+chirp : two
+screech
+creak
+clatter : two
+thump, thud : two
+sizzle
+crackle
+jingle, clink, tinkle
+beep : two
+honk : two
+snicker
+blurt : two
+quip : two
+ramble : two
+rant : two
+enrage, infuriate : two
+exasperate : two
+appall : two
+horrify : two
+unnerve : two
+perplex, baffle, bewilder, mystify : two
+astonish, astound : two
+captivate, enthrall, enchant : two
+mesmerize : two
+gladden, cheer-up : two
+gratify : two
+venerate : two
+sulk, pout : two
+vouch, attest : two
+certify, accredit : two
+affirm : two
+negate, nullify : two
+counteract : two
+mitigate, alleviate : two
+exacerbate, aggravate : two
+ameliorate : two
+rectify : two
+tweak : two
+morph : two
+warp : two
+deform : two
+skew : two
+tamper : two
+exert : two
+wield : two
+brandish : two
+inscribe, etch : two
+scrawl : two
+jot : two
+rewrite : two
+cite : two
+sculpt : two
+embroider : worn two
+crochet : worn two
+hem : worn two
+weld, solder : two
+erect : two
+shear : two
+stampede : two
+prowl : two
+saunter
+scurry
+somersault
+huddle : two
+smooch : two
+squish : two
+compress, compression : two
+splinter : two
+crumble, disintegrate : two
+erode, erosion : food two
+scorch, char, singe : two
+incinerate, cremate : two
+smoulder, smolder : two
+glow : two
+shimmer : two
+gleam, glisten
+ensue : two
+recur
+elapse
+procrastinate : two
+loiter, linger : two
+laze : two
+rehabilitate, rehabilitation, rehab : two
+recuperate, convalesce : two
+inoculate : two
+anesthetize : two
+dissect : two
+embalm : two
+dethrone, depose : two
+abdicate : two
+preside : two
+demote : two
+picket : two
+canvass : two
+criminalize : two
+levy : two
+uphold : two
+weaken : two
+underpin : two
+entail : two
+necessitate : two
+streamline : two
+standardize : two
+normalize : two
+industrialize : two
+urbanize, urbanization : two
+globalize : two
+privatize : two
+nationalize : two
+
+## More things
+gadget, gizmo, contraption : two
+appliance : two
+ladle : food two
+colander : food two
+sieve : two
+strainer : two
+grater : food two
+washing-machine : food worn two
+dryer : worn two
+wok : two
+cutlery : two
+crockery : two
+goblet, chalice : food two
+flask : two
+pitcher : two
+thermos : two
+keg : food two
+crate : two
+carton : two
+canister : two
+dustbin, trash-can : two
+dumpster : two
+tapestry : two
+drape, drapes : two
+blinds, shutter : two
+stovetop : two
+kiln : two
+boiler : food two
+sprinkler : food two
+bidet : food two
+urinal : two
+loofah : food two
+hairpin : two
+toothpick : two
+mouthwash : two
+condom : two
+nappy : worn two
+stroller, pram : two
+pacifier : two
+teddy-bear : two
+jigsaw : two
+yo-yo : two
+frisbee : two
+slingshot : two
+catapult : two
+trampoline : two
+seesaw : two
+carousel, merry-go-round : two
+roller-coaster : two
+ferris-wheel : two
+sandbox : two
+jungle-gym : two
+ottoman : two
+bookshelf : two
+bookend : two
+bedspread : two
+bedsheet : two
+headboard : two
+larder : food two
+vestibule : two
+carport : two
+silo : two
+coop : two
+pigsty : two
+birdcage : two
+duplex : two
+dorm : two
+hostel : two
+lodge : two
+convent : two
+pagoda : two
+steeple, spire : two
+catacomb : two
+obelisk : two
+gazebo, pavilion : two
+fountain-pen : two
+watchtower : two
+moat : food two
+drawbridge : two
+gallows : two
+guillotine : two
+barricade : two
+barbed-wire : two
+turnstile : two
+armory : two
+jetty : food
+manhole : two
+gutter : food two
+aqueduct : food two
+viaduct : two
+underpass : two
+kerb : two
+signpost : two
+streetlight, lamppost : two
+traffic-light : two
+freeway : two
+sedan : two
+pickup-truck : two
+digger : two
+steamroller : two
+fire-engine, fire-truck : food two
+police-car : two
+moped
+tricycle : two
+unicycle : two
+toboggan : two
+chariot : two
+stagecoach : two
+dashboard : two
+bumper : part two
+accelerator, gas-pedal : two
+handlebar : two
+rotor : two
+hangar : two
+control-tower : two
+glider
+airliner : two
+blimp, airship, zeppelin
+space-station : two
+rowboat : food two
+steamboat, steamship : food
+destroyer : food two
+frigate : food two
+cruiser : food two
+gondola : food two
+barge : food two
+tugboat : food two
+ferryman : food two
+mast : food
+rudder : food two
+prow : food two
+porthole : food two
+buoy : food two
+sonar : food two
+periscope : food two
+machete : two
+sickle : two
+scythe : two
+hatchet : two
+pickaxe : two
+chisel : two
+sander : two
+spanner : two
+clamp, vise : two
+pulley : two
+crank : two
+hinge : two
+latch : two
+padlock : two
+rivet : two
+washer : two
+gasket : food two
+piston : part two
+dynamo : two
+transformer : two
+electrode : two
+microchip, computer-chip : two
+hard-drive, hard-disk : part two
+motherboard : two
+webcam : two
+hotspot : two
+barcode : two
+qr-code : two
+avatar : two
+phishing : two
+livestream : two
+podcaster : two
+vlog : two
+sitcom : two
+soap-opera : two
+blockbuster : two
+whodunit : two
+fairy-tale : two
+parable : two
+sonnet : two
+haiku : two
+limerick : two
+ballad
+lullaby : two
+serenade : two
+duet
+quartet : two
+soloist : two
+soprano : she two
+tenor : two
+baritone : two
+sonata : two
+opera-house : two
+reggae : food two
+techno : two
+karaoke : two
+tuba : two
+bassoon : two
+bagpipe, bagpipes : two
+accordion : two
+ukulele : two
+viola : two
+double-bass : two
+synthesizer : two
+xylophone : two
+tambourine : two
+cymbal : two
+gong : two
+percussion : two
+undershirt : two
+turtleneck : two
+poncho : two
+waistcoat : two
+kilt : two
+kimono : two
+sari : worn two
+overalls : two
+jumpsuit : two
+sweatpants : two
+sportswear : worn two
+knickers : two
+stockings, pantyhose : two
+moccasin : two
+insole : part two
+beret : two
+bandana, headscarf : two
+mitten : two
+bow-tie : two
+cufflink : two
+anklet : two
+monocle : two
+contact-lens : two
+sequin : worn two
+fleece : two
+flannel : worn two
+tweed : worn two
+suede : two
+velcro : worn two
+spool, bobbin : two
+thimble : two
+loom : worn two
+clothesline : worn two
+clothespin, peg : worn two
+croissant : food two
+baguette : food two
+bagel : food two
+pretzel : food two
+pita : food two
+doughnut : food two
+strudel : food two
+icing, frosting : food two
+lollipop : food two
+bubblegum : food two
+liquorice, licorice : food two
+nougat : food two
+fudge : food two
+truffle : two
+popsicle : food two
+sorbet : food two
+marmalade : two
+molasses : food two
+peanut-butter : food two
+margarine : food two
+mozzarella : food two
+parmesan : food two
+whey : food two
+veal : food two
+mutton : food two
+venison : food two
+salami : food two
+pepperoni : food two
+patty : food two
+chowder : food two
+paprika : two
+goulash : food two
+risotto : food two
+paella : food two
+granola : food two
+muesli : food two
+oats : food two
+hummus : food two
+ravioli : food two
+dumpling : food two
+scrambled-eggs : food two
+courgette : food two
+aubergine : two
+beetroot : two
+leek : food two
+parsley : two
+coriander, cilantro : two
+saffron : two
+nutmeg : two
+clove : two
+cardamom : two
+horseradish : two
+wasabi : two
+nectarine : two
+gooseberry : two
+currant : two
+pomegranate : two
+mango : two
+tangerine : food two
+mandarin
+cantaloupe : food two
+avocado
+chestnut : two
+pecan : two
+cappuccino : food two
+cola : food two
+brandy, cognac : food two
+bourbon, scotch : food two
+liqueur : food two
+ale : food two
+lager : food two
+winery : food two
+tavern, saloon : food two
+bistro, brasserie : two
+diner : two
+steakhouse : food two
+starter : food two
+delicatessen, deli : food two
+drugstore : two
+newsstand : two
+boutique : worn two
+bazaar : two
+showroom : two
+storefront : two
+vending-machine : two
+cash-register : two
+shopping-cart, trolley : two
+shopping-bag : food two
+laundromat : food worn two
+barbershop : he two
+sauna : food two
+dumbbell, barbell : two
+treadmill : two
+alarm-clock : two
+stationery : two
+ballpoint : two
+highlighter : two
+whiteboard : two
+eraser : two
+paperclip : two
+stapler : two
+binder : two
+postbox : two
+sticker : two
+pamphlet, flyer : two
+booklet : two
+paperback : two
+hardcover : two
+thesaurus : two
+almanac : two
+papyrus : food
+parchment : two
+hieroglyph : two
+quill : two
+printing-press : two
+easel : two
+watercolor, watercolour : food two
+collage : two
+mosaic : two
+mural, fresco : two
+silhouette : two
+hologram : two
+snapshot : two
+photo-album : two
+tripod : two
+kaleidoscope : two
+barometer : two
+speedometer : two
+smoke-detector : two
+fire-extinguisher : two
+burglar-alarm : two
+handcuff : two
+shackle : two
+stirrup : two
+horseshoe : two
+bridle, reins : two
+lasso, noose : two
+fishnet : two
+harpoon : two
+birdhouse : two
+watering-can : food two
+hoe : two
+pitchfork : two
+herbicide : two
+sawdust
+tarmac : two
+rubble : two
+keyhole : two
+doorframe : two
+stairway : two
+handrail, banister : two
+cornerstone : two
+archway : two
+lattice : two
+
+## More society
+patriarch : he two
+matriarch : she two
+tycoon, magnate, mogul : two
+stockholder : two
+landowner : two
+carpentry : two
+clockmaker, watchmaker : two
+jeweller : two
+goldsmith : two
+weaver : worn two
+seamstress : worn two
+brewer : food two
+winemaker : food two
+storekeeper : two
+fishmonger : two
+beekeeper : two
+rancher : food two
+lumberjack : two
+gravedigger : two
+undertaker, mortician : two
+motorcyclist, biker
+courier : two
+flight-attendant, stewardess, steward : two
+bellboy : two
+concierge : two
+typist : two
+stenographer : two
+proofreader : two
+columnist : two
+anchorman, newscaster : two
+photojournalist : two
+cameraman : two
+filmmaker : two
+screenwriter : two
+playwright, dramatist : two
+biographer : two
+essayist : two
+lyricist : two
+choreographer : two
+ballerina : two
+stuntman : two
+understudy : two
+puppeteer : two
+ventriloquist : two
+acrobat : two
+juggler : two
+jester : two
+ringmaster : two
+linesman : two
+sprinter
+weightlifter, bodybuilder : two
+gambler : two
+bookmaker, bookie : two
+pawnbroker : two
+moneylender, usurer : two
+stockbroker : two
+actuary : two
+emissary : two
+consul : two
+attache : two
+viceroy : two
+regent : two
+shogun : two
+samurai : two
+squire : two
+serf : two
+commoner : two
+invader : two
+marauder, raider : two
+highwayman : two
+bandit, brigand : two
+mafia : two
+executioner : two
+hangman : two
+stowaway : food two
+blackmailer : two
+larceny : two
+mugging : two
+patricide : two
+infanticide : two
+regicide : two
+perjury : two
+sedition : two
+trespassing : two
+paralegal : two
+notary : two
+patrolman : two
+squadron : two
+grenadier : two
+rifleman : two
+archer : two
+swordsman : two
+gladiator : two
+deserter : two
+shrapnel : two
+landmine : two
+battleground : two
+stalemate, deadlock : two
+skirmish : two
+onslaught : two
+disarmament : two
+deterrent : two
+holocaust : two
+pogrom : two
+apartheid : two
+serfdom : two
+feudalism : two
+patriotism : two
+populism : two
+fascism : two
+nazism : two
+totalitarianism : two
+oligarchy : two
+theocracy : two
+anarchy : two
+anarchist : two
+anarchism : two
+liberalism : two
+conservatism : two
+activism : two
+fanatic, zealot : two
+extremism, fanaticism : two
+sexism : two
+misogyny : two
+homophobia : two
+xenophobia : two
+bigot : two
+bigotry : two
+scapegoat : two
+outcast, pariah : two
+recluse
+loner : two
+introvert : two
+extrovert : two
+cynic : two
+skeptic, sceptic : two
+agnostic : two
+atheism : two
+pagan, heathen : two
+heretic : two
+heresy : two
+blasphemy : two
+infidel : two
+apostle : two
+evangelist : two
+pilgrimage : two
+crusade : two
+crusader : two
+jihad : two
+martyr : two
+sainthood : two
+messiah : two
+antichrist : two
+damnation : two
+purgatory : two
+exorcism : two
+seance : two
+occult, witchcraft, sorcery : two
+sorcerer, warlock : two
+voodoo : two
+amulet, talisman : two
+potion, elixir : food two
+cauldron : two
+wand : two
+crystal-ball : two
+tarot : two
+horoscope : two
+portent : two
+prophecy : two
+oracle : two
+werewolf : two
+mummy : worn
+poltergeist : two
+goblin, gremlin : two
+ogre : two
+elf : two
+gnome : two
+pixie : two
+unicorn : two
+centaur : two
+minotaur : two
+phoenix : animal two
+griffin : two
+sphinx : two
+cyclops : two
+hydra : two
+leviathan, kraken : food two
+imam : two
+parson, vicar, preacher : two
+deacon : two
+diocese : two
+sect : two
+denomination : two
+communion : food two
+baptism : food two
+scripture : two
+commandment : two
+fasting : two
+sacrament : two
+rosary : two
+crucifix : two
+crucifixion : two
+incense : two
+minaret : two
+abbot : two
+friar : two
+christmas-tree
+santa : two
+halloween : two
+thanksgiving : food two
+bonfire : two
+masquerade : two
+jubilee, centenary : two
+bridesmaid : two
+groomsman : two
+fiancee : two
+newlywed : two
+widower : two
+spinster : two
+polygamy : two
+adultery : two
+incest : two
+brothel : two
+pornography, porn : two
+orgy : two
+boyhood : two
+girlhood : two
+motherhood : two
+sisterhood : two
+godfather : two
+godmother : two
+godchild : two
+stepson : two
+stepdaughter : two
+stepbrother : two
+stepsister : two
+half-brother : two
+half-sister : two
+father-in-law : two
+mother-in-law : two
+brother-in-law : two
+sister-in-law : two
+son-in-law : two
+daughter-in-law : two
+in-laws : two
+great-grandfather : two
+great-grandmother : two
+great-grandchild : two
+firstborn : two
+lineage, pedigree, ancestry : two
+genealogy : two
+tribesman : two
+chieftain : two
+elder : two
+crone, hag : two
+geezer : two
+dude, bloke, chap, fella : two
+hunk : two
+heartthrob : two
+newbie, novice : two
+connoisseur, gourmet : two
+virtuoso : two
+prodigy : two
+mastermind : two
+nerd, geek : two
+hipster : two
+hippie : two
+punk : two
+albino : animal two
+weakling : two
+daredevil : two
+snob : two
+miser : two
+glutton : two
+smoker : two
+hobo, tramp, vagrant : two
+squatter : two
+busker : two
+eyewitness : two
+onlooker : two
+nemesis, archenemy : two
+mediator, arbitrator : two
+intermediary, middleman : two
+figurehead : two
+understaffed : two
+freelancer : two
+workaholic : two
+internship, apprenticeship : two
+manpower : two
+paycheck, payday : two
+overtime : two
+layoff : two
+vacancy : two
+workload : two
+workroom : two
+headquarter, hq : two
+boardroom : two
+cubicle : two
+bankruptcy : two
+liquidation : two
+austerity : two
+rebate : two
+voucher : two
+invoice : two
+ledger : two
+checkbook : two
+piggy-bank : two
+jackpot : two
+lottery-ticket : two
+raffle : two
+roulette : two
+blackjack : two
+checkers : two
+backgammon : two
+domino, dominoes : two
+billiards, snooker : two
+darts : two
+hopscotch : two
+ping-pong, table-tennis : two
+handball : two
+lacrosse : two
+polo : two
+fencing : two
+archery : two
+judo : two
+aerobics : two
+weightlifting : two
+surfing : food two
+snorkel : food two
+scuba : food two
+rafting : food two
+rowing : food two
+sailing : food two
+skydiving : two
+bungee : two
+snowboard : two
+sledding : two
+bobsled : food two
+triathlon : food two
+decathlon : two
+steeplechase : two
+rodeo : two
+bullfight : two
+matador : two
+underdog : two
+halftime : two
+scoreboard : two
+locker-room : worn two
+racetrack : two
+bullseye : two
+pacifist : two
+tightrope : two
+crybaby : two
+sidekick : two
+lookalike, doppelganger : two

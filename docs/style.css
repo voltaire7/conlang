@@ -153,7 +153,7 @@ input::placeholder { color: var(--soft); opacity: 1; }
 .tale { display: grid; gap: 34px; }
 .tale article { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 10px 50px; align-items: start; }
 .tale h3 { font-weight: 400; font-size: 20px; line-height: 1.35; }
-.tale + .head, .aside + .head { margin-top: clamp(70px, 9vw, 120px); }
+.tale + .head, .aside + .head, .lawbook + .head, .scroll + .head { margin-top: clamp(70px, 9vw, 120px); }
 .tale article .word { border-bottom-color: var(--rule); color: var(--soft); }
 .tale article .word.on, .gloss .word.on { color: var(--bright); }
 .tale article p { margin-top: 6px; color: var(--soft); font-size: 15px; line-height: 1.5; }
@@ -194,6 +194,15 @@ dialog h3 { font-weight: 400; font-size: 36px; letter-spacing: -.03em; line-heig
 #entry-others, .uses { color: var(--soft); font-size: 15px; }
 .uses { margin-top: 16px; }
 
+.lawbook { display: flex; flex-wrap: wrap; gap: 30px 46px; margin-top: 22px; }
+.lawbook figure { position: static; }
+.lawbook p, #sum-says { color: var(--soft); font-size: 14px; margin-top: 10px; max-width: 24em; }
+.lawbook b, .sum b { font-weight: 400; color: var(--bright); }
+.lawbook svg, .scroll svg, .sum svg { overflow: visible; max-width: none; }
+.scroll { overflow-x: auto; margin-top: 26px; padding: 6px; max-height: 620px; }
+#sum-pick button[aria-pressed=true] { background: #0f3a14; color: var(--bright); }
+.sum { margin: 0 0 18px; }
+.sum svg { margin-top: 10px; }
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; }
   .field { border-left: 0; border-top: 1px solid var(--rule); }

@@ -39,4 +39,4 @@ Only `README.md` and `AGENTS.md` are in `/`. Programs go in `tools/`, the langua
 
 ## Commit and push yourself, as you see fit
 
-Commit and push when you think it makes sense, without asking first. Commit directly to `master`: no other branches, and no pull requests. Run `tools/glyphs.py`, `tools/grids.py`, `tools/dictionary.py`, `tools/translate.py test`, `tools/proofs.py` and `tools/tests.py` before that. If the translator says something else on purpose, run `tools/translate.py learn` and read what changed. After any change to words or signs, run `tools/glyphs.py draw`, `tools/proofs.py draw` and `tools/website.py`.
+Commit and push when you think it makes sense, without asking first. Commit directly to `master`: no other branches, and no pull requests. Run `tools/glyphs.py`, `tools/axioms.py`, `tools/translate.py test` and `tools/tests.py` before that. If the translator says something else on purpose, run `tools/translate.py learn` and read what changed. After any change to words or signs, run `tools/glyphs.py draw`, `tools/axioms.py draw` and `tools/website.py`.

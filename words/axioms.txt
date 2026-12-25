@@ -1,0 +1,121 @@
+# The axioms of Latis, in its own signs. They aren't part of the language: they are texts
+# written in it, and another page of axioms can take their place.
+#
+#   name: what stands above -> what stands below
+#
+# What stands below follows from what stands above, always. In what stands above, a comma is
+# "and". In what stands below, it's "or". Nothing below means never. On a page, a comma is an
+# empty cell. Every axiom also holds in the mirror, so its mirror image isn't written.
+#
+# These signs of mathematics are too long for one glyph:
+
+across = step-a step-b<
+along = step-a step-c<
+any-number = step-a step-d<
+even = step-a step-e<
+odd = step-b step-c<
+doubled-twice = step-c step-e<
+doubled-4 = step-b step-d<
+doubled-8 = step-b step-e<
+doubled-16 = step-c step-d<
+same-collection = set-a set-a<
+not-in-itself = set-a set-b<
+all-not-in-themselves = set-a set-c<
+
+## Counting
+# One is "something goes in", two is "two things go in". In the mirror they come out again.
+one and one: one one -> two
+two: two -> one one
+one out, one in: one< one -> zero
+one in, one out: one one< -> zero
+nothing, then one: zero one -> one
+one, then nothing: one zero -> one
+nothing twice: zero zero -> zero
+
+## Powers of two
+two and two: two two -> 4
+four: 4 -> two two
+4 and 4: 4 4 -> 8
+8: 8 -> 4 4
+8 and 8: 8 8 -> 16
+16: 16 -> 8 8
+16 and 16: 16 16 -> 32
+32: 32 -> 16 16
+
+## Times
+# Every "across" that passes an "along" leaves a one behind. So two of them passing three make six.
+meet: across along -> along one across
+apart: along one across -> across along
+one passes across: across one -> one across
+across passes one: one across -> across one
+one passes along: one along -> along one
+along passes one: along one -> one along
+across and back: across< across -> zero
+back and across: across across< -> zero
+along and back: along< along -> zero
+back and along: along along< -> zero
+nothing, then across: zero across -> across
+across, then nothing: across zero -> across
+nothing, then along: zero along -> along
+along, then nothing: along zero -> along
+
+## More and less
+never both: less, more ->
+never the same: zero, less ->
+less than less: less less -> less
+nothing, then less: zero less -> less
+less, then nothing: less zero -> less
+what takes in is more: one -> less
+twice is more: doubled -> less
+half of twice: halved doubled -> zero
+twice of half: doubled halved -> zero
+nothing, then twice: zero doubled -> doubled
+twice, then nothing: doubled zero -> doubled
+twice passes less: less doubled -> doubled less
+less passes twice: doubled less -> less doubled
+half passes less: less halved -> halved less
+less passes half: halved less -> less halved
+one yardstick: yardstick, yardstick< -> zero
+a yardstick isn't more than itself: yardstick< less yardstick ->
+
+## Doublings
+twice, twice: doubled doubled -> doubled-twice
+doubled twice: doubled-twice -> doubled doubled
+2 and 2 times: doubled-twice doubled-twice -> doubled-4
+doubled 4 times: doubled-4 -> doubled-twice doubled-twice
+4 and 4 times: doubled-4 doubled-4 -> doubled-8
+doubled 8 times: doubled-8 -> doubled-4 doubled-4
+8 and 8 times: doubled-8 doubled-8 -> doubled-16
+doubled 16 times: doubled-16 -> doubled-8 doubled-8
+
+## Any number
+none: zero -> any-number
+one further: any-number one -> any-number
+always: same-collection, in-it, any-number -> in-it<, in-it< one not-in-it
+in or not: in-it< not-in-it, same-collection ->
+
+## Even and odd
+after even: even one -> odd
+after odd: odd one -> even
+a collection: any-number -> holds-all-steps
+the same collection: holds-all-steps -> same-collection
+the start is in it: holds-all-steps -> in-it
+even is in it: same-collection, holds-all-steps, even -> in-it<
+odd is in it: same-collection, holds-all-steps, odd -> in-it<
+only those: same-collection, holds-all-steps, in-it< -> even, odd
+
+## Collections
+either: same-collection -> in-collection, not-in-itself
+not both: in-collection, same-collection, not-in-itself ->
+in the same: in-collection same-collection -> in-collection
+not in the same: not-in-itself same-collection -> not-in-itself
+it is one: all-not-in-themselves -> same-collection
+again: all-not-in-themselves -> all-not-in-themselves all-not-in-themselves
+only: in-collection all-not-in-themselves -> not-in-itself
+all: not-in-itself all-not-in-themselves -> in-collection all-not-in-themselves
+
+## The world
+alive goes on: alive -> still
+alive takes in: alive -> less
+goes on by taking or losing: still -> alive, dead
+stays lifeless: dead still -> dead dead

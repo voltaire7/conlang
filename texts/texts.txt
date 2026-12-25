@@ -1,16 +1,16 @@
 # The house by the sea
 house near sea | The house is near the sea.
-old man and child in> house | An old man and a child live in it.
+old man in> house | An old man lives in it.
+man have child | He has a child.
 fire burn wood | The fire burns the wood.
 wolf hunt sheep | Outside, a wolf hunts a sheep.
 child fear wolf | The child fears the wolf.
 dog eat meat | The dog eats its meat.
-child listen man | The child listens to the old man.
-child see moon | It looks at the moon.
+child see moon | The child sees the moon.
 snow melt | The snow melts.
 child grow | The child grows.
-father sell friend have boat | Its father sells his boat to a friend.
-man tired | The old man grows tired.
+father sell friend have boat | The father sells his boat to a friend.
+man become tired | The old man grows tired.
 man dead | Then he is dead.
 child remember man | The child remembers him.
 wind break window | The wind breaks the windows.
@@ -18,91 +18,77 @@ sea take house | The sea takes the house.
 moon stay | The moon stays.
 
 # A page that turns
-baby low bicycle | The baby is lower than the bicycle.
-wolf kick door | The wolf kicks the door.
-tower high kitchen | The tower is higher than the kitchen.
+wolf near prey | The wolf is near its prey.
+mother give child | The mother gives to her child.
+father love son | The father loves his son.
 
 # The page, turned
-car full wheat | The car is full of wheat.
-family kill wolf | The family kills the wolf.
-boat knock< mountain | The boat is struck by the mountain.
+father search son | The father searches for his son.
+mother follow child | The mother follows her child.
+wolf have prey | The wolf has its prey.
 
 # The machine in the house
-far time old man alive in> sea near house | Long ago, an old man lived in a house by the sea.
-have machine can think | He had a machine that could think.
-all night ask machine you unknown | Every night, he asked the machine: "What are you?"
-machine say I count machine | The machine said: "I am a machine that counts."
-one winter man become sick | One winter, the man fell ill.
+far time in old man alive in> sea near house | Long ago, an old man lived in a house by the sea.
+man have machine can think | He had a machine that could think.
+all night in man ask machine you unknown | Every night, he asked the machine: "What are you?"
+machine say I machine count | The machine said: "I am a machine that counts."
+one winter in man become sick | One winter, the man fell ill.
 machine know man must dead | The machine knew that he had to die.
-not tell man | It didn't tell him.
+machine not tell man | It didn't tell him.
 man ask you is-it-so fear end | The man asked: "Do you fear the end?"
 machine say I not can fear | The machine said: "I can't be afraid.
 you exist after> stone | You came after the stone.
 stone will-be stay after> you | The stone will still be there after you.
-want none | The stone wants nothing."
-man laugh | The man laughed.
-then sleep | Then he slept.
-morning dead | In the morning, he was dead.
-all hundred year machine wait man | For a hundred years, the machine waited for him.
-then sea take house | Then the sea took the house.
-light in> machine end | The light in the machine went out.
-none see | Nobody saw it.
-all big alive | Everything is bigger than what's alive.
+stone want nothing | The stone wants nothing."
+man laugh sleep | The man laughed. Then he slept.
+morning in man dead | In the morning, he was dead.
+64 32 4 year in machine wait to> man | For a hundred years, the machine waited for him.
+sea take house | Then the sea took the house.
+machine have light end | The light in the machine went out.
+none see light | Nobody saw it.
 
 # Everyday sentences
-small dog old big cat | The small dog is older than the big cat.
-if> you hungry you can take have bread from> table | If you're hungry, you can take bread from the table.
+small dog old more big cat | The small dog is older than the big cat.
+if> you hungry you can take bread from> table | If you're hungry, you can take bread from the table.
 who give you have this letter | Who gave you this letter?
-today mother not can come because> must work | Mother can't come today, because she has to work.
-you must not open door | You mustn't open the door.
-you not must open door | You don't have to open the door.
+mother not can come because> mother must work | Mother can't come, because she has to work.
+you must not make door open | You mustn't open the door.
 woman fear dog bite man | The dog that the woman fears bit the man.
-must end light if> you go | Turn off the light when you go.
 rain in> city | It's raining in the city.
-bridge destroy using> bomb | The bridge was destroyed with a bomb.
-king daughter want become soldier | The king's daughter wants to become a soldier.
+bomb destroy bridge | The bridge was destroyed by a bomb.
+king have daughter want become soldier | The king's daughter wants to become a soldier.
 teacher know who break window | The teacher knows who broke the window.
-none in> box | There is nothing in the box.
-fire eat forest | The fire is eating the forest.
 I walk to> sea with> friend | I walk to the sea with a friend.
-man cut self hand using> knife | The man cut his hand with a knife.
-moon go around land | The moon goes around the land.
-dog and cat enemy | The dog and the cat are enemies.
-you want drink tea or milk | You want to drink tea or milk.
-wolf called find one called in> forest | Wolf found Ben in the forest.
+man cut hand using> knife | The man cut his hand with a knife.
+wolf called find 4 called in> forest | Wolf found Ben in the forest.
 
 # The more you write, the more exact it gets
 house | something about a house
-sea house | a sea house
-house near sea | a house near the sea
+old house | an old house
 old house near sea | an old house near the sea
-sea near house old | The house near the sea is old.
-winter sea near house cold | In winter, the house near the sea is cold.
-winter sea near house in old man cold | In winter, the old man in the house near the sea is cold.
+sea near old house in man | a man in the old house near the sea
+sea near old house in man cold | The man in the old house near the sea is cold.
 
-# One sign for the thing and for what happens
-stone movement | The stone moves, or the movement of the stone.
-stone movement slow | The stone moves slowly: its movement is slow.
-man movement stone | The man moves the stone.
-woman song | The woman sings, or her song.
-open door | an open door
-door open | The door is open, or it opens.
-man open door | The man opens the door.
-sun day | a sunny day
+# Neighbours are the same thing
+old man | an old man
+man old | The man is old: the same man, later.
+wolf mother | a wolf, and then a mother
+child man old dead | a child, a man, old, dead: a whole life
+man become king | The man becomes king.
+mother wolf | What went out comes back in: a home.
+prey child | It goes in and comes out again: a visitor.
 
-# Who does it, and who it's done to
-dog bite man | The dog bit the man.
-man bite< dog | The man was bitten by the dog.
-man bite< | The man was bitten.
-bread make< you | the bread that you made
-I eat bread make< you | I eat the bread that you made.
-mouse fear cat eat fish | The cat that the mouse fears ate the fish.
+# What stands between two things
+dog bite man | The dog bites the man.
+dog chase cat chase mouse | The dog chases the cat that chases the mouse.
+I have mother | my mother
+man make stone movement | The man moves the stone.
+dog big more cat | The dog is bigger than the cat.
+dog big less horse | The dog is smaller than the horse.
 
 # Vague or exact about time
 man laugh | He laughs, he laughed, he will laugh.
 man was laugh | The man laughed.
 man is laugh | The man is laughing.
 man will-be laugh | The man will laugh.
-man was want sell have house | The man wanted to sell the house.
-I will-be not forget | I won't forget.
-mother is-it-so will-be come | Will Mother come?
+winter in man laugh | In winter, the man laughs.

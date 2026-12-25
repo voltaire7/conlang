@@ -1,0 +1,76 @@
+# Theorems, with their proofs. tools/axioms.py checks every step from the shapes alone.
+#
+#   ## Name
+#   what stands above -> what stands below
+#   name of an axiom: the row that it gives
+#
+# "see" writes down what is there already. If an axiom has more than one lower row, each
+# is a case, and what follows further in belongs to it. An axiom that ends in never closes a case.
+
+## Two and one is one and two
+two one -> one two
+two: one one one
+one and one: one two
+
+## What takes in twice is more
+two -> less
+two: one one
+what takes in is more: less one
+what takes in is more: less less
+less than less: less
+
+## Every number is even or odd
+any-number -> even, odd
+a collection: holds-all-steps
+the same collection: same-collection
+the start is in it: in-it
+always:
+  case in-it<
+    only those:
+      case even
+      case odd
+  case in-it< one not-in-it
+    only those:
+      case even one not-in-it
+        after even: odd not-in-it
+        odd is in it: in-it< not-in-it
+        in or not!
+      case odd one not-in-it
+        after odd: even not-in-it
+        even is in it: in-it< not-in-it
+        in or not!
+
+## There is no collection of everything that isn't in itself
+all-not-in-themselves ->
+again: all-not-in-themselves all-not-in-themselves
+it is one: same-collection all-not-in-themselves
+it is one: same-collection
+either:
+  case in-collection all-not-in-themselves
+    only: not-in-itself
+    it is one: in-collection same-collection
+    in the same: in-collection
+    not both!
+  case not-in-itself all-not-in-themselves
+    it is one: not-in-itself same-collection
+    not in the same: not-in-itself
+    all: in-collection all-not-in-themselves
+    it is one: in-collection same-collection
+    in the same: in-collection
+    not both!
+
+## A wolf that goes on takes in, or becomes lifeless and stays so
+wolf still still -> wolf alive still, wolf dead dead
+goes on by taking or losing:
+  case wolf alive still
+  case wolf dead still
+    stays lifeless: wolf dead dead
+
+## Every wolf takes something in
+wolf -> one
+see one
+
+
+## Every mother loses something
+mother -> one<
+see one<

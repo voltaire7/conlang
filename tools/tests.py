@@ -3,9 +3,7 @@
 
   tests.py           run everything, in a few seconds
 
-Each case is a short text and the verdict it should get: "clash" if it can't be
-true, "odd" if it's only surprising, "fine" otherwise. To add one, put a line
-in the list it belongs to.
+The first half is about Latis, and the second about its first version, in first-version/.
 """
 import random
 import re
@@ -16,13 +14,10 @@ import zipfile
 from pathlib import Path
 from xml.dom.minidom import parseString
 
-import compute
+import axioms
 import contradictions
-import doubt
 import glyphs
-import grids
-import laws
-import reading
+import lines
 import say
 import sounds
 import translate
@@ -31,6 +26,183 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "first-version")
 import atoms  # noqa: E402
 import lang  # noqa: E402
 import script  # noqa: E402
+
+
+# ---- Latis ----
+
+BROKEN = [  # shapes that break one rule each
+    ("doesn't have 3 to 8 lines", "1-5 5-9"), ("doesn't fill the grid", "1-2 2-3 3-6"), ("has more than 3 lines at a point", "2-5 5-8 4-5 5-6"), ("isn't joined up", "1-2 2-3 7-8"), ("has lines that cross", "1-5 2-4 5-9 4-7"),
+]
+SAID = [  # what the lines of a sentence say
+    ("dog eat meat", "Something goes into the dog, goes on and is in the meat."),
+    ("wolf", "Something goes into it and goes on."),
+    ("mother", "Something comes out of it and goes on."),
+    ("child", "It comes out of something that goes on."),
+    ("prey", "It goes into something that goes on."),
+    ("fire burn wood", "Something comes out of the fire and goes into the wood."),
+]
+TURNS = [("wolf", "mother", "child", "prey"), ("big", "small", None, None), ("alive", "dead", None, None), ("father", None, None, "son")]  # mirrored, upside down, both
+WRONG = [  # steps that no proof may take
+    ("one one", "one"), ("one one", "4"), ("two", "one"), ("one", "one one"), ("across along", "along across"), ("less less", "more"), ("dog", "wolf"),
+]
+CLASHES = [  # part of what is said about it, or None
+    ("The house is big. The house is small.", "big and small"),
+    ("The dead man is alive.", "dead and alive"),
+    ("She loves him. She doesn't love him.", "isn’t"),
+    ("The dog is bigger than the cat. The cat is bigger than the horse. The horse is bigger than the dog.", "circle"),
+    ("The soup is hot. The soup is cold.", "hot and cold"),
+    ("The man was hungry. He ate. He was full.", None),
+    ("The dog is old. The cat is young.", None),
+    ("The rich man is old.", None),
+    ("The dog is bigger than the cat. The dog is older than the cat.", None),
+]
+WRITTEN = [  # what each rule of the grammar gives
+    ("The old man sleeps.", "old man sleep"),
+    ("My mother is old.", "I have mother old"),
+    ("She lost her key.", "woman lose key belong self"),
+    ("The man moves the stone.", "man make stone movement"),
+    ("He opened the door.", "man make door open"),
+    ("The man was bitten by the dog.", "dog bite man"),
+    ("I eat the bread that you made.", "I eat bread / you make bread"),
+    ("The dog is older than the cat.", "dog old more cat"),
+    ("The dog is less old than the cat.", "dog old less cat"),
+    ("Three dogs sleep.", "two one dog sleep"),
+    ("The king said: \"I am cold.\"", "king say I cold"),
+    ("Yesterday I slept.", "yesterday in I sleep"),
+    ("The king gave the woman a book.", "king give woman have book"),
+]
+GRAMMAR = [  # what the translator says is wrong with the English, and what it should be
+    ("I am red. You am blue.", [("You am", "You are")]),
+    ("I am red. You are blue.", []),
+    ("He have a dog. They is happy.", [("He have", "He has"), ("They is", "They are")]),
+    ("She don't like it.", [("She don't", "She doesn't")]),
+    ("The dogs runs. The dog run.", [("runs", "run"), ("run", "runs")]),
+    ("The dogs in the garden is loud.", [("is", "are")]),
+    ("The man who live here is old.", [("live", "lives")]),
+    ("My brother and I am tired.", [("am", "are")]),
+    ("Is you happy? What do he want?", [("Is you", "Are you"), ("do he", "does he")]),
+    ("If I were you, I would go.", []),
+    ("Ten years is a long time. The police are here.", []),
+    ("He can run. He had a dog. Did she see him?", []),
+    ("Neither of them is here. Let him have it.", []),
+]
+
+
+class Failures(list):
+    def expect(self, ok, message):
+        if not ok:
+            self.append(message)
+
+
+def test_glyphs(failures):
+    """The shapes, and turning them."""
+    for problem, code in BROKEN:
+        failures.expect(any(wrong.startswith(problem) for wrong in glyphs.broken(glyphs.shape_of(code))), f"glyphs: {code} should be refused because it {problem}")
+    allowed = set(glyphs.shapes())
+    failures.expect(len(allowed) == 12098, f"glyphs: the rules allow {len(allowed)} shapes, and not 12,098")
+    for shape in allowed:
+        failures.expect(glyphs.mirror(shape) in allowed and glyphs.over(shape) in allowed, f"glyphs: {glyphs.code_of(shape)} breaks a rule when it's turned")
+    return len(allowed)
+
+
+def test_meanings(failures):
+    """No two shapes claim the same: what each says, with every thing known by its place."""
+    seen, signs = {}, glyphs.signs()
+    for shape in glyphs.shapes():
+        claims = frozenset(map(lines.claim, shape))
+        failures.expect(seen.setdefault(claims, shape) == shape, f"lines: {glyphs.code_of(shape)} says the same as another shape")
+        failures.expect(lines.tell([shape]) != [], f"lines: {glyphs.code_of(shape)} says nothing")
+    for text, said in SAID:
+        got = " ".join(glyphs.told(text.split()))
+        failures.expect(said in got, f"lines: '{text}' should say '{said}', and not '{got}'")
+    for name, *images in TURNS:
+        got = signs.images(name)
+        for how, image in zip(("mirrored", "upside down", "both"), images):
+            failures.expect(image is None or got.get(how) == image, f"lines: {name} should be {image} when it's {how}")
+    pages = dict(glyphs.texts())
+    page, turned = ([signs.shapes(row) for row, _ in pages[title]] for title in ("A page that turns", "The page, turned"))
+    failures.expect([[glyphs.mirror(glyphs.over(shape)) for shape in reversed(row)] for row in reversed(page)] == turned, "texts: the page that turns doesn't turn into the other one")
+    return len(seen) + len(SAID) + len(TURNS)
+
+
+def test_proofs(failures):
+    """Every theorem holds, wrong steps are refused, and sums come out right."""
+    every = axioms.axioms()
+    for name, says, _, proof in axioms.theorems():
+        try:
+            axioms.check(every.read(says), proof, every.law)
+        except glyphs.Problem as problem:
+            failures.append(f"axioms: {name}: {problem}")
+    for above, below in WRONG:
+        try:
+            axioms.chain([above, below])
+            failures.append(f"axioms: '{below}' shouldn't follow from '{above}'")
+        except glyphs.Problem:
+            pass
+    sums = [(a, b) for a in range(1, 20) for b in range(1, 20)]
+    for a, b in sums:
+        rows, _, right = axioms.prove(f"{a} + {b} = {a + b}")
+        failures.expect(right and sum(axioms.NUMBER[sign] for sign in rows[-1].split()) == a + b, f"axioms: {a} + {b} comes out as {rows[-1]}")
+    for a, b in ((2, 3), (4, 2), (3, 3), (1, 5)):
+        rows, _, _ = axioms.prove(f"{a} * {b} = {a * b}")
+        failures.expect(sum(axioms.NUMBER.get(sign, 0) for sign in rows[-1].split()) == a * b, f"axioms: {a} * {b} comes out as {rows[-1]}")
+    return len(axioms.theorems()) + len(WRONG) + len(sums) + 4
+
+
+def test_contradictions(failures):
+    for text, part in CLASHES:
+        said, found = [row for _, some in translate.translate(text) for row in some], ""
+        found = " ".join(why for _, _, why in contradictions.find(said))
+        failures.expect(part in found if part else not found, f"contradictions: '{text}': expected {part}, got '{found}'")
+    return len(CLASHES)
+
+
+def test_grammar(failures):
+    writer = say.Say()
+    for english, latis in WRITTEN:
+        got = translate.written(english, writer)
+        failures.expect(got == latis, f"say: '{english}' should be '{latis}', and not '{got}'")
+    for text, wrong in GRAMMAR:
+        writer.text(text)
+        got = [(a, b) for _, a, b in writer.it.mistakes]
+        failures.expect(got == wrong, f"english: '{text}': expected {wrong}, got {got}")
+    return len(WRITTEN) + len(GRAMMAR)
+
+
+def test_sounds(failures):
+    """Every sign comes back from its sound, and the website's recording has the same sounds."""
+    failures.extend(f"sounds: {wrong}" for wrong in sounds.check())
+    voice = sounds.Sounds()
+    for name, row in glyphs.signs().phrase.items():
+        failures.expect(voice.hear(" ".join(map("".join, voice.say(row)))) == list(row), f"sounds: '{name}' doesn't come back")
+    return len(glyphs.signs().shape) + len(glyphs.signs().phrase)
+
+
+def test_website(failures):
+    """The translator in the browser has every file it needs, and says the same as this one."""
+    with tempfile.TemporaryDirectory() as folder:
+        with zipfile.ZipFile(glyphs.HERE / "docs/latis.zip") as packed:
+            packed.extractall(folder)
+        said = [subprocess.run([sys.executable, "tools/translate.py", "She ran out of paper. Two plus two is four."], cwd=where, capture_output=True, text=True).stdout for where in (folder, glyphs.HERE)]
+    failures.expect(said[0] and said[0] == said[1], "docs/latis.zip doesn't work or is out of date: run tools/website.py")
+    return 1
+
+
+def test_readme(failures):
+    """What the README says about glyphs and sentences is so."""
+    readme = (glyphs.HERE / "README.md").read_text()
+    run = lambda *args: subprocess.run([sys.executable, *args], cwd=glyphs.HERE, capture_output=True, text=True)
+    arrays = re.findall(r"\| `([^`]+)` \| `(\[[^`]+\])`", readme)
+    for words, array in arrays:
+        failures.expect(run("first-version/lang.py", "write", words).stdout.splitlines()[:1] == [array], f"README.md: the array for '{words}' is out of date")
+    rows = re.findall(r"^\| \*([a-z>→← 0-9-]+)\* \| [^|]+ \| ([^|]+) \|$", readme, re.M)
+    for row, said in rows:
+        got = " ".join(glyphs.told(glyphs.unwritten(row)))
+        failures.expect(said.strip() == got, f"README.md: the lines of '{row}' say '{got}'")
+    return len(arrays) + len(rows)
+
+
+# ---- The first version ----
 
 CASES = {
     "descriptions": [
@@ -106,12 +278,6 @@ MISTAKES = [
     "past future tired me",
 ]
 BROKEN_ARRAYS = [[0, 3], [-5], [0, 0, 3, 5], [1, -1], [3, -1]]
-
-
-class Failures(list):
-    def expect(self, right, message):
-        if not right:
-            self.append(message)
 
 
 def make_grammar(language):
@@ -246,348 +412,29 @@ def test_script(grammar, failures):
     return len(shapes)
 
 
-ENGLISH = [
-    ("fine", "A small oak stood on the hill."),
-    ("fine", "He ate some grapes."),
-    ("fine", "Three insects sat on a big flea."),
-    ("fine", "The plane flew over the mountains."),
-    ("fine", "The grass is high."),
-    ("fine", "The minister is dead."),
-    ("fine", "The king died. The king was dead."),
-    ("clash", "The door is open and closed."),
-    ("clash", "He is asleep and awake."),
-    ("clash", "The soup is hot. The soup is still cold."),
-    ("clash", "The dog is a cat."),
-]
-
-
-def test_english(failures):
-    """Whether a text contradicts itself, with words from the whole dictionary."""
-    it = translate.Translator()
-    for verdict, text in ENGLISH:
-        found = grids.clash(it.latis, [rows for _, _, rows in it.text(text)])
-        failures.expect((found is not None) == (verdict == "clash"), f"'{text}' should be {verdict}")
-    return len(ENGLISH)
-
-
-SAID = [  # what the website says about it: part of the error, or None
-    ("The cat is alive. The cat is dead.", "“The cat is alive.” and “The cat is dead.”"),
-    ("The door is open. The door is closed.", "can't both be true"),
-    ("The door is open. He closes the door. The door is closed.", None),
-    ("The king was alive. The king was dead.", None),
-    ("I was young. I am old.", None),
-    ("Sometimes he is happy. Sometimes he is sad.", None),
-    ("He is happy. She is sad.", None),
-    ("The box is empty. The box is full.", "“empty” and “full”"),
-    ("He is my father. He is a woman.", "“father” and “woman”"),
-    ("The king is dead. The king sleeps.", "“dead” and “sleep”"),
-    ("The dog is black. The dog is white.", "“black” and “white”"),
-    ("The dog is black and white.", None),
-    ("It is raining. It is not raining.", "can't both be true"),
-    ("She is taller than him. He is taller than her.", "can't both be true"),
-    ("All dogs are animals. My dog is not an animal.", "can't both be true"),
-    ("Every bird can fly. This bird cannot fly.", "can't both be true"),
-    ("The cat has a house. The cat does not have a house.", "can't both be true"),
-    ("The cat has a house. The cat does not have a car.", None),
-    ("I know everything. I know nothing.", "can't both be true"),
-    ("I love cake. I don't love you.", None),
-    ("Fast is not slow.", None),
-    ("Fast is slow.", "“fast” and “slow”"),
-    ("The unmarried man is a husband.", "contradicts itself"),
-    ("The black snow is white.", "“black” and “white”"),
-    ("The safe road is dangerous.", "“safe” and “dangerous”"),
-    ("The invisible man is visible.", "“invisible” and “visible”"),
-    ("The horse is a cow.", "contradicts itself"),
-    ("The banana is brown. The horse is slow. The room is full.", None),
-    ("The woman is small but strong. The hero is afraid.", None),
-    ("The circle is a square.", "contradicts itself"),
-    ("The dog is a tree.", "contradicts itself"),
-    ("The bird is a fish.", "contradicts itself"),
-    ("The bat is a bird. The whale is a fish.", "contradicts itself"),
-    ("The bat is a mammal. The whale is a mammal. The dog is an animal.", None),
-    ("The dead man works.", "“dead” and “work”"),
-    ("The dead man speaks.", "“dead” and “say”"),
-    ("The dead man thinks.", "“dead” and “think”"),
-    ("The king is dead. The king speaks.", "can't both be true"),
-    ("The dead man worked here.", None),  # when he lived
-    ("The dead thief lies on the ground. The computer is dead. The dead leaf falls.", None),
-    ("The machine works. The river runs. The robot walks.", None),
-    ("The stone thinks.", "contradicts itself"),
-    ("The stone sleeps.", "“stone” and “sleep”"),
-    ("The stone falls. The stone kills the man. The chair needs a leg.", None),
-    ("The man is asleep and awake.", "contradicts itself"),
-    ("The liquid is solid.", "contradicts itself"),
-    ("The gas is solid.", "contradicts itself"),
-    ("The ice melts. The soup is salty.", None),
-    ("The naked man wears a coat.", "“naked” and “wear”"),
-    ("The black dog is fast. The beach is fun.", None),
-    ("The dead man wants bread.", "“dead” and “want”"),
-    ("The dead man hates you.", "“dead” and “hate”"),
-    ("The stone wants water.", "“stone” and “want”"),
-    ("The stone needs water. The dead plants need water.", None),  # what it needs, it needn't want
-    ("My bike is old. I want to buy another one.", None),
-    ("The farmer is a tree.", "“farmer” and “tree”"),
-    ("The nurse is a stone.", "contradicts itself"),
-    ("The robot is a teacher. The dog is a hero. The farmer is dead.", None),
-    ("The knife is alive.", "“knife” and “alive”"),
-    ("The carrot is a fish.", "“carrot” and “fish”"),
-    ("The book is a dog.", "contradicts itself"),
-    ("The song is sad. The coat is wet. The soup is sour. The coin is foreign.", None),
-    ("The soldier shoots. The farmer whips the horse. The man shovels snow. The woman pins the paper. The farmer locks the door. The dead phone is old.", None),
-]
-
-
-ALIEN = [  # the same, for glyphs, also those that aren't a word
-    ("hot cold", True),
-    ("hot water cold", True),
-    ("young teach old", False),
-    ("house old / house young", True),
-    ("house full / house empty", True),
-    ("house old / house cold", False),
-    ("man eat bread / man not eat bread", True),
-    ("man see man / man see woman", False),
-    ("king alive / king dead", True),
-    ("[1-4 4-5 4-7 5-6] [1-2 2-6 5-6 5-7]", True),  # it fades, and it grows
-    ("house [1-4 4-5 4-7 5-6] / house [1-2 2-6 5-6 5-7]", True),
-    ("house [1-4 4-5 4-7 5-6] / house [1-4 4-7 4-8 6-8]", False),
-]
-
-
-def test_contradictions(failures):
-    """What the translator reports when a text says something and its opposite."""
-    it = translate.Translator()
-    for text, about in SAID:
-        found = " ".join(error for error, _ in contradictions.find(it, it.text(text)))
-        failures.expect(about in found if about else not found, f"'{text}': expected {about or 'no contradiction'}, got '{found}'")
-    opposites = it.latis.opposites
-    for text, wrong in ALIEN:
-        failures.expect(bool(contradictions.read(opposites, list(contradictions.spelled(text)))) == wrong, f"'{text}': expected {'a' if wrong else 'no'} contradiction")
-    every = opposites.signs
-    pairs = [(a, b) for a, b in every.other.items() if every.family.get(a) in ("measure", "level difference") and b in every.kind]
-    for a, b in pairs:
-        failures.expect(opposites.why(a, b), f"{a} is {b} in the mirror, so nothing can be both")
-    return len(SAID) + len(ALIEN) + len(pairs)
-
-
-GRAMMAR = [  # what the translator says is wrong with the English, and what it should be
-    ("I am red. You am blue.", [("You am", "You are")]),
-    ("I am red. You are blue.", []),
-    ("He have a dog. They is happy.", [("He have", "He has"), ("They is", "They are")]),
-    ("She don't like it.", [("She don't", "She doesn't")]),
-    ("The dogs runs. The dog run.", [("runs", "run"), ("run", "runs")]),
-    ("The dogs in the garden is loud.", [("is", "are")]),
-    ("The man who live here is old.", [("live", "lives")]),
-    ("My brother and I am tired.", [("am", "are")]),
-    ("Is you happy? What do he want?", [("Is you", "Are you"), ("do he", "does he")]),
-    ("If I were you, I would go.", []),
-    ("Ten years is a long time. The police are here.", []),
-    ("He can run. He had a dog. Did she see him?", []),
-    ("Neither of them is here. Let him have it.", []),
-]
-
-
-def test_grammar(failures):
-    """Verbs that don't go with who they're about: you am."""
-    it = translate.Translator()
-    for text, wrong in GRAMMAR:
-        it.text(text)
-        failures.expect([(a, b) for _, a, b in it.mistakes] == wrong, f"'{text}': expected {wrong}, got {it.mistakes}")
-    return len(GRAMMAR)
-
-
-DOUBTS = [
-    ("The music was very hard.", "“hard”"),
-    ("The cup hit the plate, and it broke.", "“it”"),
-    ("He asked when the next one was coming.", "“the next one”"),
-    ("Hope is good.", "“Hope”"),
-    ("Hope is tired.", None),
-    ("Summer came.", None),
-    ("The dog sleeps in the garden.", None),
-    ("I bought a red coat yesterday.", None),
-    ("My sister doesn't like fish.", None),
-]
-
-
-def test_doubts(failures):
-    """It says when it could be wrong, and not all the time."""
-    it = translate.Translator()
-    for text, about in DOUBTS:
-        it.text(text)
-        why = "; ".join(reason for _, reasons in it.doubts for reason in reasons)
-        failures.expect(about in why if about else not why, f"'{text}': expected {'a doubt about ' + about if about else 'no doubt'}, got '{why}'")
-    for word in it.doubt.two:
-        failures.expect(it.english.word(word), f"doubts.txt: '{word}' isn't a word")
-    failures.expect((glyphs.HERE / "english/rewordings.txt").read_text() == doubt.learned(), "rewordings.txt is out of date: run tools/doubt.py learn")
-    return len(DOUBTS)
-
-
-def test_website(failures):
-    """The translator in the browser has every file it needs, and says the same as this one."""
-    with tempfile.TemporaryDirectory() as folder:
-        with zipfile.ZipFile(glyphs.HERE / "docs/latis.zip") as packed:
-            packed.extractall(folder)
-        said = [subprocess.run([sys.executable, "tools/translate.py", "She ran out of paper."], cwd=where, capture_output=True, text=True).stdout for where in (folder, glyphs.HERE)]
-    failures.expect(said[0] and said[0] == said[1], "docs/latis.zip doesn't work or is out of date: run tools/website.py")
-    return 1
-
-
-def test_sounds(failures):
-    """Every sign comes back from its sound, and the website's recording has the same sounds."""
-    failures.extend(f"sounds: {wrong}" for wrong in sounds.check())
-    voice = sounds.Sounds()
-    for name, row in glyphs.signs().phrase.items():
-        failures.expect(voice.hear(" ".join(map("".join, voice.say(row)))) == list(row), f"sounds: '{name}' doesn't come back")
-    return len(glyphs.signs().shape) + len(glyphs.signs().phrase)
-
-
-BROKEN = [  # shapes that break one rule each
-    ("doesn't have 3 to 8 lines", "1-5 5-9"), ("doesn't fill the grid", "1-2 2-3 3-6"), ("has more than 3 lines at a point", "2-5 5-8 4-5 5-6"), ("isn't joined up", "1-2 2-3 7-8"), ("has lines that cross", "1-5 2-4 5-9 4-7"),
-]
-
-
-def test_glyphs(failures):
-    """The rules for shapes notice what breaks them, and every shape survives being read and mirrored."""
-    for shape in glyphs.shapes():
-        failures.expect(glyphs.shape_of(glyphs.code_of(shape)) == shape, f"glyphs: {glyphs.code_of(shape)} doesn't come back")
-        failures.expect(not glyphs.broken(laws.mirror(shape)), f"glyphs: {glyphs.code_of(shape)} breaks a rule in the mirror")
-    for shape in random.sample(glyphs.shapes(), 400):  # in the mirror, left and right have traded places, and nothing else
-        swapped = [(c, e, a, b) for a, b, c, e in laws.relation(shape)]
-        failures.expect(laws.reduced(swapped) == list(laws.relation(laws.mirror(shape))), f"laws: {glyphs.code_of(shape)} says something else in the mirror")
-    for rule, code in BROKEN:
-        failures.expect(any(rule in one for one in glyphs.broken(glyphs.shape_of(code))), f"glyphs: '{code}' {rule}, but nothing says so")
-    known = set(glyphs.shapes())
-    for shape in random.sample(glyphs.shapes(), 300):  # one line changed: either it's a known shape, or a rule says why not
-        for line in glyphs.LINES:
-            other = shape ^ {line}
-            failures.expect((other in known) != bool(glyphs.broken(other)), f"glyphs: the rules disagree about {sorted(other)}")
-    return len(known)
-
-
-LAWS = [  # what the lines of a sentence say
-    ("wolf hunt sheep", ["The more there is of the wolf and the sheep, the more the wolf takes from the sheep."]),
-    ("dog eat meat", ["What the meat loses, the dog gains."]),
-    ("dog not eat meat", ["Nothing changes for the dog or the meat."]),
-    ("man bite< dog", ["What the man loses, the dog gains."]),
-    ("fire destroy old house", ["The house loses as long as the fire is there."]),
-    ("old man", []),
-    ("father sell friend have boat", ["What the father loses, the friend gains.", "What happens to the friend happens to the boat."]),
-    ("man must go to> house", ["The man keeps moving at the same pace.", "The man gets closer and closer to the house."]),
-]
-
-
-def test_laws(failures):
-    """What the lines say together, and the page that says something else after a quarter turn."""
-    for row, hoped in LAWS:
-        got = reading.tell(row.split())
-        failures.expect(got == hoped, f"the lines of '{row}' should say {hoped}, not {got}")
-    page, turned = (glyphs.signs().shapes(sign for row, _ in lines for sign in row) for title, lines in glyphs.texts() if title in ("A page that turns", "The page, turned"))
-    for k, shape in enumerate(page):  # row r, column c goes to row c, column 2 - r
-        quarter = frozenset(tuple(sorted((2 - y, x) for x, y in line)) for line in shape)
-        failures.expect(turned[k % 3 * 3 + 2 - k // 3] == quarter, f"the page that turns: glyph {k + 1} isn't the same after a quarter turn")
-    return len(LAWS) + len(page)
-
-
-WRITTEN = [  # what each rule of the grammar gives
-    ("The house near the sea is old.", "sea near house old"),
-    ("The man in the house is old.", "house in man old"),
-    ("The old man lives in a house near the sea.", "old man home stay in> house near sea"),
-    ("The man died in the city.", "man dead in> city"),
-    ("The man died yesterday.", "yesterday man dead"),
-    ("The dog that the woman fears bit the man.", "woman fear dog bite man"),
-    ("The man was bitten by the dog.", "dog bite man"),
-    ("I eat the bread that you made.", "I eat bread make< you"),
-    ("The bridge was destroyed.", "bridge destroy<"),
-    ("The machine knows that the man must die.", "machine know man must dead"),
-    ("I eat bread.", "I eat bread"),
-    ("She lost her key.", "woman lose self key"),
-    ("It rained yesterday.", "yesterday rain"),
-    ("The dog is older than the cat.", "dog old cat"),
-    ("Are you hungry?", "you is-it-so hungry"),
-    ("Who broke the window?", "who break window"),
-    ("Open the door!", "must open door"),
-    ("You mustn't open the door.", "you must not open door"),
-    ("You don't have to open the door.", "you not must open door"),
-    ("Not all birds can fly.", "some bird not can fly"),
-    ("The man slept. Then he left.", "man sleep / leave"),
-    ("The man saw the king. He laughed.", "man see king / man laugh"),
-    ("The stone moves. The movement of the stone is slow.", "stone movement / stone movement slow"),
-    ("He moved the stone.", "man movement stone"),
-    ("She sang a song.", "woman song"),
-    ("Fast is not slow.", "fast not slow"),
-    ("The king gave the woman a book.", "king give woman have book"),
-    ("She sold her car.", "woman sell have self car"),
-    ("The dog is less old than the cat.", "dog young cat"),
-    ("Two plus two is four.", "two and two same four"),
-    ("Five is more than two.", "five more two"),
-]
-
-
-def test_signs(failures):
-    """The grammar, one example for each rule, and what "exact" adds."""
-    it = say.Say()
-    for english, hoped in WRITTEN:
-        got = " / ".join(" ".join(row) for _, rows in it.text(english) for row in rows)
-        failures.expect(got == hoped, f"'{english}' should be '{hoped}', not '{got}'")
-    for english, hoped in (("The man laughed.", "man was laugh"), ("The man is laughing.", "man is laugh")):
-        got = " / ".join(" ".join(row) for _, rows in it.text(english, exact=True) for row in rows)
-        failures.expect(got == hoped, f"exactly, '{english}' should be '{hoped}', not '{got}'")
-    return len(WRITTEN) + 2
-
-
-def test_names(failures):
-    """Any word can be a name, and nobody can take it for the word."""
-    latis = translate.Translator().latis
-    for name in latis.made:
-        latis.find(name)
-    for name, row in latis.words.items():
-        failures.expect(not latis.unnamed(list(row)), f"'{name}' looks like a name")
-        for who in "xy":
-            named = latis.called([who], list(row))
-            latis.parse(named)
-            failures.expect(latis.unnamed(named) == (who, list(row)), f"'{name}' doesn't come back as a name")
-    for text, clash in (("called(x, old) young", False), ("called(x, old) called(x, young)", False), ("called(x, old) called(y, old)", False), ("called(x, 5) equal(x, 4)", False), ("old young", True)):
-        failures.expect(bool(grids.clash(latis, [[latis.piece(part) for part in grids.split(text, " ")]])) == clash, f"names: '{text}' should {'' if clash else 'not '}be a contradiction")
-    return len(latis.words)
-
-
-def test_readme(failures):
-    """What the README shows is what you get."""
-    readme = (glyphs.HERE / "README.md").read_text()
-    run = lambda *args: subprocess.run([sys.executable, *args], cwd=glyphs.HERE, capture_output=True, text=True)
-    examples = re.findall(r"\| `([^`]+)` \| `(\[[^`]+\])`", readme)
-    for words, array in examples:
-        failures.expect(run("first-version/lang.py", "write", words).stdout.splitlines()[:1] == [array], f"README.md: the array for '{words}' is out of date")
-    return len(examples)
-
-
 def main():
     random.seed(1)
     language, failures = lang.Language(), Failures()
     grammar = make_grammar(language)
     for title, count in (
-        ("texts with a known verdict", test_cases(grammar, failures)),
-        ("mistakes that have to be noticed", test_mistakes(grammar, failures)),
-        ("words", test_words(language, failures)),
-        ("ideas built from atoms", test_atoms(language, failures)),
-        ("words with a shape of their own", test_script(grammar, failures)),
-        ("sentences in the project's own texts", test_texts(grammar, failures)),
-        ("random texts read back", test_reading_back(grammar, failures)),
-        ("random texts in different orders", test_order(grammar, failures)),
-        ("English texts with a known verdict", test_english(failures)),
-        ("texts with right and wrong English verbs", test_grammar(failures)),
-        ("texts that the website should or shouldn't call a contradiction", test_contradictions(failures)),
-        ("English texts with a known doubt", test_doubts(failures)),
-        ("website that works", test_website(failures)),
-        ("shapes that the rules allow", test_glyphs(failures)),
-        ("sentences and pages whose lines say what they should", test_laws(failures)),
-        ("examples of the grammar", test_signs(failures)),
+        ("shapes that the rules allow, turned as well", test_glyphs(failures)),
+        ("shapes that all say something different", test_meanings(failures)),
+        ("proofs, sums and wrong steps", test_proofs(failures)),
+        ("texts that should or shouldn't contradict themselves", test_contradictions(failures)),
+        ("examples of the grammar", test_grammar(failures)),
         ("words that come back from their sound", test_sounds(failures)),
-        ("words that can be names", test_names(failures)),
+        ("website that works", test_website(failures)),
         ("README examples", test_readme(failures)),
+        ("first version: texts with a known verdict", test_cases(grammar, failures)),
+        ("first version: mistakes that have to be noticed", test_mistakes(grammar, failures)),
+        ("first version: words", test_words(language, failures)),
+        ("first version: ideas built from atoms", test_atoms(language, failures)),
+        ("first version: words with a shape of their own", test_script(grammar, failures)),
+        ("first version: sentences in its own texts", test_texts(grammar, failures)),
+        ("first version: random texts read back", test_reading_back(grammar, failures)),
+        ("first version: random texts in different orders", test_order(grammar, failures)),
     ):
         print(f"{count:6,} {title}")
-    if compute.check():
-        failures.append("sums: see above, or run tools/compute.py")
     for failure in failures[:20]:
         print(f"FAILED {failure}")
     print(f"{len(failures)} failed" + (", only the first 20 are shown" if len(failures) > 20 else "") if failures else "Everything works.")
@@ -597,6 +444,6 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except lang.Problem as problem:
+    except (lang.Problem, glyphs.Problem) as problem:
         print(f"FAILED {problem}")
         sys.exit(1)

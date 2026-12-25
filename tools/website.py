@@ -13,18 +13,18 @@ import zipfile
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
+import axioms
 import contradictions
 import glyphs
-import laws
-import reading
+import lines
 import say
 import sounds
-import translate
+from vocabulary import Vocabulary
 
 DOCS = glyphs.HERE / "docs"
-SOURCES = [f"tools/{name}.py" for name in "agreement compute contradictions dictionary doubt english glyphs grids laws reading say sounds translate website".split()] + [
-    "words/glyphs.txt", "words/kinds.txt", "words/laws.txt", "words/grids.txt", "words/phrases.txt", "words/families.txt", "words/dictionary/*.txt", "texts/texts.txt",
-    "english/english.txt", "english/idioms.txt", "english/doubts.txt", "english/rewordings.txt", "english/translate-tests.txt", "english/say-tests.txt"]  # what the translator needs in the browser
+SOURCES = [f"tools/{name}.py" for name in "agreement axioms contradictions doubt english glyphs lines say sounds translate vocabulary website".split()] + [
+    "words/glyphs.txt", "words/phrases.txt", "words/axioms.txt", "words/theorems.txt", "texts/texts.txt",
+    "english/english.txt", "english/words.txt", "english/families.txt", "english/idioms.txt", "english/doubts.txt"]  # what the translator needs in the browser
 SAMPLES = [
     "The wolf hunted a sheep. The fire burned the wood. The snow melted.",
     "The old man heard a wolf. He was afraid, so he made a fire.",
@@ -35,7 +35,7 @@ SAMPLES = [
     "If nobody helps us, we will all die.",
     "The astronaut looked at the earth through a telescope.",
     "I would rather die than live without you.",
-    "Two plus two is four. Five is more than two.",
+    "Two plus three is five. Two times three is six. Two plus two is five.",
 ]
 
 KEYS = {shape: chr(0x4E00 + i) for i, shape in enumerate(glyphs.shapes())}
@@ -48,30 +48,33 @@ def code(row):
     return "".join(KEYS[shape] for shape in glyphs.signs().shapes(row))
 
 
-def translated(it, text, exact=False):
+def law(rows):
+    """The two rows of a law, as code: each side is a list of rows."""
+    return ["".join(KEYS[shape] for shape in row) for row in rows]
+
+
+def translated(text, exact=False):
     """What the page shows for a text. It calls this too, inside the browser."""
-    writer = say.Say(it)
-    signs = writer.text(text, exact)
-    names = {" ".join(row): name for name, row in writer.names.items() if row[0] in glyphs.DIGITS}
-    lines = it.text(text)
-    said = " ".join(w for _, words, _ in lines for w in words)
+    writer = say.Say()
+    said, every = writer.text(text, exact), axioms.axioms()
+    rows = [row for _, some in said for row in some]
+    shown = [english for english, some in said for _ in some]
+    it = writer.it
     return {
-        "lines": [[english, [code(row) for row in rows], [text for row in rows for text in reading.tell(row)]] for english, rows in signs],
-        "names": [f"“{row}” is {name}" for row, name in names.items()],
-        "made": [f"{word} = {how[1]}" for word, how in it.english.derived.items() if how and re.search(rf"\b{word}\b", said)],
-        "unknown": list(dict.fromkeys(it.unknown)),
-        "lost": list(dict.fromkeys(some for some in it.loose if some)),
-        "light": list(dict.fromkeys(it.light)),
-        "doubts": [[english, "; ".join(why)] for english, why in it.doubts],
-        "sums": [f"{english} {said}" for english, said in it.sums],
+        "lines": [[english, [code(row) for row in some], [one for row in some for one in glyphs.told(row)]] for english, some in said],
+        "names": [f"“{' '.join(writer.names[name])}” is {name}" for name in writer.numbered],
+        "made": [f"{word} = {how[1]}" for word, how in it.english.derived.items() if how and re.search(rf"\b{word}", text.lower())],
+        "unknown": list(dict.fromkeys([*it.unknown, *writer.missing])),
+        "doubts": [[english, "; ".join(why)] for english, why in writer.doubts],
+        "sums": [[english, law([every.row(" ".join(above))]), law([every.row(" ".join(below))]), note] for english, above, below, note in writer.sums],
         "grammar": [f"“{wrong}” should be “{should}”." for _, wrong, should in dict.fromkeys(it.mistakes)],
-        "clash": [error for error, _ in contradictions.find(it, lines)],
+        "clash": [f"“{shown[n]}” {why[:1].upper()}{why[1:]}." if k == n else f"“{shown[k]}” and “{shown[n]}” {why[:1].upper()}{why[1:]}." for k, n, why in contradictions.find(rows)],
     }
 
 
 def drawings():
-    """Every glyph as [the name of its sign, its lines, its outline, its syllables, which of the texts it says]. Without a sign, the name is empty."""
-    points, texts, out, names = {}, {}, [], glyphs.signs().name
+    """Every glyph as [the name of its sign, its lines, its outline, its syllables, the sentences that its lines say]. Without a sign, the name is empty."""
+    points, said, out, names = {}, {}, [], glyphs.signs().name
 
     def edge(shape):
         return "".join(chr(0x100 + points.setdefault(tuple(round(k, 3) for k in point), len(points))) for point in glyphs.outline(shape))
@@ -79,33 +82,36 @@ def drawings():
     for shape in KEYS:
         if wrong := glyphs.broken(shape):
             raise glyphs.Problem(f"a glyph {', '.join(wrong)}")
-        out.append([names.get(shape, ""), "".join(chr(97 + i) for i, line in enumerate(glyphs.LINES) if line in shape), edge(shape), "".join(map(SYLLABLES.get, VOICE.glyph(shape))), texts.setdefault(glyphs.caption(shape), len(texts))])
-    return list(points), list(texts), out
+        says = "".join(chr(0x100 + said.setdefault(one, len(said))) for one in lines.tell([shape]))
+        out.append([names.get(shape, ""), "".join(chr(97 + i) for i, line in enumerate(glyphs.LINES) if line in shape), edge(shape), "".join(map(SYLLABLES.get, VOICE.glyph(shape))), says])
+    return list(points), list(said), out
 
 
 def data():
-    it = translate.Translator()
-    latis, signs = it.latis, glyphs.signs()
+    words, signs, every = Vocabulary(), glyphs.signs(), axioms.axioms()
     others = {}
-    for other, name in latis.same.items():
-        if other != name:
-            others.setdefault(name, []).append(other)
-    words = [[name, others.get(name, []), code(signs.row(name)), latis.topic.get(name, "core")]
-             for name in sorted([*latis.core, *latis.made], key=str.lower) if latis.topic.get(name) != "families" and signs.row(name)]
-    points, texts, shapes = drawings()
+    for other, name in words.same.items():
+        others.setdefault(name, []).append(other)
+    listed = [[name, others.get(name, []), code(signs.row(name)), words.topic[name]] for name in sorted(words.kind, key=str.lower) if signs.row(name)]
+    points, said, shapes = drawings()
+    sums = {}
+    for text in ("1 + 1 = 2", "2 + 3 = 5", "7 + 5 = 12", "2 * 3 = 6", "3 * 4 = 12"):
+        rows, _, _ = axioms.prove(text)
+        sums[text.replace("*", "×")] = law([every.row(row) for row in rows])
     return {
         "lines": [[*a, *b] for a, b in glyphs.LINES],
         "points": points,
-        "says": texts,
+        "says": said,
         "glyphs": shapes,
-        "signs": [[name, kind, signs.says.get(name, ""), KEYS[signs.shape[name]], signs.family[name]] for name, kind in signs.kind.items()],
-        "pairs": [[name, other] for name, other in signs.other.items() if name < other and other in signs.kind and name in signs.kind],
-        "laws": len(set(signs.law.values())),
+        "signs": [[name, kind, signs.says.get(name, ""), KEYS[signs.shape[name]]] for name, kind in signs.kind.items()],
         "syllables": VOICE.all(),
         "slot": sounds.SLOT,
-        "words": words,
-        "texts": {title: [[english, [code(row)], reading.tell(row)] for row, english in lines] for title, lines in glyphs.texts()},
-        "samples": [[text, translated(it, text), translated(it, text, True)] for text in SAMPLES],
+        "words": listed,
+        "axioms": [[every.group[name], name, *map(law, some)] for name, some in every.written.items()],
+        "theorems": [[name, *map(law, every.read(says)), axioms.check(every.read(says), proof, every.law)] for name, says, _, proof in axioms.theorems()],
+        "sums": sums,
+        "texts": {title: [[english, [code(row)], glyphs.told(row)] for row, english in some] for title, some in glyphs.texts()},
+        "samples": [[text, translated(text), translated(text, True)] for text in SAMPLES],
     }
 
 
@@ -132,7 +138,7 @@ def build():
             entry = zipfile.ZipInfo(str(path.relative_to(glyphs.HERE)), (2026, 1, 1, 0, 0, 0))  # the same bytes every time
             entry.compress_type = zipfile.ZIP_DEFLATED
             out.writestr(entry, path.read_bytes())
-    for name in ("glyphs.svg", "texts.svg"):
+    for name in ("glyphs.svg", "texts.svg", "axioms.svg"):
         (DOCS / name).write_bytes((glyphs.HERE / "pictures" / name).read_bytes())
     stamp()
     print("wrote docs/")

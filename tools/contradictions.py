@@ -1,359 +1,151 @@
 #!/usr/bin/env python3
-"""Finds what a text says against itself, for translate.py and the website.
+"""Finds contradictions in a text. Nothing here knows any opposites: what excludes what follows from the lines and the axioms.
 
-  contradictions.py "The cat is alive. The cat is dead."
-  contradictions.py read "house old / house young"     the same for signs, with "/" for the empty cell
-  contradictions.py read "man [1-4 4-5 4-7 5-6] / man [1-2 2-6 5-6 5-7]"     or for any shapes, also those without a word
+  contradictions.py "The house is big. The house is small."    in English
+  contradictions.py read "house big / house small"             in signs, with "/" between sentences
+  contradictions.py words                                      all pairs of words that exclude each other
 
-There is no list of opposites. Two words can't both be true of a thing when one is made
-of something that the other says there's none of: "dark" is little light. And the lines of a
-glyph say a law, whether it's a word or not: nothing can fade and grow at once, and there
-can't be both more and less of it than elsewhere.
+Two sentences about the same thing contradict each other if
 
-grids.py also knows from the atoms alone what can't be true together. But it takes every
-sentence for a moment later than the one before, and then the cat has simply died in
-between. This says which sentences are about the same moment: those in the present, as
-long as nothing happens in them. It also looks for something that is and isn't so, and
-for what breaks a rule like "all dogs are animals".
+  - one is the other with "not" in it
+  - both say what it is at one time, and the axioms make that impossible: big and small
+  - they compare things in a circle: a is more than b, and b is more than a
+
+What a sentence says holds until something happens to that thing.
 """
-import re
 import sys
-from collections import defaultdict
+from functools import cache
 
+import axioms
 import glyphs
-import grids
-import laws
-
-# words that say it's another moment
-LATER = re.compile(r"\b(then|now|later|soon|again|finally|suddenly|once|after|afterwards|before|when|while|until|since|during|already|sometimes|often|usually|occasionally|rarely|always|never|yesterday|today|tonight|tomorrow|(?:in|at|on|this|last|next|every) (?:the )?(?:mornings?|evenings?|afternoons?|nights?|noon|midnight|day|week|month|year|summer|winter|spring|autumn|mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?|sundays?|weekends?|work|home|school|\d+)|becomes?|gets?|turns?|will|used to|anymore|any more|no longer|longer|if|would|could|might|may)\b", re.I)
-# after these, something can be different
-EVENTS = set("close-it open-it die kill make break give take put go come leave buy sell lose find eat drink move begin stop stop-it finish-it wake wake-up fall change build burn clean- wash fill empty-it write send bring win paint cut arrive return enter grow".split())
+import lines
 
 
-class Opposites:
-    """Which words can't be true of the same thing at once. Nobody wrote them down: it follows from what each word is made of."""
-
-    def __init__(self, latis):
-        self.latis, self.seen, self.told, self.signs = latis, {}, {}, glyphs.signs()
-        self.light = same_order(latis.parse(latis.words[latis.find("light")]))
-
-    def name(self, word):
-        return self.latis.same.get(word, word)
-
-    def kinds(self, word):
-        """What a word is by its definition, and by the definition of that: a king is male."""
-        if word not in self.seen:
-            self.seen[word] = {word}
-            parts = grids.split(self.latis.made.get(word, ""), " ")
-            for part in parts if parts[:1] and parts[0] not in self.latis.takes else ():
-                if found := re.fullmatch(r"([a-z'-]+)(?:\(x\))?|equal\(interior x, ([a-z'-]+)\)", part):
-                    if (other := self.name(found[1] or found[2])) != word and other not in self.latis.takes:
-                        self.seen[word] |= self.kinds(other)
-        return self.seen[word]
-
-    def tree(self, word):
-        """The atoms of a word, or of something like "excess(big)"."""
-        return same_order(self.latis.parse(self.latis.about(word)))
-
-    def says(self, word):
-        """What a word says there is, a lot, little or nothing of."""
-        if word in self.told:
-            return self.told[word]
-        some, much, little, none = told = set(), set(), set(), set()
-        parts = halves(self.tree(word))
-        loose = len(parts) > 1 and word not in self.latis.core and not all(self.light in (part, *part[1:]) for part in parts)  # brown is an orange light, and little of it
-        if len(parts) == 1:
-            much.add(parts[0])
-        for one in self.kinds(word):
-            tree = self.tree(one)
-            if not loose or one == word or len(halves(tree)) > 1:
-                some.add(tree)
-            for part in halves(tree):
-                if part[0] in ("excess", "deficit"):  # a horse is fast, but that is only usual
-                    if not loose or one in self.latis.core and part != tree or part[1] == LATER_ON and one == word and "(successor x)" in self.latis.made.get(word, ""):  # whether anything still comes of it isn't a matter of what's usual, but a thief can be dead
-                        (much if part[0] == "excess" else little).add(part[1])
-                    continue
-                if loose and part[0] == "equal" and any(part[k][0] in ("excess", "deficit") and (part[3 - k] == EVERYTHING or grids.value(part[3 - k])) for k in (1, 2)):  # and so is it for butter to be yellow
-                    continue
-                some.add(part)
-                if part[0] == "disjoint" and ("x",) in part[1:]:  # it is without that
-                    none |= set(part[1:]) - {("x",), LATER_ON}  # apart from what it is next: that's only movement
-                elif part[0] == "equal" and NOTHING in part[1:]:
-                    none |= set(part[1:]) - {NOTHING}
-                elif part[0] == "equal":  # its light is a 43, or all there is: so there is light
-                    some |= {part[k] for k in (1, 2) if part[3 - k] == EVERYTHING or grids.value(part[3 - k]) is not None} - {CORE}
-                elif part[0] == "or":  # that not all of it is so
-                    none.add(denied(part))
-                elif part[0] == "distinct":
-                    none.add(("equal", *part[1:]))
-                    none |= {side for side in part[1:] if side[0] == "potential" and side[1] in part[1:]}  # impossible: it isn't what it could be
-        none |= {tree[1] for tree in none if tree[0] == "potential" and "y" not in grids.flat(tree)}  # what can't be, isn't
-        none |= {same_order(("equal", part[k][1], part[3 - k])) for part in none if part[0] == "equal" for k in (1, 2) if part[k][0] == "potential" and grids.value(part[3 - k]) is None}  # and if it can't be that, it isn't
-        some |= {MIND for one in self.kinds(word) if one in self.latis.core for tree in [self.tree(one)] if (one == word or not loose or one == "feel") and tree[0] == "equal" and HERE in tree[1:] and tree[3 - tree.index(HERE)][1:] and grids.amount(tree[3 - tree.index(HERE)]) is None}  # "in here is that ..." is what makes a mind
-        if any(part in some | much | little for part in (MIND, SOMEONE, FEELING, CANFEEL)):
-            some.add(SELF)  # what can feel or want something can also hold that it is itself
-        some |= {CORE for part in some if part[0] == "equal" and CORE in part[1:] for other in [part[3 - part.index(CORE)]] if other == ("excess", LATER_ON) or other[0] == "equal" or grids.value(other) and any(CANFEEL in (p, *p[1:]) for p in some)}  # something is written there
-        none -= {tree for tree in none if re.search(r"^equal equal ((?:in|ex)terior .*x) \1 ", " ".join(grids.flat(tree)))}  # what's inside it without a self isn't all that is inside it: a city has hills and people
-        none = {tree for tree in none if "x" in grids.flat(tree) and tree != ("equal", ("x",), ("x",))}  # the other can be another one each time
-        self.told[word] = [{tree for tree in trees if tree[0] == "equal" or not bare(tree) or tree in (("excess", LATER_ON), CORE) or trees in (much, little)} for trees in (some, much, little, none)]
-        return self.told[word]
-
-    def why(self, a, b):
-        """What one of two words says there is, while the other says there isn't. Or None."""
-        return self.clash(a, b) or self.other_number(self.says(a)[0], self.says(b)[0]) or self.turned(a, b)
-
-    def clash(self, a, b):
-        """The part of one word that there's nothing of in the other, or a lot and little."""
-        for (some, much, little, _), (_, _, less, none) in ((self.says(a), self.says(b)), (self.says(b), self.says(a))):
-            if found := (some | much | little) & none or much & less:
-                return found.pop()
-            for tree in none:  # all of it together: there's no alive, and the other says every part of that
-                if (tree[0] == "and" or tree == ("excess", LATER_ON)) and all(part in some or part[0] == "excess" and part[1] in much for part in halves(tree)):
-                    return tree
-
-    def over(self, *words):
-        """Whether one of them says that it's over: little comes after it."""
-        return any(LATER_ON in self.says(word)[2] for word in words)
-
-    @staticmethod
-    def other_number(some, others):
-        """Whether two words count the same thing, but not to the same number: a dog has 39 kinds in its core, and a cat 19."""
-        def counted(there):
-            return {(part[3 - k], EVERYTHING if part[k] == EVERYTHING else grids.value(part[k])) for part in there if part[0] == "equal" for k in (1, 2) if (part[k] == EVERYTHING or grids.value(part[k])) and grids.value(part[3 - k]) is None}  # nothing is no count: says() knows it
-        return next((what for what, n in counted(some) for that, m in counted(others) if what == that and n != m), None)
-
-    def turned(self, a, b):
-        """Whether two words narrow a thing in opposite ways: "old" is "young" in the mirror, so there's more of it than elsewhere, or less."""
-        rows = self.signs.row(a) or (), self.signs.row(b) or ()
-        return len(rows[0]) == len(rows[1]) == 1 and self.signs.turned(rows[0][0]) == rows[1][0] and self.signs.family[rows[0][0]] in ("measure", "level difference")
+KINDS = ("Counting", "More and less", "The world")  # the axioms that say something about words
 
 
-LATER_ON = ("successor", ("x",))
-HERE = ("interior", ("x",))
-CORE = ("interior", HERE)
-NOTHING, EVERYTHING = ("distinct", ("x",), ("x",)), ("union", ("exterior", ("x",)), ("x",))
+@cache
+def laws():
+    every = axioms.axioms()
+    return tuple(law for name, law in every.law.items() if every.group[name.removesuffix(", mirrored")] in KINDS)
 
 
-def same_order(tree):
-    """A tree where the order of two equal sides doesn't count."""
-    inside = [same_order(some) for some in tree[1:]]
-    return (tree[0], *(sorted(inside, key=str) if tree[0] in ("equal", "distinct", "union", "disjoint") else inside))
+@cache
+def amount(name):
+    """What the axioms make of a word by itself: whether it means more, less or the same as before."""
+    shape, net = glyphs.signs().shape, lines.Net([(glyphs.signs().shape[name],)])
+    ends = dict(net.ends)
+    for _ in range(2):
+        for law in laws():
+            if len(law[1]) == 1:
+                for place in list(lines.places(law, net)):
+                    net = net.copy().add(law[1][0], dict(place))
+    net.ends = ends
+    return frozenset(sign for sign in ("less", "more", "zero") if lines.shows(net, (shape[sign],)))
 
 
-MIND = same_order(("equal", HERE, ("equal", HERE, ("equal", ("x",), ("x",)))))
-SOMEONE, FEELING, CANFEEL = same_order(("equal", HERE, ("equal", ("x",), ("x",)))), same_order(("equal", HERE, same_order(("distinct", HERE, ("predecessor", HERE))))), same_order(("equal", ("potential", HERE), same_order(("distinct", HERE, ("predecessor", HERE)))))
-SELF = same_order(("equal", ("potential", HERE), ("equal", ("x",), ("x",))))
+@cache
+def apart(one, two):
+    """Whether the axioms exclude two of these signs at one time."""
+    shape = glyphs.signs().shape
+    return lines.impossible([(shape[one],), (shape[two],)], laws(), 2) is True
 
 
-def halves(tree):
-    """What a word says, one thing at a time."""
-    return halves(tree[1]) + halves(tree[2]) if tree[0] == "and" and grids.value(tree) is None else [tree]
+def exclude(one, two):
+    """Whether two words can't be true of one thing at one time: they say the same change the other way round, and the axioms exclude that.
+
+    Rich and old are no such pair: one says that something comes in, and the other that something else goes out."""
+    return glyphs.mirror(glyphs.signs().shape[one]) == glyphs.signs().shape[two] and any(apart(a, b) for a in amount(one) for b in amount(two) if a != b)
 
 
-def denied(tree):
-    """The opposite of what a tree says."""
-    if tree[0] == "or":
-        return ("and", denied(tree[1]), denied(tree[2]))
-    if tree[0] == "equal" and NOTHING in tree[1:]:
-        return tree[2] if tree[1] == NOTHING else tree[1]
-    return same_order(("equal" if tree[0] == "distinct" else "distinct", *tree[1:])) if tree[0] in ("equal", "distinct") else ("equal", NOTHING, tree)
+def is_word(sign):
+    return not glyphs.signs().is_small(sign) and not glyphs.signs().is_between(sign)
 
 
-def bare(tree):
-    """Whether it only says where or when: it, inside it, before it."""
-    return grids.value(tree) is not None or tree[1:] in ((), tree[1:2] * 2) or len(tree) == 2 and bare(tree[1])
+def parts(row):
+    """A sentence as (who it's about, what it says of it), if it only says how something is: "old house big". And nothing if something happens in it."""
+    if any(glyphs.signs().is_between(sign) for sign in row):
+        return None
+    words = [sign for sign in row if sign not in ("is", "many", "most", "always")]
+    if len(words) < 2 or any(sign in ("is-it-so", "who", "unknown", "if", "maybe", "can", "must", "want", "was", "will-be", "become", "or", "never", "called", "almost") for sign in words):
+        return None
+    return words
 
 
-def moments(it, lines):
-    """When each sentence is: the same number for those about one moment."""
-    times, now = [], 0
-    for k, (said, words, _) in enumerate(lines):
-        bare = [re.sub(r"\(.*", "", w) for w in words]
-        event = any(w in EVENTS for w in bare)
-        same = k and any(w == f"not({before})" for w in words for before in lines[k - 1][1])  # the cat eats, the cat does not eat
-        if k and (it.story or LATER.search(said) or changed and not same):
-            now += 1
-        times.append(now)
-        changed = event or bool(LATER.search(said))
-    return times
-
-
-def claims(it, lines, times):
-    """What each word says about whom: (moment, word, whom, whether it's so, sentence, place). Rules apart: (if, then). And what there is none of, and is: the cat has a house, and has no house."""
-    who, out, rules = {"x": "x", "y": "y"}, [], []
-    none, subjects = [], []
-    for s, (_, words, _) in enumerate(lines):
-        for place, word in enumerate(words):
-            if m := re.fullmatch(r"equal\(([xy]), (-\d+)\)", word):
-                who[m[1]] = m[2]
-            elif word in ("I", "I(y)", "you", "you(y)"):
-                who["y" if word.endswith("(y)") else "x"] = word.split("(")[0]
-        for place, word in enumerate(words):
-            if m := re.fullmatch(r"if\((.+)\)", word):
-                if len(two := grids.split(m[1].replace(", ", ","), ",")) == 2:
-                    rules.append((two[0].replace(",", ", "), two[1].replace(",", ", "), s, place))
-                continue
-            so = True
-            while m := re.fullmatch(r"not\((.+)\)", word):
-                so, word = not so, m[1]
-            if len(parts := grids.split(word, " ")) > 1 and not so:
-                none.append((times[s], [p for p in parts if not p.startswith("exist(")], (who["x"], who["y"] if not any(re.fullmatch(r"[a-z'-]+\(y(, _)?\)|exist\(y\)", p) for p in parts) else None), s, place))  # not(house(y, _) have)
-            if so and re.match(r"want\b", word):  # what it wants needn't be so, but it wants something
-                out.append((times[s], "want", (who.get(m[1], m[1]) if (m := re.match(r"want\((\w+(?: \w)*),", word)) else who["x"], word), so, s, place))
-            if len(parts) > 1 or re.match(r"(equal|or|predecessor|successor|and|called|want)\b", word):
-                continue
-            name, whom = word, ()
-            if m := re.fullmatch(r"([a-z'-]+)\(([^()]*)\)", word):
-                name, whom = m[1], tuple(m[2].split(", "))
-            if name in ("I", "you", "it-is"):
-                continue
-            row = it.latis.words[it.latis.find(name)] if name in it.latis.made or name in it.latis.words or name in it.latis.same else ()
-            if m and name in ("potential", "excess", "deficit"):  # potential(fly)
-                name, whom = word, ()
-            if not whom:
-                whom = ("x", "y") if "y" in row else ("x",)
-            whom = tuple(who.get(w, re.sub(r"\b[xy]\b", lambda m: who[m[0]], w)) for w in whom if w != "_")
-            out.append((times[s], name, whom, so, s, place))
-        subjects.append((who["x"], who["y"]))
-    return out, rules, [(s, place, s2, [i for i, w in enumerate(lines[s2][1]) if w in parts]) for when, parts, x, s, place in none for s2 in range(len(lines))
-                        if s2 != s and times[s2] == when and subjects[s2][0] == x[0] and x[1] in (None, subjects[s2][1]) and parts and set(parts) <= set(lines[s2][1])]
-
-
-def was(it, english):
-    """Whether a sentence is about the past."""
-    words = re.findall(r"[a-z]+", english.lower())
-    return any(w in ("was", "were", "had", "did") or "past" in [form for base, form in it.english.forms(w)[:1] if it.english.is_verb(base)] for w in words)
-
-
-def find(it, lines):
-    """Everything that is wrong, as (what to say about it, [(sentence, word)])."""
-    if not hasattr(it.latis, "opposites"):
-        it.latis.opposites = Opposites(it.latis)
-    table = it.latis.opposites
-    lines = [(next((lines[i][0] for i in range(k, -1, -1) if lines[i][0]), ""), *lines[k][1:]) for k in range(len(lines))]  # one English sentence can become two
-    times, out = moments(it, lines), []
-
-    def wrong(places, reason=""):
-        places = sorted(set(places))
-        said = list(dict.fromkeys(lines[s][0].strip() for s, _ in places))
-        if any(old == said for _, _, old in out):
-            return
-        if len(said) == 1:
-            text = f"“{said[0]}” contradicts itself"
-        else:
-            text = " and ".join([", ".join(f"“{one}”" for one in said[:-1]), f"“{said[-1]}”"]) + f" can't {'both' if len(said) == 2 else 'all'} be true"
-        out.append((text + (f": {reason}" if reason else "") + ".", places, said))
-
-    for when in (times, None):  # with the moments that the English shows, and as it's told
-        if places := grids.clash(it.latis, [rows for _, _, rows in lines], when):
-            if not any(re.search(r"\b(interior|exterior|successor)\b", lines[s][1][w]) or lines[s][1][w] == "time" for s, w in places):  # one of its parts, or a time around it: it can have others
-                bare_ = [re.sub(r"\((?:x|I|-\d+)\)$", "", lines[s][1][w]) for s, w in places]
-                known = len(places) == 2 and all(re.fullmatch("[a-z'-]+", w) for w in bare_) and table.why(*bare_)
-                if known and table.over(*bare_) and len({s for s, _ in places}) == 1 and was(it, lines[places[0][0]][0]):  # the dead man worked here, when he lived
-                    continue
-                wrong(places, f"nothing can be “{bare_[0]}” and “{bare_[1]}” at once" if known else "")
-    said, rules, none = claims(it, lines, times)
-    for s, place, s2, places in none:
-        wrong([(s, place), *((s2, i) for i in places)])
-    by_whom = defaultdict(list)
-    for claim in said:
-        by_whom[claim[2]].append(claim)
-        by_whom[claim[2][:1]] += [claim] * (len(claim[2]) > 1)
-    for whom, some in by_whom.items():
-        for n, (when, name, all_, so, s, place) in enumerate(some):
-            for when2, name2, all2, so2, s2, place2 in some[:n]:
-                if when == when2 and name == name2 and all_ == all2 and so != so2:
-                    wrong([(s2, place2), (s, place)])
-                if not so or not so2 or len(whom) > 1 or re.match("(in|ex)terior ", whom[0]):  # there are two atoms in water
-                    continue
-                if when == when2 and name != name2 and (why := table.why(name, name2)):
-                    if s == s2 and why == table.light and re.search(r"\b(also|too|and)\b", lines[s][0]):  # a black and white dog: each part of it has a light of its own
-                        continue
-                    if s == s2 and table.over(name, name2) and was(it, lines[s][0]):
-                        continue
-                    wrong([(s2, place2), (s, place)], f"nothing can be “{name2}” and “{name}” at once")
-        for first, then, s, place in rules:  # every bird can fly, and this one can't
-            first, (no, then) = re.sub(r"\([xy](?:, _)?\)$", "", first), (then.startswith("not("), re.sub(r"^not\((.*)\)$", r"\1", then))
-            then = re.sub(r"^([a-z'-]+)\([xy](?:, _)?\)$", r"\1", then)
-            those = [c for c in some if c[3] and len(whom) == 1 and first in table.kinds(c[1])]
-            for _, name, _, so, s2, place2 in some:
-                if those and name == then and so == no and s2 != s:
-                    wrong([(s, place), (those[0][4], those[0][5]), (s2, place2)])
-    return [(text, places) for text, places, _ in out]
-
-
-def spelled(text):
-    """Signs, or shapes like [1-2 2-5 5-9], as shapes. With "/" for the empty cell between two sentences."""
-    every = glyphs.signs()
-    for part in text.split("/"):
-        row = []
-        for shape, word in re.findall(r"\[([^]]*)\]|(\S+)", part):
-            drawn = glyphs.shape_of(shape) if shape else every.shapes(every.row(glyphs.unwritten(word)[0]) or [word])
-            if shape and (wrong := glyphs.broken(drawn)):
-                raise glyphs.Problem(f"[{shape}] isn't a glyph: it {', '.join(wrong)}")
-            row += [drawn] if shape else drawn
-        yield row
-
-
-def read(opposites, rows):
-    """What sentences in glyphs say against themselves, as a text for each. The glyphs needn't be words.
-
-    A sentence that says its last thing about itself, "hot cold", or about what it narrowed, "hot water cold".
-    And two sentences that are the same but for "not", or but for their end: "house old" and "house young"."""
-    every, out = opposites.signs, []
-
-    def called(shape):
-        return glyphs.written(every.name[shape]) if shape in every.name else f"[{glyphs.code_of(shape)}]"
-
-    def opposed(a, b, words=False):
-        names = every.name.get(a), every.name.get(b)
-        if a == b or any(every.kind.get(name) in ("Grammar", "Links", "Numbers") for name in names):
-            return False
-        if None in names:  # at least one of them isn't a word, so there are only the lines
-            return laws.opposed(laws.law(a), laws.law(b))
-        return bool(opposites.turned(*names) or words and opposites.clash(*names))
-
-    def between(shape):
-        """Whether it can stand between two things: what somebody does to something."""
-        name = every.name.get(shape)
-        if name is None or every.kind[name] in ("Grammar", "Links"):
-            return True
-        topic = opposites.latis.topic.get(name)
-        return bool(re.search("doing|mind|verbs", topic)) if topic else "y" in opposites.latis.about(name)
-
-    no = every.shape["not"]
-    for row in rows:
-        said = " ".join(map(called, row))
-        if len(row) == 2 and opposed(*row) and not (every.name.get(row[0]) and between(row[0]) or every.name.get(row[1]) and between(row[1])):
-            out.append(f"“{said}” contradicts itself: {called(row[1])} is the opposite of {called(row[0])}.")
-        for a, thing, b in [row[-3:]] if len(row) > 2 else []:
-            if opposed(a, b) and not between(thing) and not any(k in every.name and between(k) for k in (a, b)):
-                out.append(f"“{said}” contradicts itself: {called(thing)} can't be both {called(a)} and {called(b)}.")
+def find(rows):
+    """[(sentence, the other one, why)] for rows of signs."""
+    out, held, more, who = [], [], [], []
     for n, row in enumerate(rows):
-        for before in rows[:n]:
-            both = f"“{' '.join(map(called, before))}” and “{' '.join(map(called, row))}” can't both be true"
-            if row != before and [k for k in row if k != no] == [k for k in before if k != no] and abs(row.count(no) - before.count(no)) == 1:
-                out.append(f"{both}.")
-            elif len(row) > 1 and row[:-1] == before[:-1] and opposed(row[-1], before[-1], True) and not (row[-2] in every.name and between(row[-2])):
-                out.append(f"{both}: nothing can be {called(before[-1])} and {called(row[-1])} at once.")
+        first = next((k for k, sign in enumerate(row) if glyphs.signs().is_between(sign)), None)
+        if first == 0 or first is None and len([sign for sign in row if is_word(sign)]) == 1 and len(row) < 3:  # it's still about the same one
+            row = [*who, *row]
+        else:
+            who = row[:first] if first else row[:-1]
+            who = who[:-1] if who[-1:] in (["not"], ["is"], ["many"], ["always"]) else who
+        plain = [sign for sign in row if sign != "not"]
+        for k, other in held:  # the same with "not" in it
+            if [sign for sign in other if sign != "not"] == plain and (row.count("not") - other.count("not")) % 2:
+                out.append((k, n, "one says that it’s so, and the other that it isn’t"))
+        words = parts(row)
+        if words:
+            for a, b in ((a, b) for i, a in enumerate(words) for b in words[i + 2:] if is_word(a) and is_word(b) and "not" not in words):
+                if exclude(a, b):
+                        out.append((n, n, f"nothing can be {glyphs.written(a)} and {glyphs.written(b)} at once"))
+            for k, other in held:
+                some = parts(other)
+                if some and "not" not in words and "not" not in some:
+                    same = next((i for i, (a, b) in enumerate(zip(words, some)) if a != b), min(len(words), len(some)))
+                    if same and (left := words[same:]) and (right := some[same:]) and len(left) == len(right) == 1 and is_word(left[0]) and is_word(right[0]) and exclude(left[0], right[0]):
+                        out.append((k, n, f"nothing can be {glyphs.written(right[0])} and {glyphs.written(left[0])} at once"))
+        else:  # something happens, so what was said of these things may be over
+            met = {sign for sign in row if is_word(sign)}
+            held = [(k, other) for k, other in held if not parts(other) or not met & set(other)]
+        for sign in ("more", "less"):  # a, how, more, b
+            if row.count(sign) == 1 and not {"not", "if", "if>", "is-it-so", "was", "will-be"} & set(row) and 2 <= (at := row.index(sign)) < len(row) - 1:
+                a, how, b = tuple(row[:at - 1]), row[at - 1], tuple(row[at + 1:])
+                more.append(((a, b) if sign == "more" else (b, a), how, n))
+                chain, seen = [(more[-1][0][1], n)], set()  # does it go round?
+                while chain:
+                    here, k = chain.pop()
+                    if here == more[-1][0][0]:
+                        out.append((k, n, f"that goes round in a circle, and nothing is more {glyphs.written(how)} than itself"))
+                        break
+                    if here not in seen:
+                        seen.add(here)
+                        chain += [(d, m) for (c, d), kind, m in more if c == here and kind == how]
+        held.append((n, row))
     return out
 
 
 def main(args):
-    if not args:
-        print(__doc__)
+    if args == ["words"]:
+        words = [name for name, kind in glyphs.signs().kind.items() if is_word(name) and kind not in ("Numbers", "Signs of mathematics")]
+        for one in words:
+            if "less" in amount(one) and (two := glyphs.signs().own.get(glyphs.mirror(glyphs.signs().shape[one]))) and exclude(one, two):
+                print(f"{glyphs.written(one)} / {glyphs.written(two)}")
         return 0
+    if len(args) < 1:
+        print(__doc__.strip())
+        return 2
     if args[0] == "read":
-        import dictionary
-        found = read(Opposites(dictionary.Dictionary()), list(spelled(" ".join(args[1:]))))
-        print("\n".join(found) or "Nothing in it contradicts itself, as far as this can tell.")
-        return 1 if found else 0
-    import translate
-    it = translate.Translator()
-    found = find(it, it.text(" ".join(args)))
-    print("\n".join(text for text, _ in found) or "Nothing in it contradicts itself, as far as this can tell.")
+        shown = [text.strip() for text in " ".join(args[1:]).split("/") if text.strip()]
+        rows = [glyphs.unwritten(text) for text in shown]
+        glyphs.signs().shapes([sign for row in rows for sign in row])
+    else:
+        import translate
+        shown, rows = [], []
+        for english, some in translate.translate(" ".join(args)):
+            shown += [english] * len(some)
+            rows += some
+    found = find(rows)
+    for k, n, why in found:
+        print(f"“{shown[n]}”" if k == n else f"“{shown[k]}” and “{shown[n]}”", f"{why}.", sep=": ")
+    print("" if found else "No contradiction found.")
     return 1 if found else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except glyphs.Problem as problem:
+        sys.exit(f"Problem: {problem}")

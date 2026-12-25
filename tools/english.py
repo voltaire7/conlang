@@ -9,9 +9,7 @@ and reported.
 import re
 from functools import lru_cache
 
-from grids import Problem
-
-from grids import HERE
+from vocabulary import HERE
 
 
 @lru_cache(maxsize=None)
@@ -533,15 +531,15 @@ def rule(f):
 
 
 class English:
-    def __init__(self, latis):
-        self.latis = latis
-        self.known = {**{n: n for n in [*latis.words, *latis.made]}, **latis.same}
+    def __init__(self, vocabulary):
+        self.words = vocabulary
+        self.known = {**{n: n for n in vocabulary.kind}, **vocabulary.same}
         kinds = {}
         for part in (HERE / "english/english.txt").read_text().split("\n\n")[1:]:
             name, _, words = part.partition(":")
             kinds[name.strip()] = set(words.split())
         self.adjectives, self.both, self.only_verbs = kinds["adjectives"], kinds["adjectives and nouns"], kinds["only verbs"]
-        self.verbs = {n for n in self.known if latis.topic.get(self.known[n]) in ("04-doing", "15-verbs", "19-more-verbs", "24-even-more-verbs")} | THAT | TOVERBS | INGS | MAKE | set((
+        self.verbs = {n for n in self.known if vocabulary.topic.get(self.known[n]) in ("Doing", "Verbs", "More verbs", "Even more verbs")} | THAT | TOVERBS | INGS | MAKE | set((
             "mock tease detest pester retrieve conceive refrain inhabit coordinate foster reign intimidate thaw decay growl hum squeak rattle flicker dazzle glare murmur flush hatch splash limp idle triple mop plow plough "
             "turn-down turn-up break-down ski skate fall-for give-up get-up find-out own rest put-on take-off "
             "do ignite require absorb adapt adjust adopt advertise advise announce annoy appeal appear approach approve arise arrest ask assign avoid awaken bark become "
@@ -574,7 +572,7 @@ class English:
         self.names, self.cache, self.numbers, self.derived = set(), {}, NUMBERS, {}
         self.families, self.no_family = [], set()
         self.people = set()  # first names: Mark left, but mark the page
-        for line in (HERE / "words/families.txt").read_text().splitlines():
+        for line in (HERE / "english/families.txt").read_text().splitlines():
             if line.startswith("not family:"):
                 self.no_family |= set(line.partition(":")[2].split())
             elif line and not line.startswith("#"):
@@ -612,14 +610,8 @@ class English:
                     continue  # discovery isn't "not covery"
                 if not made or kind in ("verb", "participle") and not self.is_verb(root) or kind == "adjective" and not self.is_adjective(root) or kind == "noun" and not self.is_noun(root):
                     continue
-                two = "y" in self.latis.words[self.latis.find(made)]
-                says = says.replace("W(y, x)", "W(y, x)" if two else "W").replace("W(y)", "W(y)")
-                self.latis.made[word], self.latis.topic[word] = says.replace("W", made), "families"
-                try:
-                    self.latis.find(word)
-                except Problem:
-                    self.latis.made.pop(word)
-                    continue
+                two = self.words.is_a(made, "two")
+                self.words.kind[word], self.words.topic[word] = {"two"} if two and name not in ("can be done", "can't be done") else set(), "families"
                 self.known[word], self.derived[word] = word, (name, says.replace("W", made))
                 if name in ("again", "too much", "making so", "undoing", "badly"):
                     self.verbs.add(word)
@@ -1021,8 +1013,7 @@ class English:
 
     def alone(self, word, after):
         """An animal without "the" is someone's name: Wolf was kind."""
-        made = self.latis.made.get(self.known.get(word), "")
-        return made.split(" ")[0] in ("animal", "bird", "mammal", "reptile", "insect") and word not in ("animal", "bird", "chicken", "duck", "goose", "turkey", "lamb") and bool(after) and any(self.is_verb(b) and form in ("s", "past") or b in ("is", "was", "has", "had") for b, form in [(after[0], ""), *self.forms(after[0])])
+        return self.words.is_a(word, "animal") and word not in ("animal", "bird", "chicken", "duck", "goose", "turkey", "lamb") and bool(after) and any(self.is_verb(b) and form in ("s", "past") or b in ("is", "was", "has", "had") for b, form in [(after[0], ""), *self.forms(after[0])])
 
     def someone(self, word, after):
         """Whether a first word like Joy or Hope is a person here: Joy came home, but hope is good."""
@@ -1039,7 +1030,7 @@ class English:
             return bool(rest) and (rest[0] in PERSONS or (rest[0] in DETS or rest[0] in OWNERS) and any(self.is_folk(b) for w in rest[1:3] for b, _ in self.forms(w)))
         bases = {b for b, _ in self.forms(after[0])}
         if after[0] in ("has", "had") and after[1:]:  # Joy has a dog
-            return after[1] in ("a", "an", "two", "three") and any(self.latis.topic.get(self.known.get(b)) in ("03-life", "06-people", "07-things", "13-everyday") and b not in ("price", "cost", "value", "prize") or b in ("dog", "cat") for w in after[2:4] for b, _ in self.forms(w))
+            return after[1] in ("a", "an", "two", "three") and any(self.words.topic.get(self.known.get(b)) in ("Life", "People", "Things", "Everyday") and b not in ("price", "cost", "value", "prize") or b in ("dog", "cat") for w in after[2:4] for b, _ in self.forms(w))
         if bases & {"come", "go"}:
             return after[1:2] != [] and after[1] in ("home", "back", "in", "to", "from", "with", "late", "early", "here", "over")
         return bool(bases & PERSONAL)
@@ -1112,7 +1103,7 @@ class English:
             found += [(end, c + (0.6 if owner.items and not owner.items[0].det and owner.items[-1].det == "a" else 0), np.but(owner=owner, of=True)) for end, c, owner in self.np(i + 1) if not np.owner]
         elif t[i] in PREPS and t[i] not in ("as", "like") and (not np.pron or np.pron in ("everyone", "someone", "nobody", "something", "nothing", "everything")):
             head = np.words[-1][0] if np.words else ""
-            near = t[i] == "to" and head in ("way", "road", "ticket", "key", "answer", "door", "entrance", "bridge", "path", "trip", "journey") or t[i] == "with" and self.latis.topic.get(self.known.get(head)) and self.edible(head)
+            near = t[i] == "to" and head in ("way", "road", "ticket", "key", "answer", "door", "entrance", "bridge", "path", "trip", "journey") or t[i] == "with" and self.words.topic.get(self.known.get(head)) and self.edible(head)
             found += [(end, c + (0.35 if not near or t[i] == "with" and not (place.words and self.edible(place.words[-1][0])) else -0.08), np.but(pps=[*(np.pps or []), (t[i], place)])) for end, c, place in self.one(i + 1)]
         j = i + (t[i] == ",")
         if np.pron not in ("i", "it", "she") or np.pron is None:
@@ -1809,26 +1800,20 @@ class English:
 
     def is_folk(self, word, deep=0):
         word = self.known.get(SAME.get(word, word), word)
-        made = self.latis.made.get(word, "")
         if word in PEOPLE or word in NO_PEOPLE:
             return word in PEOPLE
-        kinds = re.findall(r"\b[a-z][a-z-]*\b(?!\()", swap(r"\([^()]*(?:\([^()]*\)[^()]*)*\)", "()", made))  # what it is, and not what it has or does
-        return any(k in ("someone", "hierarchy") or k in self.latis.made and deep < 6 and self.is_folk(k, deep + 1) or k in ("man", "woman", "animal", "father", "mother") for k in kinds) \
-            and self.latis.topic.get(word) in ("06-people", "03-life") and not set(kinds) & set("food tool place plant part tree fruit seed flower grass root leaf berry liquid cloth solid gas sign goal".split())
+        return self.words.is_a(word, "folk")
 
     def is_time_word(self, w):
-        return self.latis.topic.get(self.known.get(w)) == "08-time-number"
+        return self.words.topic.get(self.known.get(w)) == "Time and number"
 
     def edible(self, word, deep=0):
         """Whether it's something to eat or drink."""
-        made = self.latis.made.get(self.known.get(word), "")
-        if not deep and (self.latis.topic.get(self.known.get(word)) in ("04-doing", "06-people", "07-things", "11-science", "15-verbs") or self.is_folk(word)):
-            return False
-        return word in ("food", "drink", "milk", "sugar", "water", "coffee", "tea", "bread", "meal", "salt") or deep < 4 and any(self.edible(w, deep + 1) for w in re.findall(r"(?<![\w(-])[a-z-]+(?![\w(-])", swap(r"\([^()]*\)", "", made)) if w != word)
+        return self.words.is_a(word, "food")
 
     def worn(self, word):
         """Whether it's something to wear."""
-        return any(w in ("clothes", "cloth", "wear") for w in re.findall(r"[a-z-]+", self.latis.made.get(self.known.get(word), ""))) or word in ("clothes", "glasses", "ring", "mask", "shoe", "boot")
+        return self.words.is_a(word, "worn") or word in ("clothes", "glasses", "ring", "mask", "shoe", "boot")
 
     def is_time(self, np):
         word = self.known.get(np.words[-1][0], "") if np.words else ""
@@ -1838,7 +1823,7 @@ class English:
             return False
         if word.endswith("-month"):
             return True
-        return self.latis.topic.get(word) == "08-time-number" and word not in ("weight-unit", "heat-unit", "past", "future", "change", "number", "half", "part") or word in ("day", "yesterday", "season", "spring", "summer", "winter", "autumn", "time", "night") or word in DAYS
+        return self.words.topic.get(word) == "Time and number" and word not in ("weight-unit", "heat-unit", "past", "future", "change", "number", "half", "part") or word in ("day", "yesterday", "season", "spring", "summer", "winter", "autumn", "time", "night") or word in DAYS
 
     @rule
     def inner(self, i):
