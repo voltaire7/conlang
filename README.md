@@ -222,7 +222,7 @@ To add a word, put a line into `words/phrases.txt`, or give it lines of its own 
 | [`texts/`](texts) | the stories and the examples |
 | [`guide/`](guide) | the grammar, and how text looks |
 | [`tools/`](tools) | every program, see below |
-| [`english/`](english) | what the translator knows about English, and 2,618 test sentences |
+| [`english/`](english) | what the translator knows about English, about 3,000 test sentences, and `table.txt`: a [table of everything](pictures/table.svg) in plain English, without any Latis |
 | [`pictures/`](pictures) | the drawings |
 | [`docs/`](docs) | the website. GitHub only shows a website from a folder with this name |
 | [`first-version/`](first-version) | the very first Latis |
@@ -234,6 +234,7 @@ To add a word, put a line into `words/phrases.txt`, or give it lines of its own 
 | `axioms.py` | checks proofs, and proves sums |
 | `contradictions.py` | finds contradictions |
 | `translate.py`, `english.py`, `say.py` | translate, read the English, and write the signs |
+| `table.py` | draws the table of everything, and checks that nothing in it is explained by something that only comes later |
 | `vocabulary.py`, `agreement.py`, `doubt.py` | know the English words, notice wrong verbs such as "you am", and say where the translator could be wrong |
 | `sounds.py` | says how signs sound, and makes the voice for the website |
 | `website.py` | fills the website with the words |

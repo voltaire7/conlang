@@ -1,0 +1,128 @@
+# Everything, in plain English. It has nothing to do with Latis: no signs, no words of Latis.
+#
+#   thing: what it is | other names for the same thing, each with its own connotation
+#
+# A thing is only explained by what stands above it. What's indented is a kind or a part of
+# the thing above it. tools/table.py checks the order and draws pictures/table.svg.
+
+## Space and time
+space: that things can be apart | room, emptiness, the void
+time: that one thing can differ from itself | the past and the future, age, history
+event: one point of space at one point of time | moment, happening
+distance: how far two events are apart in space | length, size, height
+duration: how far two events are apart in time | a while, delay, eternity
+motion: a change of place over time | movement, travel, dance
+speed: distance for each duration | haste, slowness
+cycle: a change that comes back to where it began | rhythm, routine
+wave: a cycle that travels through space | ripple, vibration
+
+## Energy
+energy: what keeps its amount, however things change | power, strength, effort
+field: something that has a value at every point of space | aura, influence
+particle: the smallest step that a field can take | speck, quantum
+mass: energy that stays when there is no motion | weight, heaviness, bulk
+charge: what a particle has if the electric field pulls or pushes it | plus and minus
+photon: the smallest step of the electric and magnetic field | light, ray, glow, shine
+force: an exchange that changes a motion | push, pull, violence
+  gravity: energy bends space and time, and motion follows the bend | weight, falling
+  electric force: charges exchange photons | attraction, spark, magnetism
+  strong force: it reaches only the smallest distances, and there it beats all others | nuclear force
+  weak force: what turns one kind of particle into another | decay
+heat: energy that is spread over the motion of many particles | warmth, fever
+temperature: how much of that energy each particle has | hot and cold
+entropy: in how many ways the particles could be arranged without a visible difference | disorder, mess, wear
+
+## Matter
+electron: a particle of little mass, with a negative charge | electricity
+proton: a particle of much mass, with a positive charge | hydrogen without its electron
+neutron: a particle of much mass, without a charge |
+nucleus: protons and neutrons that the strong force holds together | core
+atom: a nucleus with electrons around it | the indivisible
+element: all atoms with the same number of protons | gold, iron, oxygen
+molecule: atoms that share electrons | substance
+gas: molecules that fly freely | air, steam, breath
+liquid: molecules that touch, but slide | water, juice, blood
+solid: molecules that keep their places | stone, ice, body
+crystal: a solid whose atoms repeat in the same order | gem, snowflake
+  diamond: a crystal of the element with six protons | the hardest clear stone, the stone of a wedding ring
+metal: a solid in which electrons wander from atom to atom | iron, coin, blade
+water: molecules of one oxygen and two hydrogen atoms | rain, tears, sea, drink
+fire: molecules that join oxygen and give off heat and photons | flame, blaze, hearth
+
+## World
+star: a ball of gas that gravity presses until its nuclei join and give off photons | sun
+planet: a ball of matter that falls around a star without hitting it | world, earth
+moon: a ball of matter that falls around a planet | night light
+galaxy: billions of stars that gravity holds together | the milky way
+day: one turn of a planet | daylight, today
+year: one way around the star | age, season after season
+land: the solid outside of a planet | ground, soil, home country
+sea: the liquid outside of a planet | ocean, the deep
+air: the gas around a planet | sky, wind, breath
+weather: the heat of a star moves air and water | storm, climate, a fine day
+
+## Life
+life: matter that keeps its own entropy low, by using energy from outside | being alive, soul
+cell: the smallest thing that has life | germ, seed, egg
+gene: a molecule that says how to build a cell | inheritance, blood, nature
+birth: one life becomes two | beginning, origin
+death: a life stops keeping its entropy low | end, passing, loss
+evolution: genes that are copied more often become more common | progress, descent
+plant: life that builds itself from photons, air and water | flower, weed, crop
+animal: life that has to eat other life | beast, creature, pet
+  wolf: an animal that hunts in a pack | predator, danger, the ancestor of the dog
+  human: an animal that lives by what it learns from others | man, woman, person, people
+body: the cells of one life, working together | flesh, figure, corpse
+eating: a body takes in matter to get its energy | dining, ingestion, feeding, devouring
+illness: a body can't keep its order as well as before | disease, plague, weakness
+
+## Mind
+sense: a part of the body that turns a change outside into a signal | eye, ear, touch
+brain: the part of the body in which signals meet | head, mind
+seeing: a sense for photons | looking, watching, staring, vision
+hearing: a sense for waves in air | listening
+feeling: a signal about how the body is doing | emotion, mood, heart
+  pain: a feeling that something harms the body | hurt, grief
+  joy: a feeling that something is good for the body | happiness, fun, bliss
+  fear: a feeling that something may do harm soon | terror, worry, respect
+wish: a feeling that pulls towards something | desire, hunger, hope
+memory: a signal that stays in the brain | the past, souvenir
+thought: signals that the brain makes from other signals | idea, reason, plan
+belief: a thought that is taken for how things are | faith, opinion, conviction
+knowledge: a belief that is right, for a good reason | wisdom, science, skill
+self: the thought of one's own body and memory | I, ego, soul
+will: a thought that becomes a motion | decision, intention, freedom
+dream: thoughts while the senses rest | vision, fantasy
+
+## People
+family: humans who share genes, or live as if they did | home, blood, clan
+friend: a human whose joy is also one's own | companion, ally
+love: a wish that another one is well | affection, passion, devotion
+hate: a wish that another one is not well | anger, disgust
+language: signals that humans agree on | speech, words, tongue
+truth: what is said is how things are | fact, honesty
+lie: what is said is not what the speaker believes | trick, fiction, flattery
+work: energy that somebody gives to reach something | job, duty, labour
+property: what others agree to leave to somebody | wealth, treasure
+trade: each gives what the other wishes more | business, bargain, market
+money: a sign for property that everybody accepts | cash, price, pay
+power: that others do what one wills | rule, leadership, tyranny
+law: what a group agrees that everybody must do | order, justice, command
+crime: what the law forbids | sin, theft, murder
+war: groups kill for power or property | battle, conquest, defence
+religion: a group shares a belief about what is behind everything | faith, church, cult
+
+## Made things
+tool: a thing that adds to what the body can do | instrument, weapon, toy
+house: a tool that keeps the weather outside | home, shelter, palace, prison
+clothing: a house that is worn | dress, uniform, disguise
+vehicle: a tool for motion | car, ship, cart
+machine: a tool that uses energy from outside the body | engine, device
+writing: language that stays | book, letter, law
+computer: a machine that works on signs | brain, calculator
+picture: a sign that looks like what it means | painting, photo, map
+music: waves in air that are made to be felt | song, noise
+art: a thing that is made to be seen or felt, and not used | beauty, decoration
+game: work without a need | play, sport, contest
+science: finding out what is true by trying to show that it's false | research, knowledge
+mathematics: what must be true, whatever the world is like | logic, proof
