@@ -42,6 +42,23 @@ Symmetry (groups) | Every step can be undone.
 Flat space (Euclid) | The order of steps makes no difference: ahead, left, back and right, and you're where you began.
 Curved space (not Euclid) | The order does make a difference: ahead, left, back and right, and you're somewhere else.
 
+## The ladder of numbers
+# name | what is new | the question that needed it | what gets lost
+Natural numbers | steps from a start | How many sheep are there? |
+Integers | steps back | What is 1 − 2? | There is no start any more.
+Fractions | parts of a step | What is 1 : 2? | No number has a next one.
+Real numbers | no gaps | How long is the diagonal of a square? | You can't write them all into one list.
+Complex numbers | turns | What times itself is −1? | None is more or less than another.
+Quaternions | turns in space | How do you turn a ball? | a × b isn't always b × a.
+
+## What follows
+# Short proofs, from the definitions and the rules above.
+1 + 1 = 2 | One is a step. A sum is steps after steps. So 1 + 1 is a step after a step, and that's what two is.
+-1 × -1 = 1 | Times -1 is a half turn: you face the opposite way. Do it twice, and you face the same way as before.
+i × i = -1 | Times i is a quarter turn. Do it twice, and it's a half turn, which is -1.
+The square root of 2 is no fraction | Say it's a : b, with both as small as they can be. Then a × a is 2 × b × b, so a is even. Say a is 2 × c. Then b × b is 2 × c × c, so b is even, too. But then both could be smaller.
+The ladder ends | Eight dimensions work as well, the octonions. But there it makes a difference which steps you take together first, and that breaks what is always true.
+
 ## Mathematics
 different = opposite of same
 order = one step after another
@@ -66,6 +83,46 @@ curve = line with changing direction
 symmetry = step to the same
 positive = more than zero
 negative = less than zero
+
+## Numbers
+zero = step to the same point
+one = step from zero
+two = step from one
+integer = number or opposite number
+sum = steps after steps
+difference = steps after opposite steps
+product = repeated sum
+power = repeated product
+part = step that repeats to one step
+ratio = opposite of a product | number per number
+fraction = ratio of two integers | part
+root = opposite of a power
+real-number = point on a real line | number without gaps
+irrational = real-number that is no fraction
+root-of-two = two as the product of one same number | distance across a square
+square = four same steps with quarter-turns, back to the same point
+pi = distance around a circle per distance across it
+e = one that changes by its own size, after one duration
+turn = change of direction
+half-turn = turn to the opposite direction
+quarter-turn = turn that repeats to a half-turn
+imaginary-unit = quarter-turn | root of negative one
+complex-number = distance and turn | point in a plane
+quaternion = distance and turn in space
+end = point without a step after it
+infinite = without end
+infinity = steps without end
+prime = number more than one, and no product of less numbers
+even = product with two
+odd = one after an even number
+clock-number = repeated steps back to the same point
+countable = with a number for every point
+uncountable = without a number for every point
+vector = step in space
+matrix = new step for every direction
+transcendental = real-number that no sum of powers makes zero
+probability = ratio of events
+make = change to
 
 ## Space and time
 space = three real dimensions | three dimensions

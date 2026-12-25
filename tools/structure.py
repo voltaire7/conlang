@@ -16,7 +16,7 @@ from pathlib import Path
 from vocabulary import Vocabulary
 
 HERE = Path(__file__).resolve().parent.parent
-SMALL = set("a an the of in on at around with without that and or to than per from for between over after before against every each everywhere all any no not as is where there how another".split())
+SMALL = set("a an the of in on at around with without that and or to than per from for between over after before against every each everywhere all any no not as is where there how another or so its own it by across no".split())
 NUMBERS = set("zero one two three four five six seven eight nine ten first second third fourth fifth sixth seventh eighth ninth tenth".split())
 
 
@@ -24,7 +24,7 @@ class Problem(Exception):
     pass
 
 
-RULES = {"What you may do": [], "What is always true": [], "Rules you can add": []}
+RULES = {"What you may do": [], "What is always true": [], "Rules you can add": [], "The ladder of numbers": [], "What follows": []}
 
 
 def read():
@@ -41,7 +41,7 @@ def read():
             if branch == "First words":
                 foundation[line] = ""
             elif branch in RULES:
-                RULES[branch].append(some if name != line else line.split(" | "))
+                RULES[branch].append([one.strip() for one in line.split("|")])
             elif not equals:
                 raise Problem(f"structure.txt line {number} isn't 'word = definition'")
             elif name.endswith(" was"):
@@ -72,7 +72,7 @@ def standing():
     names, level, missing = {*foundation, *words}, {}, Counter()
 
     def go(name, above=()):
-        if name in foundation or name in NUMBERS:
+        if name in foundation or name in NUMBERS and name not in words:
             return 0
         if name in above:
             raise Problem(f"{name} is explained by itself: {' > '.join([*above, name])}")

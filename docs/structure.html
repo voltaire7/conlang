@@ -50,6 +50,10 @@ button { cursor: pointer; }
 #next .gone { padding: 2px 10px; border: 1px solid #6b5a2e; border-radius: 7px; }
 .base { display: grid; grid-template-columns: 1fr 1.25fr 1.25fr; gap: 26px 44px; margin-top: 20px; }
 .base h3 { margin: 0 0 8px; font: 14px var(--sans); color: var(--ink); } .base ul { margin: 0; padding: 0; list-style: none; } .base li { padding: 7px 0; border-top: 1px solid var(--rule); } .base .first { font-size: 30px; font-style: italic; line-height: 1.3; margin-bottom: 10px; }
+.ladder { margin-top: 18px; border-bottom: 1px solid var(--rule); } .ladder > div { display: grid; grid-template-columns: 260px 1fr 1.1fr 1.1fr; gap: 10px 30px; align-items: center; padding: 12px 0; border-top: 1px solid var(--rule); }
+.ladder p { line-height: 1.4; } .ladder span { display: block; font: 13px var(--sans); color: var(--soft); } .ladder b { display: block; font-weight: 400; font-size: 23px; color: var(--ink); } .ladder svg { display: block; width: 100%; max-width: 260px; fill: var(--ink); } .ladder text { font: 13px var(--sans); fill: var(--soft); text-anchor: middle; }
+.ladder .step { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .ladder .real { fill: none; stroke: var(--soft); stroke-width: 1.6; } .ladder svg circle.step { fill: none; }
+.proofs { margin-top: 16px; } .proofs p { display: grid; grid-template-columns: 260px 1fr; gap: 4px 30px; padding: 13px 0; border-top: 1px solid var(--rule); color: var(--soft); } .proofs b { font-weight: 400; font-size: 20px; color: var(--text); }
 .kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: 18px; }
 .kinds figure { margin: 0; padding: 16px 20px 20px; border: 1px solid var(--rule); border-radius: 14px; background: var(--lift); } .kinds svg { display: block; width: 100%; max-width: 230px; margin: 0 auto 10px; fill: var(--ink); } .kinds .step { fill: none; stroke: var(--soft); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .kinds figcaption { color: var(--soft); line-height: 1.45; } .kinds b { display: block; font-weight: 400; font-size: 21px; color: var(--text); }
@@ -57,7 +61,7 @@ button { cursor: pointer; }
 #field { display: block; width: 100%; margin-top: 18px; cursor: crosshair; }
 #name { min-height: 1.6em; margin-top: 10px; }
 #search { width: min(100%, 340px); margin-top: 14px; padding: 9px 15px; border: 1px solid var(--rule); border-radius: 30px; background: var(--lift); }
-@media (max-width: 860px) { .base { grid-template-columns: 1fr; } .two { grid-template-columns: 1fr; } .shown { position: static; max-height: none; order: -1; } }
+@media (max-width: 860px) { .base, .ladder > div, .proofs p { grid-template-columns: 1fr; } .two { grid-template-columns: 1fr; } .shown { position: static; max-height: none; order: -1; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -78,6 +82,13 @@ button { cursor: pointer; }
   <h2>Rules you can add</h2>
   <p class="soft">These kinds of mathematics all have points and steps. Each adds rules of its own.</p>
   <div class="kinds" id="kinds"></div>
+
+  <h2>The ladder of numbers</h2>
+  <p class="soft">Each kind of number exists because the one before it had no answer to a question.</p>
+  <div class="ladder" id="ladder"></div>
+  <h2>What follows</h2>
+  <p class="soft">Proved with nothing but the definitions and the rules. By hand: no program has checked these yet.</p>
+  <div class="proofs" id="proofs"></div>
 
   <h2>What is built</h2>
   <p class="soft">Each level only uses the levels above it. Pick a word. Every word in its definition can be tapped, down to the foundation.</p>
@@ -111,6 +122,18 @@ const SKETCHES = [
   { points: [[62, 98], [138, 98], [138, 22], [62, 22]], steps: [[0, 1], [1, 2], [2, 3], [3, 0]], big: 0 },
   { points: [[52, 98], [142, 100], [132, 24], [70, 30], [76, 84]], steps: [[0, 1, 9], [1, 2, 9], [2, 3, 7], [3, 4, 7]], big: 0 },
 ];
+const shape = (tag, told, ...inside) => { const node = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [k, v] of Object.entries(told)) node.setAttribute(k, v); node.append(...inside); return node; };
+/** A picture for each kind of number. */
+function numbers_(which) {
+  const page = shape("svg", { viewBox: "0 0 260 90", "aria-hidden": "true" }), dot = (x, y, r = 4) => page.append(shape("circle", { cx: x, cy: y, r })), line = (d, name = "step") => page.append(shape("path", { d, class: name })), say = (x, y, text) => page.append(shape("text", { x, y }, text));
+  const marks = (from) => { for (let k = from; k <= 3; k++) { dot(130 + 36 * k, 40, k ? 4 : 6); say(130 + 36 * k, 66, String(k).replace("-", "−")); } };
+  if (which < 3) marks(which ? -3 : 0);
+  if (which === 2) for (let k = -3; k < 3; k++) for (const [part, r] of [[1 / 2, 2.6], [1 / 3, 1.9], [2 / 3, 1.9], [1 / 4, 1.5], [3 / 4, 1.5]]) dot(130 + 36 * (k + part), 40, r);
+  if (which === 3) { line("M10 40H250", "real"); for (const [x, text] of [[0, "0"], [1, "1"], [Math.SQRT2, "√2"], [Math.PI, "π"], [-1, "−1"], [Math.E, "e"]]) { line(`M${130 + 36 * x} 33V47`, "step"); say(130 + 36 * x + (text === "e" ? -4 : text === "π" ? 4 : text === "√2" ? 4 : 0), 66, text); } }
+  if (which === 4) { line("M50 45H210", "real"); line("M130 6V84", "real"); dot(130, 45); dot(166, 45); dot(130, 13); line("M163 36A34 32 0 0 0 139 14", "step"); line("M146 11L138 14L142 22", "step"); say(174, 60, "1"); say(118, 16, "i"); say(94, 60, "−1"); dot(94, 45, 2.5); }
+  if (which === 5) { page.append(shape("circle", { cx: 130, cy: 45, r: 36, class: "step" }), shape("ellipse", { cx: 130, cy: 45, rx: 36, ry: 12, class: "step" }), shape("ellipse", { cx: 130, cy: 45, rx: 12, ry: 36, class: "step" })); line("M130 3V87", "real"); line("M88 45H172", "real"); line("M104 66L156 24", "real"); }
+  return page;
+}
 function sketch(which) {
   const { points, steps, more, big } = SKETCHES[which] ?? { points: [], steps: [] }, make = (tag, told) => { const node = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [k, v] of Object.entries(told)) node.setAttribute(k, v); return node; };
   const page = make("svg", { viewBox: "0 0 200 120", "aria-hidden": "true" });
@@ -162,6 +185,8 @@ function draw(fresh) {
   const row = (label, some) => el("div", { className: "level" }, el("span", { textContent: label }), el("div", {}, ...some.map((w) => { const node = el("button", { type: "button", className: `word${w.level === null ? " half" : ""}${fresh.has(w.name) ? " new" : ""}`, textContent: plain(w.name), title: w.says, onclick: () => pick(w.name) }); node.dataset.name = w.name; return node; })));
   const top = Math.max(0, ...built.map((w) => w.level));
   $("#levels").replaceChildren(...Array.from({ length: top }, (_, i) => row(String(i + 1), built.filter((w) => w.level === i + 1))), ...(started.length ? [row("…", started)] : []));
+  $("#ladder").replaceChildren(...data.rules["The ladder of numbers"].map(([name, fresh, asked, lost], i) => el("div", {}, numbers_(i), el("p", { className: "who" }, el("b", { textContent: name }), fresh), el("p", {}, el("span", { textContent: "Needed for" }), asked), el("p", {}, el("span", { textContent: lost ? "What gets lost" : "" }), lost ?? ""))));
+  $("#proofs").replaceChildren(...data.rules["What follows"].map(([name, says]) => el("p", {}, el("b", { textContent: name.replace(/-(?=\d)/g, "−") }), says.replace(/-(?=\d)/g, "−"))));
   const list = (title, some) => el("div", {}, el("h3", { textContent: title }), el("ul", {}, ...some.map((one) => el("li", { textContent: one }))));
   $("#base").replaceChildren(el("div", {}, el("h3", { textContent: "First words" }), el("p", { className: "first", textContent: data.foundation.join(", ") }), el("p", { className: "soft", textContent: "Nobody explains them. The rules are what they mean." })), list("What you may do", data.rules["What you may do"].flat()), list("What is always true", data.rules["What is always true"].flat()));
   $("#kinds").replaceChildren(...data.rules["Rules you can add"].map(([name, says], i) => el("figure", {}, sketch(i), el("figcaption", {}, el("b", { textContent: name }), says))));
