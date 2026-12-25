@@ -100,14 +100,14 @@ point = (number, number, number) | (number, number)
 no = not
 all = every
 or = not (not a and not b)
-union = {every x, x ∈ a or x ∈ b}
+union = a ∪ b = {every x, x ∈ a or x ∈ b}
 without = not with
 empty = {}
 nothing = {}
 pair = {{a}, {a, b}} | (a, b)
 step = (point, point)
 opposite = same pair in the other order
-next = a ∪ {a}
+next = next a = a ∪ {a}
 
 ## Mathematics
 different = not same
@@ -116,7 +116,7 @@ back = opposite step
 repeat = step after the same step
 number = nothing or next number | zero, one, two, three, … | how many
 more = opposite of less
-less = a ∈ b
+less = a < b = a ∈ b
 many = more than one
 smallest = without less
 change = step to a different point | step
@@ -160,9 +160,9 @@ eighth = one per eight | next after seventh
 ninth = one per nine | next after eighth
 tenth = one per ten | next after ninth
 integer = (number, number) as a difference | number or opposite number
-sum = a + nothing = a, a + next b = next (a + b)
+sum = a + b = a ∪ {every a + x, x ∈ b}
 difference = opposite of a sum
-product = a × nothing = nothing, a × next b = (a × b) + a
+product = a × b = {every (a × x) + y, x ∈ b and y ∈ a}
 power = a ^ nothing = one, a ^ next b = (a ^ b) × a | energy per duration
 part = set with every point in another set
 ratio = opposite of a product | number per number
