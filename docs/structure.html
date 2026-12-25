@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The structure of every word</title>
+<link rel="icon" href="icon.svg">
+<style>
+:root { --bg: #0b0d0b; --lift: #121612; --ink: #7dff8a; --text: #e6ebe2; --soft: #929c90; --rule: #263026; --dim: #1d241d; --half: #e8c36a; color-scheme: dark; --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 var(--serif); }
+main { max-width: 1240px; margin: auto; padding: 48px clamp(18px, 4vw, 60px) 90px; }
+h1, h2, p { margin: 0; font-weight: 400; }
+h1 { font-size: clamp(34px, 5vw, 62px); line-height: 1.05; letter-spacing: -.025em; }
+h2 { font-size: 28px; margin: 64px 0 6px; letter-spacing: -.01em; }
+button, input { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+.soft { color: var(--soft); }
+.live { display: flex; align-items: center; gap: 9px; margin-bottom: 22px; font: 14px var(--sans); color: var(--soft); }
+.live i { width: 9px; height: 9px; border-radius: 50%; background: var(--ink); animation: beat 2.4s infinite; }
+.live.lost i { background: #ff7d5e; animation: none; }
+@keyframes beat { 50% { opacity: .25; } }
+.count { display: flex; flex-wrap: wrap; gap: 10px 44px; margin: 30px 0 16px; }
+.count b { display: block; font-weight: 400; font-size: 44px; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.count .half b { color: var(--half); } .count .none b { color: var(--soft); }
+.bar { height: 10px; border-radius: 6px; background: var(--dim); overflow: hidden; display: flex; }
+.bar span { background: var(--ink); transition: width .8s; } .bar span + span { background: var(--half); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px 50px; align-items: start; }
+.levels { margin-top: 18px; }
+.level { display: grid; grid-template-columns: 34px 1fr; padding: 11px 0; border-top: 1px solid var(--rule); }
+.level > span { font: 13px/26px var(--sans); color: var(--soft); }
+.level div { display: flex; flex-wrap: wrap; gap: 6px; }
+.word { padding: 2px 10px; border: 1px solid var(--rule); border-radius: 7px; background: var(--lift); font-size: 16px; }
+.word:hover { border-color: var(--ink); }
+.word[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.word.half { border-color: #6b5a2e; color: var(--half); } .word.half[aria-pressed=true] { background: var(--half); color: var(--bg); }
+.word.uses { border-color: var(--ink); } .word.new { animation: new 3s; }
+@keyframes new { 0%, 60% { box-shadow: 0 0 0 4px #7dff8a66; } }
+.shown { position: sticky; top: 18px; margin-top: 18px; padding: 26px; border: 1px solid var(--rule); border-radius: 16px; background: var(--lift); max-height: calc(100vh - 36px); overflow: auto; }
+.shown h3 { margin: 0; font-weight: 400; font-style: italic; font-size: 40px; line-height: 1.1; }
+.shown > p { margin: 8px 0 20px; color: var(--soft); }
+.box { display: inline-flex; flex-direction: column; gap: 7px; padding: 8px 10px 10px; border: 1px solid #38503a; border-radius: 10px; background: #7dff8a08; vertical-align: top; max-width: 100%; }
+.box > em { font: 13px var(--sans); color: var(--ink); }
+.box > div { display: flex; flex-wrap: wrap; gap: 7px; align-items: flex-start; }
+.part { padding: 3px 10px; border-radius: 7px; border: 1px solid var(--rule); background: var(--bg); }
+button.part::after { content: " +"; color: var(--ink); }
+button.part:hover { border-color: var(--ink); }
+.part.base { color: var(--soft); border-style: dashed; } .part.gone { color: var(--half); border-color: #6b5a2e; } .part.gone::after { content: " ?"; }
+.open { display: inline-flex; flex-direction: column; gap: 6px; padding: 6px 8px 8px; border: 1px dashed var(--rule); border-radius: 10px; max-width: 100%; }
+.open > button { font-style: italic; color: var(--soft); } .open > button::after { content: " –"; color: var(--ink); }
+.does { display: flex; gap: 20px; margin-top: 18px; font: 14px var(--sans); color: var(--ink); }
+.base-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); margin-top: 16px; gap: 0 40px; }
+.base-list p { padding: 9px 0; border-top: 1px solid var(--rule); color: var(--soft); } .base-list b { font-weight: 400; color: var(--ink); margin-right: 8px; }
+#next { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+#field { display: block; width: 100%; margin-top: 18px; cursor: crosshair; }
+#name { min-height: 1.6em; margin-top: 10px; }
+#search { width: min(100%, 340px); margin-top: 14px; padding: 9px 15px; border: 1px solid var(--rule); border-radius: 30px; background: var(--lift); }
+@media (max-width: 860px) { .two { grid-template-columns: 1fr; } .shown { position: static; max-height: none; order: -1; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="live" id="live"><i></i><span id="when" role="status">Loading</span></p>
+  <h1>The structure of every word</h1>
+  <div class="count">
+    <p><b id="built">0</b>built down to the foundation</p>
+    <p class="half"><b id="started">0</b>started, with parts missing</p>
+    <p class="none"><b id="left">0</b>not started</p>
+  </div>
+  <div class="bar" aria-hidden="true"><span id="bar-built"></span><span id="bar-started"></span></div>
+
+  <h2>What is built</h2>
+  <p class="soft">Each level only uses the levels above it. Pick a word to see what it’s made of.</p>
+  <div class="two">
+    <div class="levels" id="levels"></div>
+    <div class="shown" id="shown"><h3 id="shown-name"></h3><p id="shown-says"></p><div id="shown-tree"></div><p class="does"><button type="button" id="all">Open everything</button><button type="button" id="none">Close everything</button></p></div>
+  </div>
+
+  <h2>What is missing next</h2>
+  <p class="soft">Parts that a started word needs, and that have no structure yet.</p>
+  <div id="next"></div>
+
+  <h2>The foundation</h2>
+  <p class="soft">Everything above is made of these. None of them is final.</p>
+  <div class="base-list" id="foundation"></div>
+
+  <h2>Every word</h2>
+  <p class="soft">One dot for each word. Bright is built, yellow is started.</p>
+  <input id="search" type="search" placeholder="Find a word" aria-label="Find a word">
+  <canvas id="field" role="img" aria-label="One dot for each word"></canvas>
+  <p id="name" class="soft"></p>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), el = (tag, told = {}, ...inside) => { const node = Object.assign(document.createElement(tag), told); node.append(...inside); return node; };
+const plain = (name) => name.replace(/-/g, " ");
+let data, words, base, picked = decodeURIComponent(location.hash.slice(1)) || "photon", open = new Set(), dots = [];
+
+const partsOf = (tree) => (typeof tree === "string" ? [tree] : tree.slice(1).flatMap(partsOf));
+/** A structure as boxes. A finished word is one box, and opens into what it's made of. */
+function boxes(tree, path) {
+  if (typeof tree !== "string") return el("div", { className: "box" }, el("em", { textContent: SAID[tree[0]] ?? tree[0], title: base.get(tree[0]) }), el("div", {}, ...tree.slice(1).map((one, i) => boxes(one, `${path}/${i}`))));
+  if (base.has(tree) || /^\d+$/.test(tree)) return el("span", { className: "part base", textContent: tree, title: base.get(tree) ?? "a number" });
+  const word = words.get(tree), turn = () => { open.has(path) ? open.delete(path) : open.add(path); showWord(); };
+  if (!word) return el("span", { className: "part gone", textContent: plain(tree), title: "no structure yet" });
+  if (!open.has(path)) return el("button", { type: "button", className: "part", textContent: plain(tree), title: word.says, onclick: turn });
+  return el("div", { className: "open" }, el("button", { type: "button", textContent: plain(tree), title: word.says, onclick: turn }), boxes(word.tree, path));
+}
+const SAID = { many: "many", one: "one of", next: "the step to the next", each: "for every … a …", together: "together", opposite: "the opposite of", turn: "a turn nobody can see, of", kept: "what stays the same after", least: "the smallest step of" };
+
+function showWord() {
+  const word = words.get(picked);
+  if (!word) return;
+  $("#shown-name").textContent = plain(word.name);
+  $("#shown-says").textContent = word.says;
+  $("#shown-tree").replaceChildren(boxes(word.tree, word.name));
+  const uses = new Set(partsOf(word.tree));
+  document.querySelectorAll("#levels .word").forEach((node) => { node.setAttribute("aria-pressed", String(node.dataset.name === picked)); node.classList.toggle("uses", uses.has(node.dataset.name)); });
+}
+function pick(name) { picked = name; open = new Set(); history.replaceState(null, "", `#${encodeURIComponent(name)}`); showWord(); }
+$("#none").onclick = () => { open = new Set(); showWord(); };
+$("#all").onclick = () => {
+  const go = (tree, path, deep) => { if (typeof tree !== "string") return tree.slice(1).forEach((one, i) => go(one, `${path}/${i}`, deep)); if (words.has(tree) && deep < 12 && open.size < 400) { open.add(path); go(words.get(tree).tree, path, deep + 1); } };
+  open = new Set(); go(words.get(picked).tree, picked, 0); showWord();
+};
+
+function draw(fresh) {
+  const every = data.words.map(([name, branch, tree, says, level]) => ({ name, branch, tree, says, level }));
+  words = new Map(every.map((w) => [w.name, w])); base = new Map(data.foundation.map(([name, says]) => [name.split("(")[0], says]));
+  const built = every.filter((w) => w.level !== null), started = every.filter((w) => w.level === null), all = data.every.length;
+  $("#built").textContent = built.length.toLocaleString("en"); $("#started").textContent = started.length.toLocaleString("en"); $("#left").textContent = (all - every.length).toLocaleString("en");
+  $("#bar-built").style.width = `${Math.max(0.4, (built.length / all) * 100)}%`; $("#bar-started").style.width = `${(started.length / all) * 100}%`;
+  const row = (label, some) => el("div", { className: "level" }, el("span", { textContent: label }), el("div", {}, ...some.map((w) => { const node = el("button", { type: "button", className: `word${w.level === null ? " half" : ""}${fresh.has(w.name) ? " new" : ""}`, textContent: plain(w.name), title: w.says, onclick: () => pick(w.name) }); node.dataset.name = w.name; return node; })));
+  const top = Math.max(0, ...built.map((w) => w.level));
+  $("#levels").replaceChildren(...Array.from({ length: top }, (_, i) => row(String(i + 1), built.filter((w) => w.level === i + 1))), ...(started.length ? [row("…", started)] : []));
+  $("#foundation").replaceChildren(...data.foundation.map(([name, says]) => el("p", {}, el("b", { textContent: name }), says)));
+  $("#next").replaceChildren(...(data.missing.length ? data.missing.map(([name, n]) => el("span", { className: "part gone", textContent: plain(name), title: `needed by ${n}` })) : [el("p", { className: "soft", textContent: "Nothing at the moment." })]));
+  if (!words.has(picked)) picked = every[0].name;
+  showWord(); field();
+}
+
+function field(over) {
+  const canvas = $("#field"), wide = canvas.clientWidth, scale = devicePixelRatio || 1, step = wide < 600 ? 7 : 10, across = Math.floor(wide / step), q = $("#search").value.trim().toLowerCase();
+  const high = Math.ceil(data.every.length / across) * step;
+  canvas.width = wide * scale; canvas.height = high * scale; canvas.style.height = `${high}px`;
+  const pen = canvas.getContext("2d"); pen.scale(scale, scale);
+  dots = data.every.map((name, i) => ({ name, x: (i % across) * step, y: Math.floor(i / across) * step }));
+  for (const { name, x, y } of dots) {
+    const word = words.get(name), hit = q && plain(name).toLowerCase().includes(q);
+    pen.fillStyle = name === over || hit ? "#ffffff" : word ? (word.level === null ? "#e8c36a" : "#7dff8a") : "#263026";
+    pen.fillRect(x + 1, y + 1, step - 3, step - 3);
+  }
+  dots.step = step; dots.across = across;
+}
+const under = (e) => { const box = $("#field").getBoundingClientRect(), x = Math.floor((e.clientX - box.left) / dots.step), y = Math.floor((e.clientY - box.top) / dots.step); return x < dots.across ? dots[y * dots.across + x]?.name : undefined; };
+const tell = (name) => { const word = words.get(name); $("#name").textContent = name ? `${plain(name)}: ${word ? word.says : "no structure yet"}` : ""; };
+$("#field").onpointermove = (e) => { const name = under(e); tell(name); field(name); };
+$("#field").onclick = (e) => { const name = under(e); if (words.has(name)) { pick(name); $("#shown").scrollIntoView({ behavior: "smooth", block: "center" }); } };
+$("#search").oninput = () => { const q = $("#search").value.trim().toLowerCase(); field(); tell(q && data.every.find((name) => plain(name).toLowerCase() === q)); };
+addEventListener("resize", () => data && field());
+
+const ago = () => { if (!data) return; const m = Math.round((Date.now() - new Date(data.changed)) / 60000); $("#when").textContent = `Live. Last change ${m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 2880 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`}`; };
+async function load() {
+  try {
+    const answer = await fetch(`structure.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!answer.ok) throw new Error(answer.status);
+    const next = await answer.json();
+    $("#live").classList.remove("lost");
+    if (next.changed !== data?.changed) {
+      const before = new Set(data?.words.map(([name]) => name)), fresh = new Set(data ? next.words.map(([name]) => name).filter((name) => !before.has(name)) : []);
+      data = next; draw(fresh);
+    }
+    ago();
+  } catch { $("#live").classList.add("lost"); $("#when").textContent = "Can’t reach the latest version. Trying again."; }
+}
+load(); setInterval(load, 20000);
+</script>
+</body>
+</html>

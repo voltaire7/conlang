@@ -234,6 +234,7 @@ To add a word, put a line into `words/phrases.txt`, or give it lines of its own 
 | `axioms.py` | checks proofs, and proves sums |
 | `contradictions.py` | finds contradictions |
 | `translate.py`, `english.py`, `say.py` | translate, read the English, and write the signs |
+| `structure.py` | checks which words have a structure that goes down to the foundation (`english/structure.txt`), and updates the [live page](https://voltaire7.github.io/conlang/structure.html) that shows it |
 | `table.py` | draws the table of everything, and checks that nothing in it is explained by something that only comes later |
 | `vocabulary.py`, `agreement.py`, `doubt.py` | know the English words, notice wrong verbs such as "you am", and say where the translator could be wrong |
 | `sounds.py` | says how signs sound, and makes the voice for the website |
