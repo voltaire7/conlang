@@ -555,7 +555,7 @@ function lawOf(above, below, step) {
 }
 for (const group of new Set(data.axioms.map(([title]) => title))) {
   const some = data.axioms.filter(([title]) => title === group);
-  $("#axioms").append(el("details", {}, el("summary", { textContent: `${group} (${some.length})` }), el("div", { className: "lawbook" }, ...some.map(([, name, above, below]) => el("figure", {}, lawOf(above, below, 7), el("p", { textContent: name }))))));
+  $("#axioms").append(el("details", {}, el("summary", { textContent: `${group} (${some.length})` }), el("div", { className: "lawbook" }, ...some.map(([, name, above, below, forwards]) => el("figure", {}, lawOf(above, below, 7), el("p", { textContent: forwards ? `${name} (only forwards in time)` : name }))))));
 }
 $("#theorems").append(...data.theorems.map(([name, above, below, steps]) => el("figure", {}, lawOf(above, below, 9), el("p", {}, el("b", { textContent: name }), ` Proved in ${steps} ${steps === 1 ? "step" : "steps"}.`))));
 const proofs = Object.entries(data.sums);

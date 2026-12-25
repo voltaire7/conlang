@@ -43,7 +43,7 @@ SAID = [  # what the lines of a sentence say
 ]
 TURNS = [("wolf", "mother", "child", "prey"), ("big", "small", None, None), ("alive", "dead", None, None), ("father", None, None, "son")]  # mirrored, upside down, both
 WRONG = [  # steps that no proof may take
-    ("one one", "one"), ("one one", "4"), ("two", "one"), ("one", "one one"), ("across along", "along across"), ("less less", "more"), ("dog", "wolf"),
+    ("one one", "one"), ("one one", "4"), ("two", "one"), ("one", "one one"), ("across along", "along across"), ("less less", "more"), ("dog", "wolf"), ("heat", "colder"), ("near", "heat"),
 ]
 CLASHES = [  # part of what is said about it, or None
     ("The house is big. The house is small.", "big and small"),
@@ -55,6 +55,10 @@ CLASHES = [  # part of what is said about it, or None
     ("The dog is old. The cat is young.", None),
     ("The rich man is old.", None),
     ("The dog is bigger than the cat. The dog is older than the cat.", None),
+    ("The ice heats the fire. The fire is hotter than the ice.", "heat"),
+    ("The tea is as hot as the milk. The milk is hotter than the tea.", "at once"),
+    ("The fire heats the water. The water is colder than the fire.", None),
+    ("The milk is colder than the tea. The tea is hotter than the milk.", None),
 ]
 WRITTEN = [  # what each rule of the grammar gives
     ("The old man sleeps.", "old man sleep"),
@@ -127,12 +131,8 @@ def test_meanings(failures):
 
 def test_proofs(failures):
     """Every theorem holds, wrong steps are refused, and sums come out right."""
-    every = axioms.axioms()
-    for name, says, _, proof in axioms.theorems():
-        try:
-            axioms.check(every.read(says), proof, every.law)
-        except glyphs.Problem as problem:
-            failures.append(f"axioms: {name}: {problem}")
+    for name, _, steps in axioms.proved():
+        failures.expect(not isinstance(steps, glyphs.Problem), f"axioms: {name}: {steps}")
     for above, below in WRONG:
         try:
             axioms.chain([above, below])

@@ -388,6 +388,8 @@ class Say:
         elif verb == "exist" and c.there:
             core = ["exist"]
         else:
+            if verb == "heat" and (obj is None or obj.gap):  # the oven heats up
+                verb = "warm"
             name = before if before else ["self"] if self.is_self(c, obj) else [] if obj is None else self.thing(obj, True)
             if verb in FELT and c.subj is not None and c.subj.pron == "it":
                 core = self.row([*how, self.deed(verb)])
@@ -637,8 +639,11 @@ class Say:
                 if out[k] in ("few", "many", "less", "more"):
                     how = {"few": "less", "less": "less"}.get(out.pop(k), "more")
                     break
-            out.append(how)
-        return out
+            if out[-1:] and (warm := {"hot": "hotter", "warm": "hotter", "cold": "colder", "cool": "colder"}.get(out[-1])):
+                out[-1] = warm if how == "more" else {"hotter": "colder", "colder": "hotter"}[warm]
+            else:
+                out.append(how)
+        return ["as-hot" if sign == "hot" and out[k + 1:k + 2] == ["same"] else sign for k, sign in enumerate(out) if not (sign == "same" and k and out[k - 1] == "hot")]
 
     def hands(self, row):
         """Next to "give" stands who gets it, and then what they have: "king give woman have book".

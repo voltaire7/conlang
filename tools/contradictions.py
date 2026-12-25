@@ -10,6 +10,7 @@ Two sentences about the same thing contradict each other if
   - one is the other with "not" in it
   - both say what it is at one time, and the axioms make that impossible: big and small
   - they compare things in a circle: a is more than b, and b is more than a
+  - the laws of heat don't allow both: ice can't heat what is hotter
 
 What a sentence says holds until something happens to that thing.
 """
@@ -21,7 +22,7 @@ import glyphs
 import lines
 
 
-KINDS = ("Counting", "More and less", "The world")  # the axioms that say something about words
+KINDS = ("Counting", "More and less", "Life")  # the axioms that say something about words
 
 
 @cache
@@ -58,6 +59,25 @@ def exclude(one, two):
     return glyphs.mirror(glyphs.signs().shape[one]) == glyphs.signs().shape[two] and any(apart(a, b) for a in amount(one) for b in amount(two) if a != b)
 
 
+HEAT = {"hotter": "colder", "colder": "hotter", "as-hot": "as-hot<"}  # and how the other one of the two would put it
+
+
+@cache
+def against_heat(one, two):
+    """Whether two signs can't stand between the same two things, by the laws of heat."""
+    every, shape = axioms.axioms(), glyphs.signs().shape
+    some = tuple(law for name, law in every.law.items() if every.group[name.removesuffix(", mirrored")] == "Heat")
+    return lines.impossible([(shape[one],), (shape[two],)], some, 3) is True
+
+
+def warmth(row):
+    """What a sentence says about heat between two things: (the one, the sign, the other)."""
+    at = [k for k, sign in enumerate(row) if sign in HEAT or sign == "heat"]
+    if len(at) != 1 or any(glyphs.signs().is_between(sign) for k, sign in enumerate(row) if k != at[0]) or {"not", "if", "if>", "is-it-so", "was", "will-be", "can", "never"} & set(row):
+        return None
+    return tuple(row[:at[0]]), row[at[0]], tuple(row[at[0] + 1:])
+
+
 def is_word(sign):
     return not glyphs.signs().is_small(sign) and not glyphs.signs().is_between(sign)
 
@@ -74,7 +94,7 @@ def parts(row):
 
 def find(rows):
     """[(sentence, the other one, why)] for rows of signs."""
-    out, held, more, who = [], [], [], []
+    out, held, more, who, hot = [], [], [], [], []
     for n, row in enumerate(rows):
         first = next((k for k, sign in enumerate(row) if glyphs.signs().is_between(sign)), None)
         if first == 0 or first is None and len([sign for sign in row if is_word(sign)]) == 1 and len(row) < 3:  # it's still about the same one
@@ -100,6 +120,15 @@ def find(rows):
         else:  # something happens, so what was said of these things may be over
             met = {sign for sign in row if is_word(sign)}
             held = [(k, other) for k, other in held if not parts(other) or not met & set(other)]
+        if found := warmth(row):
+            for k, (a, sign, b) in hot:
+                same = sign if (a, b) == found[::2] else HEAT.get(sign) if (b, a) == found[::2] else None
+                if same is None and (b, a) == found[::2] and found[1] in HEAT:  # turn the other one around
+                    if against_heat(sign, HEAT[found[1]]):
+                        out.append((k, n, "heat only goes to what is colder"))
+                elif same and against_heat(same, found[1]):
+                    out.append((k, n, "heat only goes to what is colder" if "heat" in (same, found[1]) else "that can’t be so for the same two things at once"))
+            hot.append((n, found))
         for sign in ("more", "less"):  # a, how, more, b
             if row.count(sign) == 1 and not {"not", "if", "if>", "is-it-so", "was", "will-be"} & set(row) and 2 <= (at := row.index(sign)) < len(row) - 1:
                 a, how, b = tuple(row[:at - 1]), row[at - 1], tuple(row[at + 1:])

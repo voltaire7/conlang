@@ -28,7 +28,7 @@ def back(rows):
 
 class Axioms:
     def __init__(self):
-        self.phrase, self.law, self.text, self.group, title = {}, {}, {}, {}, ""
+        self.phrase, self.law, self.text, self.group, self.forwards, title = {}, {}, {}, {}, set(), ""
         for number, line in enumerate(AXIOMS.read_text().splitlines(), 1):
             if line.startswith("## "):
                 title = line[3:]
@@ -36,16 +36,19 @@ class Axioms:
                 name, colon, said = line.partition(": ")
                 if colon:
                     self.text[name], self.group[name] = said.strip(), title
+                    if "=>" in said:
+                        self.forwards.add(name)
+                        said = said.replace("=>", "->")
                     self.law[name] = self.read(said)
                 elif " = " in line:
                     name, _, row = line.partition(" = ")
-                    self.phrase[name] = tuple(glyphs.signs().shapes(row.split()))
+                    self.phrase[name] = (glyphs.shape_of(row),) if row[1:2] == "-" else tuple(glyphs.signs().shapes(row.split()))
                 else:
                     raise Problem(f"{AXIOMS.name} line {number}: expected 'name: above -> below'")
         self.written = dict(self.law)
         for name, law in self.written.items():
             image = tuple(tuple(map(back, side)) for side in law)
-            if set(map(frozenset, image)) != set(map(frozenset, law)):
+            if name not in self.forwards and tuple(map(set, image)) != tuple(map(set, law)):
                 self.law[name + ", mirrored"] = image
 
     def row(self, text):
@@ -148,6 +151,19 @@ def theorems():
     return out
 
 
+def proved():
+    """[(name, what it says, the steps of its proof, or a Problem)]. Each theorem may use the ones before it."""
+    laws, out = dict(axioms().law), []
+    for name, says, _, proof in theorems():
+        goal = axioms().read(says)
+        try:
+            out.append((name, says, check(goal, proof, laws)))
+            laws[name] = goal
+        except Problem as problem:
+            out.append((name, says, problem))
+    return out
+
+
 # ---- Sums ----
 
 NUMBER = {name: 2 ** k for k, name in enumerate(["one", "two", *(str(2 ** k) for k in range(2, 21))])}
@@ -237,12 +253,12 @@ def prove(text):
 
 def report():
     every, wrong = axioms(), []
-    print(f"{len(every.written)} axioms, and with their mirror images {len(every.law)}")
-    for name, says, _, proof in theorems():
-        try:
-            print(f"  proved in {check(every.read(says), proof, every.law)} steps: {name}")
-        except Problem as problem:
-            wrong.append(f"{name}: {problem}")
+    print(f"{len(every.written)} axioms, and with their mirror images {len(every.law)}. {len(every.forwards)} only hold forwards in time")
+    for name, _, steps in proved():
+        if isinstance(steps, Problem):
+            wrong.append(f"{name}: {steps}")
+        else:
+            print(f"  proved in {steps} {'step' if steps == 1 else 'steps'}: {name}")
     for text in ("1 + 1 = 2", "2 + 3 = 5", "7 + 5 = 12", "2 * 3 = 6", "3 * 4 = 12"):
         try:
             rows, _, right = prove(text)

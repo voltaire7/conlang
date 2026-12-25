@@ -5,9 +5,10 @@
 #
 # What stands below follows from what stands above, always. In what stands above, a comma is
 # "and". In what stands below, it's "or". Nothing below means never. On a page, a comma is an
-# empty cell. Every axiom also holds in the mirror, so its mirror image isn't written.
+# empty cell. Every axiom also holds in the mirror, where time runs backwards, so its mirror
+# image isn't written. Only the few with "=>" don't: they tell the past from the future.
 #
-# These signs of mathematics are too long for one glyph:
+# Some signs are longer than one glyph, and some have no word, so their lines stand here:
 
 across = step-a step-b<
 along = step-a step-c<
@@ -21,6 +22,9 @@ doubled-16 = step-c step-d<
 same-collection = set-a set-a<
 not-in-itself = set-a set-b<
 all-not-in-themselves = set-a set-c<
+whole-the-same = set-b set-b<
+held-it-before = 1-4 4-5 4-7 5-6 7-8 8-9
+was-in-it-before = 1-2 1-4 4-5 5-6 5-8
 
 ## Counting
 # One is "something goes in", two is "two things go in". In the mirror they come out again.
@@ -114,8 +118,33 @@ again: all-not-in-themselves -> all-not-in-themselves all-not-in-themselves
 only: in-collection all-not-in-themselves -> not-in-itself
 all: not-in-itself all-not-in-themselves -> in-collection all-not-in-themselves
 
-## The world
+## Matter
+# An amount is energy: what goes in brings some, and what comes out takes some along.
+nothing comes from nothing: mother -> held-it-before
+nothing comes from nowhere: child -> was-in-it-before
+nothing changes by itself: still -> zero, gain, loss
+nothing gets more by itself: still, less -> gain
+a portion is something: one -> gain
+what stays the same goes on: zero -> still
+
+## Heat
+# Whatever is as hot as something else is as hot as whatever that is as hot as. Physics calls
+# that its zeroth law. The two with "=>" are the second. The first is about the whole.
+heat has a temperature: heat -> hotter, as-hot, colder
+hotter still: hotter hotter -> hotter
+as hot as what's hotter: as-hot hotter -> hotter
+hotter than what's as hot: hotter as-hot -> hotter
+as hot as what's as hot: as-hot as-hot -> as-hot
+never hotter and colder: hotter, colder ->
+never hotter and as hot: hotter, as-hot ->
+never as hot and colder: as-hot, colder ->
+the whole stays the same: near, heat -> whole-the-same
+twice the same: whole-the-same whole-the-same -> whole-the-same
+heat goes to the colder one: hotter, near => heat
+heat never goes to the hotter one: colder, heat =>
+
+## Life
 alive goes on: alive -> still
 alive takes in: alive -> less
-goes on by taking or losing: still -> alive, dead
+life costs something: alive still => alive gain, alive dead
 stays lifeless: dead still -> dead dead

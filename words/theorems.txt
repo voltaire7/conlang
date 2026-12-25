@@ -5,7 +5,8 @@
 #   name of an axiom: the row that it gives
 #
 # "see" writes down what is there already. If an axiom has more than one lower row, each
-# is a case, and what follows further in belongs to it. An axiom that ends in never closes a case.
+# is a case, and what follows further in belongs to it. An axiom that ends in never closes a
+# case. A theorem can be used like an axiom in those that come after it.
 
 ## Two and one is one and two
 two one -> one two
@@ -59,12 +60,12 @@ either:
     in the same: in-collection
     not both!
 
-## A wolf that goes on takes in, or becomes lifeless and stays so
-wolf still still -> wolf alive still, wolf dead dead
-goes on by taking or losing:
-  case wolf alive still
-  case wolf dead still
-    stays lifeless: wolf dead dead
+## A wolf that lives on takes something in, or dies and stays dead
+wolf alive still still -> wolf alive gain still, wolf alive dead dead
+life costs something:
+  case wolf alive gain still
+  case wolf alive dead still
+    stays lifeless: wolf alive dead dead
 
 ## Every wolf takes something in
 wolf -> one
@@ -74,3 +75,42 @@ see one
 ## Every mother loses something
 mother -> one<
 see one<
+
+## No machine gives something and is the same afterwards
+one<, zero ->
+what takes in is more: more
+never the same!
+
+## What swings comes back to where it was
+one one< one< one -> zero
+one in, one out: zero one< one
+one out, one in: zero zero
+nothing twice: zero
+
+## Heat only goes to what is colder or as hot
+heat -> hotter, as-hot
+heat has a temperature:
+  case hotter
+  case as-hot
+  case colder
+    heat never goes to the hotter one!
+
+## Heat never reaches anything hotter, not even through something else
+heat heat, colder ->
+Heat only goes to what is colder or as hot:
+  case hotter heat
+    Heat only goes to what is colder or as hot:
+      case hotter hotter
+        hotter still: hotter
+        never hotter and colder!
+      case hotter as-hot
+        hotter than what's as hot: hotter
+        never hotter and colder!
+  case as-hot heat
+    Heat only goes to what is colder or as hot:
+      case as-hot hotter
+        as hot as what's hotter: hotter
+        never hotter and colder!
+      case as-hot as-hot
+        as hot as what's as hot: as-hot
+        never as hot and colder!

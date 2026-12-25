@@ -65,11 +65,11 @@ Most pages turn into something that no human has a use for.
 
 ## Words
 
-**A sign is the fewest lines that say a word.** There are 946 of them, in [`words/glyphs.txt`](words/glyphs.txt), and [drawn here](pictures/glyphs.svg). A glyph that contains the lines of a word says that word too, and something more. That's so for more than 5,000 other glyphs. The rest are things that we don't have a word for.
+**A sign is the fewest lines that say a word.** There are 952 of them, in [`words/glyphs.txt`](words/glyphs.txt), and [drawn here](pictures/glyphs.svg). A glyph that contains the lines of a word says that word too, and something more. That's so for more than 5,000 other glyphs. The rest are things that we don't have a word for.
 
 **The lines are true but vague.** *Wolf* is whatever takes in something that went on by itself, so a spider is one too. Latis is oligosynthetic: it describes, and doesn't have an exact sign for everything.
 
-**The other 7,578 words are phrases** of a few signs. Each one narrows the ones after it, and the last one says what it is: a telescope is a *far see tool*. They're in [`words/phrases.txt`](words/phrases.txt).
+**The other 7,577 words are phrases** of a few signs. Each one narrows the ones after it, and the last one says what it is: a telescope is a *far see tool*. They're in [`words/phrases.txt`](words/phrases.txt).
 
 **Everything is a noun.** *Move* is *movement*, and *happy* is *happiness*.
 
@@ -91,7 +91,7 @@ A text is one big grid, filled from side to side. There's no space between glyph
 |---|---|---|
 | wolf | one | every wolf takes something in |
 | less *and* more | | nothing is less and more at once |
-| still | alive *or* dead | what goes on takes in or loses |
+| still | zero *or* gain *or* loss | what goes on stays the same, takes something in, or loses something |
 
 For a proof you may do two things: write what is already drawn, and use a law. A program checks every step from the shapes alone.
 
@@ -101,13 +101,27 @@ For a proof you may do two things: write what is already drawn, and use a law. A
 | 2 × 3 = 6 | 19 |
 | Every number is even or odd | 12 |
 | There is no collection of everything that isn't in itself (Russell's paradox) | 14 |
-| A wolf that goes on takes in, or becomes lifeless and stays so | 2 |
+| No machine gives something and is the same afterwards | 2 |
+| Heat never reaches anything hotter, not even through something else | 11 |
+| A wolf that lives on takes something in, or dies and stays dead | 2 |
 
-**The axioms aren't part of the language.** They're texts written in it, in [`words/axioms.txt`](words/axioms.txt), and [drawn here](pictures/axioms.svg). Anyone who prefers another foundation writes another page. There are 78, for counting, multiplying, more and less, any number, collections, and a little about the world. Every axiom also holds in the mirror. From "what's lifeless stays lifeless" follows that what's alive was alive before.
+**The axioms aren't part of the language.** They're texts written in it, in [`words/axioms.txt`](words/axioms.txt), and [drawn here](pictures/axioms.svg). Anyone who prefers another foundation writes another page. There are 96: for counting, multiplying, more and less, any number, collections, matter, heat and life. Almost every axiom also holds in the mirror. From "what's lifeless stays lifeless" follows that what's alive was alive before.
+
+## Physics
+
+An amount is energy: what goes in brings some along, and *one* is a portion of it. The physics is a page of axioms on top of the mathematics:
+
+- **Nothing comes from nothing.** What comes out of something was in it before. In the mirror: what goes in is in it afterwards.
+- **Nothing changes by itself.** What goes on stays the same, takes something in, or loses something. What has more than before took something in.
+- **The whole stays the same** when heat goes from one part of it to another.
+- **What is as hot as something else** is as hot as whatever that is as hot as.
+- **Heat goes from the hotter one to the colder one**, if they're near each other, and never the other way.
+
+**Only heat knows the future from the past.** In the mirror, time runs backwards, and nearly every axiom still holds there. The laws of heat don't. The glyph for *heat* is its own mirror image, but *hotter* turns into *colder*, so in the mirror heat would flow from cold to hot. It's the same in real physics, and Carlo Rovelli's *The Order of Time* is about that. A third axiom only holds forwards as well: what lives on has to take something in, or it dies.
 
 ## Contradictions
 
-Nobody lists any opposites. Two sentences contradict each other if one is the other with *not* in it, if they compare things in a circle, or if they say the same change the other way round and the axioms exclude that. *Big* and *small* are mirror images, one takes something in and the other loses it, and nothing can be more and less at once.
+Nobody lists any opposites. Two sentences contradict each other if one is the other with *not* in it, if they compare things in a circle, if the laws of heat don't allow both, or if they say the same change the other way round and the axioms exclude that. *Big* and *small* are mirror images, one takes something in and the other loses it, and nothing can be more and less at once.
 
 ```
 tools/contradictions.py "The house is big. The house is small."
@@ -158,7 +172,7 @@ To add a word, put a line into `words/phrases.txt`, or give it lines of its own 
 - **The words were chosen.** Which lines go with which English word was decided by the AI that made this version, and so were the axioms. What the lines say, what turns into what and what follows from the axioms is worked out by programs.
 - **The deeper signs of mathematics get their meaning from axioms**, and not from their lines, as in other mathematics.
 - **No complete foundation is written out yet**, such as all of Peano's arithmetic or set theory.
-- **There's hardly any physics yet:** nothing about energy, forces or heat.
+- **The physics is only a beginning.** There's nothing about forces, light or gravity, and nothing with numbers from measurements. Amounts and temperatures are only compared.
 - **It only finds some contradictions.** It doesn't know that a stone can't sing.
 - **Texts repeat some signs**, such as *have* and *belong*, and proofs repeat many.
 - **No person has read or heard it yet.**
