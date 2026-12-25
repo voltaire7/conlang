@@ -1,106 +1,119 @@
-# The structure of every word, before any glyph. In plain English, without any Latis.
+# What every word means, in a few plain English words, before any glyph. Without any Latis.
 #
-#   word = operation(part, part): the same thing as a sentence
+#   word = definition | shorthand, or another definition
+# The same definition can stand under several words: "three dimensions" can be space, but
+# also colour or size. The context decides, or a longer definition.
 #
-# A part is a word, a number, or another operation. A word is built when its structure goes
-# all the way down to the foundation. tools/structure.py checks that and updates the page.
+#   word was = what people used to think | until when
 #
-#   word was = operation(part): what people used to think | until when
+# Every word in a definition has a definition too, down to the foundation. Those in SMALL in
+# tools/structure.py, such as "of" and "with", only join the others.
 
 ## Foundation
-thing: something, and nothing else is said about it
-many(x): any number of x
-one(x): one x out of many
-next(x): the step from one x to the one beside it
-each(x, y): for every x, a y
-at(x, y): what x has for this y
-together(x, y): made of x and y
-both(x, y): something that is x and is also y
-with(x, y): an x that has y
-opposite(x): x the other way round
-turn(x): a change of x that nobody can see
-kept(x): what stays the same when x happens
-least(x): the smallest step that x can take
+number: how many
+real: without gaps
+dimension: a way to differ
+point: without a size
+same: no difference
+opposite: the other way round
+less: a smaller number
+more: a larger number
+smallest: nothing is less
+change: different than before
+repeat: the same again
+direction: where to
 
 ## Mathematics
-number = many(next(thing)): how many steps you have gone
-line = each(number, thing): one number tells you where you are
-circle = turn(many(next(thing))): many steps, and then nothing has changed
-triple = together(circle, circle, circle): three circles taken as one
+line = one real dimension | one dimension
+plane = two real dimensions | two dimensions
+curve = line with changing direction
+circle = points at the same distance from one point
+symmetry = change to the same
+positive = more than zero
+negative = less than zero
 
 ## Space and time
-space = each(together(number, number, number), thing): three numbers tell you where you are: along, across and up
-time = opposite(line): a line that counts with the opposite sign
-space-time = together(space, time): four numbers tell you where and when you are
-place = one(space): one point of space
-moment = one(time): one point of time
-event = one(space-time): one place at one moment
-distance = many(next(place)): how many steps two places are apart
-duration = many(next(moment)): how many steps two moments are apart
-change = each(moment, thing): for every moment, how something is
-motion = each(moment, place): for every moment, a place
-rest = opposite(motion): the opposite of motion
-speed = each(duration, distance): for every duration, a distance
-cycle = turn(duration): a duration after which nothing looks different
-wave = each(place, cycle): at every place, a cycle
+space = three real dimensions | three dimensions
+time = one opposite dimension | one dimension
+space-time = space and time | four dimensions
+place = point in space
+moment = point in time
+event = point in space-time | place and moment
+distance = number between two places
+duration = number between two moments
+motion = change of place
+rest = zero motion
+speed = distance per duration
+size = distance in three dimensions | three dimensions
+cycle = repeating change
+wave = moving cycle
+moving = in motion
 
-## Fields
-field = each(event, thing): for every event, a value
-particle = least(field): the smallest step of a field
-electromagnetic-field = each(event, next(turn(circle))): for every event, how the circle turns on the way to the next
-photon = least(electromagnetic-field): the smallest step of the electromagnetic field
-gravity = each(event, next(turn(space-time))): for every event, how space-time itself turns on the way to the next
-strong-force = each(event, next(turn(triple))): for every event, how three circles turn into each other on the way to the next
-gluon = least(strong-force): the smallest step of the strong force
-
-## What is kept
-energy = kept(next(moment)): what stays the same from one moment to the next
-momentum = kept(next(place)): what stays the same from one place to the next
-spin = kept(turn(space)): what stays the same when space is turned
-charge = kept(turn(circle)): what stays the same when the circle is turned
-colour-charge = kept(turn(triple)): what stays the same when three circles are turned into each other
-mass = at(energy, rest): the energy of what is at rest
-force = each(moment, next(thing)): for every moment, a step of something
-push = each(moment, next(momentum)): for every moment, a step of momentum
-interaction = each(event, next(turn(thing))): for every event, how something turns on the way to the next
+## Energy
+conserved = same after a change
+energy = number conserved over time
+momentum = number conserved over space
+charge = number conserved over a circle
+mass = energy at rest
+force = change of motion | change
+field = number at every event
+quantum = smallest change
+particle = quantum of a field
+interaction = field of a symmetry
+electromagnetic-field = field of circle symmetry
+photon = quantum of the electromagnetic-field
+colour = photon energy in three dimensions | three dimensions
+strong-force = field of three circle symmetry
+gluon = quantum of the strong-force
+gravity = curve of space-time
 
 ## Matter
-electron = with(particle, together(mass, opposite(charge))): a particle with mass and a negative charge
-positron = opposite(electron): the electron the other way round
-quark = with(particle, together(mass, charge, colour-charge)): a particle that also feels the strong force
-proton = together(quark, quark, quark, charge): three quarks, with one charge left over
-neutron = together(quark, quark, quark): three quarks whose charges cancel
-nucleus = together(many(proton), many(neutron)): protons and neutrons taken as one
-atom = together(nucleus, many(electron)): a nucleus and its electrons
-element = each(number, atom): for every number of protons, an atom
-classical-element = each(number, matter): earth, water, air and fire, and the fifth for the sky
-hydrogen = at(element, 1): the first element
-boron = at(element, 5): the fifth element of the periodic table
-aether = at(classical-element, 5): the fifth element of Aristotle and the Renaissance
-carbon = at(element, 6): the sixth element
-oxygen = at(element, 8): the eighth element
-molecule = together(atom, many(atom)): atoms taken as one
-water = together(hydrogen, hydrogen, oxygen): two hydrogen atoms and one oxygen atom
-matter = many(atom): any number of atoms
-crystal = turn(next(atom)): a step to the next atom, and nobody can see a difference
-diamond = both(crystal, carbon): a crystal that is carbon
+electron = particle with mass and negative charge | negative point
+positron = opposite electron
+quark = particle with mass, charge and strong-force
+proton = three quarks with positive charge | positive point
+neutron = three quarks with zero charge
+nucleus = protons and neutrons
+atom = nucleus with electrons
+element = atoms with the same number of protons
+hydrogen = atom with one proton
+boron = atom with five protons | fifth element
+aether = matter of the sky | fifth element
+carbon = atom with six protons | sixth element
+oxygen = atom with eight protons | eighth element
+molecule = atoms with the same electrons
+water = two hydrogen and one oxygen
+matter = many atoms
+many = more than one
+crystal = atoms repeating in space
+diamond = carbon crystal | hardest transparent stone | wedding ring stone
 
 ## Heat
-heat = at(energy, many(motion)): the energy of many motions at once
-temperature = each(particle, energy): for every particle, how much energy
-entropy = many(turn(heat)): in how many ways heat could be arranged, and nobody could see it
+heat = energy of many motions
+temperature = heat per particle
+state = place and motion of every particle
+entropy = number of states with the same energy
+
+## World
+star = many atoms in one place, with fusing nucleus
+fusing = many nucleus to one
+planet = matter in a cycle around a star
+sky = space around a planet
 
 ## Life
-life = both(matter, opposite(entropy)): matter that works against entropy
-cell = least(life): the smallest step of life
-death = opposite(life): the opposite of life
-animal = with(life, together(motion, eating)): life that moves and eats
-wolf = with(animal, together(hunting, pack)): an animal that hunts in a pack
+life = matter against entropy
+cell = smallest life
+death = opposite of life
+eat = change of matter to life
+animal = life that eats
+hunt = motion after an animal, to eat
+pack = many animals
+wolf = animal that hunts in packs
 
 ## What people used to think
-# These descriptions still say something. They only don't fit the thing that has the name now.
-atom was = least(matter): the smallest step of matter, which nobody can split | until the electron was found in 1897
-time was = line: a line like any other, the same for everybody | until 1905
-mass was = kept(change): what stays the same, whatever changes | until 1905, when it turned out to be energy
-gravity was = one(push): one of the forces, pulling across empty space | until 1915
-heat was = together(matter, motion): a stuff that flows from hot things into cold ones | until the middle of the 19th century
+atom was = smallest matter | until the electron was found in 1897
+time was = one real dimension, the same everywhere | until 1905
+mass was = number conserved over every change | until 1905
+gravity was = force between masses | until 1915
+heat was = moving matter | until the middle of the 19th century
+element was = earth, water, air or fire, and the fifth for the sky | until modern chemistry

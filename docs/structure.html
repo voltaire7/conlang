@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The structure of every word</title>
+<title>What every word means</title>
 <link rel="icon" href="icon.svg">
 <style>
 :root { --bg: #0b0d0b; --lift: #121612; --ink: #7dff8a; --text: #e6ebe2; --soft: #929c90; --rule: #263026; --dim: #1d241d; --half: #e8c36a; color-scheme: dark; --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -40,19 +40,14 @@ button { cursor: pointer; }
 @keyframes new { 0%, 60% { box-shadow: 0 0 0 4px #7dff8a66; } }
 .shown { position: sticky; top: 18px; margin-top: 18px; padding: 26px; border: 1px solid var(--rule); border-radius: 16px; background: var(--lift); max-height: calc(100vh - 36px); overflow: auto; }
 .shown h3 { margin: 0; font-weight: 400; font-style: italic; font-size: 40px; line-height: 1.1; }
-.shown > p { margin: 8px 0 20px; color: var(--soft); }
-.box { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 7px 8px; padding: 8px 11px; border: 1px solid #38503a; border-radius: 10px; background: #7dff8a08; vertical-align: top; max-width: 100%; }
-.box > em { font: 15px var(--sans); color: var(--ink); }
-.part { padding: 3px 10px; border-radius: 7px; border: 1px solid var(--rule); background: var(--bg); }
-button.part::after { content: " +"; color: var(--ink); }
-button.part:hover { border-color: var(--ink); }
-.part.base { color: var(--soft); border-style: dashed; } .part.gone { color: var(--half); border-color: #6b5a2e; } .part.gone::after { content: " ?"; }
-.open { display: inline-flex; flex-direction: column; gap: 6px; padding: 6px 8px 8px; border: 1px dashed var(--rule); border-radius: 10px; max-width: 100%; }
-.open > button { font-style: italic; color: var(--soft); } .open > button::after { content: " –"; color: var(--ink); }
-#shown-kinds p { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 18px; } #shown-kinds span { width: 100%; font: 14px var(--sans); color: var(--soft); }
-.former { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--rule); } .former h4 { margin: 0; font: 14px var(--sans); color: var(--half); } .former p { margin: 4px 0 12px; } .former .soft { margin: 10px 0 0; font-size: 15px; }
-.former .box { border-color: #6b5a2e; background: #e8c36a08; } .former .box > em { color: var(--half); }
-.does { display: flex; gap: 20px; margin-top: 18px; font: 14px var(--sans); color: var(--ink); }
+#shown-tree { margin-top: 10px; }
+.said { font-size: 27px; line-height: 1.4; } .said button { border-bottom: 1px solid #38503a; } .said button:hover, .said .on { color: var(--ink); border-color: var(--ink); } .said .gone { color: var(--half); }
+.below { margin: 10px 0 4px; padding-left: 18px; border-left: 1px solid #38503a; display: grid; gap: 12px; } .below b { font: 14px var(--sans); color: var(--ink); } .below .said { font-size: 20px; }
+.means { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 8px !important; font: 14px var(--sans); color: var(--soft); }
+.or { margin-top: 14px; } .or > span { font: 14px var(--sans); color: var(--soft); } .or .said { font-size: 22px; }
+.former { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--rule); } .former h4 { margin: 0 0 4px; font: 14px var(--sans); color: var(--half); } .former .said { font-size: 22px; } .former .soft { margin-top: 6px; font-size: 15px; } .below .said.soft, .shown .said.soft { margin: 0; font-size: 20px; }
+.gone { color: var(--half); }
+#next .gone { padding: 2px 10px; border: 1px solid #6b5a2e; border-radius: 7px; }
 .base-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); margin-top: 16px; gap: 0 40px; }
 .base-list p { padding: 9px 0; border-top: 1px solid var(--rule); color: var(--soft); } .base-list b { font-weight: 400; color: var(--ink); margin-right: 8px; }
 #next { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
@@ -66,32 +61,32 @@ button.part:hover { border-color: var(--ink); }
 <body>
 <main>
   <p class="live" id="live"><i></i><span id="when" role="status">Loading</span></p>
-  <h1>The structure of every word</h1>
+  <h1>What every word means</h1>
   <div class="count">
-    <p><b id="built">0</b>built down to the foundation</p>
-    <p class="half"><b id="started">0</b>started, with parts missing</p>
+    <p><b id="built">0</b>explained down to the foundation</p>
+    <p class="half"><b id="started">0</b>started, with words missing</p>
     <p class="none"><b id="left">0</b>not started</p>
   </div>
   <div class="bar" aria-hidden="true"><span id="bar-built"></span><span id="bar-started"></span></div>
 
   <h2>What is built</h2>
-  <p class="soft">Each level only uses the levels above it. Pick a word and read its boxes from left to right. Tap a word with a + to see what’s inside.</p>
+  <p class="soft">Each level only uses the levels above it. Pick a word. Every word in its definition can be tapped, down to the foundation.</p>
   <div class="two">
     <div class="levels" id="levels"></div>
-    <div class="shown" id="shown"><h3 id="shown-name"></h3><p id="shown-says"></p><div id="shown-tree"></div><div id="shown-kinds"></div><div id="shown-former"></div><p class="does"><button type="button" id="all">Open everything</button><button type="button" id="none">Close everything</button></p></div>
+    <div class="shown" id="shown"><h3 id="shown-name"></h3><div id="shown-tree"></div><div id="shown-former"></div></div>
   </div>
 
   <h2>What is missing next</h2>
-  <p class="soft">Parts that a started word needs, and that have no structure yet.</p>
+  <p class="soft">Words that a definition uses, and that have none yet.</p>
   <div id="next"></div>
 
   <h2>The foundation</h2>
-  <p class="soft">Everything above is made of these. None of them is final.</p>
+  <p class="soft">Every definition ends at these. None of them is final.</p>
   <div class="base-list" id="foundation"></div>
 
   <h2>Every word</h2>
   <p class="soft">One dot for each word. Bright is built, yellow is started.</p>
-  <input id="search" type="search" placeholder="Find a word" aria-label="Find a word">
+  <input id="search" type="search" placeholder="Find a word or a phrase" aria-label="Find a word or a phrase">
   <canvas id="field" role="img" aria-label="One dot for each word"></canvas>
   <p id="name" class="soft"></p>
 </main>
@@ -100,42 +95,40 @@ const $ = (s) => document.querySelector(s), el = (tag, told = {}, ...inside) => 
 const plain = (name) => name.replace(/-/g, " ");
 let data, words, base, picked = decodeURIComponent(location.hash.slice(1)) || "photon", open = new Set(), dots = [];
 
-const partsOf = (tree) => (typeof tree === "string" ? [tree] : tree.slice(1).flatMap(partsOf));
-/** A structure as boxes. A finished word is one box, and opens into what it's made of. */
-function boxes(tree, path) {
-  if (typeof tree !== "string") return el("div", { className: "box", title: base.get(tree[0]) }, ...tree.slice(1).flatMap((one, i) => [SAID[tree[0]][Math.min(i, 1)], boxes(one, `${path}/${i}`)].map((some) => (typeof some === "string" ? el("em", { textContent: some }) : some))).filter((node) => node.textContent), ...(AFTER[tree[0]] ? [el("em", { textContent: AFTER[tree[0]] })] : []));
-  if (base.has(tree) || /^\d+$/.test(tree)) return el("span", { className: "part base", textContent: tree === "thing" ? "something" : tree, title: base.get(tree) ?? "a number" });
-  const word = words.get(tree), turn = () => { open.has(path) ? open.delete(path) : open.add(path); showWord(); };
-  if (!word) return el("span", { className: "part gone", textContent: plain(tree), title: "no structure yet" });
-  if (!open.has(path)) return el("button", { type: "button", className: "part", textContent: plain(tree), title: word.says, onclick: turn });
-  return el("div", { className: "open" }, el("button", { type: "button", textContent: plain(tree), title: word.says, onclick: turn }), boxes(word.tree, path));
+let small, numbers;
+/** The word that a form belongs to: dimensions, changing, repeating. */
+const known = (word) => [word, word.replace(/s$/, ""), word.replace(/es$/, ""), word.replace(/ing$/, ""), word.replace(/ing$/, "e")].find((one) => words.has(one) || base.has(one) || numbers.has(one)) ?? word;
+/** The other words that a definition can mean. */
+function alsoMeans(text, name) {
+  const others = [...words.values()].filter((w) => w.name !== name && [w.says, ...w.also].some((one) => one.toLowerCase() === text.toLowerCase()));
+  return others.length ? el("p", { className: "means" }, "This can also mean ", ...others.map((w) => el("button", { type: "button", className: "word", textContent: plain(w.name), onclick: () => pick(w.name) }))) : "";
 }
-// What stands before each part, so that the boxes read as a sentence, and what stands after the last one.
-const SAID = { many: ["any number of"], one: ["one out of"], next: ["a step from one"], each: ["for every", "there is"], together: ["", "and"], both: ["", "that is also"], with: ["", "that has"], at: ["", "at"], opposite: ["the opposite of"], turn: ["a turn of"], kept: ["what stays the same after"], least: ["the smallest step of"] };
-const AFTER = { next: "to the next", turn: "that nobody can see" };
-
+/** A definition with its words as buttons. A tap on one shows what that word means below it. */
+function sentence(text, path) {
+  const line = el("p", { className: "said" }), below = el("div", { className: "below" });
+  text.split(/([A-Za-z-]+)/).forEach((part, i) => {
+    const word = part.toLowerCase(), name = known(word), at = `${path}/${i}`;
+    if (i % 2 === 0 || small.has(word) || numbers.has(word)) return line.append(part);
+    if (!words.has(name) && !base.has(name)) return line.append(el("span", { className: "gone", textContent: part, title: "no definition yet" }));
+    line.append(el("button", { type: "button", className: open.has(at) ? "on" : "", textContent: plain(part), onclick: () => { open.has(at) ? open.delete(at) : open.add(at); showWord(); } }));
+    if (open.has(at)) below.append(el("div", {}, el("b", { textContent: plain(name) }), words.has(name) ? sentence(words.get(name).says, at) : el("p", { className: "said soft", textContent: base.get(name) })));
+  });
+  return below.childNodes.length ? el("div", {}, line, below) : line;
+}
 function showWord() {
   const word = words.get(picked);
   if (!word) return;
   $("#shown-name").textContent = plain(word.name);
-  $("#shown-says").textContent = word.says;
-  $("#shown-tree").replaceChildren(boxes(word.tree, word.name));
-  const row = (label, names) => names.length ? [el("p", {}, el("span", { textContent: label }), ...names.map((name) => el("button", { type: "button", className: "word", textContent: plain(name), title: words.get(name).says, onclick: () => pick(name) })))] : [];
-  $("#shown-kinds").replaceChildren(...row("The same with less said", data.general?.[picked] ?? []), ...row("The same with more said", Object.keys(data.general ?? {}).filter((name) => data.general[name].includes(picked))));
-  $("#shown-former").replaceChildren(...(data.former ?? []).filter(([name]) => name === picked).map(([name, tree, says, until], i) => el("div", { className: "former" }, el("h4", { textContent: "What people used to think" }), el("p", { textContent: says }), boxes(tree, `was ${name} ${i}`), el("p", { className: "soft", textContent: until }))));
-  const uses = new Set(partsOf(word.tree));
+  $("#shown-tree").replaceChildren(sentence(word.says, word.name), alsoMeans(word.says, word.name), ...word.also.map((one, i) => el("div", { className: "or" }, el("span", { textContent: "or" }), sentence(one, `${word.name} ${i}`), alsoMeans(one, word.name))));
+  $("#shown-former").replaceChildren(...data.former.filter(([name]) => name === picked).map(([name, says, until], i) => el("div", { className: "former" }, el("h4", { textContent: "What people used to think" }), sentence(says, `was ${name} ${i}`), el("p", { className: "soft", textContent: until }))));
+  const uses = new Set(word.says.toLowerCase().match(/[a-z-]+/g).map(known));
   document.querySelectorAll("#levels .word").forEach((node) => { node.setAttribute("aria-pressed", String(node.dataset.name === picked)); node.classList.toggle("uses", uses.has(node.dataset.name)); });
 }
 function pick(name) { picked = name; open = new Set(); history.replaceState(null, "", `#${encodeURIComponent(name)}`); showWord(); }
-$("#none").onclick = () => { open = new Set(); showWord(); };
-$("#all").onclick = () => {
-  const go = (tree, path, deep) => { if (typeof tree !== "string") return tree.slice(1).forEach((one, i) => go(one, `${path}/${i}`, deep)); if (words.has(tree) && deep < 12 && open.size < 400) { open.add(path); go(words.get(tree).tree, path, deep + 1); } };
-  open = new Set(); go(words.get(picked).tree, picked, 0); showWord();
-};
 
 function draw(fresh) {
-  const every = data.words.map(([name, branch, tree, says, level]) => ({ name, branch, tree, says, level }));
-  words = new Map(every.map((w) => [w.name, w])); base = new Map(data.foundation.map(([name, says]) => [name.split("(")[0], says]));
+  const every = data.words.map(([name, branch, [says, ...also], level]) => ({ name, branch, says, also, level }));
+  words = new Map(every.map((w) => [w.name, w])); base = new Map(data.foundation); small = new Set(data.small); numbers = new Set(data.numbers);
   const built = every.filter((w) => w.level !== null), started = every.filter((w) => w.level === null), all = data.every.length;
   $("#built").textContent = built.length.toLocaleString("en"); $("#started").textContent = started.length.toLocaleString("en"); $("#left").textContent = (all - every.length).toLocaleString("en");
   $("#bar-built").style.width = `${Math.max(0.4, (built.length / all) * 100)}%`; $("#bar-started").style.width = `${(started.length / all) * 100}%`;
@@ -143,7 +136,7 @@ function draw(fresh) {
   const top = Math.max(0, ...built.map((w) => w.level));
   $("#levels").replaceChildren(...Array.from({ length: top }, (_, i) => row(String(i + 1), built.filter((w) => w.level === i + 1))), ...(started.length ? [row("…", started)] : []));
   $("#foundation").replaceChildren(...data.foundation.map(([name, says]) => el("p", {}, el("b", { textContent: name }), says)));
-  $("#next").replaceChildren(...(data.missing.length ? data.missing.map(([name, n]) => el("span", { className: "part gone", textContent: plain(name), title: `needed by ${n}` })) : [el("p", { className: "soft", textContent: "Nothing at the moment." })]));
+  $("#next").replaceChildren(...(data.missing.length ? data.missing.map(([name, n]) => el("span", { className: "gone", textContent: plain(name), title: `needed by ${n}` })) : [el("p", { className: "soft", textContent: "Nothing at the moment." })]));
   if (!words.has(picked)) picked = every[0].name;
   showWord(); field();
 }
@@ -162,10 +155,14 @@ function field(over) {
   dots.step = step; dots.across = across;
 }
 const under = (e) => { const box = $("#field").getBoundingClientRect(), x = Math.floor((e.clientX - box.left) / dots.step), y = Math.floor((e.clientY - box.top) / dots.step); return x < dots.across ? dots[y * dots.across + x]?.name : undefined; };
-const tell = (name) => { const word = words.get(name); $("#name").textContent = name ? `${plain(name)}: ${word ? word.says : "no structure yet"}` : ""; };
+const tell = (name) => { const word = words.get(name); $("#name").textContent = name ? `${plain(name)}: ${word ? word.says : "no definition yet"}` : ""; };
 $("#field").onpointermove = (e) => { const name = under(e); tell(name); field(name); };
 $("#field").onclick = (e) => { const name = under(e); if (words.has(name)) { pick(name); $("#shown").scrollIntoView({ behavior: "smooth", block: "center" }); } };
-$("#search").oninput = () => { const q = $("#search").value.trim().toLowerCase(); field(); tell(q && data.every.find((name) => plain(name).toLowerCase() === q)); };
+$("#search").oninput = () => { const q = $("#search").value.trim().toLowerCase(); field();
+  const mean = q.length > 2 ? [...words.values()].filter((w) => [w.says, ...w.also].some((one) => ` ${plain(one).toLowerCase()} `.includes(` ${q} `))) : [];
+  if (!mean.length) return tell(q && data.every.find((name) => plain(name).toLowerCase() === q));
+  $("#name").replaceChildren(el("span", { className: "means" }, `“${q}” is in the definition of `, ...mean.map((w) => el("button", { type: "button", className: "word", textContent: plain(w.name), title: w.says, onclick: () => { pick(w.name); $("#shown").scrollIntoView({ behavior: "smooth", block: "center" }); } }))));
+};
 addEventListener("resize", () => data && field());
 
 const ago = () => { if (!data) return; const m = Math.round((Date.now() - new Date(data.changed)) / 60000); $("#when").textContent = `Live. Last change ${m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 2880 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`}`; };
