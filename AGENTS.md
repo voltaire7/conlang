@@ -29,7 +29,7 @@ It's fine if accelerando has the same glyph. Anything that draws glyphs must che
 
 ## Keep the root folder empty
 
-Only `README.md`, `AGENTS.md` and `run-website.command` are in `/`. Programs go in `tools/`, the language in `words/`, English in `english/`, drawings in `pictures/`. `docs/` is the website, and GitHub needs that name.
+Only `README.md` and `AGENTS.md` are in `/`. Programs go in `tools/`, the language in `words/`, English in `english/`, drawings in `pictures/`. `docs/` is the website, and GitHub needs that name.
 
 ## Commit and push yourself, as you see fit
 

@@ -1,3 +1,32 @@
+# The house by the sea
+house near sea | The house is near the sea.
+old man and child in> house | An old man and a child live in it.
+fire burn wood | The fire burns the wood.
+wolf hunt sheep | Outside, a wolf hunts a sheep.
+child fear wolf | The child fears the wolf.
+dog eat meat | The dog eats its meat.
+child listen man | The child listens to the old man.
+child see moon | It looks at the moon.
+snow melt | The snow melts.
+child grow | The child grows.
+father sell friend have boat | Its father sells his boat to a friend.
+man tired | The old man grows tired.
+man dead | Then he is dead.
+child remember man | The child remembers him.
+wind break window | The wind breaks the windows.
+sea take house | The sea takes the house.
+moon stay | The moon stays.
+
+# A page that turns
+baby low bicycle | The baby is lower than the bicycle.
+wolf kick door | The wolf kicks the door.
+tower high kitchen | The tower is higher than the kitchen.
+
+# The page, turned
+car full wheat | The car is full of wheat.
+family kill wolf | The family kills the wolf.
+boat knock< mountain | The boat is struck by the mountain.
+
 # The machine in the house
 far time old man alive in> sea near house | Long ago, an old man lived in a house by the sea.
 have machine can think | He had a machine that could think.
@@ -18,12 +47,12 @@ all hundred year machine wait man | For a hundred years, the machine waited for 
 then sea take house | Then the sea took the house.
 light in> machine end | The light in the machine went out.
 none see | Nobody saw it.
-all big than alive | Everything is bigger than what's alive.
+all big alive | Everything is bigger than what's alive.
 
 # Everyday sentences
-small dog old than big cat | The small dog is older than the big cat.
-if> you hungry you can take bread from> table | If you're hungry, you can take bread from the table.
-who give this letter to> you | Who gave you this letter?
+small dog old big cat | The small dog is older than the big cat.
+if> you hungry you can take have bread from> table | If you're hungry, you can take bread from the table.
+who give you have this letter | Who gave you this letter?
 today mother not can come because> must work | Mother can't come today, because she has to work.
 you must not open door | You mustn't open the door.
 you not must open door | You don't have to open the door.
@@ -63,10 +92,10 @@ sun day | a sunny day
 
 # Who does it, and who it's done to
 dog bite man | The dog bit the man.
-man bite by dog | The man was bitten by the dog.
-man bite by | The man was bitten.
-bread make by you | the bread that you made
-I eat bread make by you | I eat the bread that you made.
+man bite< dog | The man was bitten by the dog.
+man bite< | The man was bitten.
+bread make< you | the bread that you made
+I eat bread make< you | I eat the bread that you made.
 mouse fear cat eat fish | The cat that the mouse fears ate the fish.
 
 # Vague or exact about time
@@ -74,6 +103,6 @@ man laugh | He laughs, he laughed, he will laugh.
 man was laugh | The man laughed.
 man is laugh | The man is laughing.
 man will-be laugh | The man will laugh.
-man was want sell house | The man wanted to sell the house.
+man was want sell have house | The man wanted to sell the house.
 I will-be not forget | I won't forget.
 mother is-it-so will-be come | Will Mother come?

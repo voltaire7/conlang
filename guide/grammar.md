@@ -1,6 +1,6 @@
 # The grammar of Latis
 
-Words never change their form, and there are no kinds of words. So the grammar is order and 48 small signs. In this file the glyphs are written as their names. The website draws them.
+Words never change their form, and there are no kinds of words. So the grammar is order, the mirror, and a few small signs. In this file the glyphs are written as their names. The website draws them.
 
 ## A sentence is a chain
 
@@ -53,7 +53,7 @@ Every sign names a thing or a happening, and nothing in the grammar asks which. 
 
 English often has two words where there's only one idea. Those are one sign here: *know* and *knowledge*, *decide* and *decision*, *dead* and *death*. Two words stay apart if they are two things: a *teacher* isn't *teach*, because one is someone and the other is what they do.
 
-**A phrase that is written often is a word.** Only 863 common words have a glyph of their own. All others are two to four signs that narrow each other: *far see tool* is a telescope, and *paper message* is a letter. You don't have to know them to read them.
+**A phrase that is written often is a word.** Only common words have a glyph of their own. All others are two to four signs that narrow each other: *far see tool* is a telescope, and *paper message* is a letter. You don't have to know them to read them.
 
 ## Links
 
@@ -63,23 +63,38 @@ A link such as *in*, *to* or *because* stands between two things too. Its arrow 
 |---|---|
 | man in→ house | a man in a house, or the man is in the house |
 | house ←in man old | the man in the house is old |
-| woman give book to→ man | she gives him a book. *To* is where it goes, whom it's for and what it's for |
-| you can take bread if→ you hungry | you can take bread if you're hungry |
+| man go to→ house | he goes to the house. *To* is where it goes, whom it's for and what it's for |
+| you can take have bread if→ you hungry | you can take bread if you're hungry |
 | I happy because→ this | that's why I'm happy |
 
-**Half a turn turns the arrow around.** You need *←in* when the thing itself comes last, because the sentence goes on from there. *Near, above, below, behind, between* and *around* have only one form. *Near* works both ways, and *below* is *above* the other way round.
+**In the mirror, the arrow points back.** You need *←in* when the thing itself comes last, because the sentence goes on from there. *After→* and *before→* are each other's mirror image, because "A after B" is "B before A". So are *above* and *below*. *Near* works both ways.
 
 **Time needs no link**, because nobody could take it for anything else. It mostly comes first: *yesterday I leave umbrella*, *two hour man sleep*.
 
-## By
+## The mirror
 
-*By* turns a happening around. What it's done to comes first, and who does it comes after:
+**In the mirror, a sign between two things tells the same from the other side.** What it's done to comes first, and who does it comes after:
 
 | Latis | It says |
 |---|---|
-| man bite by dog | the man is bitten by the dog |
-| I eat bread make by you | I eat the bread that you made |
-| bridge destroy by | the bridge was destroyed, by whoever |
+| man ←bite dog | the man is bitten by the dog |
+| I eat bread ←make you | I eat the bread that you made |
+| bridge ←destroy | the bridge was destroyed, by whoever |
+
+Often the mirror image has a name of its own, because it's a word of its own: *man have dog* is *dog belong man*, *teacher* is *know* in the mirror, and *big* is *small*. It's always the same glyph, so there's one thing to learn instead of two.
+
+## What changes hands
+
+*Give, sell, lend, pay, offer, buy, take, borrow, steal* and *accept* stand between two people. What goes from one to the other is said with *have*, next to the one who has it:
+
+| Latis | It says |
+|---|---|
+| king give woman have book | the king gives the woman a book |
+| father sell friend have boat | the father sells his boat to a friend |
+| man buy have bread | the man buys bread, from whoever |
+| thief steal bank have money | the thief steals money from the bank |
+
+The woman in the middle belongs to both sides: she gets it, and she has the book. A sea that takes a house takes it from the house itself, so that's only *sea take house*.
 
 ## As vague as you like
 
@@ -125,12 +140,15 @@ They stand before what happens, and work from left to right. So *not can* is "it
 
 | Latis | It says |
 |---|---|
-| dog old than cat | the dog is older than the cat |
-| dog less old than cat | the dog is less old than the cat |
+| dog old cat | the dog is older than the cat |
+| dog young cat | the dog is younger, or less old, than the cat |
 | dog old same cat | the dog is as old as the cat |
+| dog good than cat | the dog is better than the cat |
 | dog most old | the dog is the oldest |
 | dog more old | the dog is very old, or too old |
 | one more dog | another dog |
+
+*Old*, *big*, *fast* and other words for more or less of something stand between the two things by themselves. *Than* is only needed for words that say something about one thing, such as *good*.
 
 ## Who is who
 
@@ -140,16 +158,24 @@ They stand before what happens, and work from left to right. So *not can* is "it
 
 ## Small sums
 
-*Two and two same four*. *Seven without two same five*. *Five count three* is five times three, and *two cut six* is six cut in two. *Five more than two* is what it looks like.
+*Two and two same four*. *Seven without two same five*. *Five count three* is five times three, and *two cut six* is six cut in two. *Five more two* is "five is more than two".
 
-In proofs, every sign takes a fixed number of things after it. So long formulas need no brackets either.
+## What the lines add
+
+The lines of the glyphs are laws, and the grammar says whom they're about. `tools/reading.py` works that out:
+
+- What stands between two things is about those two: in *fire destroy old house* it's the fire and the house. *Old* only narrows the house.
+- A small word such as *must*, *was* or *want* lets the law through.
+- *Not* stops it: in *dog not eat meat* nothing changes for the dog or the meat.
+- A thing by itself says nothing about the others. Its lines only say how it answers to what happens.
+- If two words say something about the same thing, both hold, each by itself.
+
+How the lines become laws is in the [README](../README.md#the-lines-are-laws).
 
 ## What it can't do
 
 - **Some chains can be split in two ways.** *Woman song beautiful* is "her song is beautiful" or "the woman sings, and she's beautiful". Say more if that matters.
 - **The end of a rare word isn't marked.** *Far see tool* is one word made of three signs, and nothing shows where it stops. In a test, that was the hardest part for readers.
-
-What a word means exactly, with nothing left open, is written in [16 atoms](exact.md).
 
 ## Where the ideas come from
 

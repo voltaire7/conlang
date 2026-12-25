@@ -1,0 +1,100 @@
+# What each law says in words.
+#
+#   formula : between two things | about the left one alone | about the right one alone | what a thing says about itself
+#
+# x is how much there is on the left of a glyph, and y on its right. "dx" is how x is
+# changing, and "ddx" how that is changing. 1/d gathers: "y = 1/d x" is everything that
+# ever came from x. {L} and {R} stand for whatever is on the left and on the right.
+# Which law a glyph has isn't written here: tools/laws.py works it out from its lines.
+
+free :  |  |  | It says nothing. It’s only a name.
+x = 0, y = 0 : There’s nothing on either side. |  |  | There’s nothing on either side.
+
+## One side
+dx = 0 : {L} stays as it is. | {L} stays as it is.
+dy = 0 : {R} stays as it is. |  | {R} stays as it is.
+dx = -x : {L} fades: the less there is, the slower it goes. | {L} fades: the less there is, the slower it goes.
+dy = -y : {R} fades: the less there is, the slower it goes. |  | {R} fades: the less there is, the slower it goes.
+dx = x : {L} grows, faster and faster. | {L} grows, faster and faster.
+dy = y : {R} grows, faster and faster. |  | {R} grows, faster and faster.
+ddx = 0 : {L} keeps moving at the same pace. | {L} keeps moving at the same pace.
+ddy = 0 : {R} keeps moving at the same pace. |  | {R} keeps moving at the same pace.
+dddx = 0 : {L} falls, faster and faster. | {L} falls, faster and faster.
+dddy = 0 : {R} falls, faster and faster. |  | {R} falls, faster and faster.
+ddx = -x : {L} swings back and forth. | {L} swings back and forth.
+ddy = -y : {R} swings back and forth. |  | {R} swings back and forth.
+x = 0 : {L} is gone. | {L} is gone.
+y = 0 : {R} is gone. |  | {R} is gone. | Nothing of what goes in comes out.
+
+## Between two
+dx = 0, dy = 0 : Nothing changes for {L} or {R}. | Nothing changes for {L}. | Nothing changes for {R}. | Nothing gets through, so nothing changes on either side.
+dx = y, dy = -y : What {R} loses, {L} gains. | {L} gains. | {R} loses.
+dx = -x, dy = x : What {L} loses, {R} gains. | {L} loses. | {R} gains.
+dx = -x, dy = 0 : {L} loses, and {R} stays as it is. | {L} loses.
+dx = 0, dy = -y : {R} loses, and {L} stays as it is. |  | {R} loses.
+dx = -x + y, dy = x - y : It flows between {L} and {R} until both have the same.
+dx = -x + y, dy = 0 : {L} gets closer and closer to {R}. | {L} gets closer.
+dx = 0, dy = x - y : {R} gets closer and closer to {L}. |  | {R} gets closer.
+dx = 0, dy = x : {R} gains as long as {L} is there. |  | {R} gains.
+dx = y, dy = 0 : {L} gains as long as {R} is there. | {L} gains.
+dx = x, dy = x : Where {L} grows, {R} grows with it. | {L} grows. | {R} grows.
+dx = y, dy = y : Where {R} grows, {L} grows with it. | {L} grows. | {R} grows.
+dx = x + y, dy = x + y : The more there is of {L} or {R}, the more both of them grow. | {L} grows. | {R} grows.
+dx = x + y, dy = -x - y : The more there is of {L} and {R}, the more {L} takes from {R}. | {L} gains. | {R} loses.
+dx = -x - y, dy = x + y : The more there is of {L} and {R}, the more {R} takes from {L}. | {L} loses. | {R} gains.
+dx = -x + y, dy = -y : {L} runs on {R}, and runs down when that’s gone. | {L} runs down. | {R} runs down.
+dx = -x + dy, dy = -y : {L} runs on {R}, and runs down when that’s gone. | {L} runs down. | {R} runs down.
+dx = -x, dy = x - y : {R} runs on {L}, and runs down when that’s gone. | {L} runs down. | {R} runs down.
+dx = -x, dy = -y + dx : {R} runs on {L}, and runs down when that’s gone. | {L} runs down. | {R} runs down.
+dx = -x, dy = dx - y : {R} runs on {L}, and runs down when that’s gone. | {L} runs down. | {R} runs down.
+
+## What goes in and what comes out
+y = x : What happens to {L} happens to {R}. |  |  | What goes in comes out the same.
+y = -x : The more there is of {L}, the less there is of {R}. |  |  | What one side gains, the other loses. Nothing gets lost.
+y = 1/2 x : There’s more of {L} than of {R}. | There’s more of {L} than elsewhere. | There’s less of {R} than elsewhere. | Half of what goes in comes out.
+y = 2 x : There’s more of {R} than of {L}. | There’s less of {L} than elsewhere. | There’s more of {R} than elsewhere. | What goes in comes out twice.
+y = -1/2 x : There’s more of {L} than of {R}. | There’s more of {L} than elsewhere. | There’s less of {R} than elsewhere. | Half of what goes in comes out, turned around.
+y = -2 x : There’s more of {R} than of {L}. | There’s less of {L} than elsewhere. | There’s more of {R} than elsewhere. | What goes in comes out twice, turned around.
+y = 1/d x : {R} gains as long as {L} is there. |  |  | What comes in piles up.
+y = dx : {L} gains as long as {R} is there. |  |  | Only a change gets through.
+y = -1/d x : {R} loses as long as {L} is there. |  |  | What comes in piles up here, and is missing on the other side.
+y = -dx : {L} loses as long as {R} is there. |  |  | It goes against every change.
+y = 2/d x : {R} gains as long as {L} is there. |  |  | What comes in piles up, twice as fast.
+y = d/2 x : {L} gains as long as {R} is there. |  |  | Only a change gets through, half as strong.
+y = 1/2d x : {R} gains as long as {L} is there. |  |  | What comes in piles up, half as fast.
+y = 2d x : {L} gains as long as {R} is there. |  |  | Only a change gets through, twice as strong.
+y = -2/d x : {R} loses as long as {L} is there. |  |  | What comes in piles up here, and is missing twice on the other side.
+y = -1/2d x : {R} loses as long as {L} is there. |  |  | What comes in piles up here, and is missing on the other side.
+y = 1/dd x :  |  |  | Give it a push, and it keeps going.
+y = -1/dd x :  |  |  | Give it a push, and it keeps going the other way.
+y = ddx :  |  |  | It only answers a push.
+y = -ddx :  |  |  | It only answers a push, by pushing back.
+
+## Things that answer
+y = 1/(d+1) x :  |  |  | It lives on what comes in, and runs down without it.
+y = 2/(d+1) x :  |  |  | It lives on what comes in, and runs down without it.
+y = -1/(d+1) x :  |  |  | It lives on what comes in, and takes it away from what comes next.
+y = d/(d+1) x :  |  |  | It answers a change, and then gets used to it.
+y = -d/(d+1) x :  |  |  | It goes against a change, and then gets used to it.
+y = (d+1) x :  |  |  | It reacts to what there is, and to where it’s heading.
+y = -(d+1) x :  |  |  | It works against what there is, and against where it’s heading.
+y = (d+1)/d x :  |  |  | It passes on what comes in, and keeps it too.
+y = -(d+1)/d x :  |  |  | It passes on the opposite of what comes in, and keeps it too.
+y = 1/(d-1) x :  |  |  | It feeds itself: the more there is, the more it makes.
+y = 2/(d-1) x :  |  |  | It feeds itself: the more there is, the more it makes.
+y = -1/(d-1) x :  |  |  | It feeds itself, and takes that from what comes next.
+y = d/(d-1) x :  |  |  | A small change is enough to set it growing.
+y = -d/(d-1) x :  |  |  | A small change is enough to set it growing, against what comes next.
+y = (d-1)/d x :  |  |  | What has piled up inside holds back what comes in.
+y = -(d-1)/d x :  |  |  | What has piled up inside pushes against what comes in.
+y = 1/(dd+d) x :  |  |  | What comes in piles up, slowly at first.
+y = -1/(dd+d) x :  |  |  | What comes in piles up slowly, and is missing on the other side.
+y = (d+1)/dd x :  |  |  | What comes in piles up, and the pile keeps growing.
+
+## Things that swing
+y = d/(dd+1) x :  |  |  | It answers one pace of swinging above all others.
+y = -1/(dd+1) x :  |  |  | It answers one pace of swinging above all others.
+y = -dd/(dd+1) x :  |  |  | It answers one pace of swinging above all others.
+y = (dd+1)/d x :  |  |  | It lets everything through except one pace of swinging.
+y = -(dd+1) x :  |  |  | It lets everything through except one pace of swinging.
+y = -(dd+1)/dd x :  |  |  | It lets everything through except one pace of swinging.

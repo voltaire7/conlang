@@ -264,7 +264,7 @@ def meant(latis, texts):
 
 SIGNS = {  # an exact meaning can be written too: each atom has a sign, and what it takes comes after it
     "x": "this", "y": "thing", "equal": "same", "distinct": "different", "union": "with", "disjoint": "without", "and": "and", "or": "or",
-    "predecessor": "before", "successor": "after", "interior": "in", "exterior": "around", "excess": "more", "deficit": "less", "potential": "can", "actual": "is",
+    "predecessor": "before>", "successor": "after>", "interior": "in", "exterior": "around", "excess": "more", "deficit": "less", "potential": "can", "actual": "is",
 }
 
 

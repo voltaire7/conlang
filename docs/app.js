@@ -16,30 +16,23 @@ const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/";
 /** Which version of the site this is. All its files are asked for with it, so a browser never mixes old and new ones. */
 const version = new URL(import.meta.url).search;
 const data = await (await fetch(`data.json${version}`)).json();
-const names = data.atoms.flatMap(([a, b], i) => [[i, a, b], [15 - i, b, a]]).sort((a, b) => a[0] - b[0]).map(([, a]) => a);
-const words = data.words.map(([name, others, made, code, topic, atoms]) => ({ name, others, made, code, topic, atoms }));
+const words = data.words.map(([name, others, code, topic]) => ({ name, others, code, topic }));
 const entry = new Map(words.flatMap((w) => [w.name, ...w.others].map((n) => [n, w])));
 words.forEach((w) => entry.set(w.name, w));
 const byCode = new Map();
 
 // ---- Drawing ----
 
-/** Every shape that the rules allow: the name of its sign, its lines, its outline, its syllables and its paths from the centre. */
+/** Every shape that the rules allow: the name of its sign, its lines, its outline, its syllables, and which of the texts it says. */
 const glyphOf = (key) => data.glyphs[key.charCodeAt(0) - 0x4e00];
 const keyAt = new Map(data.glyphs.map(([, lines], i) => [lines, String.fromCharCode(0x4e00 + i)]));
-const signs = new Map(data.signs.map(([name, kind, says, key]) => [name, { name, kind, says, key }]));
-const SAYS = Object.fromEntries(data.steps.map(([step, , , says]) => [step, says]));
+const signs = new Map(data.signs.map(([name, kind, says, key, family]) => [name, { name, kind, says, key, family }]));
 words.forEach((w) => { if (!byCode.has(w.code) || signs.has(w.name)) byCode.set(w.code, w); });  // "move" and "movement" share a sign
-/** How a sign is shown: "in>" as "in→", and "in" as "←in". */
-const written = (name) => ((signs.has(`${name}>`) ? "←" : "") + name.replace(/>$/, "→")).replace(/(?<=\w)-(?=\w)/g, " ");
-const capital = (some) => some[0].toUpperCase() + some.slice(1);
-const pathsOf = (key) => glyphOf(key)[4].split(" ");
-/** What the lines of a glyph say: "before, around; after". */
-const caption = (key) => pathsOf(key).map((path) => [...path].map((step) => SAYS[step]).join(", ")).join("; ");
-/** One path in more words. */
-const FIRST = { O: "around it", I: "inside it", B: "before it", A: "after it", M: "more than it", L: "less than it", C: "what it could be", R: "what it really is" };
-const NEXT = { O: "around that", I: "inside that", B: "before that", A: "after that", M: "more than that", L: "less than that", C: "what that could be", R: "what that really is" };
-const spelledOut = (path) => [...path].map((step, i) => (i ? NEXT : FIRST)[step]).join(", then ");
+/** How a sign is shown: "in>" as "in→", "in" as "←in", and "bite<", which is bite in the mirror, as "←bite". */
+const written = (name) => ((signs.has(`${name}>`) || name.endsWith("<") ? "←" : "") + name.replace(/>$/, "→").replace(/<$/, "")).replace(/(?<=\w)-(?=\w)/g, " ");
+/** What the lines of a glyph say. */
+const caption = (key) => data.says[glyphOf(key)[4]];
+const kindOf = (key) => signs.get(glyphOf(key)[0])?.kind;
 /** The outline of a glyph. Its outer lines lie flat against the sides of the square it fills. */
 function pathOf(key, x, y, step) {
   const points = [...glyphOf(key)[2]].map((c) => data.points[c.charCodeAt(0) - 0x100]).map(([a, b]) => `${(x + a * step).toFixed(2)} ${(y + b * step).toFixed(2)}`);
@@ -83,7 +76,7 @@ function drawText(box, rows, best, over = () => {}) {
 }
 /** For each glyph of a sentence, its sign, and the word it's a part of: "far see tool" is a telescope. */
 function wordsIn(code) {
-  const keys = [...code], out = [], edge = (k) => k < 0 || k >= keys.length || signs.get(glyphOf(keys[k])[0]).kind in { Grammar: 1, Links: 1 };
+  const keys = [...code], out = [], edge = (k) => k < 0 || k >= keys.length || ["Grammar", "Links", undefined].includes(kindOf(keys[k]));
   while (out.length < keys.length) {
     const at = out.length, n = [4, 3, 2].find((n) => at + n <= keys.length && edge(at - 1) && edge(at + n) && byCode.has(code.slice(at, at + n))) ?? 1, w = byCode.get(code.slice(at, at + n));
     for (const key of keys.slice(at, at + n)) out.push({ w: n > 1 ? w : undefined, key, said: `${written(glyphOf(key)[0])}${n > 1 ? `, in ${w.name}` : ""}` });
@@ -99,9 +92,9 @@ const spelled = (code) => [...code].map((key) => {
   return button;
 });
 
-/** A definition with its words as buttons. */
+/** A text with its words as buttons. */
 const linked = (text, press) => text.split(/([A-Za-z][A-Za-z'-]*)/).map((part, i) => {
-  if (i % 2 === 0 || !entry.has(part) || names.includes(part)) return part;
+  if (i % 2 === 0 || !entry.has(part)) return part;
   const button = el("button", { type: "button", className: "word", textContent: part });
   button.addEventListener("click", () => press(entry.get(part), button));
   return button;
@@ -196,25 +189,6 @@ function follow(box, now, s = now?.s) {
 
 // ---- One word, taken apart ----
 
-const isCore = (w) => w.topic === "core";
-const atomsOf = (atoms) => [...atoms].map((c) => names[parseInt(c, 16)]).join(" ");
-
-function branch(w) {
-  const line = el("p");
-  if (isCore(w)) line.append(atomsOf(w.atoms), el("small", { textContent: w.made }));
-  else line.append(...linked(w.made, (inner, button) => {
-    const id = `open-${inner.name}`, open = [...line.parentNode.children].find((n) => n.dataset.of === id);
-    button.classList.toggle("on", !open);
-    button.setAttribute("aria-expanded", String(!open));
-    if (open) return open.remove();
-    const more = branch(inner);
-    more.dataset.of = id;
-    more.prepend(el("small", { textContent: `${inner.name} is` }));
-    line.after(more);
-  }));
-  return el("div", { className: "tree" }, line);
-}
-
 function show(w) {
   const [width, height] = drawWord($("#entry-glyphs"), w.code, w.code.length > 1 ? 24 : 32);
   Object.assign($("#entry-glyphs").style, { width: `${width}px`, aspectRatio: `${width} / ${height}` });
@@ -225,19 +199,14 @@ function show(w) {
   const listen = el("button", { type: "button", className: "listen", textContent: "Listen" });
   listen.addEventListener("click", () => speak(listen, [w.code], (now) => said.forEach((span, i) => span.classList.toggle("now", i === now?.i))));
   $("#entry-sound").replaceChildren(listen, el("i", {}, ...said.flatMap((span, i) => (i ? ["\u00ad", span] : [span]))));
-  const single = w.code.length === 1, other = single && turned(w.code);
-  $("#entry-means").replaceChildren(el("p", { className: "gist" }, ...(single ? [`${capital(caption(w.code))}.`] : spelled(w.code).flatMap((some, i) => (i ? [" ", some] : [some])))), ...(other ? [opposite(other)] : []));
-  $("#entry-lines").replaceChildren(...(single ? reading(w.code) : []));
+  const single = w.code.length === 1;
+  $("#entry-means").replaceChildren(...(single ? [el("p", { className: "gist", textContent: caption(w.code) }), ...mirrored(w.code), el("p", { className: "kind", textContent: `Its kind: ${signs.get(glyphOf(w.code)[0]).family}` })]
+    : [el("p", { className: "gist" }, ...spelled(w.code).flatMap((some, i) => (i ? [" ", some] : [some])))]));
   $("#entry-pad").hidden = !single;
   $("#entry-pad").onclick = () => { $("#entry").close(); load(w.code); };
-  $("#entry-tree").replaceChildren(...branch(w).childNodes);
-  $("#entry-atoms").textContent = isCore(w) ? "" : atomsOf(w.atoms);
-  $("#entry-atoms").hidden = isCore(w);
   const inside = single ? words.filter((o) => o.code.length > 1 && o.code.includes(w.code)) : [];
   const listed = (some) => some.slice(0, 24).flatMap((o, i) => [i ? ", " : "", ...linked(o.name, show)]).concat(some.length > 24 ? " …" : "");
   $("#entry-inside").replaceChildren(...(inside.length ? [`Part of ${inside.length} longer ${inside.length === 1 ? "word" : "words"}: `, ...listed(inside)] : []));
-  const uses = words.filter((o) => !isCore(o) && o !== w && o.made.split(/[^A-Za-z'-]+/).some((n) => entry.get(n) === w));
-  $("#entry-uses").replaceChildren(...(uses.length ? [`In the exact meaning of ${uses.length} ${uses.length === 1 ? "word" : "words"}: `, ...listed(uses)] : []));
   if (!$("#entry").open) $("#entry").showModal();
   $("#entry").scrollTop = 0;
 }
@@ -274,7 +243,7 @@ function drawField() {
     path.classList.add("lit");
     if (!still) path.animate([{ clipPath: "inset(-10px 100% -10px -10px)" }, { clipPath: "inset(-10px)" }], { duration: 900, easing: "ease-out" });
     $("#lit b").textContent = written(w.name);
-    $("#lit span").textContent = `${capital(caption(w.key))}.`;
+    $("#lit span").textContent = caption(w.key);
     $("#lit").onclick = () => open(w);
     turn = (turn + 7) % shown.length;
   };
@@ -300,7 +269,7 @@ async function wake() {
 
 async function translate() {
   const text = $("#source").value.trim(), mine = ++asked, key = `${exact} ${text}`;
-  if (!text) return tell({ lines: [], atoms: [], names: [], made: [], unknown: [], lost: [], light: [], doubts: [], sums: [], grammar: [], clash: [] });
+  if (!text) return tell({ lines: [], names: [], made: [], unknown: [], lost: [], light: [], doubts: [], sums: [], grammar: [], clash: [] });
   if (known.has(key)) return tell(known.get(key));
   try {
     python ??= wake();
@@ -330,14 +299,12 @@ function tell(result) {
     marks[s]?.[i]?.classList.add("on");
   };
   drawText($("#page"), rows, 9, over);
-  $("#gloss").replaceChildren(...result.lines.map(([english, some]) => el("li", {}, el("span", { textContent: english }), el("div", {}, ...some.map((code) => {
+  $("#gloss").replaceChildren(...result.lines.map(([english, some, says]) => el("li", {}, el("span", { textContent: english }), el("div", {}, ...some.map((code) => {
     const s = marks.length, words = spelled(code);
     marks.push(words);
     words.forEach((word, i) => { word.addEventListener("pointerenter", () => over(s, i)); word.addEventListener("pointerleave", () => over()); });
     return el("code", {}, ...words.flatMap((word, i) => (i ? [" ", word] : [word])));
-  })))));
-  $("#exactly").hidden = !result.atoms.length;
-  $("#atoms").replaceChildren(...result.atoms.map(([english, words]) => el("li", {}, el("span", { textContent: english }), el("code", {}, ...linked(words, show)))));
+  }), ...lawsOf(says)))));
   const glyphs = rows.join("").length;
   $("#listen").hidden = !glyphs;
   $("#state").textContent = glyphs ? `${glyphs} ${glyphs === 1 ? "glyph" : "glyphs"} in ${rows.length} ${rows.length === 1 ? "sentence" : "sentences"}` : "Nothing to translate yet";
@@ -374,30 +341,27 @@ $("#save").addEventListener("click", () => {
 // ---- Lines ----
 
 const lineOf = (c) => data.lines[c.charCodeAt(0) - 97];
-const turnedOver = new Map(data.lines.map(([a, b, c, d], i) => [String.fromCharCode(97 + i), String.fromCharCode(97 + data.lines.findIndex((l) => l.join() === [2 - c, 2 - d, 2 - a, 2 - b].join()))]));
-/** The shape after half a turn. */
-const halfTurn = (key) => keyAt.get([...glyphOf(key)[1]].map((c) => turnedOver.get(c)).sort().join(""));
-/** The sign that is this one turned by half, if there is one. */
-const turned = (key) => signs.get(glyphOf(halfTurn(key))[0]);
-const opposite = (sign) => {
-  const button = el("button", { type: "button", className: "word", textContent: written(sign.name) });
-  button.addEventListener("click", () => open(sign));
-  return el("p", {}, "Turned by half, it’s ", button, ". Nothing is both.");
-};
-/** The same for a shape whose opposite has no word either. */
-const unnamed = (key) => {
-  if (halfTurn(key) === key) return el("p", { textContent: "Turned by half, it’s the same, so it has no opposite." });
-  const button = el("button", { type: "button", className: "word", textContent: "Turned by half" });
-  button.addEventListener("click", () => load(halfTurn(key)));
-  return el("p", {}, button, ", it’s the opposite. Nothing is both, whether it’s a word or not.");
-};
+/** What the lines of a sentence say, as small print. */
+const lawsOf = (says) => (says?.length ? [el("ul", { className: "laws" }, ...says.map((text) => el("li", { textContent: text })))] : []);
+const movedTo = (move) => new Map(data.lines.map(([a, b, c, d], i) => { const ends = [move(a, b), move(c, d)]; return [String.fromCharCode(97 + i), String.fromCharCode(97 + data.lines.findIndex((l) => l.join() === ends.join() || l.join() === ends.reverse().join()))]; }));
+const inMirror = movedTo((x, y) => [2 - x, y]), quarter = movedTo((x, y) => [2 - y, x]);
+/** The shape in the mirror. */
+const mirror = (key) => keyAt.get([...glyphOf(key)[1]].map((c) => inMirror.get(c)).sort().join(""));
+/** What a glyph is in the mirror, if it tells the same thing from the other side. */
+function mirrored(key) {
+  const name = glyphOf(key)[0], back = mirror(key), other = glyphOf(back)[0], same = other === `${name}<` || name === `${other}<`;
+  if (back === key) return [el("p", { textContent: "In the mirror, it’s the same." })];
+  if (name && !same && !data.pairs.some(([a, b]) => (a === name && b === other) || (b === name && a === other))) return [];
+  const button = el("button", { type: "button", className: "word", textContent: other ? written(other) : "In the mirror" });
+  button.addEventListener("click", () => load(back));
+  return [other ? el("p", {}, "In the mirror, it’s ", button, ": the same, told from the other side.") : el("p", {}, button, ", it says the same from the other side.")];
+}
 
 /** Which rules a row of lines breaks, and what that means. */
 function wrongWith(lines) {
   const some = [...lines].map(lineOf), points = new Map(), out = [];
   for (const [a, b, c, d] of some) for (const [p, x, y] of [[`${a}${b}`, c - a, d - b], [`${c}${d}`, a - c, b - d]]) points.set(p, [...(points.get(p) ?? []), Math.atan2(y, x)]);
   const has = (i, n) => [...points.keys()].some((p) => p[i] === String(n));
-  if (!points.has("11")) out.push("it doesn’t go through the centre");
   if (!has(0, 0) || !has(0, 2) || !has(1, 0) || !has(1, 2)) out.push("it doesn’t reach all four sides");
   const group = new Map([...points.keys()].map((p) => [p, p])), root = (p) => (group.get(p) === p ? p : root(group.get(p)));
   let loop = false;
@@ -411,17 +375,6 @@ function wrongWith(lines) {
   if (some.length < 3) out.push("it needs at least three lines");
   if (some.length > 8) out.push("it has more than eight lines");
   return out;
-}
-
-/** Every path from the centre: where it goes, and what that says. */
-function reading(key) {
-  const drawn = (lines) => lines.map(([a, b, c, d]) => `M${a} ${b}L${c} ${d}`).join("");
-  return pathsOf(key).map((path) => {
-    let at = [1, 1];
-    const way = [...path].map((step) => { const [, x, y] = data.steps.find(([s]) => s === step), from = at; at = [at[0] + x, at[1] + y]; return [...from, ...at]; });
-    const mark = svg("svg", { viewBox: "-0.3 -0.3 2.6 2.6", "aria-hidden": "true" }, svg("path", { d: drawn([...glyphOf(key)[1]].map(lineOf)) }), svg("path", { d: drawn(way), class: "this" }), svg("circle", { cx: 1, cy: 1, r: 0.3 }));
-    return el("li", {}, mark, el("b", { textContent: [...path].map((step) => SAYS[step]).join(", ") }), el("span", { textContent: capital(spelledOut(path)) + "." }));
-  });
 }
 
 // ---- The pad ----
@@ -442,29 +395,25 @@ function drawPad() {
   node.replaceChildren(
     ...data.lines.map(([a, b, c, d]) => svg("path", { class: "maybe", d: `M${a} ${b}L${c} ${d}` })),
     ...[0, 1, 2].flatMap((x) => [0, 1, 2].map((y) => svg("circle", { cx: x, cy: y, r: 0.05 }))),
-    ...data.steps.map(([, x, y, says]) => { const label = svg("text", { x: 1 + x * (y ? 1 : 1.25), y: 1 + y * 1.3 + 0.05, "text-anchor": x && !y ? (x < 0 ? "end" : "start") : "middle" }); label.textContent = says; return label; }),
-    svg("circle", { class: "it", cx: 1, cy: 1, r: 0.2 }),
     key ? svg("path", { class: "whole", d: pathOf(key, 0, 0, 1) }) : svg("path", { class: "loose", d: [...lines].map(lineOf).map(([a, b, c, d]) => `M${a} ${b}L${c} ${d}`).join("") }));
-  const sign = key && signs.get(glyphOf(key)[0]), w = key && byCode.get(key), other = key && turned(key), box = $("#means");
+  const sign = key && signs.get(glyphOf(key)[0]), w = key && byCode.get(key), box = $("#means");
   if (!key) {
-    const why = lines ? wrongWith(lines) : ["draw from the centre"];
+    const why = lines ? wrongWith(lines) : ["tap the lines, or draw from point to point"];
     box.replaceChildren(el("h3", { textContent: "Not a glyph yet" }), el("p", { textContent: `${capital(why.join(", and "))}.` }));
   } else if (sign) {
-    box.replaceChildren(el("h3", { textContent: written(sign.name) }), el("p", { className: "gist", textContent: `${capital(sign.says || caption(key))}.` }), ...(other ? [opposite(other)] : []),
-      ...(w ? [el("p", { className: "exact" }, "Exactly: ", ...linked(w.made, show))] : []));
+    box.replaceChildren(el("h3", { textContent: written(sign.name) }), el("p", { className: "gist", textContent: caption(key) }), ...(sign.says ? [el("p", { textContent: `In a sentence: ${sign.says}.` })] : []), ...mirrored(key), el("p", { className: "kind", textContent: `Its kind: ${sign.family}` }));
   } else {
     const all = data.lines.map((_, i) => String.fromCharCode(97 + i)), near = new Map();
     for (const c of all) {
       const once = lines.includes(c) ? lines.replace(c, "") : lines + c;
       for (const some of [once, ...(lines.includes(c) ? all.filter((d) => !lines.includes(d)).map((d) => once + d) : [])]) {
         const k = keyAt.get([...some].sort().join("")), name = k && glyphOf(k)[0];
-        if (name && !["Grammar", "Links"].includes(signs.get(name).kind)) near.set(name, k);
+        if (signs.has(name) && !["Grammar", "Links"].includes(signs.get(name).kind)) near.set(name, k);
       }
     }
-    box.replaceChildren(el("h3", { className: "alien", textContent: "No word for this" }), el("p", { className: "gist", textContent: `${capital(caption(key))}.` }), other ? opposite(other) : unnamed(key),
+    box.replaceChildren(el("h3", { className: "alien", textContent: glyphOf(key)[0] ? written(glyphOf(key)[0]) : "No word for this" }), el("p", { className: "gist", textContent: caption(key) }), ...mirrored(key),
       ...(near.size ? [el("p", {}, "One line away: ", ...[...near].slice(0, 8).flatMap(([name, k], i) => { const button = el("button", { type: "button", className: "word", textContent: written(name) }); button.addEventListener("click", () => load(k)); return [i ? " · " : "", button]; }))] : []));
   }
-  $("#lines").replaceChildren(...(key ? reading(key) : []));
   if (playing?.button === $("#say")) hush();
   $("#say").hidden = !key;
   if (key) $("#say").textContent = `Say “${[...glyphOf(key)[3]].map(syllable).join("")}”`;
@@ -472,7 +421,7 @@ function drawPad() {
   document.querySelectorAll("#signs button").forEach((n) => n.setAttribute("aria-pressed", String(n.dataset.key === key)));
 }
 let from;
-const spotOf = (e) => { const box = $("#pad").getBoundingClientRect(); return [((e.clientX - box.left) / box.width) * 3.6 - 0.8, ((e.clientY - box.top) / box.height) * 3.1 - 0.55]; };
+const spotOf = (e) => { const box = $("#pad").getBoundingClientRect(); return [((e.clientX - box.left) / box.width) * 2.6 - 0.3, ((e.clientY - box.top) / box.height) * 2.6 - 0.3]; };
 $("#pad").addEventListener("pointerdown", (e) => {
   const [x, y] = spotOf(e), at = [x, y].map((v) => Math.min(2, Math.max(0, Math.round(v))));
   from = { at: Math.hypot(x - at[0], y - at[1]) < 0.4 ? at : undefined, moved: false };
@@ -500,7 +449,8 @@ $("#pad").addEventListener("pointerup", (e) => {
 });
 $("#pad").addEventListener("pointercancel", () => (from = undefined));
 const change = (how) => { drawnLines = new Set([...drawnLines].map((c) => how.get(c))); drawPad(); };
-$("#over").addEventListener("click", () => change(turnedOver));
+$("#over").addEventListener("click", () => change(inMirror));
+$("#turnit").addEventListener("click", () => change(quarter));
 $("#any").addEventListener("click", () => { drawnLines = new Set(data.glyphs[Math.floor(Math.random() * data.glyphs.length)][1]); drawPad(); });
 $("#clear").addEventListener("click", () => { drawnLines = new Set(); drawPad(); });
 $("#say").addEventListener("click", () => speak($("#say"), [keyAt.get([...drawnLines].sort().join(""))]));
@@ -536,7 +486,7 @@ function more() {
 }
 function search() {
   const q = $("#search").value.trim().toLowerCase(), topic = $("#topic").value;
-  const rank = (w) => (w.name.toLowerCase() === q ? 0 : w.others.some((o) => o.toLowerCase() === q) ? 1 : w.name.toLowerCase().startsWith(q) ? 2 : w.name.toLowerCase().includes(q) || w.others.some((o) => o.includes(q)) ? 3 : w.made.toLowerCase().includes(q) ? 4 : 9);
+  const rank = (w) => (w.name.toLowerCase() === q ? 0 : w.others.some((o) => o.toLowerCase() === q) ? 1 : w.name.toLowerCase().startsWith(q) ? 2 : w.name.toLowerCase().includes(q) || w.others.some((o) => o.includes(q)) ? 3 : w.code.length > 1 && [...w.code].some((key) => glyphOf(key)[0] === q) ? 4 : 9);
   found = words.filter((w) => !topic || w.topic === topic).map((w) => [q ? rank(w) : w.code.length === 1 ? 0 : 1, w]).filter(([r]) => r < 9).sort((a, b) => a[0] - b[0]).map(([, w]) => w);
   shown = 0;
   $("#grid").replaceChildren();
@@ -550,7 +500,19 @@ $("#random").addEventListener("click", () => show(words[Math.floor(Math.random()
 
 // ---- The story and the examples ----
 
-const [story, , details, kinds, doers, times] = data.texts.map(([, lines]) => lines);
+const text = (title) => data.texts[title];
+const story = text("The house by the sea"), machine = text("The machine in the house"), details = text("The more you write, the more exact it gets"), kinds = text("One sign for the thing and for what happens"), doers = text("Who does it, and who it's done to"), times = text("Vague or exact about time");
+const pages = [text("A page that turns"), text("The page, turned")];
+let turns = 0;
+/** Nine glyphs on a page that can be turned. They're drawn once, so what you see after a turn really is the same page. */
+function drawPage() {
+  $("#leaf").replaceChildren(svg("path", { d: pages[0].flatMap(([, [code]], row) => [...code].map((key, i) => pathOf(key, i * 3, row * 3, 1))).join("") }));
+  const now = pages[turns % 2];
+  $("#leaf-says").replaceChildren(...now.map(([english, [code]]) => el("li", {}, el("h3", { textContent: english }), el("p", {}, ...spelled(code).flatMap((some, i) => (i ? [" ", some] : [some]))))));
+  $("#leaf").style.transform = `rotate(${turns % 2 ? 90 : 0}deg)`;
+  $("#turn").textContent = turns % 2 ? "Turn it back" : "Turn the page";
+}
+$("#turn").addEventListener("click", () => { turns++; drawPage(); });
 $("#tell").addEventListener("click", () => {
   let told;
   speak($("#tell"), story.map(([, [code]]) => code), (here) => {
@@ -566,7 +528,7 @@ $("#tell").addEventListener("click", () => {
 });
 /** Sentences with their glyphs on the left, and their signs and English on the right. */
 function drawTale(box, lines) {
-  box.replaceChildren(...lines.map(([english, [code]]) => el("article", {}, el("div"), el("div", {}, el("h3", { textContent: english }), el("p", {}, ...spelled(code).flatMap((some, i) => (i ? [" ", some] : [some])))))));
+  box.replaceChildren(...lines.map(([english, [code], says]) => el("article", {}, el("div"), el("div", {}, el("h3", { textContent: english }), el("p", {}, ...spelled(code).flatMap((some, i) => (i ? [" ", some] : [some]))), ...lawsOf(says)))));
   lines.forEach(([, rows], n) => {
     const article = box.children[n], names = article.querySelectorAll("p button");
     const over = (s, i) => {
@@ -583,9 +545,12 @@ function drawTale(box, lines) {
 drawWord($("#logo"), signs.get("house").key, 10);
 $("#count").textContent = words.length.toLocaleString("en");
 $("#many").textContent = signs.size;
-for (const name of ["hot", "cold"]) $(`#${name}`).append(el("i", { textContent: [...glyphOf(signs.get(name).key)[3]].map(syllable).join("") }));
+$("#laws").textContent = data.laws;
+$("#shapes").textContent = data.glyphs.length.toLocaleString("en");
+for (const name of ["give", "take"]) $(`#${name}`).append(el("i", { textContent: [...glyphOf(signs.get(name).key)[3]].map(syllable).join("") }));
 $("#source").value = data.samples[0][0];
-const drawAll = () => { drawField(); tell(now); drawTale($("#details"), details); drawTale($("#times"), times); drawTale($("#kinds"), kinds); drawTale($("#doers"), doers); if (playing?.button === $("#tell")) hush(); drawTale($("#tale"), story); };
+const drawAll = () => { drawField(); tell(now); drawTale($("#details"), details); drawTale($("#times"), times); drawTale($("#kinds"), kinds); drawTale($("#doers"), doers); if (playing?.button === $("#tell")) hush(); drawTale($("#tale"), story); drawTale($("#machine"), machine); };
+drawPage();
 drawPad();
 search();
 drawAll();

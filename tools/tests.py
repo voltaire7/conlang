@@ -21,6 +21,8 @@ import contradictions
 import doubt
 import glyphs
 import grids
+import laws
+import reading
 import say
 import sounds
 import translate
@@ -345,9 +347,9 @@ ALIEN = [  # the same, for glyphs, also those that aren't a word
     ("man eat bread / man not eat bread", True),
     ("man see man / man see woman", False),
     ("king alive / king dead", True),
-    ("[B>O I>A] [A>I O>B]", True),
-    ("house [B>O>I I>A] / house [A>I>O O>B]", True),
-    ("house [B>O>I I>A] / house [B>O I>A]", False),
+    ("[1-4 4-5 4-7 5-6] [1-2 2-6 5-6 5-7]", True),  # it fades, and it grows
+    ("house [1-4 4-5 4-7 5-6] / house [1-2 2-6 5-6 5-7]", True),
+    ("house [1-4 4-5 4-7 5-6] / house [1-4 4-7 4-8 6-8]", False),
 ]
 
 
@@ -360,9 +362,10 @@ def test_contradictions(failures):
     opposites = it.latis.opposites
     for text, wrong in ALIEN:
         failures.expect(bool(contradictions.read(opposites, list(contradictions.spelled(text)))) == wrong, f"'{text}': expected {'a' if wrong else 'no'} contradiction")
-    pairs = [(a, b) for a, b in opposites.signs.turned.items() if opposites.signs.kind[a] in ("Ideas", "Words")]
+    every = opposites.signs
+    pairs = [(a, b) for a, b in every.other.items() if every.family.get(a) in ("measure", "level difference") and b in every.kind]
     for a, b in pairs:
-        failures.expect(opposites.why(a, b), f"{a} is {b} turned by half, so nothing can be both")
+        failures.expect(opposites.why(a, b), f"{a} is {b} in the mirror, so nothing can be both")
     return len(SAID) + len(ALIEN) + len(pairs)
 
 
@@ -438,15 +441,18 @@ def test_sounds(failures):
 
 
 BROKEN = [  # shapes that break one rule each
-    ("doesn't have 3 to 8 lines", "O B"), ("doesn't fill the grid", "O>A B>M A"), ("has more than 3 lines at a point", "O I B A"),
+    ("doesn't have 3 to 8 lines", "1-5 5-9"), ("doesn't fill the grid", "1-2 2-3 3-6"), ("has more than 3 lines at a point", "2-5 5-8 4-5 5-6"), ("isn't joined up", "1-2 2-3 7-8"), ("has lines that cross", "1-5 2-4 5-9 4-7"),
 ]
 
 
 def test_glyphs(failures):
-    """The rules for shapes notice what breaks them, and every shape survives being read and turned."""
+    """The rules for shapes notice what breaks them, and every shape survives being read and mirrored."""
     for shape in glyphs.shapes():
         failures.expect(glyphs.shape_of(glyphs.code_of(shape)) == shape, f"glyphs: {glyphs.code_of(shape)} doesn't come back")
-        failures.expect(not glyphs.broken(glyphs.half_turn(shape)), f"glyphs: {glyphs.code_of(shape)} breaks a rule after half a turn")
+        failures.expect(not glyphs.broken(laws.mirror(shape)), f"glyphs: {glyphs.code_of(shape)} breaks a rule in the mirror")
+    for shape in random.sample(glyphs.shapes(), 400):  # in the mirror, left and right have traded places, and nothing else
+        swapped = [(c, e, a, b) for a, b, c, e in laws.relation(shape)]
+        failures.expect(laws.reduced(swapped) == list(laws.relation(laws.mirror(shape))), f"laws: {glyphs.code_of(shape)} says something else in the mirror")
     for rule, code in BROKEN:
         failures.expect(any(rule in one for one in glyphs.broken(glyphs.shape_of(code))), f"glyphs: '{code}' {rule}, but nothing says so")
     known = set(glyphs.shapes())
@@ -457,6 +463,30 @@ def test_glyphs(failures):
     return len(known)
 
 
+LAWS = [  # what the lines of a sentence say
+    ("wolf hunt sheep", ["The more there is of the wolf and the sheep, the more the wolf takes from the sheep."]),
+    ("dog eat meat", ["What the meat loses, the dog gains."]),
+    ("dog not eat meat", ["Nothing changes for the dog or the meat."]),
+    ("man bite< dog", ["What the man loses, the dog gains."]),
+    ("fire destroy old house", ["The house loses as long as the fire is there."]),
+    ("old man", []),
+    ("father sell friend have boat", ["What the father loses, the friend gains.", "What happens to the friend happens to the boat."]),
+    ("man must go to> house", ["The man keeps moving at the same pace.", "The man gets closer and closer to the house."]),
+]
+
+
+def test_laws(failures):
+    """What the lines say together, and the page that says something else after a quarter turn."""
+    for row, hoped in LAWS:
+        got = reading.tell(row.split())
+        failures.expect(got == hoped, f"the lines of '{row}' should say {hoped}, not {got}")
+    page, turned = (glyphs.signs().shapes(sign for row, _ in lines for sign in row) for title, lines in glyphs.texts() if title in ("A page that turns", "The page, turned"))
+    for k, shape in enumerate(page):  # row r, column c goes to row c, column 2 - r
+        quarter = frozenset(tuple(sorted((2 - y, x) for x, y in line)) for line in shape)
+        failures.expect(turned[k % 3 * 3 + 2 - k // 3] == quarter, f"the page that turns: glyph {k + 1} isn't the same after a quarter turn")
+    return len(LAWS) + len(page)
+
+
 WRITTEN = [  # what each rule of the grammar gives
     ("The house near the sea is old.", "sea near house old"),
     ("The man in the house is old.", "house in man old"),
@@ -465,13 +495,13 @@ WRITTEN = [  # what each rule of the grammar gives
     ("The man died yesterday.", "yesterday man dead"),
     ("The dog that the woman fears bit the man.", "woman fear dog bite man"),
     ("The man was bitten by the dog.", "dog bite man"),
-    ("I eat the bread that you made.", "I eat bread make by you"),
-    ("The bridge was destroyed.", "bridge destroy by"),
+    ("I eat the bread that you made.", "I eat bread make< you"),
+    ("The bridge was destroyed.", "bridge destroy<"),
     ("The machine knows that the man must die.", "machine know man must dead"),
     ("I eat bread.", "I eat bread"),
     ("She lost her key.", "woman lose self key"),
     ("It rained yesterday.", "yesterday rain"),
-    ("The dog is older than the cat.", "dog old than cat"),
+    ("The dog is older than the cat.", "dog old cat"),
     ("Are you hungry?", "you is-it-so hungry"),
     ("Who broke the window?", "who break window"),
     ("Open the door!", "must open door"),
@@ -484,8 +514,11 @@ WRITTEN = [  # what each rule of the grammar gives
     ("He moved the stone.", "man movement stone"),
     ("She sang a song.", "woman song"),
     ("Fast is not slow.", "fast not slow"),
+    ("The king gave the woman a book.", "king give woman have book"),
+    ("She sold her car.", "woman sell have self car"),
+    ("The dog is less old than the cat.", "dog young cat"),
     ("Two plus two is four.", "two and two same four"),
-    ("Five is more than two.", "five more than two"),
+    ("Five is more than two.", "five more two"),
 ]
 
 
@@ -546,6 +579,7 @@ def main():
         ("English texts with a known doubt", test_doubts(failures)),
         ("website that works", test_website(failures)),
         ("shapes that the rules allow", test_glyphs(failures)),
+        ("sentences and pages whose lines say what they should", test_laws(failures)),
         ("examples of the grammar", test_signs(failures)),
         ("words that come back from their sound", test_sounds(failures)),
         ("words that can be names", test_names(failures)),

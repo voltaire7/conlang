@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""The signs of Latis: how a glyph is read, and which sign means what.
+"""The signs of Latis: which shapes are glyphs, and which sign has which.
 
   glyphs.py               check every sign and every phrase
   glyphs.py show WORD     what the lines of a word say
   glyphs.py read ROW      what a row of signs says: "man dead in> morning"
-  glyphs.py try PATHS     whether a shape is free for a new sign: "B>O I>A"
+  glyphs.py try LINES     whether a shape is free for a new sign: "1-2 2-5 5-9"
   glyphs.py draw          draw all signs (glyphs.svg) and the texts (texts.svg)
 
-A glyph is a compass. Its centre is the thing itself, and each line is one step
-from there. Only its direction counts:
+The points of a glyph are numbered row by row, and "1-2" is the line between two of them:
 
-  R really is     O around it     M more
-  B before it        it           A after it
-  L less          I inside it     C could be
+  1 2 3
+  4 5 6
+  7 8 9
 
-Steps add up: B>O is what was around it before. Branches are all true together. Half
-a turn makes the opposite of every line.
+What the lines say is a law, and laws.py works it out. In the mirror, a glyph is the same
+thing told from the other side: "dog bite man" and "man bite< dog". What kind of thing
+every sign is, and so which laws it may have, is in words/kinds.txt.
 """
 import re
 import sys
@@ -25,16 +25,14 @@ from itertools import combinations, product
 from math import atan2, hypot
 from pathlib import Path
 
+import laws
+
 HERE = Path(__file__).resolve().parent.parent  # the folder of the project
-SIGNS, PHRASES, TEXTS = HERE / "words/glyphs.txt", HERE / "words/phrases.txt", HERE / "texts/texts.txt"
+SIGNS, KINDS, PHRASES, TEXTS = HERE / "words/glyphs.txt", HERE / "words/kinds.txt", HERE / "words/phrases.txt", HERE / "texts/texts.txt"
 WIDTH = 13  # cells in a row of text
 INK, SOFT, PAPER = "#5dff62", "#3f8f49", "#000000"
 POINTS = list(product(range(3), repeat=2))
 LINES = [(a, b) for a, b in combinations(POINTS, 2) if max(abs(a[0] - b[0]), abs(a[1] - b[1])) == 1]
-CENTRE = (1, 1)
-STEPS = {"O": (0, -1), "I": (0, 1), "B": (-1, 0), "A": (1, 0), "M": (1, -1), "L": (-1, 1), "C": (1, 1), "R": (-1, -1)}
-SAYS = {"O": "around", "I": "inside", "B": "before", "A": "after", "M": "more", "L": "less", "C": "could be", "R": "really is"}
-TURNED = dict(zip("OIBAMLCR", "IOABLMRC"))
 DIGITS = "zero one two three four five six seven eight nine".split()
 NAMES = {"toward": "to", "everything": "all", "connections": "with"}  # what the signs of some words in the dictionary are called
 CLOSE = 2  # two signs differ in at least this many lines
@@ -74,7 +72,7 @@ def sharp(shape):
 
 
 def broken(shape):
-    """The rules in AGENTS.md that a shape breaks, and that it has to go through the centre."""
+    """The rules in AGENTS.md that a shape breaks."""
     out, points = [], meeting(shape)
     middles = [(a[0] + b[0], a[1] + b[1]) for a, b in shape]
     if pieces(shape) != 1:
@@ -91,8 +89,6 @@ def broken(shape):
         out.append("has more than 3 lines at a point")
     if sharp(shape) > 2:
         out.append("has more than 2 sharp corners")
-    if CENTRE not in points:
-        out.append("doesn't go through the centre")
     return out
 
 
@@ -122,55 +118,29 @@ def shapes():
     return found
 
 
-# ---- The compass ----
+# ---- Lines as text ----
 
 
 def shape_of(code):
-    """The lines of "B>O A": from the centre, one step at a time."""
+    """The lines of "1-2 2-5"."""
     out = set()
-    for path in code.split():
-        at = CENTRE
-        for step in path.split(">"):
-            if step not in STEPS:
-                raise Problem(f"'{step}' isn't a direction")
-            to = at[0] + STEPS[step][0], at[1] + STEPS[step][1]
-            if to not in POINTS:
-                raise Problem(f"'{path}' leaves the grid")
-            out.add(tuple(sorted((at, to))))
-            at = to
+    for line in code.split():
+        if not re.fullmatch(r"[1-9]-[1-9]", line):
+            raise Problem(f"'{line}' isn't a line: it should be like 1-2")
+        out.add(tuple(sorted(((int(n) - 1) % 3, (int(n) - 1) // 3) for n in line.split("-"))))
     return frozenset(out)
 
 
-def branches(shape):
-    """A shape as a tree of steps, from the centre: [(direction, branches)]."""
-    def grow(at, seen):
-        out = []
-        for step, (x, y) in STEPS.items():
-            to = at[0] + x, at[1] + y
-            if to not in seen and tuple(sorted((at, to))) in shape:
-                out.append((step, grow(to, seen | {to})))
-        return out
-    return grow(CENTRE, {CENTRE})
-
-
-def paths(shape):
-    def walk(tree):
-        return [[step, *rest] for step, more in tree for rest in (walk(more) or [[]])]
-    return walk(branches(shape))
-
-
 def code_of(shape):
-    return " ".join(">".join(path) for path in paths(shape))
+    return " ".join(sorted("-".join(map(str, sorted(3 * y + x + 1 for x, y in line))) for line in shape))
 
 
 def caption(shape):
-    """What the lines of a glyph say: "before, around; after"."""
-    return "; ".join(", ".join(SAYS[step] for step in path) for path in paths(shape))
-
-
-def half_turn(shape):
-    """Every step the other way: the opposite."""
-    return frozenset(tuple(sorted((2 - x, 2 - y) for x, y in line)) for line in shape)
+    """What the lines of a glyph say."""
+    name = signs().name.get(shape, "")
+    if not name and laws.law(shape) == laws.FREE:
+        return "It says nothing about what’s beside it."
+    return laws.general(signs().law[name] if name else laws.law(shape), signs().role.get(name.rstrip("<")) in ("thing", "narrow", "alone"))
 
 
 # ---- Signs ----
@@ -190,24 +160,42 @@ def table(path):
 
 
 class Signs:
-    """What every glyph means, from glyphs.txt, and the words that are phrases or share a sign, from phrases.txt."""
+    """What every glyph means, from glyphs.txt and kinds.txt, and the words that are phrases or share a sign, from phrases.txt."""
 
     def __init__(self):
-        self.shape, self.kind, self.phrase, self.same, self.turned, self.says = {}, {}, {}, {}, {}, {}
-        for title, name, code in table(SIGNS):
+        self.shape, self.kind, self.phrase, self.same, self.law, self.says, self.other = {}, {}, {}, {}, {}, {}, {}
+        self.family, self.role, self.sides, self.allowed = {}, {}, {}, {}
+        for title, name, some in table(SIGNS):
             if name in self.shape:
                 raise Problem(f"{SIGNS.name}: {name} is there twice")
-            code, _, says = code.partition(" | ")
+            code, law, says = [*some.split(" | "), ""][:3]
+            self.law[name], self.kind[name] = law, title
             if says:
                 self.says[name] = says
-            turned = code.removeprefix("turned ")
-            if turned != code and turned not in self.shape:
-                raise Problem(f"{SIGNS.name}: {name} is {turned} turned, but that comes later or not at all")
-            if name.endswith(">"):
-                self.says[name], self.says[name[:-1]] = self.says[name[:-1]], self.says[name[:-1]] + ", pointing back"
-            self.shape[name], self.kind[name] = half_turn(self.shape[turned]) if turned != code else shape_of(code), title
-            if turned != code:
-                self.turned[name] = turned
+            if code.startswith("mirror of "):
+                self.other[name] = code.removeprefix("mirror of ")
+            self.shape[name] = None if name in self.other else shape_of(code)
+        for name, other in self.other.items():
+            if not self.shape.get(other):
+                raise Problem(f"{SIGNS.name}: {name} is the mirror image of {other}, but that has no lines of its own")
+            self.shape[name] = laws.mirror(self.shape[other])
+        self.other |= {other: name for name, other in self.other.items()}
+        for name in self.kind:
+            if name + ">" in self.kind:
+                self.says[name + ">"], self.says[name] = self.says[name], self.says[name] + ", pointing back"
+        for number, line in enumerate(KINDS.read_text().splitlines(), 1):
+            if line and line[0] != "#":
+                parts = line.split(" | ")
+                if len(parts) != 4:
+                    raise Problem(f"{KINDS.name} line {number}: expected 'kind | role, sides | laws | signs'")
+                role, sides = parts[1].split(", ")
+                self.allowed[parts[0]] = parts[2].split(" ; ")
+                for name in parts[3].replace("/", " ").split():
+                    self.family[name], self.role[name], self.sides[name] = parts[0], role, sides == "two sides"
+        for name in [name for name in self.kind if self.sides.get(name) and name not in self.other]:  # its mirror image has no name of its own
+            back = name + "<"
+            self.shape[back], self.other[back], self.other[name] = laws.mirror(self.shape[name]), name, back
+            self.law[back] = laws.law(self.shape[back])
         for _, name, some in table(PHRASES):
             if " " in some:
                 self.phrase[name] = tuple(some.split())
@@ -231,9 +219,9 @@ class Signs:
         """Glyphs back into the names of their signs."""
         return [self.name[shape] for shape in shapes]
 
-    def opposite(self, name):
-        """The sign that is this one after half a turn, if there is one."""
-        return self.name.get(half_turn(self.shape[name]))
+    def turned(self, name):
+        """The same thing told from the other side: "take" for "give", and "bite<" for "bite"."""
+        return self.other.get(name)
 
 
 @cache
@@ -344,13 +332,14 @@ def legend(put, text, y, kinds=None):
 
 
 def written(name):
-    """How a sign is shown to people: "in>" as "in→", and "in" as "←in"."""
-    return ("←" + name if name + ">" in signs().shape else name.replace(">", "→")).replace("-", " ")
+    """How a sign is shown to people: "in>" as "in→", "in" as "←in", and "bite<" as "←bite"."""
+    return ("←" + name if name + ">" in signs().shape else "←" + name[:-1] if name.endswith("<") else name.replace(">", "→")).replace("-", " ")
 
 
 def unwritten(text):
     """The signs that a text like "man dead in→ morning" names."""
-    return [sign.replace("→", ">").removeprefix("←") for sign in text.split()]
+    back = lambda sign: sign if sign + ">" in signs().shape else sign + "<"
+    return [back(sign[1:]) if sign[0] == "←" else sign.replace("→", ">") for sign in text.split()]
 
 
 def draw():
@@ -413,16 +402,23 @@ def check():
         wrong += [f"{name} {rule}" for rule in broken(shape)]
         if shape not in allowed:
             wrong.append(f"{name} isn't a shape that the rules allow")
-        if shape_of(code_of(shape)) != shape:
-            wrong.append(f"{name} can't be read back from its paths")
         for other, second in some[:k]:
             if len(shape ^ second) < CLOSE:
                 wrong.append(f"{name} and {other} look too much alike")
-            if half_turn(shape) == second and every.turned.get(name) != other:
-                wrong.append(f"{name} is {other} upside down, but not its opposite")
-    for n, name in enumerate(DIGITS):
-        if 3 <= n <= 8 and (len(every.shape[name]) != n or max(map(len, meeting(every.shape[name]).values())) > 2):
-            wrong.append(f"{name} should be one line with {n} steps")
+    for name in every.kind:
+        kind, law = every.family.get(name), laws.law(every.shape[name])
+        if law != every.law[name]:
+            wrong.append(f"the lines of {name} say '{law}', not '{every.law[name]}'")
+        if kind is None:
+            wrong.append(f"{name} isn't in {KINDS.name}")
+        elif law not in every.allowed[kind] and laws.law(laws.mirror(every.shape[name])) not in every.allowed[kind]:
+            wrong.append(f"{name} says '{law}', but {KINDS.name} doesn't allow that for its kind, {kind}")
+        if law not in laws.texts():
+            wrong.append(f"{laws.LAWS.name} doesn't say what '{law}' means")
+        if mirrored := every.name.get(laws.mirror(every.shape[name])):
+            if every.sides.get(name) and mirrored != name and every.other.get(name) != mirrored:
+                wrong.append(f"{name} is {mirrored} in the mirror by accident")
+    wrong += [f"{name} is in {KINDS.name}, but has no glyph" for name in every.family if name not in every.kind]
     for name, other in every.same.items():
         if name in every.shape or name in every.phrase:
             wrong.append(f"{name} is {other}, so it needs no sign or phrase of its own")
@@ -443,8 +439,8 @@ def check():
         wrong += [f"'{' '.join(row)}' {what}" for what in checked(row)]
     if read_page(set_out(rows)) != rows:
         wrong.append("the texts can't be read back from their page")
-    print(f"The rules allow {len(allowed)} shapes. {len(every.shape)} of them are signs, and {len(every.phrase)} more words are phrases. {len(every.same)} share the sign or phrase of another word.")
-    print(f"{len(every.turned)} signs are the opposite of another one, turned by half")
+    print(f"The rules allow {len(allowed)} shapes. {len(every.kind)} of them are signs, and {len(every.phrase)} more words are phrases. {len(every.same)} share the sign or phrase of another word.")
+    print(f"{sum(name in every.kind and other in every.kind for name, other in every.other.items()) // 2} pairs of signs are the same thing told from two sides. {len(set(every.law.values()))} different laws.")
     print(f"{len(rows)} sentences in {TEXTS.name}, {sum(map(len, rows)) / len(rows):.1f} glyphs long on average")
     for problem in wrong[:20]:
         print(f"WRONG: {problem}")
@@ -460,34 +456,34 @@ def show(name):
     if len(row) > 1:
         print(f"{name}: {' '.join(row)}")
     for sign in row:
-        shape = every.shape[sign]
-        print(f"{sign}: {code_of(shape)}" + (f" ({every.says[sign]})" if sign in every.says else ""))
-        for path in paths(shape):
-            print(f"    {', '.join(SAYS[step] for step in path)}")
-        if other := every.opposite(sign):
-            print(f"  turned by half: {other}")
+        print(f"{sign}: {code_of(every.shape[sign])}" + (f" ({every.says[sign]})" if sign in every.says else ""))
+        print(f"    {caption(every.shape[sign])}  ({every.law[sign]})")
+        if other := every.turned(sign):
+            print(f"  in the mirror: {written(other)}")
 
 
 def attempt(code):
-    """Whether a new sign could have these paths."""
-    shape, every = shape_of(code.replace("→", ">")), signs()
-    print(f"{code_of(shape)}: {caption(shape)}")
+    """Whether a new sign could have these lines."""
+    shape, every = shape_of(code), signs()
+    wrong = broken(shape)
+    if not wrong:
+        print(caption(shape), f"({laws.law(shape)})")
     near = [name for name, other in every.shape.items() if len(shape ^ other) < CLOSE]
-    turned = every.name.get(half_turn(shape))
-    for problem in [*(f"it {rule}" for rule in broken(shape)), *(f"it's too much like {name}" for name in near)]:
+    for problem in [*(f"it {rule}" for rule in wrong), *(f"it's too much like {written(name)}" for name in near)]:
         print(f"no: {problem}")
-    if turned:
-        print(f"only if it's the opposite of {turned}: it's that sign after half a turn")
-    if not broken(shape) and not near and not turned:
+    if not wrong and not near:
         print("yes, it's free")
 
 
 def explain(row):
-    """What each sign of a row does, or what its lines say."""
+    """What each sign of a row does, or what its lines say, and then what the lines say together."""
+    import reading
     for sign, shape in zip(row, signs().shapes(row)):
         print(f"{written(sign):12} {signs().says.get(sign) or caption(shape)}")
     for problem in checked(row):
         print(f"WRONG: this {problem}")
+    print("\nTogether, the lines say:")
+    print("\n".join(f"  {text}" for text in reading.tell(row)) or "  nothing certain")
 
 
 def main(args):
@@ -497,8 +493,8 @@ def main(args):
         return draw()
     if args[0] == "show" and len(args) == 2:
         return show(args[1])
-    if args[0] == "try" and len(args) == 2:
-        return attempt(args[1])
+    if args[0] == "try" and len(args) > 1:
+        return attempt(" ".join(args[1:]))
     if args[0] == "read" and len(args) > 1:
         return explain(unwritten(" ".join(args[1:])))
     print(__doc__.strip(), file=sys.stderr)

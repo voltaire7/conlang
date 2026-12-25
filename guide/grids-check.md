@@ -1,5 +1,7 @@
 # Do the atoms give back the right meaning?
 
+This is about the [translator's dictionary](exact.md), not about the glyphs.
+
 For each word I covered the name, read only its atoms as strictly as possible, and looked for something else that fits. I wrote the definitions myself, so this isn't a blind test: someone who has never seen the words would find more.
 
 ## Exact: nothing else fits (21)

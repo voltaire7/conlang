@@ -1,6 +1,129 @@
-# What Latis means exactly, next to other languages
+# How the translator reasons
 
-The glyphs are vague on purpose, and [`grammar.md`](grammar.md) says how to write them. Underneath, every word and every sentence also has an exact meaning, in 16 atoms. Programs use it to check proofs and to find contradictions. This is how that layer works, where its ideas are also found, and where it still copies English. The atoms themselves are in the README.
+This isn't part of the language. You don't see it in the glyphs, and you don't need it to read or write Latis. The translator has a dictionary of its own, in 16 atoms, and uses it to understand English, to find contradictions and to check proofs. The glyphs have another basis: their [laws](../README.md#the-lines-are-laws).
+
+This file describes the atoms, and then compares them with other languages.
+
+## The atoms
+
+There are eight, each with an opposite:
+
+| Atom | Opposite | Takes | It says |
+|---|---|---|---|
+| x | y | nothing | the thing in question / the other thing |
+| equal | distinct | two things | one is the other / isn't the other |
+| union | disjoint | two things | they are one / not one |
+| and | or | two things | both are so / at least one is |
+| excess | deficit | one thing | more of it than usual / less |
+| successor | predecessor | one thing | what comes after it / came before it |
+| interior | exterior | one thing | what is within it / around it |
+| potential | actual | one thing | the ways it could be / the way it is |
+
+You can think of them as **points** (*x*, *y*), **lines** between two things, and **vectors** that lead away from one.
+
+### Words in atoms
+
+An atom comes before what it takes, and always takes the same number of things. So a row of atoms can only be read one way, without brackets.
+
+| Word | Atoms | It says |
+|---|---|---|
+| old | excess predecessor x | a lot came before it |
+| change | distinct x predecessor x | it isn't what it was |
+| hear | equal interior x exterior y | what is in here is what the other gives off |
+| fear | equal interior x potential disjoint interior x interior x | what is in here is that its insides could come apart |
+| because | equal potential successor x actual y | everything that could come after it is that |
+
+There are no nouns or verbs here either. *x* is "it" and *y* is "the other". Turn the first atom around and you often get the opposite word: *old* and *young*, *learn* and *forget*, *because* and *although*.
+
+**Not** isn't the opposite. *Not old* only says that nothing is so of "a lot came before it", and *young* says that little did. Something can be neither.
+
+**Numbers** need no atoms of their own. *Nothing* is 0, *successor* adds one and *excess* doubles, so 5 is "successor excess excess successor nothing". Numbers count, and they say what things are made of. Water is an 8, a 1 and a 1, joined. A person has 23 kinds of chromosome and a chimp has 24, so *person* is *chimp* with one *predecessor* added.
+
+**Sums** need no atoms of their own either, because on numbers an atom and its opposite undo each other:
+
+| Atoms | On numbers |
+|---|---|
+| successor, predecessor | one more, one less |
+| excess, deficit | twice, half |
+| union, disjoint | plus, and how far apart they are |
+| and, or | times, and how many times one goes into the other |
+
+So "2 is equal to 1 plus 1" is `equal(2, union(1, 1))`, and [`tools/compute.py`](../tools/compute.py) can tell that it's true. It also finds unknown numbers: "If 3 times x minus 4 is 11, what is x?" gives 5.
+
+**Who is who** is told by numbers below zero, so nobody can be mistaken for a count. −2 is the first one in a text, −3 the next. And −1 is what is being said right now. That's all it takes for *I* (what gives it off), *you* (it will be in you), *here*, *now* and *this*.
+
+**Given names** can be any idea. Parents could call their child *Brave* or *Old Wolf*. The sign *called* marks a name. Underneath it's four atoms that no word starts with, *equal x successor predecessor*: the last two undo each other, so they claim nothing.
+
+| You type | It says |
+|---|---|
+| `old` | it is old |
+| `called(x, old)` | someone called Old |
+| `called(y, old)` | someone else called Old |
+
+So someone called Old can be young without a contradiction. You only need the name once in a text, together with a number. After that the number is enough.
+
+The translator does this too. *Billy Butcher met Rose* becomes `equal(x, -2) equal(y, -3) called(x, butcher) called(y, rose) meet`. A name that isn't a word, like *Ben*, is only a number. So is *Bill*, since a Bill isn't an invoice.
+
+**Minds** hold that something is so. *Pain* is not that its insides are broken, but that *in here is that* they are. So a broken cup isn't in pain, and someone can be in pain without being broken.
+
+### Sentences in atoms
+
+Here a sentence is a few words side by side, all about the same *x* and *y*. `old slow` says that it's old and slow.
+
+- **Brackets** make a word about something else: `cold(exterior x)` means it's cold around it, and `because(leave, fear)` means the leaving led to the fear.
+- **A number below zero says who** *x* or *y* is, until a new one comes.
+- **Each sentence comes after the one before.** `find(predecessor x, predecessor y)` goes back in time.
+
+## The dictionary
+
+The story needs 76 words. [`words/dictionary/`](../words/dictionary) adds about 8,500 more, and 2,800 other names for them. They're made from each other, but never in a circle, so every one of them unfolds into atoms:
+
+| Word | Made of | So it says |
+|---|---|---|
+| plant | absorb(x, light) | light is what will be inside it |
+| seed | successor plant | it will be a plant |
+| fruit | seed(interior x) | what's inside it is a seed |
+| money | tool trade | it's what you trade with |
+| bat | animal potential(fly dark hear) | it can fly in the dark, by hearing |
+| gene | equal x interior interior alive | it is the core of something alive |
+
+No two words mean the same, none contradicts itself, and none has more than 250 atoms.
+
+**Can you guess them?** A language model that had never seen the dictionary got 100 definitions, each with the right word and its four closest neighbours. It got 85 right from the words, and 65 when it saw only atoms. After I fixed the words it missed, it got 89 right on 100 other words. On 100 of the 1,350 words that I added after that, it got 92. Luck would give 20.
+
+Picking from five is easy, so later models had to name the word with nothing to choose from. On 800 random words, 47% came first and 65% were among three guesses. I then rewrote 900 of the 4,800 definitions, mostly ones that had been missed. New models, on the same 800 words, got 57% first and 76% in three. Of the misses that are left, many are close: *surplus* for *too much*, or *triumph* for *prevail*.
+
+## Are the atoms the real building blocks?
+
+They're *a* set, not *the* set. The word vectors of a neural network partly agree with the dictionary about which words belong together, but hardly because of the atoms. The measurements are in [`vectors/`](../vectors/README.md).
+
+## Proofs
+
+That's enough to do mathematics. To prove something, say the opposite, and if that contradicts the axioms, it's proved. This is how people wrote proofs before there were symbols: in sentences.
+
+A **foundation** is a file of axioms, and you can swap it. The atoms stay the same.
+
+| Foundation | It says | Proved so far |
+|---|---|---|
+| [`proofs/foundations/sets.txt`](../proofs/foundations/sets.txt) | everything is a set | there is only one empty set, nothing is inside itself, nothing holds everything (Russell) |
+| [`proofs/foundations/peano.txt`](../proofs/foundations/peano.txt) | everything is a number | 2 and 2 is 4, it and that is that and it, no number is its own next one |
+| [`proofs/foundations/geometry.txt`](../proofs/foundations/geometry.txt) | everything is a point, or a way from one to another | Pythagoras, Thales, and that the middles of any four sides make a parallelogram |
+
+In set theory, *interior* is what a set holds, and *exterior* is the one thing around that. So "two sets with the same things inside are the same" becomes "it is what is around its insides". In Peano's arithmetic, *nothing* is 0 and *successor* is the next number. His first two axioms are also proved from sets, so one foundation can partly stand on the other. In geometry, *disjoint* is the way from one point to another, *union* is one way and then the other, and *and* multiplies two ways, which gives lengths and right angles.
+
+![The axioms and theorems of geometry](../proofs/foundations/geometry.svg)
+
+What's missing is the axiom of replacement, Peano's induction proved from sets, and a geometry with lines that go on forever, areas and angles other than right ones. The program only checks proofs. Finding them is up to you. In the drawings, each atom is the sign for the word that's closest to it, such as *same* for `equal`. The last claim is what's proved, and the ones before it are what's given.
+
+### Duels
+
+In the 16th century, mathematicians fought duels with problems, and wrote their methods as sentences and even poems. You can do that here. Read the theorems in [`proofs/duels/1/glyphs.svg`](../proofs/duels/1/glyphs.svg), write your proofs in [`proofs/duels/1/proof.txt`](../proofs/duels/1/proof.txt), and let the program judge:
+
+```bash
+tools/proofs.py duel 1
+```
+
+## Next to other languages
 
 | Feature | In Latis | Compare |
 |---|---|---|

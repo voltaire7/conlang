@@ -3,11 +3,12 @@
 
   contradictions.py "The cat is alive. The cat is dead."
   contradictions.py read "house old / house young"     the same for signs, with "/" for the empty cell
-  contradictions.py read "man [B>O I>A] / man [A>I O>B]"     or for any shapes, also those without a word
+  contradictions.py read "man [1-4 4-5 4-7 5-6] / man [1-2 2-6 5-6 5-7]"     or for any shapes, also those without a word
 
 There is no list of opposites. Two words can't both be true of a thing when one is made
-of something that the other says there's none of: "dark" is little light. And a glyph
-turned by half is always the opposite, whether it's a word or not.
+of something that the other says there's none of: "dark" is little light. And the lines of a
+glyph say a law, whether it's a word or not: nothing can fade and grow at once, and there
+can't be both more and less of it than elsewhere.
 
 grids.py also knows from the atoms alone what can't be true together. But it takes every
 sentence for a moment later than the one before, and then the cat has simply died in
@@ -21,6 +22,7 @@ from collections import defaultdict
 
 import glyphs
 import grids
+import laws
 
 # words that say it's another moment
 LATER = re.compile(r"\b(then|now|later|soon|again|finally|suddenly|once|after|afterwards|before|when|while|until|since|during|already|sometimes|often|usually|occasionally|rarely|always|never|yesterday|today|tonight|tomorrow|(?:in|at|on|this|last|next|every) (?:the )?(?:mornings?|evenings?|afternoons?|nights?|noon|midnight|day|week|month|year|summer|winter|spring|autumn|mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?|sundays?|weekends?|work|home|school|\d+)|becomes?|gets?|turns?|will|used to|anymore|any more|no longer|longer|if|would|could|might|may)\b", re.I)
@@ -121,9 +123,9 @@ class Opposites:
         return next((what for what, n in counted(some) for that, m in counted(others) if what == that and n != m), None)
 
     def turned(self, a, b):
-        """Whether two words are the same glyph, but turned by half. That is always the opposite."""
+        """Whether two words narrow a thing in opposite ways: "old" is "young" in the mirror, so there's more of it than elsewhere, or less."""
         rows = self.signs.row(a) or (), self.signs.row(b) or ()
-        return len(rows[0]) == len(rows[1]) == 1 and self.signs.opposite(rows[0][0]) == rows[1][0]
+        return len(rows[0]) == len(rows[1]) == 1 and self.signs.turned(rows[0][0]) == rows[1][0] and self.signs.family[rows[0][0]] in ("measure", "level difference")
 
 
 LATER_ON = ("successor", ("x",))
@@ -281,7 +283,7 @@ def find(it, lines):
 
 
 def spelled(text):
-    """Signs, or shapes like [B>O I>A], as shapes. With "/" for the empty cell between two sentences."""
+    """Signs, or shapes like [1-2 2-5 5-9], as shapes. With "/" for the empty cell between two sentences."""
     every = glyphs.signs()
     for part in text.split("/"):
         row = []
@@ -307,7 +309,9 @@ def read(opposites, rows):
         names = every.name.get(a), every.name.get(b)
         if a == b or any(every.kind.get(name) in ("Grammar", "Links", "Numbers") for name in names):
             return False
-        return glyphs.half_turn(a) == b or words and None not in names and opposites.clash(*names)
+        if None in names:  # at least one of them isn't a word, so there are only the lines
+            return laws.opposed(laws.law(a), laws.law(b))
+        return bool(opposites.turned(*names) or words and opposites.clash(*names))
 
     def between(shape):
         """Whether it can stand between two things: what somebody does to something."""

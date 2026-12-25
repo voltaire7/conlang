@@ -7,6 +7,9 @@ such as in> and to> stand between two things. The whole grammar is in grammar.md
 
 It's vague unless you ask for more: "exact" also writes was, is and how many, and says
 again who it's about.
+
+Until the last step, a happening that is told from the other side has a "by" behind it, and a
+comparison has a "than". Then last_form() writes both with the mirror image of the glyph.
 """
 import re
 
@@ -41,6 +44,9 @@ DEEDS = {  # words that mean something else as a deed
 THINGS = {"boss": "work leader", "life": "alive", "world": "earth", "person": "someone"}
 HOW = {"next": "future", "friendly": "friend same", "anxious": "worry", "nice": "pleasant", "kind-hearted": "kind", "skilled": "good", "skillful": "good", "well": "good", "stay": "still"}
 FELT = {"rain", "snow", "storm", "thunder", "hail"}
+HANDS = {"give", "sell", "lend", "pay", "offer", "buy", "take", "borrow", "steal", "accept"}  # they stand between two people
+SOMEONE = {"animal", "hunter", "person", "someone with a task"}
+LOOSE = {"than", "is-it-so", "then", "now", "when", "unknown"}
 
 
 class Say:
@@ -579,7 +585,60 @@ class Say:
                         made = self.sentences(trees or [])
             except (KeyError, TypeError, AttributeError, ValueError, IndexError):
                 pass
-            out.append((shown, self.cut(made)))
+            out.append((shown, [self.last_form(row) for row in self.cut(made)]))
+        return out
+
+    # ---- The last form of a row ----
+
+    def last_form(self, row):
+        """A mirror image instead of "by" and "than": "man bite< dog", "dog old cat". And what changes hands is said with "have"."""
+        out = []
+        for sign in self.hands([{"before": "after>", "after": "before>"}.get(sign, sign) for sign in row]):
+            if sign == "by" and out:
+                out[-1] = self.signs.turned(out[-1]) or out[-1]
+            elif sign == "than" and out and self.signs.sides.get(out[-1]):  # "dog big cat" is bigger than the cat
+                if out[-2:-1] == ["less"]:
+                    out[-2:] = [self.signs.turned(out[-1])]
+                elif out[-2:-1] == ["more"]:
+                    del out[-2]
+            else:
+                out.append(sign)
+        return out
+
+    def hands(self, row):
+        """Next to "give" stands who gets it, and then what they have: "king give woman have book".
+
+        But the sea takes from the house itself, so "sea take house" stays."""
+        family, role, out, at = self.signs.family, self.signs.role, [], 0
+        links = lambda sign: role.get(sign, "small") in ("small", "both") and family.get(sign) not in ("need", "stand-in") or sign in LOOSE
+        named = lambda sign: (role.get(sign) in ("thing", "narrow") or family.get(sign) in ("stand-in", "what spreads")) and sign not in LOOSE
+        while at < len(row):
+            sign = row[at]
+            size = next((n for n in (4, 3, 2) if tuple(row[at:at + n]) in self.signs.meant), 1)  # "pay work" is a salary
+            if sign not in HANDS or size > 1:
+                out += row[at:at + size]
+                at += size
+                continue
+            out.append(sign)
+            at = end = at + 1
+            while end < len(row) and not links(row[end]):
+                end += 1
+            if 0 < end - at < 6 and row[end:end + 1] in (["to>"], ["from>"]):
+                last = end + 1
+                while last < len(row) and not links(row[last]):
+                    last += 1
+                who = row[end + 1:last]
+                if who and (family.get(who[-1]) in SOMEONE | {"open", "place", "stand-in"}):
+                    out += [*who, "have", *row[at:end]]
+                    at = last
+                    continue
+            end = at
+            while end < len(row) and named(row[end]):
+                end += 1
+            thing, who = row[at:end], next((one for one in reversed(out[:-1]) if role.get(one) == "thing" and one not in LOOSE), "someone")
+            if thing and family.get(who) in SOMEONE | {"open"} and not (family.get(thing[-1]) in SOMEONE and sign in ("give", "pay", "offer", "lend") or thing[-1] in ("I", "you", "we", "people")):
+                out += ["have", *thing]
+                at = end
         return out
 
     @staticmethod

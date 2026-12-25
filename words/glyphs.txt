@@ -1,943 +1,943 @@
-# All signs, and the steps from the centre that draw them.
+# All signs: their lines, and the law that these say.
 #
-#   name = its paths | what it does, for a sign of grammar
+#   name = its lines | its law | what it does, for a sign of grammar
 #
-# O around it, I inside it, B before it, A after it, M more, L less, C could be,
-# R really is. "B>O" is one path with two steps: before, it was around it. Every
-# path starts at the centre.
+# The points of a glyph are numbered row by row, and "1-2" is a line between two of them:
 #
-# "turned hot" is the glyph for hot after half a turn, where every line says the
-# opposite. Only opposites are allowed to be that, and all signs differ in at least
-# two lines.
+#   1 2 3
+#   4 5 6
+#   7 8 9
+#
+# "mirror of take" is the glyph of take in the mirror: the same thing told from the other
+# side. What a law means is in laws.txt, and what kind of thing each sign is in kinds.txt.
+# All signs and their mirror images differ in at least two lines.
 
 ## Grammar
 # How a sentence is put together. What each one does is in grammar.md.
 
-is-it-so = L C>B R>A | asks whether it is so
-was = I>B B M>B>B | it was so, and no longer has to be
-is = I>B I>A R | it is so right now
-will-be = turned was | it will be so
-not = A>O L R | what follows isn’t so
-can = I>B M C | it could be so
-must = A>I A>R L | it can’t be otherwise
-want = M L C | whoever it’s about wants it
-and = B>I>A M R>A | this one and that one
-or = O>B B>I B>C C | one of the two
-by = B>C A>O | turns a happening around: “man bite by dog” is the man that the dog bites
-than = B M L>A | compared with what comes after it: “dog old than cat”
-self = I>B I>A R>I R>A | whoever does it, again: her own, himself, each other
-called = O>B>I>I O>A | makes a name: “wolf called” is someone called Wolf
-this = O I>A R | it, or the one here
-who = O>B O>A I>R C | someone who isn’t known: who?
-none = O L>O C>O | not a single one
-unknown = O B>C C | what isn’t known: what?
+is-it-so = 1-2 2-6 4-8 5-8 6-8 | free | asks whether it is so
+was = 1-2 2-4 2-6 5-9 6-9 | y = x | it was so, and no longer has to be
+is = 1-2 2-5 3-6 4-8 5-6 6-8 | y = x | it is so right now
+will-be = mirror of was | y = x | it will be so
+not = 1-2 1-5 2-3 5-8 | dx = 0, dy = 0 | what follows isn’t so
+can = 1-4 2-4 3-5 4-8 5-8 | y = x | it could be so
+must = 1-2 2-6 5-7 5-9 6-9 | y = x | it can’t be otherwise
+want = 1-4 1-5 4-8 6-8 8-9 | y = x | whoever it’s about wants it
+and = 1-2 2-4 2-6 6-8 6-9 | y = x | this one and that one
+or = 1-2 2-4 2-5 5-9 | y = -x | one of the two
+than = 1-2 2-6 5-8 6-8 6-9 | free | compared with what comes after it, for words that can’t stand between two things
+self = 1-5 3-6 4-8 5-8 6-8 | y = x | whoever does it, again: her own, himself, each other
+called = 1-2 2-6 5-8 6-8 7-8 | free | makes a name: “wolf called” is someone called Wolf
+this = 1-5 2-6 3-6 5-8 6-8 | y = x | it, or the one here
+who = 1-4 2-4 2-6 4-5 6-8 | free | someone who isn’t known: who?
+none = 2-5 5-7 5-9 | x = 0, y = 0 | not a single one
+unknown = 1-4 2-4 2-6 4-7 5-6 | free | what isn’t known: what?
 
 ## Links
-# The arrow points at what it links to. "man in> house" is a man in a house. Turned by
-# half, it points back: "house in man" is the man in the house, and is shown as "house ←in man".
+# The arrow points at what it links to. "man in> house" is a man in a house. In the
+# mirror it points back: "house in man" is the man in the house, and is shown as "house ←in man".
+# "A after> B" is "B before> A", so those two are each other's mirror image.
 
-in = O I>R A>I | in or at it
-in> = turned in
-to = B>O>A A>I A>L | towards it, or for it
-to> = turned to
-from = B>O B>I M | away from it
-from> = turned from
-after = I>A B>O B>I | later than it
-after> = turned after
-before = B>O B>I>A M>B | earlier than it
-before> = turned before
-because = B>I>A>A R | it’s the reason
-because> = turned because
-if = B C>O>R | only if it is so
-if> = turned if
-with = O>B>I A>I | together with it
-with> = turned with
-without = O>A O>L A L>A | it isn’t there
-without> = turned without
-using = B>O>A B>C A | it’s the tool or the way
-using> = turned using
-about = O>A O>L I | it’s the topic
-about> = turned about
-although = L>O C R>A | it doesn’t stop it
-although> = turned although
-near = O A>L L | close to it: “sea near house” works both ways
-above = O>B I A | higher: “moon above sea”
-below = turned above | lower: “fish below ship”
-behind = I B>O B>I A | on the far side: “garden behind house”
-between = B>O B>I>A A | with some of it on both sides
-around = O>B>I M L>A | on all sides of it
+in = mirror of in> | y = x | in or at it
+in> = 1-4 2-4 2-6 4-8 8-9 | y = x
+to = mirror of to> | dx = 0, dy = x - y | towards it, or for it
+to> = 1-4 2-3 3-6 4-5 4-7 5-6 6-9 | dx = -x + y, dy = 0
+from = mirror of from> | dx = -x, dy = x | away from it
+from> = 1-2 2-3 3-6 6-9 | dx = y, dy = -y
+after> = 2-4 2-5 3-5 4-7 | y = dx | later than it
+before> = mirror of after> | y = 1/d x | earlier than it
+because = mirror of because> | y = 1/d x | it’s the reason
+because> = 2-3 2-4 4-5 5-7 | y = dx
+if = mirror of if> | y = x | only if it is so
+if> = 2-4 2-5 4-7 4-8 5-9 | y = x
+with = mirror of with> | y = x | together with it
+with> = 1-2 2-6 4-8 6-8 6-9 | y = x
+without = mirror of without> | dx = 0, dy = 0 | it isn’t there
+without> = 1-2 2-5 3-5 5-8 | dx = 0, dy = 0
+using = mirror of using> | y = x | it’s the tool or the way
+using> = 1-4 2-4 4-8 5-9 8-9 | y = x
+about = mirror of about> | y = x | it’s the topic
+about> = 2-4 2-5 2-6 4-7 5-9 | y = x
+although = mirror of although> | y = -x | it doesn’t stop it
+although> = 1-4 2-4 4-5 5-9 | y = -x
+near = 1-2 1-4 2-3 4-5 4-7 5-6 6-9 | dx = -x + y, dy = x - y | close to it: “sea near house” works both ways
+above = 1-2 1-4 2-3 4-7 5-6 6-8 7-8 | dx = -x, dy = x | higher: “moon above sea”
+below = mirror of above | dx = y, dy = -y | lower: “fish below ship”
+behind = 1-2 2-4 2-6 5-6 5-8 6-9 | y = x | on the far side: “garden behind house”
+between = 1-2 1-4 2-3 4-5 4-7 5-8 8-9 | dx = -x + y, dy = x - y | with some of it on both sides
+around = 1-2 2-6 5-8 6-9 7-8 8-9 | y = x | on all sides of it
 
 ## Numbers
-# "one nine four five" is 1945. Three to eight are one line that never branches, with that many steps.
+# "one nine four five" is 1945.
 
-zero = L>O>O L>A C
-one = L R>A>A
-two = B>O B>I A>O A>I
-three = C R>I
-four = L>O>M>C
-five = L>O>O>A>C
-six = M>B>B>I>I>A
-seven = R>I>I>A>M>R>A
-eight = A>O>B>B>I>I>A>A
-nine = A R>I>I>A>A R>A>A
-thousand = I B>I M>I M>B
-hundred = M L>A>M R
+zero = 2-4 4-7 5-7 5-9 | x = 0, y = 0
+one = 1-2 2-5 2-6 4-5 5-8 6-9 | y = x
+two = 1-4 2-3 2-5 4-5 4-8 8-9 | y = 1/2 x
+three = 2-5 2-6 6-8 6-9 7-8 | free
+four = 2-5 2-6 6-8 7-8 8-9 | free
+five = 2-6 3-6 5-8 6-8 7-8 | free
+six = 2-6 5-8 6-8 6-9 7-8 | free
+seven = 3-6 4-8 5-6 6-8 8-9 | free
+eight = 3-6 5-6 6-8 7-8 8-9 | free
+nine = 1-2 2-4 2-5 3-6 4-8 6-8 | free
+thousand = 1-2 2-4 3-6 4-8 5-6 6-8 | free
+hundred = 1-2 2-4 2-6 4-7 5-8 6-8 | free
 
 ## Ideas
 # The most basic words.
 
-house = O>B I>R A>O
-road = B>O A C
-place = O I>B I>A
-animal = I>B I>R A>O
-plant = L>A>M>O
-food = O>B C>B
-water = O>C>I B
-tool = B>C M C>O
-thing = I>A A R
-someone = I>A B A>O
-people = O>B I>B I>A M
-money = O>B O>A L C>O
-work = B A>R L
-good = M C R
-bad = turned good
-begin = B A>O C
-end = turned begin
-hand = B>O B>I A>O C
-head = O>B I>A I>R M
-day = B>O A>L
-time = O>B O>A I>B I>A
-make = B>C A>R
-break = A>O A>L R
-round = O>B>I O>A I
-flat = O>B A L
-word = I>B A>O C
-sound = O>B O>A B>I C
-feel = I>B B>O A
-sleep = O>L I>A L
-parent = B>I>A M
-child = B>I M C>O
-have = I B>O A>I
-air = O>A O>L I>B C
-land = I B A>I A>R
-take = O>L A>I
-give = O>A A L
-single = O>L A>L
-many = I>B I>M B>M M
-same = O>B I>B I>A B
-different = turned same
-far = turned near
-sign = O>C L R
-see = O>A I R
-old = B>M A>L
-young = B>C M>I C
-do = I>B B A>R
-goal = B A>R C
-all = B A>O A>I
-part = O A>O L
-machine = O I>B>O I>A>O
-movement = B>O C>O
-fear = O>C I L
-now = B>I C R
-number = M L>A>A
-body = O I>M I>R
-think = I>B I>A B>O
-say = O>A I>B I>A A
-hear = O>A>I>I B
-big = O>L I M
-small = turned big
-know = I>A I>R R
-cloth = O>B O>A I>M L
-stone = I R>A>A
-angry = I>B B>O M
-love = I>M B R
-pain = O>L A L
-joy = turned pain
-open = I B>O B>I C>O
-closed = O>A B>C
-again = B>O B>I A>I M
-change = B C>O R
-learn = B>C A>I M
-play = O>B M>I C
-help = O>C B>I
-fight = B>O M L
-hot = I>M>O B
-cold = turned hot
-light = O>B I>M>O
-dark = O>L O>C L
-sick = I>M L R
-heal = L>A>M>R
-man = O>B O>C B>I C
-woman = O>B I>A I>M B
-I = O>A I>B I>R A
-you = O>B O>A B A>I
-more = B>M M C
-less = turned more
-leader = O>A I>R
-we = I>M I>R R
-true = I>R A>R
-law = O>A O>L L C>O
-alive = I>B I>A M
-dead = A>I L R
-fast = B>O B>C A M
-wait = O>A B C
-sharp = B>O L C
-line = O L>A>A
-exist = I B A>R>B
-declare = O>B O>A B>I B>C
-long = B>I A M
-short = turned long
-colour = O>B O>C L
-metal = B>I M R
-fire = O>B O>A B A>L
-wood = O>A I>B
-soft = I C R
-strong = turned soft
-pay = B>I B>M A>O A>L
-down = O B A>I
-false = O>C L>O C
-city = I>B I>R M
-ball = O>B O>A B>C C
-letter = O>A O>C I B>I
-go = O>A B>I B>C A
-stay = B>I>A A>I R
-trap = O>C>I L
-visit = I B>O A>O
-eat = O>B O>L I>A
-grow = A M L
+house = 2-3 2-5 2-6 4-5 4-7 | y = 1/d x
+road = 1-2 1-4 2-3 4-8 5-6 6-8 | y = -x
+place = 1-4 1-5 4-8 5-9 7-8 | y = 1/d x
+animal = 1-2 1-5 2-6 3-6 6-9 | y = 1/(d+1) x
+plant = 1-2 2-3 2-4 4-5 5-9 | y = 1/(d-1) x
+food = 1-2 2-4 4-5 5-6 6-9 7-8 8-9 | y = -x
+water = 1-2 1-5 2-3 2-6 5-8 8-9 | y = -x
+tool = mirror of use | y = x
+thing = 1-4 4-5 4-8 7-8 8-9 | free
+someone = 1-4 2-6 4-8 5-8 6-8 | free
+people = 1-5 3-6 5-8 6-8 6-9 | y = d/(d+1) x
+money = 2-5 4-5 5-6 6-8 7-8 8-9 | y = -x
+work = 1-4 2-5 2-6 4-8 5-8 6-9 | y = 1/d x
+good = 1-4 1-5 5-6 6-8 | dx = 0
+bad = 3-5 3-6 4-8 6-8 6-9 | dy = -y
+begin = 1-2 2-5 2-6 5-8 7-8 | dx = x
+end = 1-4 2-6 4-5 4-7 5-6 | dx = -x
+hand = 1-2 2-3 2-5 5-8 | y = -x
+head = 1-2 1-4 2-3 4-5 4-8 6-8 6-9 | y = -x
+day = 1-4 2-4 2-6 5-8 6-8 7-8 | free
+time = 1-4 2-3 2-5 2-6 4-8 6-8 | free
+make = 1-4 2-5 2-6 4-5 6-8 8-9 | y = 1/d x
+break = 1-4 2-4 3-6 4-8 5-6 5-8 | y = -1/d x
+round = 2-6 3-6 4-8 6-8 7-8 | y = x
+flat = 2-5 5-7 5-8 6-8 | dx = 0
+word = 1-4 2-3 2-5 4-5 4-7 | y = (d+1)/d x
+sound = mirror of hear | dx = 0
+feel = 1-4 2-3 2-4 3-5 4-8 | y = dx
+sleep = 1-5 4-5 4-8 6-8 | dx = 0
+parent = 3-6 4-5 4-7 6-8 6-9 7-8 | y = d/(d+1) x
+child = mirror of parent | y = (d+1)/d x
+have = 1-4 2-5 2-6 4-5 4-8 8-9 | y = x
+air = 1-2 2-3 2-4 4-5 5-6 5-8 | y = -x
+land = 1-2 2-3 3-5 5-8 6-8 7-8 | y = -x
+take = 1-2 1-4 2-3 3-6 4-5 6-9 | dx = y, dy = -y
+give = mirror of take | dx = -x, dy = x
+single = 1-2 2-6 4-5 5-6 5-8 6-9 | y = x
+many = 2-3 2-4 4-5 4-7 5-8 8-9 | y = 1/2 x
+same = 1-2 2-4 2-6 5-8 6-9 8-9 | y = x
+different = 1-4 4-5 4-8 5-9 | y = -x
+far = 1-5 2-3 2-6 5-8 6-9 7-8 8-9 | y = -2 x
+sign = 1-2 2-6 3-6 4-5 5-8 6-8 7-8 | y = (d+1)/d x
+see = 2-4 2-6 6-9 | dy = 0
+old = 2-3 2-4 2-6 4-7 5-6 5-8 8-9 | y = 1/2 x
+young = mirror of old | y = 2 x
+do = 1-2 1-4 3-6 4-5 4-7 5-6 6-8 | dx = 0, dy = x
+goal = 2-4 2-6 3-6 4-5 4-7 7-8 8-9 | y = -x
+all = 1-4 4-5 4-8 6-8 | free
+part = mirror of whole | y = 2d x
+machine = 1-2 2-4 3-5 3-6 4-7 6-8 7-8 | y = x
+movement = 2-6 5-6 5-7 6-8 | ddx = 0
+fear = 1-4 1-5 4-8 6-8 6-9 | y = -dx
+now = 2-4 2-6 4-5 4-7 6-8 | free
+number = 1-2 2-5 2-6 4-7 4-8 6-8 | free
+body = 1-4 2-3 2-4 4-8 8-9 | y = d/(d+1) x
+think = 2-3 2-5 4-5 4-8 | dy = 0
+say = mirror of listen | y = 1/d x
+hear = 2-5 4-5 5-9 | dy = 0
+big = 1-4 3-6 4-5 4-8 5-6 8-9 | y = 1/2 x
+small = mirror of big | y = 2 x
+know = 2-3 2-4 3-5 5-8 | dy = 0
+cloth = 1-4 3-5 3-6 4-8 6-8 | y = -x
+stone = 2-4 3-6 4-8 5-6 6-9 7-8 8-9 | y = -x
+angry = 2-3 2-4 4-8 5-9 8-9 | dy = -y
+love = 1-2 2-5 3-6 5-6 5-8 7-8 8-9 | dx = x + y, dy = x + y
+pain = 1-4 2-5 2-6 4-7 6-8 7-8 | dx = -x
+joy = 1-4 3-5 3-6 4-5 6-8 8-9 | y = -dx
+open = 1-2 1-4 2-6 4-5 6-9 | y = x
+closed = 1-2 1-5 2-3 3-6 6-8 | dx = 0, dy = 0
+again = 1-2 2-5 2-6 4-5 4-8 6-9 | y = x
+change = 2-5 4-5 5-6 6-8 6-9 7-8 | y = dx
+learn = 3-6 5-7 5-8 6-8 | y = dx
+play = 1-4 4-7 4-8 6-8 6-9 | y = -(d+1) x
+help = 1-2 1-4 2-6 3-6 4-5 4-8 8-9 | y = 1/d x
+fight = 2-4 2-5 2-6 5-8 6-9 7-8 | y = -1/d x
+hot = 1-2 1-4 2-3 4-7 4-8 5-6 5-8 | dx = -x, dy = x
+cold = mirror of hot | dx = y, dy = -y
+light = 2-3 2-5 5-8 6-8 6-9 7-8 | y = d/(dd+1) x
+dark = 2-4 2-5 5-6 6-9 | y = 0
+sick = 1-2 2-6 3-6 6-8 7-8 | y = (d+1)/d x
+heal = 2-3 2-4 2-6 4-5 5-9 | dy = y
+man = 3-5 3-6 6-8 6-9 7-8 | y = d/(d+1) x
+woman = 3-6 4-8 6-8 6-9 7-8 | y = d/(d+1) x
+I = 2-3 2-4 2-6 4-5 6-9 | free
+you = 2-3 2-4 2-6 4-7 5-6 | free
+more = 2-3 2-4 4-5 4-7 5-6 6-9 | y = 1/2 x
+less = mirror of more | y = 2 x
+leader = mirror of follow | dx = 0
+we = 2-3 2-4 2-6 4-5 6-8 | free
+true = 1-2 1-4 1-5 5-6 5-7 | dx = 0
+law = 1-2 1-4 1-5 5-6 5-8 | dx = 0
+alive = 1-4 3-6 4-5 4-7 5-8 6-9 8-9 | dx = -x + y, dy = -y
+dead = 1-2 1-4 2-6 4-7 | x = 0
+fast = 3-6 4-5 4-8 5-6 7-8 8-9 | y = -1/2 x
+wait = 1-4 4-5 5-6 5-7 | dx = 0
+sharp = 1-2 2-3 2-5 5-6 6-8 8-9 | y = -1/2 x
+line = 1-4 2-5 3-6 4-8 5-8 6-8 | y = -x
+exist = 1-2 1-4 1-5 4-8 5-6 | dx = 0
+declare = 1-2 1-4 3-6 4-5 5-8 6-8 | dx = 0, dy = 0
+long = 1-4 2-3 2-5 4-8 5-6 6-8 8-9 | y = 1/2 x
+short = mirror of long | y = 2 x
+colour = 1-4 2-6 4-5 4-8 6-8 8-9 | free
+metal = 1-2 1-4 2-5 3-6 4-7 4-8 6-8 6-9 | y = -x
+fire = 2-3 2-4 2-5 4-7 5-8 8-9 | y = d/(d-1) x
+wood = 1-2 1-4 2-3 4-8 7-8 | y = -x
+soft = mirror of hard | y = 2d x
+strong = 1-2 2-5 2-6 3-6 5-7 | y = 2/d x
+pay = 1-2 1-4 2-3 4-5 5-6 6-8 6-9 | dx = y, dy = -y
+down = mirror of up | y = -2 x
+false = 1-5 2-6 5-6 6-9 | y = -x
+city = 1-2 2-6 4-5 5-8 6-8 8-9 | y = -1/d x
+ball = 1-2 2-4 2-6 4-5 6-8 | free
+letter = 1-4 3-5 4-7 4-8 5-8 | y = (d+1)/d x
+go = 1-4 1-5 2-6 4-8 6-8 | ddx = 0
+stay = 1-4 1-5 5-8 6-8 | dx = 0
+trap = 2-3 2-4 4-8 6-8 8-9 | dy = -y
+visit = 2-3 3-5 4-5 4-8 | dy = 0
+eat = 1-2 2-3 2-4 3-6 6-8 6-9 | dx = y, dy = -y
+grow = 1-2 2-5 5-8 6-8 7-8 | dx = x
 
 ## Words
 # Everyday words.
 
-accept = A>I A>R R
-refuse = turned accept
-accident = L>A C>O R
-across = I B>M>C
-add = O>A A>I L>A
-age = I B>M>B A
-agree = B>O>A B>I A
-allow = M L>O C>O
-almost = L C>O C>B R
-alone = B>O>A A L>A
-already = B>C>A A R
-also = I>B I>A B>O B>M M
-always = B>I A>I>B R
-never = turned always
-answer = I>R A R
-ask = turned answer
-apologize = O B>C A
-apple = O>B O>A I>R>I
-argue = O>B O>C I>A I>R
-arm = B>I A>O>B>B
-army = I>B I>A B>M>B
-arrive = I B>O A>I A>R>A
-art = I>A>O B>I R
-atom = A L R>I
-attack = O>B I>A I>R A
-protect = turned attack
-aunt = O>C I>A B>O B>I
-autumn = O>L>I I>A A
-avoid = B>O B>C A>O C
-awake = B>I>A A R>A
-baby = A>O>B L C
-back = I A>O>B>B A>I
-bag = O>A O>L C>B
-banana = O>B B>C A>I
-bank = O>C I>B C
-bath = I B>O A>R
-bathroom = O>B O>L A>O L
-beach = O>A C>O R
-bear = I>B>O A M>B
-beautiful = O I>M R
-ugly = turned beautiful
-become = I>B A>I A>R
-bed = I>A B>O L
-bedroom = O>B B>I A>I
-bee = I>A M>I L
-beer = O>L>I I>M>O
-believe = O>C I>B R
-bell = O>B I>B>O A>O
-belong = I>A R>I
-bicycle = B>O B>I>A>A M
-bird = O>B B>I M
-birth = I B>I A>O A>R
-bite = I B>M C
-black = O>L A>O A>L L
-blood = O I>A I>R A>O
-blue = O>B O>A B L>A
-boat = I>A B>O>A>A
-boil = O>B O>A I>M B
-bomb = O>L A>O C
-bone = O>L I>B I>A A>O
-book = B M>I L
-boring = O>A B A>L>A
-borrow = O B C>O
-lend = turned borrow
-bottle = O>L O>C I>B
-bottom = O>B B L>A>A
-bow-weapon = O B A>O A>L>B
-bowl = O I>B>O I>A R
-box = I>A B>O A
-boy = A>O L C>B
-brain = O>A>I I>B I>A
-branch = B>M>B A>O A>I
-brave = B>O M>I C
-bread = A>I M>B L
-breakfast = I>A>O B>O>A L
-breath = I>A B>O>A A>O
-bridge = O B>O C>O>O
-bring-along = O>A B>O B>I>A>A
-brother = O>A B>O B>I A
-brown = O>A O>L I A>I
-build = B>C M
-burn = M>I L>A C
-bus = I>B I>M B>O
-business = O>A I>B>O I>M
-busy = I>M B>I B>M
-butter = B>I B>M A>I M
-butterfly = A>O L>O>O
-buy = O>B I>A L
-cake = B>O>A A>I M
-call-up = O>A>I I B>I
-camel = O>L I>A>O M
-camera = O>A>I I>B I>R
-camp = O>A O>L>O I A
-candle = B>I B>M>A A>L
-capital = O>A O>L I>B I>M
-captain = I>B I>M>I B M
-car = I>A>O>O B
-card = L>A C R>A
-care = I>R A>O>B>B
-careful = O L C>O C>B
-carry = I B>O>A B>I A>I
-cat = I M L
-catch = O>B>I I>A A
-celebrate = I M>I M>B>B
-cell = A>O A>I L R>A
-centre = O>B>I>I O>A>I>I
-certain = I>A I>R A>R R
-chair = O>A L C>B
-chance = B C R>A
-chase = O>A B>O C>B
-cheap = O A L>A
-expensive = turned cheap
-cheese = A>I M>B>B
-chicken = B>I A>O>B A>I
-chocolate = O>L>I I>A M
-choose = M C>B>B R
-church = O>A>I I>B>O
-cinema = O>L>I M C
-circle = O A>I>B>B>O>O
-class = O>B O>A>I B>C
-clock = O B>I>A>A
-clothes = O>B>I>I I A
-cloud = O>A>I>I L
-coat = I B>O>A M
-coffee = I>A B>I A>R
-coin = I M>B>B L
-come = O>B B A>I A>L
-comfort = I>A M L>O
-compare = M>I>I L>O R
-complain = O>A O>C L C
-computer = B>I>A>M>O
-confused = B>M>B C
-continue = B>I A>I A>R
-cook = O>A>I B>O B>C
-cool = M L>O R
-copy = O>B I>B I>R A>I
-corn = O I>B I>A M>I
-corner = O>A>I L C
-correct = O C R>I>C
-cough = O>A I>M B>I
-count = O B>I>A>M
-country = O I>B>O I>M M
-court = I>B A>R R
-cousin = I B>O>A B>I C
-cover = I>R>I A>O
-cow = O I>A>O>O B>O
-crab = O>A I>B A>I
-crazy = O C R>I>I
-crime = O A>O A>L>R R
-cross = O>L I>M
-crowd = I>B I>A B M>I
-cruel = O>A L>O
-kind = turned cruel
-cry = O>L I A
-laugh = turned cry
-cup = O>B O>L I>A A>O
-curious = C>O>R R
-cut = B A>O L>A>A
-dance = O>B O>A I>M>I
-danger = O L>A C>O
-daughter = I>A B>I M
-decide = C>B>R R>A
-deep = O>B O>L I>B I>A A
-delicious = O B>O B>C M
-describe = I A>O A>R R
-desert = I M L>O>M
-destroy = B>I A>O A>L R
-dictionary = A>R L R
-dig = B>O A>O L>A
-dinner = B>O B>I A>I A>L
-dirty = O>B>I M>I L
-disappear = A>L>R R
-discover = A>O>B A>I R
-discuss = O>B>I O>A>I I>B
-doctor = A>R L C
-dog = I B>O B>M A
-door = O>B I>A B>I
-doubt = B>M C>O
-draw = I>B A>O>B
-dream = O I>R C
-dress-clothes = I M>B>B C
-drink = I B>O M>I
-drive = I>B I>A B>O B>M A
-dry = O>L A>O L>A
-duck = B>I A>O A>I>B
-dust = O>A>I L R
-ear = O>B O>A I A>I
-early = L>A>A R
-earth = O>A I>B>O C
-east = O>A B>I>A A
-easy = A L>A R
-edge = I>B B A>O
-egg = A>O C R>I
-electricity = B>I>A B>M A M
-elephant = O>L>C M
-empty = O>B O>A A>L L
-enemy = O>A O>C>L L
-energy = I>A>O B M
-engine = B>I>A>A>O>O
-enjoy = I>B>O I>M R
-enough = I M L>O>O
-enter = O>B O>C>O I>A
-envelope = O>B>I O>A I>A L
-escape = B>I A>O R>A
-evening = B M>I>L
-morning = turned evening
-example = O A>O A>I R
-excited = I>M>O>B>B
-exit = O B>O B>I C>O
-expect = I>A A>R R>I
-explain = B>C>A M R
-eye = I A>I R
-face = I>R A>O A>I
-factory = O B>O B>C A>O
-fail = O>L>O C
-family = O I>B>O I>A A
-farm = O>A I B>O B>I
-farmer = O I>A I>M B>I
-fat = O>B I>B>O I>M
-father = O>A B L
-favourite = I M>I M>B R
-fence = O>A>I I>B B>O
-festival = I>M>O>B B>O
-fever = M>I>I L R>I
-few = L>O L>A C R
-most = turned few
-field = O>B B>C M
-fill = I>M>I B>O
-film = B>I A>O>B C
-find = O I>M B>O B>I
-finger = O>A I>B>O A
-first = B A>O A>I L>A
-last-one = turned first
-fish = O>L I>B A>I
-fix = A>R>B L
-flag = I>B A>O R
-float = I>B B>O>A>A A
-floor = O>C B L
-flow = O I>B>O I>A M
-flower = O>A>I B>I B>C
-fly = O>B O>A B>I A
-fly-insect = O>B L C>O>O
-fog = O>B O>L C
-follow = O>B A>O L>O
-foot = I A>O L
-foreign = I B>O>A A
-forest = M>I R>I>I
-forget = O>A I B
-remember = turned forget
-forgive = B A>O>B L>A
-fork = B>O M>I>I
-fox = O>B>I L C>O
-free = O B>I C
-freeze = A>I A>R L>A R
-fresh = O>A B>C A>I
-friend = I>A B R
-stranger = turned friend
-frog = O B>I A>I>B
-fruit = I>A B>O M
-full = M>I>I>B>B
-fun = M>I C R>I
-funny = O>A I>A>O R
-furniture = O>B>I I>B A
-future = A>O L>A R>A
-garden = O L>A>M
-gas = O>B>I O>A L
-gather = I>B B>O B>M A>I
-gentle = O>L>O A>I L
-ghost = O>B B>I>A C
-gift = O>A L>A>M R
-girl = O>B A>I L>A
-glass = O>A I R>I>I
-glue = I>B I>A B R>A
-goat = B>I M C>B
-god = I M>B>B>I
-gold = A>I>B M R
-government = O>B O>A I>A I>M
-grandfather = I>A B>I B>M A
-grandmother = I>A B>I B>M>B
-grass = O>B O>A B>I>A
-grave = A>L R>I>I
-greedy = M>B>B L C
-green = O>A O>C B>I>A
-greet = I>A I>M B>O>A M
-grey = O>A B>I A>I
-ground = I>A I>R A R>A
-group = I>R M>I
-guess = O>C I>B>O
-guest = O>B O>C I>B B
-guide = O B>C>B A>I
-guilty = I>A B>I R>A
-gun = I>A>O>O L
-hair = O>A O>L>O I>B
-half = O>A>I I>B C
-hang = O>B>I O>C C
-happen = B>I C>O>R R
-happy = I>M>I M R
-harbour = I>B I>A B>O A>O
-hard = I>R>O A M
-hat = O>B>I I M>I
-hate = O>L>C C
-health = I>M R>A
-heart = O I>B M
-heavy = I>A I>M M R
-hell = O>B A>I A>L L
-hero = I>R>M M
-hide = O B C>B
-show = turned hide
-high = O>A B L>A>M
-hill = A>I M L>O
-history = I A M>B>B
-hit = B>O>A M>I>L
-hole = O>B>I O>A>I I L
-home = O>A A>I R
-honest = I>B I>A A>O R>I
-honey = O I>M>O B>O
-hope = M>B L C>O
-horse = O>B I>M B>I
-hospital = I A>R L
-hotel = B>O A>O>B L
-hour = B>O>A A>O L
-how-many = M L R>A
-hungry = O>A>I B>I C
-hunt = B>O>A M C>B
-hurry = I>A A>R>B L
-husband = B A>I>B M
-ice = B C>B>B R
-idea = O>L L C>B
-imagine = B M C>B>B
-improve = A>I M L>A
-insect = A M L>O>O
-interesting = B>O B>C M>I
-invite = O B>O C>B>B
-iron = I>R M R>A
-island = I>R>O A>O
-jealous = O>C>L B
-join = B>I B>M A
-leave = turned join
-joke = O>B M C>O
-judge = A C>B>R R
-juice = I>B B M>I>I
-jump = I B>I M>I>I
-justice = O A>I>B R
-keep = O I>B I>A R>I
-key = L C>O>O
-kick = B>O B>I A>O A>R
-kill = O>B B>I A>L
-king = I>B I>M M R
-kiss = I>M B>O M>B
-kitchen = O>B I>B I>M M
-kitten = A>R>B C
-knee = O>B B C>O C>B
-knife = O B>O A>I A>L
-knock = O>B M>I>I
-lake = O>B I>B I>M B
-lamp = A>O A>R L
-language = I>R>O>A>A>I
-late = A>R C R
-ready = turned late
-lawyer = O>A L R>I
-lazy = L>O C>B R
-leaf = O B>I A>O A>L
-leather = O>A B>O B>I C
-left-side = O>B I>B C
-leg = O>B B>I C>O
-library = O I>B I>M>O B
-lie = O>C I>R
-lie-down = I>A B>M>B M
-lift = I L>O>O>A>A
-like = O I>R>O M
-lion = O>L>O I A>I
-lip = O>A I>B I>A B
-liquid = O I>B C>O
-listen = O>B>I O>C I>A
-lock = A>O A>I R>I
-lonely = O>A O>L L
-look = O I>R>O A
-lose = O>A B>I A>L
-loud = I>R M>B
-quiet = turned loud
-low = O>B>I O>C L>A
-lunch = O>B O>A I>M I>R
-magic = C>O R>A
-map = I A>O>B R
-market = O B>O A>O A>I
-marry = I B>O B>I A>I A>R
-maybe = C>O C>B>R R
-meaning = I>M B>O>A
-measure = B>C A>I A>R>B
-meat = I B>I B>M A>I
-medicine = I>A A>O L>O
-meet = B>O A>I A>R
-melt = A>L R>A
-message = O>A>I>I I>B
-middle = I>B I>A B A>O A>R
-milk = B>I M>I
-mind = O>C>O I>B
-minute = O>A B L>A>A
-mirror = O>A>I I>A B
-mistake = L>A C R>I
-moment = O>A A>L R
-monkey = O>A B>O B>C C
-month = B>O>A>A>I B>I
-moon = B>M M L
-mosquito = O>B O>A>I I>A L
-mother = I>A>O M R
-mountain = I>M>O R
-mouse = I>A L R
-mouth = B>O>A A>O A>I
-music = O>B>I I>A M
-naked = O>L O>C I>A
-name = O>A I>A I>R R
-narrow = O>B O>A L>O L>A
-wide = turned narrow
-nature = I>M B>O>A>A B>I
-necessary = I A>R>A R
-needle = O>C>I R
-neighbour = O>B>I O>A>I C
-nest = O>B O>A I>A L>O
-net = O>B O>A>I I>B B
-new = L R>A>C
-news = B>C A>I R
-night = turned day
-normal = A>I M R>I
-north = A>O A>L L
-south = turned north
-nose = I>B B>O A>O A>I
-nothing = O>A A>L L>O
-nurse = O>B O>A A>I L
-obey = O>B A>I L>O
-offer = O>C>I I>B
-office = I>A B>O A>O>B
-often = I B>M A>O
-oil = O>L I>B I>M>O
-onion = O>A I>A B>O
-opinion = I>R>O M C
-orange = O>B I>B>O I>A
-order = A L R>A
-oven = O>B>I I>M
-owner = O A>I R>I
-pack = O I>B I>A>O B>O
-page = O B>I A>O A>I
-pair = O B>I>A A>I
-palace = O>B I>B>O M
-paper = A>O C R>A
-park = I>A B>O B>M A>O
-party = I>B>O I>A M R
-past = B>O B>M C
-patience = I>B I>A A>R
-peace = I>A B>M
-war = turned peace
-pen = I>B A>R>B
-pepper = O>B>I I>M>O L
-perfect = I M>I R>A
-phone = O>L A>O A>I L
-photo = I>B B>O A>I A>R
-photograph-it = I>A B>O A>R>A
-picture = B>O>A C
-piece = M>B>L L
-pig = I B>M M>I>I
-pilot = O>A I>A B>I
-plan = B>I A>R>A
-plane = O>L C>O>O
-planet = O I>B I>A>O M
-plate = O I>A>O L
-pleasant = I>M I>R>O M
-pocket = O>B>I I C
-poem = O>B>I O>A I>B C
-point = M>I>L>B
-poison = O B>O B>I A>L
-police = O>A C>B R
-polite = O>A I>A L
-politics = O>B>I M C
-poor = O L C
-rich = turned poor
-popular = O>A I>M>I B
-pot = O B>O B>I M>I
-potato = O B>I A
-pour = B>I B>M>B A>O
-power = O I>B I>M>O R
-pray = I>A>O M L
-pregnant = O>B A>O L>A
-prepare = B>M B>C C
-press = M>I>L L
-price = B>O>A A>I L
-priest = O>B O>A>I L
-prison = O B>O B>C A>I
-prisoner = I>B C>O R
-problem = B>M>C L C
-promise = A>I M R>A
-proud = I>B M R>I
-prove = B>C>M>R
-pull = O>B O>L>I A>I
-punishment = O>A B A>L>B
-puppy = M L>A C>O
-pure = I>B I>A M R>A
-push = I A>O L>O>M
-put = O>A O>C B>O B>I
-queen = I>A B>M M>I
-rabbit = O A>O A>I L>A
-race = O>B L>A C
-radio = O>A>I>I I B>O
-rain = O>A B>O A>I
-read = O>B I>A M>I
-reality = A>I R>I R>A
-reason = B>I>A A>R
-red = O>B I>B M>I
-religion = O>A I>R>O C
-rent = O>B I>A>O
-resemble = O>B B>I C>B
-rest = O>L>O I A>O
-restaurant = O I>A I>M B>O
-result = I>B B>M A
-return = O>A>I B>O B>I
-reward = O B M>I>I
-rice = A>I>B M L
-ride = I>B>O I>A A M
-right-side = B A>O>B A>I L
-ring = B>I>A A>O>B
-risk = A>L>B R
-river = B>C>A>O>O
-robot = I>B B>O A>O A>R
-rocket = B>I B>C A>O>B
-roll = B>O>A>A>I>I
-roof = O>B O>A I>B I>M
-room = O>B>I I>B I>A
-root = I>M>O B>I R
-rope = A>R L>A
-rough = O>L M L
-rule-over = I>A M>B L
-run = B>O B>I A>L M
-rust = B A>L R
-safe = O>B O>A I>B C>O
-sail = O>A O>C>I I B
-salad = O>B O>L A>I L
-salt = M>I L R
-sand = O M L>A
-satisfied = I>M R>I
-school = B>C>M>O
-science = A>O C>B R
-scissors = B A>L A>R
-scream = O I>M>O B>I
-sea = I>M M>B>B
-search = O>C>O L C
-secret = O>L>I O>C I
-seed = A>O L>O C
-selfish = O M L>O
-sell = O>A B>I
-seller = I>A B>I A>O>B
-send = O I>A>O>O B>I
-sentence = O>B>I O>A A C
-serious = I>R>I M
-serve = O>B>I A>O L
-shadow = A L>O R
-shake = B>O A>I L>A
-shape = O>A>I>I R
-share = I>B A>O A>I
-shark = O>L L>A C
-sheep = I>A M>B>B
-shelf = O>B O>A B C>O
-shine = O>A I>A I>M B
-ship = O>A O>C I>B I>A
-shirt = O>B>I I A>O
-shoe = O I>R>I A
-shoot = O>A>I>L B
-shop = B>O B>I A>R C
-shoulder = O>A B A>I A>L
-shy = O>L>I O>C C
-side = O>A I>A R>I
-silver = O>A>I B>O L
-sister = B>O B>I C
-sit = B>M A>I>B L
-size = M>B L>O
-skill = B>I A>R>B
-skin = O>A I>B I>A R
-sky = B M>B>B L
-slave = O>B>I O>C I L
-slide = O B>O L>A>A
-slow = O>A>I>L L
-smart = I>A M>I R
-smell = O>A A>I L>O
-smile = I>A>O>R B
-smoke = O B>O B>I>A M
-smooth = O>A B>O L>A
-snake = B>O A L
-snow = B>O>A A>L L
-so = I>B A>I R>I
-soap = O>B A L>O L>A
-society = O>A I>B>O I>A
-sock = O>A A>I A>L L
-soldier = A>L M R
-solve = I>B B C>O>R
-some = M L R>I
-son = O>A O>C B>I C
-song = I>B I>M>O B R
-soon = A>R>L L
-soul = O>L>O I>A
-soup = O B>O B>I A>I
-sour = M>I L>O
-space = O>A O>C B>O C
-special = M>I>L L>O R
-speech = I>A>O>O>B B>I
-spider = I>B>O>O>A A
-spoon = O>L A>I>B L
-sport = O B>O L>A>M
-spring = I>M>O L
-stairs = B>I A>O
-stand = O>A O>C I>A B
-star = O>B M L
-station = I>B I>A>O B>O M
-steal = O>B B>I A>O
-steam = B>I A>O>B A>L
-still = I>A B>O B>I A>O
-storm = O>A O>L A C
-story = O>A B>I B>C C
-straight = A>R L>O
-strange = O>B O>A L>O C
-street = O>C I>B I>A B
-student = M>I M>B L C
-study = B>C>A M>I
-stupid = A>O L>A
-wise = turned stupid
-succeed = B A>I M>B
-sudden = B>C>M M R
-suffer = O>B>I A L>A
-sugar = B>O A>L>B M
-summer = B A>L M
-winter = turned summer
-sun = M>I>I R
-surprise = M C>O C>B R
-swallow = B>O A>I A>L>B
-sweet = I>M>R B>O
-swim = O>B O>A I B>I
-sword = O B>O A>I>B
-system = I>A>O>R>B
-table = O>B O>C I
-tail = O>B B A>L>B
-taste = O>B O>C>I I>R
-tax = M L>O L>A
-tea = O B>I>A M>I
-teacher = O>A I>B I>M B
-tear = I>M>O I>R
-tell = I>B I>A A>O
-temperature = M>B L R
-tent = O>A>I I L
-test = L C>O>R
-thank = I>M>O B>O B>I
-then = B A>I R>A
-there = O>A>I L>O>O
-thick = I>B M>B
-thin = turned thick
-thief = I B>O C
-thirsty = O M>I L
-throw = O B>I>A A>O
-ticket = B>O C>B
-tie = B>I B>M A>I>B
-tie-clothes = O>B O>A>I I
-tiger = B>O B>I M>I>L
-tired = O A>I L
-today = O>B O>A I>A B
-tomato = O>L>I I>A>O
-tomorrow = B C>O>O
-tongue = I>B B>O C>O
-tooth = B>O B>I A>O A>L
-top = M L>O>O C
-touch = O A L>O
-tourist = O B>I A>I A>L
-towel = I>A>O>R B>O L
-tower = I>M>O>B B R
-town = O>A I>B I>A>O
-toy = M>I L C>B
-trade = O>B I>B I>A A>O
-train = I>A>O>O R
-translate = O>B O>A I>A I>R
-travel = O>B O>A>I B>I
-treasure = M L>O C>B
-tree = I>B A>I M
-truck = I>B I>A B M>B
-trust = O>A I>M I>R>O
-try = B>C>A A M
-turn = O>A>I>I>B>B
-turtle = O A>I L>O L>A
-twin = B>I>A A>O A>I
-umbrella = O>B M L>A>M
-uncle = I>A B>O B>M>A
-understand = O I>A R>I>I
-university = M>I>I L
-up = O I>M>O I>M>I B
-use = O>B I C>O
-vegetable = O B>I B>C A>I
-village = O>L I>B I>A>O
-voice = I>A I>M>O B>I
-vote = I>B>O A>R
-walk = O B>O B>I A>O
-wall = O>A I>B R>I
-warm = O I>A I>M>O B
-warn = B>O>A L C>B
-wash = O>A B>O A>L
-wave = B>O A>O A>I>B L
-weak = B>M>A L
-wear = I B A>O>B
-weather = O>B O>A B C>B
-wedding = I>A B>O A>O A>R
-week = I B>O>A>A B>I A
-weekend = A M>B>B L
-weight = I>B>O M
-west = O>B A>I>B
-wet = O>B>I A>L L
-whale = I>B B M>I M>B
-wheat = B>I B>C M C
-wheel = O>B>I>I I>A
-when = B>O A>O C>B
-where = L C>O R>I
-whisper = O>A O>L A>I L
-white = O L>O>O C
-whole = O>L>O I>B I>A A
-wife = I>B>O A R
-wild = C>O>O R
-win = O>B I>M>I B
-wind = B>O>A>A L
-window = O>A>I I>R R
-wine = I B>M>A A>I
-wing = O B>I C>O>O
-wolf = O B A>L
-wool = O>B M>I>L L
-worry = O I>A L>O
-wound = I B>O B>M A>O A>I
-write = I>B A>O A>R
-year = B>O>A A>I>B
-yellow = O>B>I I>B M
-yes = C R>I>I R>A
-yesterday = C>B R
+accept = 1-2 2-3 2-4 3-6 5-6 5-8 6-9 | dx = y, dy = -y
+refuse = 1-4 2-5 3-6 4-5 5-8 6-8 | dx = 0, dy = 0
+accident = 2-3 2-4 3-5 4-8 8-9 | dy = -y
+across = 1-2 2-5 2-6 4-8 5-8 6-9 | y = x
+add = 1-2 2-6 4-5 4-8 5-6 8-9 | y = 1/d x
+age = 1-4 2-6 3-6 4-5 4-8 6-8 | free
+agree = 1-2 1-4 2-3 4-5 5-8 | dx = 0, dy = 0
+allow = 1-4 1-5 3-5 4-8 | dx = 0, dy = 0
+almost = 1-2 1-4 2-6 4-5 5-8 | dx = 0
+alone = 1-4 1-5 3-5 4-8 6-8 7-8 | y = x
+already = 1-2 1-4 2-6 4-5 5-7 | dx = 0
+also = 1-2 2-6 4-5 4-8 5-6 6-9 | y = x
+always = 2-5 5-7 6-8 7-8 | dx = 0
+never = 1-5 3-5 4-5 4-8 | dx = 0, dy = 0
+answer = 1-4 3-5 4-8 5-6 5-8 | dx = 0, dy = 0
+ask = mirror of answer | dx = 0, dy = 0
+apologize = 1-2 2-5 3-6 4-5 5-8 6-8 | dx = 0, dy = 0
+apple = 1-2 2-3 3-6 4-5 4-7 5-8 6-8 | y = -x
+argue = 1-2 1-4 2-3 3-6 4-5 4-8 8-9 | dx = 0, dy = 0
+arm = 2-3 2-4 2-5 5-7 | y = -x
+army = 1-2 2-3 3-6 4-8 5-6 6-8 8-9 | y = -x
+arrive = 1-4 2-4 3-6 4-8 6-8 8-9 | ddx = 0
+art = 1-2 2-3 2-6 4-5 5-6 5-8 7-8 8-9 | y = -x
+atom = 2-3 2-6 4-5 5-8 6-9 7-8 8-9 | y = -x
+attack = 2-4 2-6 4-7 5-6 5-9 | y = -1/d x
+protect = 1-2 1-4 2-6 3-6 4-8 5-8 8-9 | y = 1/d x
+aunt = 1-4 2-3 2-4 4-8 5-6 6-9 8-9 | y = d/(d+1) x
+autumn = mirror of spring | y = dx
+avoid = 1-4 2-4 2-6 6-8 6-9 | y = -dx
+awake = 2-4 2-6 4-8 5-8 | free
+baby = 1-2 2-5 3-6 5-6 6-9 | y = d/(d+1) x
+back = 2-4 4-7 4-8 6-8 6-9 | y = -x
+bag = 1-2 2-4 3-5 3-6 4-8 6-8 | y = 1/d x
+banana = 1-2 2-3 3-6 4-5 4-8 5-6 7-8 | y = -x
+bank = 2-5 2-6 3-6 5-8 6-9 7-8 | y = -1/(dd+d) x
+bath = 2-3 2-5 4-8 5-6 6-8 7-8 | y = -x
+bathroom = 2-3 2-4 4-5 5-8 6-8 7-8 | y = -x
+beach = 2-4 2-6 4-7 5-6 7-8 8-9 | y = -x
+bear = 2-4 2-6 3-6 4-7 6-9 | y = -1/(d+1) x
+beautiful = 2-4 4-8 5-8 6-8 | free
+ugly = 2-4 2-5 4-8 5-9 7-8 | y = -dx
+become = 1-4 3-5 4-8 5-8 6-8 | y = x
+bed = mirror of lie-down | y = x
+bedroom = 2-3 2-5 4-5 4-8 6-8 7-8 | y = -x
+bee = 1-2 2-3 2-4 4-8 5-6 6-9 8-9 | y = -1/(d+1) x
+beer = 1-2 2-3 2-5 4-5 5-6 6-8 | y = -x
+believe = 2-3 3-5 4-8 5-8 | dy = 0
+bell = 1-2 2-5 4-7 4-8 5-8 8-9 | y = (dd+1)/d x
+belong = mirror of have | y = x
+bicycle = 1-2 2-5 2-6 4-5 4-8 8-9 | y = -x
+bird = 1-2 2-6 3-6 5-8 6-9 8-9 | y = 1/(d+1) x
+birth = 1-4 4-5 5-8 6-8 7-8 | dx = x
+bite = 1-2 2-3 3-6 5-8 6-9 8-9 | dx = y, dy = -y
+black = 2-3 2-4 3-6 6-9 | y = 0
+blood = 3-5 4-5 4-7 7-8 8-9 | y = -x
+blue = 1-2 2-3 2-5 4-7 4-8 5-8 | y = -(dd+1)/dd x
+boat = 1-2 2-5 4-8 5-6 6-8 8-9 | y = -x
+boil = 1-2 2-5 4-7 4-8 5-6 6-8 | dx = x
+bomb = 1-2 2-4 3-6 4-8 5-6 6-9 8-9 | y = -1/d x
+bone = 2-5 5-6 5-8 7-8 8-9 | y = -x
+book = 1-4 4-7 4-8 6-8 8-9 | y = (d+1)/d x
+boring = 2-3 2-4 4-8 5-6 6-9 7-8 8-9 | y = -d/(d+1) x
+borrow = 1-2 2-3 2-4 3-6 5-9 6-9 | dx = y, dy = -y
+lend = mirror of borrow | dx = -x, dy = x
+bottle = 1-2 2-5 2-6 3-6 4-5 5-8 | y = 1/d x
+bottom = mirror of top | y = -2 x
+bow-weapon = 3-6 4-8 5-8 6-9 8-9 | dy = -y
+bowl = 1-2 2-6 3-6 4-5 5-6 5-8 | y = 1/d x
+box = 1-5 4-7 4-8 5-9 8-9 | y = 1/d x
+boy = 3-6 5-7 6-8 6-9 7-8 | y = d/(d+1) x
+brain = 1-2 2-3 2-4 4-8 7-8 | y = -(d+1) x
+branch = 2-4 2-6 3-6 5-6 5-8 7-8 8-9 | y = 1/(d-1) x
+brave = 1-4 2-4 2-6 3-6 5-8 6-9 7-8 8-9 | y = -d/(d+1) x
+bread = 1-2 1-4 2-3 4-8 5-6 5-8 6-9 | y = -x
+breakfast = 1-2 2-4 4-5 4-7 5-6 7-8 8-9 | y = -x
+breath = 1-2 1-4 2-3 4-5 4-8 5-6 7-8 | y = -x
+bridge = 1-2 2-3 2-5 4-5 4-8 6-8 | y = -x
+bring-along = 1-2 2-6 4-5 4-7 4-8 6-9 8-9 | y = x
+brother = 1-2 2-4 2-5 3-6 4-8 5-6 6-9 | y = d/(d+1) x
+brown = 2-3 2-4 2-5 4-7 5-9 | y = 1/2 x
+build = 2-3 2-4 2-5 5-8 6-8 7-8 | y = 1/d x
+burn = 1-4 3-6 4-7 4-8 6-9 8-9 | dx = -x + dy, dy = -y
+bus = 1-4 2-3 2-5 3-6 4-8 6-8 | y = -x
+business = 1-4 2-3 2-4 2-6 4-7 5-8 7-8 8-9 | y = (d+1) x
+busy = 2-4 2-6 5-6 6-8 | free
+butter = 1-2 1-5 2-3 3-6 4-8 6-8 8-9 | y = -x
+butterfly = 1-2 2-4 2-6 3-6 5-8 6-9 7-8 8-9 | y = 1/(d+1) x
+buy = 1-2 2-3 2-4 3-6 4-8 6-9 | dx = y, dy = -y
+cake = 1-2 1-5 2-3 5-6 6-9 7-8 8-9 | y = -x
+call-up = 1-2 2-5 3-6 4-5 4-8 5-6 | dx = 0, dy = 0
+camel = 1-2 2-6 3-6 4-5 4-8 6-9 8-9 | y = 1/(d+1) x
+camera = 1-4 2-3 2-6 4-7 4-8 6-9 8-9 | y = (d+1)/d x
+camp = 1-2 1-4 2-3 4-5 4-8 6-8 7-8 | y = -x
+candle = 2-3 2-5 2-6 4-5 6-9 7-8 8-9 | y = -x
+capital = 1-2 2-3 3-6 5-6 6-8 7-8 8-9 | y = -x
+captain = 1-4 2-3 2-6 4-7 4-8 6-8 | y = (d+1) x
+car = 1-2 2-4 2-6 4-5 5-8 8-9 | y = -x
+card = 1-2 2-6 6-8 7-8 8-9 | y = -(d+1)/d x
+care = 2-4 4-5 5-8 8-9 | dy = 0
+careful = 2-3 2-4 2-5 4-8 | free
+carry = 1-2 2-4 2-5 3-6 4-7 6-8 7-8 | y = x
+cat = 1-2 2-6 3-6 5-9 6-9 | y = 1/(d+1) x
+catch = 1-2 1-4 2-3 2-6 4-5 5-8 8-9 | dx = y, dy = -y
+celebrate = 1-2 1-4 3-6 4-5 4-8 5-6 | dx = 0, dy = 0
+cell = 1-2 2-3 2-6 5-6 6-9 7-8 8-9 | y = -x
+centre = 1-2 2-3 3-6 5-8 6-8 6-9 7-8 | y = -x
+certain = 1-2 1-4 2-5 5-6 5-7 | dx = 0
+chair = mirror of sit | y = x
+chance = 2-4 2-6 4-5 6-8 8-9 | free
+chase = mirror of escape | y = -1/d x
+cheap = mirror of expensive | y = d/2 x
+expensive = 1-2 2-6 3-6 4-5 4-7 5-6 | y = 2/d x
+cheese = 1-2 1-4 2-5 2-6 4-8 5-9 7-8 | y = -x
+chicken = 1-2 2-5 2-6 3-6 4-5 6-9 | y = 1/(d+1) x
+chocolate = 1-2 2-3 2-5 5-6 5-8 7-8 8-9 | y = -x
+choose = 2-5 3-5 4-8 5-8 | dy = 0
+church = 1-2 2-4 4-7 5-8 5-9 7-8 | y = -1/d x
+cinema = 1-2 2-3 2-5 3-6 4-5 4-7 6-8 8-9 | y = -(d-1)/d x
+circle = 3-5 3-6 4-8 6-8 7-8 | y = x
+class = 2-3 2-4 4-5 4-7 6-8 7-8 8-9 | y = -x
+clock = 3-6 4-5 4-7 5-8 6-8 | y = -x
+clothes = 2-3 2-4 2-6 5-7 6-9 7-8 8-9 | y = -x
+cloud = 1-4 1-5 3-6 4-8 5-6 | dx = 0, dy = 0
+coat = 1-2 2-4 4-7 5-6 6-9 7-8 8-9 | y = -x
+coffee = 1-2 2-3 2-5 4-8 5-8 6-8 | y = -x
+coin = 2-5 4-5 4-8 5-6 7-8 8-9 | y = -x
+come = 1-4 2-3 2-4 2-6 6-9 | ddx = 0
+comfort = 2-3 2-6 4-5 4-7 6-8 7-8 8-9 | y = -d/(d+1) x
+compare = 1-2 1-4 2-3 3-6 4-5 4-7 | dx = 0, dy = 0
+complain = 1-2 1-5 3-5 5-8 | dx = 0, dy = 0
+computer = 1-2 2-6 4-5 4-7 5-8 6-9 8-9 | y = x
+confused = 2-3 2-4 4-8 7-8 8-9 | y = -d/(d+1) x
+continue = 1-2 1-4 4-5 5-6 6-8 | dx = 0
+cook = 2-6 4-7 4-8 5-6 6-9 8-9 | y = 1/d x
+cool = 1-4 2-4 3-6 4-7 5-6 6-8 7-8 | dx = -x
+copy = 1-4 2-5 2-6 4-7 4-8 6-9 8-9 | y = (d+1)/d x
+corn = 1-2 2-6 3-6 5-6 5-8 8-9 | y = 1/(d-1) x
+corner = mirror of side | y = -x
+correct = 1-2 1-4 4-5 4-8 8-9 | dx = 0
+cough = 1-5 3-5 4-8 5-8 | dx = 0, dy = 0
+count = 1-4 3-5 4-5 4-8 5-6 | dx = 0, dy = 0
+country = 2-4 2-6 4-7 5-8 6-9 8-9 | y = -x
+court = 1-2 2-3 3-6 4-7 4-8 5-6 6-8 | y = -x
+cousin = 2-3 2-4 2-5 3-6 6-8 6-9 7-8 | y = d/(d+1) x
+cover = 1-2 1-5 3-6 5-6 5-8 | dx = 0, dy = 0
+cow = 2-5 2-6 3-6 5-7 6-9 | y = 1/(d+1) x
+crab = 1-4 3-6 4-8 5-6 5-8 6-9 | y = -1/(d+1) x
+crazy = 2-4 2-5 2-6 6-8 | free
+crime = 2-3 2-4 2-6 6-8 8-9 | dy = -y
+cross = 2-3 2-6 4-5 4-7 6-8 6-9 7-8 | ddx = 0
+crowd = 1-4 2-4 2-5 3-6 4-8 5-6 8-9 | y = d/(d-1) x
+cruel = mirror of suffer | y = -1/d x
+kind = 2-4 2-6 4-8 5-6 | free
+cry = 1-4 2-5 2-6 4-5 4-7 5-8 | dx = -x
+laugh = 1-5 2-5 2-6 6-8 7-8 | ddx = -x
+cup = 2-5 4-5 4-7 4-8 5-6 8-9 | y = 1/d x
+curious = 2-3 2-6 6-8 7-8 8-9 | y = -d/(d+1) x
+cut = 2-3 2-5 3-6 4-7 4-8 6-8 | y = -1/d x
+dance = 2-6 4-5 4-7 6-8 7-8 | ddx = 0
+danger = mirror of fear | y = -1/d x
+daughter = 1-4 2-3 2-4 3-6 4-8 5-6 8-9 | y = d/(d+1) x
+decide = 1-2 1-4 2-3 2-5 4-8 5-6 | dx = 0, dy = 0
+deep = 1-2 2-3 2-5 3-6 5-7 6-8 8-9 | y = -2 x
+delicious = 2-4 2-6 5-8 6-8 | free
+describe = 1-2 1-4 2-5 3-6 4-8 5-6 | dx = 0, dy = 0
+desert = 2-4 2-6 4-5 6-9 7-8 8-9 | y = -x
+destroy = 1-4 2-3 2-5 4-8 5-8 6-8 | y = -1/d x
+dictionary = 1-2 1-4 2-6 4-7 4-8 5-6 8-9 | y = (d+1)/d x
+dig = 3-6 4-7 4-8 5-6 6-9 8-9 | y = 1/d x
+dinner = 1-2 2-4 3-5 4-7 5-8 6-8 7-8 | y = -x
+dirty = 1-4 1-5 4-7 4-8 8-9 | y = (d+1)/d x
+disappear = 1-4 2-4 2-5 4-7 5-6 5-8 | dx = -x
+discover = 1-4 2-3 2-4 2-6 6-8 | y = dx
+discuss = 1-2 1-4 2-3 3-6 4-5 6-8 | dx = 0, dy = 0
+doctor = 1-4 4-5 4-7 5-6 6-9 | y = (d+1) x
+dog = 1-2 2-4 2-6 3-6 6-9 | y = 1/(d+1) x
+door = 2-4 4-8 5-9 7-8 8-9 | y = -x
+doubt = 1-5 5-8 6-8 8-9 | y = -x
+draw = 2-3 2-5 4-5 4-7 4-8 6-8 | y = 1/d x
+dream = 2-3 2-5 4-5 5-8 | dy = 0
+dress-clothes = mirror of wear | y = x
+drink = 1-2 2-3 2-5 3-6 4-5 6-9 | dx = y, dy = -y
+drive = 1-5 2-6 5-8 6-8 7-8 | ddx = 0
+dry = mirror of wet | dx = y, dy = -y
+duck = 1-2 2-5 2-6 3-6 5-8 6-9 | y = 1/(d+1) x
+dust = 1-4 2-3 2-6 4-5 4-7 5-6 6-9 | dx = -x
+ear = 1-4 2-4 2-6 4-5 5-8 8-9 | y = dx
+early = 2-6 4-7 4-8 6-8 8-9 | y = 1/d x
+earth = 1-4 1-5 4-8 5-6 6-9 7-8 | y = -x
+east = mirror of west | y = -x
+easy = 2-3 2-4 2-5 5-6 6-8 7-8 | y = -x
+edge = 1-2 2-5 2-6 3-6 6-9 7-8 8-9 | y = -x
+egg = 1-2 2-3 3-5 4-5 4-7 7-8 8-9 | y = -x
+electricity = 1-4 2-3 2-5 4-8 5-6 6-8 6-9 | y = d/(d-1) x
+elephant = 2-3 2-4 3-6 4-7 4-8 5-6 8-9 | y = 1/(d+1) x
+empty = mirror of full | y = -2 x
+enemy = mirror of fight | y = -dx
+energy = 1-4 2-3 2-5 4-5 4-8 6-8 6-9 | y = d/(d-1) x
+engine = 1-4 1-5 2-3 2-6 4-8 6-9 8-9 | y = x
+enjoy = 1-2 2-5 5-8 6-8 8-9 | y = dx
+enough = 3-6 4-5 4-7 4-8 5-6 8-9 | y = 1/2d x
+enter = 1-4 2-6 3-6 4-8 6-8 8-9 | ddx = 0
+envelope = 1-2 2-3 2-4 4-5 5-6 5-8 7-8 8-9 | y = -x
+escape = 1-5 2-3 2-6 5-8 6-8 | y = -dx
+evening = mirror of morning | y = dx
+morning = 2-4 2-6 4-7 4-8 8-9 | y = 1/d x
+example = 1-4 2-3 2-5 4-7 4-8 5-6 6-8 | y = (d+1)/d x
+excited = 1-4 3-6 4-8 6-8 6-9 | y = -d/(d+1) x
+exit = 2-4 2-6 3-6 4-8 7-8 8-9 | ddx = 0
+expect = 2-4 4-5 5-6 5-9 | dy = 0
+explain = mirror of understand | dx = 0
+eye = 1-4 4-5 5-6 6-8 6-9 | y = dx
+face = 1-2 2-4 3-5 4-7 5-7 | y = dx
+factory = 2-4 2-5 2-6 5-8 7-8 8-9 | y = -x
+fail = 2-3 2-4 2-5 3-6 4-7 6-9 | dy = -y
+family = 3-6 5-6 5-7 6-9 | y = -d/(d+1) x
+farm = 2-4 2-5 2-6 4-7 5-8 6-9 | y = -x
+farmer = 1-2 2-5 2-6 4-5 6-8 6-9 7-8 | y = (d+1) x
+fat = 1-2 2-4 3-5 4-7 5-8 7-8 8-9 | y = -1/2 x
+father = 1-2 2-3 2-5 3-6 6-8 6-9 7-8 | y = d/(d+1) x
+favourite = mirror of like | dx = 0
+fence = 1-2 1-4 3-5 4-5 5-8 | dx = 0, dy = 0
+festival = 1-2 1-4 2-3 4-5 4-8 7-8 8-9 | y = -x
+fever = 1-2 2-5 4-5 4-7 4-8 6-8 | dx = x
+few = mirror of many | y = 2 x
+most = 1-2 1-4 2-3 2-5 4-8 5-9 7-8 | y = -1/2 x
+field = 2-4 2-6 4-7 5-8 6-9 7-8 | y = -x
+fill = 2-3 2-4 2-5 4-8 5-6 6-9 | dy = y
+film = 1-4 2-4 2-6 3-6 4-7 | y = -(d+1)/d x
+find = 1-2 2-4 2-5 5-8 8-9 | y = dx
+finger = 2-4 2-6 4-7 5-7 6-9 | y = -x
+first = 1-2 2-4 2-6 4-5 5-9 | y = 1/d x
+last-one = mirror of first | y = dx
+fish = 1-2 1-4 2-6 3-6 4-5 4-7 6-9 | y = 1/(d+1) x
+fix = 1-2 1-4 2-3 2-6 6-9 | dx = 0
+flag = 2-4 3-5 4-5 4-7 6-8 7-8 8-9 | y = -x
+float = 2-6 3-6 6-8 7-8 8-9 | ddx = 0
+floor = 1-2 2-5 2-6 4-8 6-9 7-8 8-9 | y = -x
+flow = 2-5 2-6 4-5 6-8 7-8 | ddx = 0
+flower = 2-3 2-5 5-8 7-8 8-9 | y = 1/(d-1) x
+fly = 1-4 2-4 4-5 5-6 5-8 | ddx = 0
+fly-insect = 2-4 3-6 4-8 5-6 5-8 6-9 7-8 | y = 1/(d+1) x
+fog = 1-4 1-5 3-6 5-6 5-8 | dx = 0, dy = 0
+follow = 2-3 2-4 3-6 6-8 | dy = 0
+foot = 2-4 2-6 4-7 4-8 6-9 | y = -x
+foreign = 1-2 1-4 2-3 4-8 5-8 | y = -x
+forest = 1-2 2-3 2-4 4-8 5-6 5-8 6-9 | y = 1/(d-1) x
+forget = 2-3 2-4 3-6 4-5 4-8 6-9 | dy = -y
+remember = 2-5 3-5 4-5 4-8 | dy = 0
+forgive = 2-3 2-4 2-6 4-8 7-8 | y = -dx
+fork = 2-3 2-4 2-5 4-7 5-6 5-8 | y = x
+fox = 3-6 4-7 4-8 6-8 6-9 | y = -1/(d+1) x
+free = 2-6 6-8 7-8 | ddx = 0
+freeze = 1-4 2-4 3-6 4-7 5-8 6-8 7-8 | dx = -x
+fresh = 1-2 2-4 4-7 5-6 5-7 6-9 | y = -dx
+friend = 2-4 2-6 3-6 4-8 6-9 7-8 | y = d/(d+1) x
+stranger = 2-5 3-6 5-8 6-8 6-9 7-8 | y = d/(d+1) x
+frog = 2-3 2-4 4-7 4-8 5-6 5-8 8-9 | y = 1/(d+1) x
+fruit = 2-3 2-4 4-5 4-7 5-9 | y = -1/(d-1) x
+full = 3-5 5-8 7-8 8-9 | y = -1/2 x
+fun = 2-4 4-5 4-8 6-8 | free
+funny = 1-4 2-4 2-6 3-6 6-9 | y = -d/(d+1) x
+furniture = 2-3 2-6 4-5 4-7 5-6 7-8 8-9 | y = -x
+future = mirror of past | y = dx
+garden = 1-4 3-5 4-5 4-8 8-9 | y = d/(d-1) x
+gas = 1-2 2-3 2-4 3-5 5-8 7-8 | y = -x
+gather = 3-5 4-5 4-8 6-8 8-9 | dy = y
+gentle = 2-4 2-6 4-5 4-8 | free
+ghost = 1-4 2-3 2-6 4-7 5-8 6-8 7-8 | dx = -x
+gift = 1-2 2-4 2-6 4-7 5-6 | free
+girl = 1-4 2-3 2-6 4-8 6-8 8-9 | y = d/(d+1) x
+glass = 1-2 1-4 2-3 4-5 5-9 | y = -x
+glue = 1-5 5-6 6-9 7-8 8-9 | y = -x
+goat = 3-6 5-6 5-8 6-9 7-8 | y = 1/(d+1) x
+god = 1-4 2-3 2-4 3-6 4-7 6-8 8-9 | y = (d+1) x
+gold = 1-4 2-3 2-5 3-6 4-7 4-8 6-8 6-9 | y = -x
+government = 1-4 2-6 4-5 4-7 5-8 6-8 8-9 | y = (d+1) x
+grandfather = 2-3 2-4 3-6 4-5 6-8 6-9 7-8 | y = d/(d+1) x
+grandmother = 2-3 2-5 3-6 4-8 6-8 6-9 7-8 | y = d/(d+1) x
+grass = 3-5 4-5 4-7 4-8 8-9 | y = 1/(d-1) x
+grave = 1-2 1-4 2-3 2-6 4-5 4-8 8-9 | y = -x
+greedy = 2-3 2-4 4-5 4-8 | free
+green = 1-4 2-4 2-5 5-8 7-8 8-9 | y = -(dd+1) x
+greet = 1-2 1-4 2-5 3-5 4-8 | dx = 0, dy = 0
+grey = 1-4 3-5 4-8 5-8 8-9 | y = 1/2 x
+ground = 1-2 2-4 3-6 4-7 5-6 5-7 | y = -x
+group = 1-2 2-3 2-4 3-6 5-6 6-8 7-8 | y = -x
+guess = 2-4 2-5 5-6 5-9 | dy = 0
+guest = mirror of invite | dx = 0, dy = 0
+guide = 1-4 2-3 2-4 4-7 5-6 6-8 7-8 | y = (d+1) x
+guilty = 2-3 2-4 3-5 4-8 7-8 | y = -dx
+gun = 3-6 4-5 5-6 5-8 6-9 | dy = -y
+hair = 2-5 4-5 5-8 7-8 8-9 | y = -x
+half = mirror of two | y = 2 x
+hang = 1-2 1-4 2-3 2-5 4-8 6-8 8-9 | y = x
+happen = 1-4 2-3 2-4 2-5 5-6 5-8 | y = dx
+happy = 3-6 4-5 4-8 6-8 | free
+harbour = 1-2 2-4 2-6 5-6 5-8 8-9 | y = -x
+hard = 3-5 4-7 4-8 5-8 8-9 | y = 1/2d x
+hat = 1-4 2-5 2-6 4-5 6-9 7-8 8-9 | y = -x
+hate = 2-5 2-6 4-5 4-7 6-8 6-9 | y = -1/d x
+health = 1-4 3-6 4-5 5-6 6-9 | y = d/(d+1) x
+heart = 1-2 1-4 2-3 2-6 4-8 5-8 8-9 | y = -x
+heavy = 1-2 1-4 2-3 3-6 4-7 5-6 6-8 8-9 | dx = -x, dy = x
+hell = 2-3 2-4 3-6 4-5 4-7 6-9 | dy = -y
+hero = 1-4 2-3 2-4 3-6 4-7 5-6 6-8 | y = (d+1) x
+hide = 1-2 2-5 3-5 3-6 6-8 | dx = 0, dy = 0
+show = mirror of find | y = 1/d x
+high = 1-2 2-3 2-5 5-9 | y = -1/2 x
+hill = 1-2 2-3 2-5 4-5 4-8 8-9 | y = -1/2 x
+history = mirror of remember | dx = 0
+hit = 2-4 2-6 3-6 4-7 5-6 5-8 | y = -1/d x
+hole = 1-4 4-7 5-6 5-7 | x = 0
+home = 1-2 1-5 2-6 3-6 5-9 | y = 1/d x
+honest = mirror of trust | dx = 0
+honey = 1-2 2-3 2-6 4-5 5-6 5-8 | y = -x
+hope = 2-4 2-5 5-8 5-9 | dy = 0
+horse = 2-3 2-4 4-7 4-8 8-9 | y = 1/(d+1) x
+hospital = 2-3 2-6 4-5 4-7 5-9 6-9 | y = -1/d x
+hotel = 1-5 2-3 2-5 3-6 4-8 6-8 8-9 | y = -1/d x
+hour = 1-4 2-3 2-6 4-5 4-8 6-8 | free
+how-many = 1-2 2-6 4-5 4-7 4-8 6-8 | free
+hungry = 1-2 1-4 2-6 4-7 5-8 6-8 | dx = -x
+hunt = 1-2 1-4 2-3 4-5 5-8 7-8 8-9 | dx = x + y, dy = -x - y
+hurry = 1-2 2-3 2-6 5-6 5-7 6-9 | dx = x
+husband = 1-4 2-6 4-8 5-6 6-9 8-9 | y = x
+ice = 1-2 2-3 3-6 6-8 8-9 | y = -x
+idea = mirror of think | dx = 0
+imagine = 1-2 1-4 2-5 3-6 5-6 6-8 | dx = 0, dy = 0
+improve = 2-4 3-5 4-5 4-8 8-9 | dy = y
+insect = 2-4 2-6 3-6 4-5 5-8 6-9 7-8 | y = 1/(d+1) x
+interesting = 2-3 2-4 3-6 4-8 5-6 7-8 8-9 | y = -d/(d+1) x
+invite = 1-2 2-4 3-5 4-5 5-8 | dx = 0, dy = 0
+iron = 1-4 2-4 2-6 3-6 4-7 5-8 6-9 8-9 | y = -x
+island = 2-4 2-6 4-7 5-6 5-8 6-9 | y = -x
+jealous = 1-4 2-4 4-8 6-8 6-9 | y = -dx
+join = 1-2 1-4 2-3 2-6 4-8 5-6 8-9 | y = x
+leave = 2-6 4-5 5-8 6-8 7-8 | ddx = 0
+joke = 1-4 4-5 4-7 5-9 | y = -(d+1)/d x
+judge = mirror of guilty | y = -1/d x
+juice = 1-2 2-3 2-5 4-5 5-8 6-8 | y = -x
+jump = 2-3 2-6 6-8 6-9 7-8 | ddx = 0
+justice = 1-2 1-5 2-6 6-8 6-9 | y = x
+keep = 1-4 2-5 4-5 4-8 6-8 8-9 | y = x
+key = 2-3 2-4 4-7 5-6 5-8 6-9 7-8 | y = x
+kick = 2-4 2-6 3-6 4-5 4-7 5-8 | y = -1/d x
+kill = 1-2 2-5 2-6 4-5 6-8 8-9 | y = -1/d x
+king = 1-4 2-3 2-4 3-5 4-7 | y = (d+1) x
+kiss = 1-2 1-4 3-5 4-5 4-8 | dx = 0, dy = 0
+kitchen = 2-5 2-6 3-6 4-5 4-7 6-8 | y = -1/dd x
+kitten = 1-2 2-4 3-6 4-7 5-6 5-8 6-9 7-8 | y = 1/(d+1) x
+knee = 2-4 2-6 4-7 6-8 6-9 | y = -x
+knife = 3-6 5-8 6-9 7-8 8-9 | dy = -y
+knock = 2-4 2-6 3-6 5-9 6-9 | dy = -y
+lake = 2-4 2-5 4-8 5-6 7-8 8-9 | y = -x
+lamp = 1-2 1-4 2-6 4-8 5-9 6-9 7-8 | y = x
+language = 1-2 2-6 3-6 4-5 4-7 6-8 7-8 | y = (d+1)/d x
+late = mirror of early | y = dx
+ready = 1-2 1-4 2-6 5-6 5-7 | dx = 0
+lawyer = 1-4 2-3 2-4 2-5 4-7 5-6 | y = (d+1) x
+lazy = 1-2 1-4 4-5 5-6 5-8 | dx = 0
+leaf = 2-4 2-5 3-6 4-7 4-8 5-6 8-9 | y = 1/(d-1) x
+leather = 1-4 1-5 3-6 4-8 6-8 | y = -x
+left-side = 1-2 2-3 2-4 4-8 6-8 | y = -x
+leg = 2-4 2-5 4-7 7-8 8-9 | y = -x
+library = 1-2 2-3 2-5 4-5 4-7 | y = -(d-1)/d x
+lie = 1-5 4-8 5-8 8-9 | y = -x
+lie-down = 2-4 2-6 4-5 4-7 5-8 8-9 | y = x
+lift = 1-2 1-4 2-6 4-5 4-7 6-8 6-9 | y = x
+like = 2-3 2-4 3-6 4-8 | dy = 0
+lion = 1-2 2-3 2-4 4-8 8-9 | y = -1/(d+1) x
+lip = 1-4 2-3 2-4 3-5 5-7 | y = dx
+liquid = 1-2 1-4 2-3 2-6 4-5 4-8 5-9 | y = -x
+listen = 1-4 2-3 2-4 2-6 4-8 | y = dx
+lock = 1-2 1-4 3-5 4-8 5-8 | dx = 0, dy = 0
+lonely = 1-4 2-4 2-6 5-9 6-9 | y = -dx
+look = mirror of see | dx = 0
+lose = 1-2 1-4 2-3 2-5 3-6 4-7 | dx = -x, dy = 0
+loud = 1-2 1-4 2-3 2-6 4-7 5-8 7-8 8-9 | dx = -x, dy = x
+quiet = mirror of loud | dx = y, dy = -y
+low = mirror of high | y = -2 x
+lunch = 1-2 2-4 2-6 4-7 5-9 7-8 8-9 | y = -x
+magic = 1-2 2-4 4-8 7-8 8-9 | y = -(d+1)/d x
+map = 1-4 4-7 4-8 5-6 5-8 8-9 | y = (d+1)/d x
+market = 2-5 2-6 3-6 4-5 4-7 6-9 | y = -1/(dd+d) x
+marry = 1-4 2-6 4-8 5-6 5-8 8-9 | y = x
+maybe = 2-3 2-4 2-6 5-6 6-9 | free
+meaning = 2-5 2-6 3-6 6-8 7-8 | free
+measure = 1-4 3-5 4-5 5-6 6-8 | dx = 0, dy = 0
+meat = 1-2 1-4 2-3 4-8 5-6 5-8 7-8 | y = -x
+medicine = 1-2 2-5 2-6 4-7 4-8 6-9 8-9 | y = 1/d x
+meet = 1-2 2-6 6-9 | y = x
+melt = 1-4 2-4 2-6 4-7 5-8 7-8 | dx = -x
+message = mirror of tell | y = dx
+middle = 1-2 2-4 2-6 4-5 4-7 7-8 8-9 | y = -x
+milk = 3-6 5-6 5-7 7-8 8-9 | y = -x
+mind = 1-4 3-5 4-5 4-7 | y = -(d+1) x
+minute = 1-4 2-4 2-5 3-6 4-8 6-8 | free
+mirror = 1-2 1-4 2-3 2-5 4-7 4-8 8-9 | y = (d+1)/d x
+mistake = 1-2 1-4 2-3 4-5 4-8 | y = -x
+moment = 1-4 2-4 2-6 4-7 5-8 6-8 | free
+monkey = 2-3 2-4 2-5 4-7 4-8 5-6 8-9 | y = 1/(d+1) x
+month = 1-4 2-5 2-6 3-6 4-8 6-8 | free
+moon = 1-4 2-3 2-6 4-5 5-9 6-9 | y = -x
+mosquito = 1-2 2-3 2-4 3-6 4-8 5-6 8-9 | y = -1/(d+1) x
+mother = 3-6 4-5 5-8 6-8 6-9 7-8 | y = d/(d+1) x
+mountain = 2-4 2-5 3-6 4-7 5-6 6-8 | y = -x
+mouse = 1-2 1-4 2-6 3-6 4-8 5-8 6-9 | y = 1/(d+1) x
+mouth = 1-4 2-5 3-6 4-8 5-6 6-8 | y = -x
+music = 1-4 2-3 2-4 2-5 5-8 7-8 | y = (dd+1)/d x
+naked = 1-4 1-5 4-7 5-6 | x = 0
+name = 1-4 3-6 4-5 4-7 5-6 | y = (d+1)/d x
+narrow = mirror of wide | y = -2 x
+wide = 2-3 2-5 5-6 6-8 7-8 8-9 | y = -1/2 x
+nature = 1-2 2-6 4-8 5-6 6-9 7-8 8-9 | y = -x
+necessary = 1-2 1-4 2-5 3-6 4-7 4-8 6-9 8-9 | dx = -x + dy, dy = -y
+needle = 1-4 2-5 4-8 5-6 5-8 8-9 | y = x
+neighbour = 2-4 2-5 3-6 4-7 6-8 6-9 7-8 | y = d/(d+1) x
+nest = 1-4 2-3 2-4 2-5 4-7 7-8 8-9 | y = -x
+net = 1-2 2-3 2-4 3-6 4-5 5-8 6-9 | dx = y, dy = -y
+new = 1-2 1-4 2-5 4-8 5-6 6-9 7-8 | y = dx
+news = 1-2 1-4 2-5 4-7 4-8 6-8 8-9 | y = (d+1)/d x
+night = 1-4 2-4 3-6 4-8 5-6 6-8 | free
+normal = 1-2 1-4 2-5 2-6 5-7 | dx = 0
+north = 1-4 4-5 4-7 7-8 8-9 | y = -x
+south = mirror of north | y = -x
+nose = 2-3 2-6 4-5 4-7 5-8 6-8 | y = dx
+nothing = 2-4 4-5 5-7 5-9 | x = 0, y = 0
+nurse = 1-4 4-5 4-7 5-8 8-9 | y = (d+1) x
+obey = 1-4 4-5 4-8 5-6 6-9 | y = dx
+offer = mirror of accept | dx = -x, dy = x
+office = 1-2 2-5 2-6 4-5 4-7 6-9 | y = (d-1)/d x
+often = 1-2 2-6 5-6 6-8 | free
+oil = 1-2 1-5 2-3 4-8 5-8 8-9 | y = -x
+onion = 1-2 2-3 3-6 5-6 6-9 7-8 8-9 | y = -x
+opinion = 1-4 3-6 4-7 4-8 6-8 | y = -(d+1)/d x
+orange = 1-2 2-3 3-6 4-5 5-6 6-8 8-9 | y = -x
+order = 1-4 1-5 3-5 5-8 | dx = 0, dy = 0
+oven = 1-4 2-4 2-6 5-6 6-9 7-8 8-9 | y = -x
+owner = mirror of keep | y = x
+pack = 1-2 2-3 2-4 3-6 5-8 6-8 7-8 | y = -x
+page = 1-2 2-4 3-6 4-8 6-8 7-8 | y = (d+1)/d x
+pair = 2-3 2-6 5-7 5-9 6-9 | y = x
+palace = 3-6 4-7 4-8 5-6 5-8 6-9 | y = -1/(dd+d) x
+paper = 2-3 2-5 5-7 7-8 8-9 | y = -x
+park = 1-4 2-6 4-5 4-7 6-8 7-8 8-9 | y = -x
+party = 1-2 1-4 2-3 4-7 4-8 5-8 8-9 | y = -x
+past = 2-4 3-5 4-7 4-8 5-8 | y = 1/d x
+patience = 2-5 5-6 6-8 7-8 | dx = 0
+peace = 2-4 4-7 6-8 7-8 | dx = 0
+war = 2-5 3-6 4-5 5-6 6-9 | dy = -y
+pen = 1-5 3-5 3-6 4-8 6-8 8-9 | y = x
+pepper = 1-2 2-4 2-5 4-7 5-6 7-8 8-9 | y = -x
+perfect = 2-4 4-8 5-8 8-9 | free
+phone = 2-3 2-4 3-6 4-7 5-7 6-8 8-9 | y = x
+photo = 1-4 2-5 4-7 4-8 5-8 8-9 | y = (d+1)/d x
+photograph-it = 2-5 2-6 4-5 6-9 | dy = 0
+picture = 1-4 2-4 2-6 4-7 6-8 8-9 | y = (d+1)/d x
+piece = 2-3 2-6 4-5 5-6 6-9 7-8 8-9 | y = -x
+pig = 1-2 2-4 3-6 4-8 6-8 6-9 | y = 1/(d+1) x
+pilot = 1-2 1-4 2-6 4-5 6-8 6-9 7-8 | y = (d+1) x
+plan = 1-2 1-4 2-3 2-5 3-6 4-8 | dx = 0, dy = 0
+plane = 1-4 2-5 2-6 4-5 6-8 6-9 | y = -x
+planet = 2-4 4-5 5-6 5-8 7-8 8-9 | y = -x
+plate = 1-2 2-3 2-5 4-5 4-8 5-6 7-8 8-9 | y = -x
+pleasant = mirror of enjoy | y = 1/d x
+pocket = 1-5 3-6 4-8 5-6 6-8 | y = -1/d x
+poem = 1-2 1-4 2-6 3-6 4-5 6-8 7-8 | y = (d+1)/d x
+point = 1-2 2-4 2-6 5-6 6-9 7-8 8-9 | y = -x
+poison = 2-3 2-4 2-6 4-8 8-9 | dy = -y
+police = 1-4 2-3 2-4 2-5 4-7 5-8 | y = (d+1) x
+polite = 2-4 2-5 4-8 8-9 | free
+politics = 1-2 2-3 2-6 6-8 7-8 | y = -(d+1) x
+poor = mirror of rich | y = -2 x
+rich = 2-3 2-5 4-5 4-8 7-8 8-9 | y = -1/2 x
+popular = 2-5 2-6 4-8 6-8 | free
+pot = 2-5 4-7 4-8 5-6 5-8 8-9 | y = 1/d x
+potato = 1-2 2-3 3-6 5-6 5-7 7-8 8-9 | y = -x
+pour = 2-4 2-6 4-5 4-7 5-9 | y = -1/d x
+power = 1-2 2-4 2-5 3-6 4-8 5-6 8-9 | y = -1/(d-1) x
+pray = 1-2 2-5 3-6 4-5 5-6 6-8 | dx = 0, dy = 0
+pregnant = 2-3 2-6 4-8 6-8 7-8 | y = -dx
+prepare = 1-2 1-4 2-6 3-6 4-5 4-7 6-8 | y = 1/d x
+press = 1-4 2-3 2-5 2-6 4-5 5-8 7-8 | dx = x, dy = x
+price = 1-2 2-4 2-6 4-5 6-9 | free
+priest = 1-4 2-3 2-4 4-7 5-8 7-8 | y = (d+1) x
+prison = mirror of prisoner | y = -1/d x
+prisoner = 2-3 2-4 4-8 6-8 7-8 | y = -dx
+problem = mirror of worry | y = -1/d x
+promise = 1-2 1-4 2-5 3-6 5-8 6-8 | dx = 0, dy = 0
+proud = 1-2 1-4 2-5 3-5 4-8 6-8 7-8 | y = -dx
+prove = 1-4 3-6 4-5 5-6 5-8 7-8 | dx = x, dy = x
+pull = 1-2 1-4 2-3 4-5 4-8 5-6 6-9 | dx = y, dy = -y
+punishment = 2-4 4-7 4-8 5-6 5-8 6-9 | y = -1/d x
+puppy = 1-2 1-4 2-6 3-6 4-8 6-9 7-8 | y = 1/(d+1) x
+pure = 1-2 1-4 2-3 3-5 4-8 6-8 7-8 | y = -x
+push = mirror of pull | dx = -x, dy = x
+put = 1-2 1-4 2-6 4-5 4-8 6-9 7-8 | y = x
+queen = 1-4 2-3 2-4 4-7 5-7 | y = (d+1) x
+rabbit = 1-2 1-4 2-6 3-6 4-5 4-8 6-9 | y = 1/(d+1) x
+race = 2-3 2-4 2-6 5-6 6-9 7-8 8-9 | y = -x
+radio = 1-4 4-5 4-7 5-6 6-8 8-9 | y = -(d+1)/d x
+rain = 3-5 3-6 4-5 4-7 6-8 8-9 | y = -x
+read = 2-3 2-4 3-5 5-9 | dy = 0
+reality = 1-2 1-4 2-5 2-6 5-8 | dx = 0
+reason = mirror of result | y = 1/d x
+red = 2-5 2-6 3-6 5-8 7-8 8-9 | y = -1/(dd+1) x
+religion = 2-3 2-4 2-6 4-5 4-7 7-8 8-9 | y = -x
+rent = 1-2 1-4 2-6 3-6 4-8 5-6 8-9 | y = x
+resemble = 1-2 1-4 2-6 4-7 4-8 5-8 6-9 | y = x
+rest = 1-5 5-7 5-8 6-8 | dx = 0
+restaurant = 1-2 2-4 3-6 4-8 5-6 5-8 6-9 | y = 1/(dd+d) x
+result = 3-5 5-6 6-8 7-8 | y = dx
+return = 1-4 2-3 2-4 2-6 5-8 6-9 7-8 8-9 | ddx = 0
+reward = 1-2 2-3 3-6 4-5 4-8 5-6 6-9 | dx = y, dy = -y
+rice = 2-3 2-4 4-8 5-6 5-8 6-9 7-8 | y = d/(d-1) x
+ride = 1-2 1-4 2-5 2-6 3-6 4-8 8-9 | y = x
+right-side = mirror of left-side | y = -x
+ring = 1-2 2-4 2-6 4-7 5-7 5-9 | y = x
+risk = 2-3 2-6 5-7 6-8 7-8 | y = -dx
+river = 1-2 2-3 2-6 4-5 5-8 6-8 | y = -x
+robot = 2-6 5-7 6-8 7-8 8-9 | y = -x
+rocket = 1-4 2-5 3-6 4-5 4-8 6-8 | y = -x
+roll = 2-4 2-6 5-7 6-8 7-8 | ddx = 0
+roof = 1-2 2-3 3-6 4-8 5-6 6-8 7-8 | y = -x
+room = 1-5 2-3 2-6 5-9 6-9 | y = 1/d x
+root = 2-4 2-6 3-6 4-5 5-8 7-8 8-9 | y = 1/(d-1) x
+rope = 2-5 3-6 4-5 5-6 6-8 7-8 | y = x
+rough = 2-3 2-4 2-5 3-6 4-8 6-9 | dy = -y
+rule-over = mirror of obey | y = 1/d x
+run = 1-4 2-4 2-6 5-6 5-7 | ddx = 0
+rust = 1-2 2-3 2-4 4-5 4-7 | free
+safe = 2-4 4-7 5-6 5-7 | dx = 0
+sail = 2-6 5-6 6-9 7-8 8-9 | y = -x
+salad = 1-2 2-3 2-4 3-6 5-6 5-7 6-8 | y = -x
+salt = 1-2 2-3 3-5 4-5 4-7 | y = -x
+sand = 1-2 1-5 2-3 5-6 6-9 | y = -x
+satisfied = 2-4 2-5 4-8 6-8 | free
+school = 2-5 3-6 4-7 4-8 5-6 6-8 | y = -1/d x
+science = 1-4 2-4 2-5 4-8 5-9 | y = dx
+scissors = 1-4 2-3 2-4 2-5 3-6 6-9 | dy = -y
+scream = 3-5 5-7 6-8 6-9 7-8 | y = dx
+sea = 2-4 2-6 4-5 4-7 5-8 6-9 | y = -x
+search = 1-4 2-3 2-4 4-8 6-8 | y = dx
+secret = mirror of search | y = 1/d x
+seed = 1-2 2-4 3-6 4-7 5-6 5-8 7-8 8-9 | y = 1/(d-1) x
+selfish = 2-3 2-4 4-8 5-8 | free
+sell = mirror of buy | dx = -x, dy = x
+seller = 1-2 2-6 4-5 4-7 6-8 6-9 7-8 | y = (d+1) x
+send = 1-2 2-6 4-5 4-8 6-9 7-8 8-9 | y = x
+sentence = 1-4 4-7 4-8 5-9 8-9 | y = (d+1)/d x
+serious = 2-4 2-5 2-6 4-8 | free
+serve = 1-2 1-4 2-6 4-8 5-8 6-9 7-8 | y = x
+shadow = 1-2 1-4 2-3 2-5 4-7 4-8 6-8 | dx = -x
+shake = 1-2 2-6 5-7 5-8 6-8 | ddx = -x
+shape = 1-4 2-3 2-5 2-6 4-5 4-7 6-8 | y = (d+1)/d x
+share = 1-4 4-8 8-9 | y = x
+shark = 1-4 2-5 2-6 3-6 4-5 6-9 | y = -1/(d+1) x
+sheep = 3-6 4-5 4-7 5-6 6-9 | y = 1/(d+1) x
+shelf = 1-2 1-4 2-3 3-6 4-8 5-6 6-9 7-8 | y = -x
+shine = 2-4 4-5 5-8 5-9 | dy = 0
+ship = 1-4 2-5 2-6 4-5 4-8 6-9 | y = -x
+shirt = 1-5 2-3 2-6 4-8 5-8 6-9 8-9 | y = -x
+shoe = 1-5 2-6 4-8 5-6 6-9 7-8 8-9 | y = -x
+shoot = 2-4 2-6 3-6 4-7 5-8 7-8 | y = -1/d x
+shop = 1-5 3-6 5-6 6-8 7-8 | y = (d-1)/d x
+shoulder = 2-4 2-6 4-7 5-9 6-9 | y = -x
+shy = 3-6 4-5 4-8 5-6 6-9 7-8 | y = -d/(d+1) x
+side = 1-5 4-8 5-6 6-8 6-9 | y = -x
+silver = 1-4 2-4 2-6 3-6 4-7 5-8 6-9 7-8 | y = -x
+sister = 1-2 2-5 3-6 4-5 4-8 6-8 6-9 | y = d/(d+1) x
+sit = 1-4 3-6 4-5 4-7 6-8 7-8 | y = x
+size = 1-4 4-8 5-6 6-8 | free
+skill = 1-4 2-3 2-4 2-6 4-7 | y = (d+1) x
+skin = 2-3 2-6 6-9 7-8 8-9 | y = -x
+sky = 2-3 2-4 2-5 4-7 6-8 7-8 8-9 | y = -x
+slave = 1-4 2-3 2-4 3-6 4-7 5-6 6-9 | y = (d+1) x
+slide = 2-4 2-6 4-5 5-7 6-8 | ddx = 0
+slow = mirror of fast | y = -2 x
+smart = 1-2 2-6 3-6 5-6 5-8 7-8 | y = 2/d x
+smell = 3-5 4-5 5-8 | dy = 0
+smile = 3-5 3-6 5-7 6-8 8-9 | y = dx
+smoke = 1-4 2-5 4-7 4-8 5-6 5-8 | dx = -x
+smooth = 2-3 2-4 2-6 5-6 5-8 7-8 | y = -x
+snake = 1-2 2-4 3-6 4-5 5-6 6-9 | y = -1/(d+1) x
+snow = 1-2 2-4 4-7 7-8 8-9 | y = -x
+so = 1-2 2-6 4-8 5-6 5-8 6-9 | y = x
+soap = 1-4 4-5 5-9 7-8 8-9 | y = -x
+society = 1-4 2-4 2-6 4-7 5-6 5-8 8-9 | y = (d+1) x
+sock = 2-3 2-4 2-5 3-6 5-7 6-8 8-9 | y = -x
+soldier = 1-4 2-4 2-5 4-7 5-9 | y = (d+1) x
+solve = 1-2 1-4 2-3 2-5 5-6 6-8 | dx = 0, dy = 0
+some = 2-4 2-6 4-5 6-8 6-9 | free
+son = 1-4 2-3 2-4 2-5 4-8 5-6 8-9 | y = d/(d+1) x
+song = 1-4 2-5 2-6 4-5 4-7 6-9 | y = -(d+1)/d x
+soon = 2-4 2-6 4-5 6-8 7-8 | free
+soul = 1-4 2-3 2-6 4-5 4-7 5-8 6-9 8-9 | y = (d+1) x
+soup = 1-2 2-3 2-5 4-5 5-8 7-8 8-9 | y = -x
+sour = 2-6 4-5 4-8 6-8 | free
+space = 1-2 2-3 2-4 4-5 4-7 7-8 8-9 | y = -x
+special = 1-2 2-5 2-6 6-8 | free
+speech = 1-2 2-5 2-6 3-6 4-5 6-8 7-8 | y = (d+1)/d x
+spider = 1-2 1-4 2-3 2-6 4-5 6-8 8-9 | y = -1/(d+1) x
+spoon = 2-3 2-4 4-5 4-7 5-6 5-8 | y = x
+sport = 1-4 2-4 2-6 4-7 6-9 | y = -(d+1) x
+spring = 2-4 4-7 4-8 6-8 8-9 | y = 1/d x
+stairs = 1-2 2-3 2-5 4-8 5-6 6-8 | y = -x
+stand = 1-5 5-7 6-8 7-8 | dx = 0
+star = 1-4 3-6 4-8 5-6 5-8 8-9 | y = -1/(d-1) x
+station = 1-2 2-5 4-5 4-8 6-8 8-9 | y = -x
+steal = 1-2 2-5 3-6 5-8 6-9 8-9 | dx = y, dy = -y
+steam = 1-2 1-4 2-3 4-5 4-7 7-8 8-9 | y = -x
+still = 2-4 4-5 5-6 5-7 | dx = 0
+storm = 1-4 2-3 2-4 3-6 4-5 6-9 | dy = -y
+story = 1-2 1-4 2-5 2-6 4-7 4-8 8-9 | y = (d+1)/d x
+straight = 2-3 2-4 2-6 4-5 5-8 7-8 | y = -x
+strange = 1-2 1-5 2-3 2-6 6-8 | y = -x
+street = 1-2 2-3 3-6 4-5 4-8 6-8 | y = -x
+student = mirror of learn | y = 1/d x
+study = 2-4 2-5 3-5 5-9 | dy = 0
+stupid = mirror of smart | y = d/2 x
+wise = 1-2 2-6 6-8 6-9 7-8 | y = (d+1) x
+succeed = 1-2 2-6 4-5 4-7 5-8 6-8 | dx = x
+sudden = 2-5 4-5 5-8 6-8 6-9 7-8 | y = dx
+suffer = 1-4 2-4 2-6 4-8 6-9 | y = -dx
+sugar = 1-2 2-3 3-6 5-6 5-7 | y = -x
+summer = 1-2 2-3 2-4 4-5 5-8 8-9 | y = -1/2 x
+winter = mirror of summer | y = -2 x
+sun = 1-4 2-3 2-5 4-8 5-8 8-9 | y = -1/(d-1) x
+surprise = 2-3 2-6 5-7 5-8 6-9 8-9 | y = -dx
+swallow = 1-2 2-3 2-5 3-6 5-8 6-9 | dx = y, dy = -y
+sweet = 2-4 4-8 5-6 6-8 | free
+swim = 1-4 2-6 4-5 5-6 6-8 | ddx = 0
+sword = 3-6 4-5 4-8 6-9 8-9 | dy = -y
+system = 1-4 2-6 4-8 5-6 5-8 6-9 | y = -x
+table = 2-3 2-6 4-5 4-7 6-9 7-8 8-9 | y = -x
+tail = 2-6 4-7 4-8 6-8 6-9 | y = -x
+taste = 3-5 4-5 5-9 | dy = 0
+tax = 2-3 2-4 2-6 6-8 7-8 | y = -dx
+tea = 1-2 2-3 2-5 4-8 5-6 5-8 | y = -x
+teacher = mirror of know | dx = 0
+tear = 2-6 4-5 5-6 5-8 7-8 8-9 | y = -x
+tell = 3-6 4-8 5-6 5-8 7-8 | y = 1/d x
+temperature = 1-2 2-4 2-6 4-8 6-9 | y = x
+tent = 1-2 1-4 2-3 4-5 4-8 6-8 8-9 | y = -x
+test = 1-4 2-4 2-5 3-6 4-7 5-6 6-9 | y = -dx
+thank = mirror of help | y = dx
+then = 2-4 2-6 3-6 4-5 6-8 | free
+there = 2-4 2-6 3-6 4-5 6-9 | free
+thick = 2-3 2-6 5-6 5-8 7-8 8-9 | y = -1/2 x
+thin = mirror of thick | y = -2 x
+thief = 1-2 2-6 4-5 5-8 6-8 6-9 7-8 | y = (d+1) x
+thirsty = 1-2 2-6 4-5 5-6 6-8 7-8 | dx = -x
+throw = 2-6 3-6 4-5 4-7 6-8 7-8 8-9 | ddx = 0
+ticket = 1-4 2-3 2-5 3-6 4-5 4-7 6-8 8-9 | y = (d+1)/d x
+tie = 1-4 2-6 4-5 4-8 5-6 8-9 | y = x
+tie-clothes = 1-2 2-4 2-6 4-5 4-7 | free
+tiger = 1-2 2-3 2-6 6-8 8-9 | y = -1/(d+1) x
+tired = 1-4 4-5 4-7 5-8 6-8 | dx = -x
+today = 1-4 2-6 4-5 4-8 6-8 7-8 | free
+tomato = 1-2 2-3 3-6 4-5 5-8 6-8 8-9 | y = -x
+tomorrow = mirror of yesterday | y = dx
+tongue = 2-4 4-5 4-7 7-8 8-9 | y = -x
+tooth = 2-5 2-6 6-9 7-8 8-9 | y = -x
+top = 1-2 2-3 2-4 4-5 5-6 6-9 | y = -1/2 x
+touch = 2-4 2-5 3-5 5-8 | dy = 0
+tourist = 1-4 2-3 2-4 3-6 4-7 5-8 6-8 | y = (d+1) x
+towel = 1-2 2-3 2-5 4-5 5-6 6-8 7-8 8-9 | y = -x
+tower = 2-4 3-6 4-7 4-8 5-6 5-8 | y = -1/dd x
+town = 1-4 2-5 2-6 3-6 4-5 6-8 | y = -1/d x
+toy = 2-4 2-5 3-6 4-7 5-6 7-8 8-9 | y = -x
+trade = 1-2 1-4 2-5 4-8 8-9 | y = x
+train = 1-2 2-6 4-8 5-6 5-8 8-9 | y = -x
+translate = 1-2 2-5 3-6 4-5 4-7 5-6 | dx = x, dy = x
+travel = 1-5 2-6 4-8 5-8 6-8 | ddx = 0
+treasure = 1-2 1-4 2-3 3-6 4-5 4-7 6-8 8-9 | y = -x
+tree = 1-2 2-5 2-6 3-6 5-9 | y = 1/(d-1) x
+truck = 1-4 2-4 4-8 5-6 5-8 6-9 | y = -x
+trust = 2-3 3-6 4-8 6-8 | dy = 0
+try = 1-2 1-4 2-3 2-5 5-8 7-8 | dx = 0, dy = x
+turn = 2-4 4-8 5-6 5-8 7-8 | ddx = 0
+turtle = 2-3 2-4 4-7 4-8 5-6 6-9 8-9 | y = 1/(d+1) x
+twin = 1-2 2-4 3-6 4-7 6-8 6-9 7-8 | y = d/(d+1) x
+umbrella = 1-4 1-5 2-3 2-5 4-8 | dx = 0, dy = 0
+uncle = 1-4 2-3 2-4 4-8 5-6 5-8 8-9 | y = d/(d+1) x
+understand = 2-3 2-4 4-5 5-8 | dy = 0
+university = 1-2 2-5 4-5 4-7 4-8 8-9 | y = -(d-1)/d x
+up = 1-2 2-3 2-6 5-6 5-8 8-9 | y = -1/2 x
+use = 1-4 2-4 2-5 3-6 4-7 6-8 7-8 | y = x
+vegetable = 2-3 2-4 2-5 4-7 5-6 6-9 | y = d/(d-1) x
+village = 2-5 3-6 4-5 4-7 4-8 6-8 | y = -1/d x
+voice = 1-4 3-6 4-5 4-7 5-8 6-8 6-9 | y = -dx
+vote = 1-2 2-4 3-6 4-5 5-6 5-8 | dx = 0, dy = 0
+walk = 1-4 2-4 2-5 4-8 5-6 | ddx = 0
+wall = 1-2 1-4 2-3 3-5 4-8 | dx = 0, dy = 0
+warm = 2-3 2-4 4-5 5-8 7-8 8-9 | y = -1/2 x
+warn = 1-4 2-5 3-6 4-5 4-8 5-6 | dx = 0, dy = 0
+wash = 1-2 2-4 2-5 3-6 5-6 5-8 7-8 | dx = x, dy = x
+wave = 1-2 2-5 2-6 3-6 5-8 8-9 | y = d/(dd+1) x
+weak = mirror of strong | y = d/2 x
+wear = 1-4 2-5 2-6 4-8 5-8 8-9 | y = x
+weather = 1-2 1-4 2-3 4-5 5-9 7-8 8-9 | y = -x
+wedding = mirror of marry | y = x
+week = 1-4 2-5 2-6 4-7 4-8 6-8 | free
+weekend = 1-4 2-5 2-6 4-8 6-8 7-8 | free
+weight = 1-2 2-6 3-6 5-8 6-8 | free
+west = 1-4 2-4 2-6 3-6 4-8 | y = -x
+wet = 1-2 1-4 2-3 3-6 4-7 4-8 5-6 6-9 | dx = -x, dy = x
+whale = 1-2 2-3 2-4 4-8 5-6 5-8 8-9 | y = -1/(d+1) x
+wheat = 3-6 5-6 5-8 7-8 8-9 | y = 1/(d-1) x
+wheel = 2-5 3-6 4-5 5-8 6-8 7-8 | y = x
+when = 2-3 2-6 5-8 6-8 7-8 | free
+where = 2-3 2-5 2-6 6-8 7-8 | free
+whisper = 1-2 1-4 1-5 2-3 4-8 | dx = 0, dy = 0
+white = 1-4 2-5 4-5 4-8 5-6 8-9 | y = x
+whole = 2-3 2-5 4-5 4-7 4-8 8-9 | y = 1/2d x
+wife = mirror of husband | y = x
+wild = 2-6 4-8 5-6 6-8 | free
+win = 1-4 2-6 4-5 5-6 6-9 | y = dx
+wind = 1-2 1-4 2-3 4-5 5-6 6-8 8-9 | y = -x
+window = 1-2 1-4 2-5 3-6 4-8 6-8 | y = -x
+wine = 1-2 2-3 2-5 4-5 4-8 5-6 | y = -x
+wing = 2-4 2-6 6-8 7-8 8-9 | y = -x
+wolf = 1-5 3-6 5-6 6-9 | y = -1/(d+1) x
+wool = 1-2 2-5 5-9 7-8 8-9 | y = -x
+worry = 1-4 2-6 4-8 6-8 6-9 | y = -dx
+wound = 1-2 1-4 2-6 4-5 4-7 6-8 8-9 | y = -1/d x
+write = 2-4 2-6 4-7 5-7 6-8 8-9 | y = 1/d x
+year = 1-4 2-5 2-6 4-8 6-8 8-9 | free
+yellow = 1-2 2-3 2-5 5-8 6-8 6-9 | y = -dd/(dd+1) x
+yes = 1-2 2-6 4-8 5-8 6-9 8-9 | y = x
+yesterday = 2-4 4-7 4-8 5-9 8-9 | y = 1/d x

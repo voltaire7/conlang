@@ -15,15 +15,18 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 import contradictions
 import glyphs
+import laws
+import reading
 import say
 import sounds
 import translate
 
 DOCS = glyphs.HERE / "docs"
-SOURCES = [f"tools/{name}.py" for name in "agreement compute contradictions dictionary doubt english glyphs grids say sounds translate website".split()] + [
-    "words/glyphs.txt", "words/grids.txt", "words/phrases.txt", "words/families.txt", "words/dictionary/*.txt", "texts/texts.txt",
+SOURCES = [f"tools/{name}.py" for name in "agreement compute contradictions dictionary doubt english glyphs grids laws reading say sounds translate website".split()] + [
+    "words/glyphs.txt", "words/kinds.txt", "words/laws.txt", "words/grids.txt", "words/phrases.txt", "words/families.txt", "words/dictionary/*.txt", "texts/texts.txt",
     "english/english.txt", "english/idioms.txt", "english/doubts.txt", "english/rewordings.txt", "english/translate-tests.txt", "english/say-tests.txt"]  # what the translator needs in the browser
 SAMPLES = [
+    "The wolf hunted a sheep. The fire burned the wood. The snow melted.",
     "The old man heard a wolf. He was afraid, so he made a fire.",
     "The house by the sea is cold in winter. Nobody lives there.",
     "The dog that the woman fears bit the man.",
@@ -53,8 +56,7 @@ def translated(it, text, exact=False):
     lines = it.text(text)
     said = " ".join(w for _, words, _ in lines for w in words)
     return {
-        "lines": [[english, [code(row) for row in rows]] for english, rows in signs],
-        "atoms": [[english, " ".join(words)] for english, words, _ in lines],
+        "lines": [[english, [code(row) for row in rows], [text for row in rows for text in reading.tell(row)]] for english, rows in signs],
         "names": [f"“{row}” is {name}" for row, name in names.items()],
         "made": [f"{word} = {how[1]}" for word, how in it.english.derived.items() if how and re.search(rf"\b{word}\b", said)],
         "unknown": list(dict.fromkeys(it.unknown)),
@@ -68,8 +70,8 @@ def translated(it, text, exact=False):
 
 
 def drawings():
-    """Every glyph as [the name of its sign, its lines, its outline, its syllables, its paths]. Without a sign, the name is empty."""
-    points, out, names = {}, [], glyphs.signs().name
+    """Every glyph as [the name of its sign, its lines, its outline, its syllables, which of the texts it says]. Without a sign, the name is empty."""
+    points, texts, out, names = {}, {}, [], glyphs.signs().name
 
     def edge(shape):
         return "".join(chr(0x100 + points.setdefault(tuple(round(k, 3) for k in point), len(points))) for point in glyphs.outline(shape))
@@ -77,8 +79,8 @@ def drawings():
     for shape in KEYS:
         if wrong := glyphs.broken(shape):
             raise glyphs.Problem(f"a glyph {', '.join(wrong)}")
-        out.append([names.get(shape, ""), "".join(chr(97 + i) for i, line in enumerate(glyphs.LINES) if line in shape), edge(shape), "".join(map(SYLLABLES.get, VOICE.glyph(shape))), glyphs.code_of(shape).replace(">", "")])
-    return list(points), out
+        out.append([names.get(shape, ""), "".join(chr(97 + i) for i, line in enumerate(glyphs.LINES) if line in shape), edge(shape), "".join(map(SYLLABLES.get, VOICE.glyph(shape))), texts.setdefault(glyphs.caption(shape), len(texts))])
+    return list(points), list(texts), out
 
 
 def data():
@@ -88,21 +90,21 @@ def data():
     for other, name in latis.same.items():
         if other != name:
             others.setdefault(name, []).append(other)
-    number = {atom: f"{n:x}" for n, atom in enumerate([a for a, _ in latis.atoms] + [b for _, b in reversed(latis.atoms)])}
-    words = [[name, others.get(name, []), latis.says[name] if name in latis.core else latis.made[name], code(signs.row(name)), latis.topic.get(name, "core"), "".join(number[atom] for atom in latis.words[latis.find(name)])]
+    words = [[name, others.get(name, []), code(signs.row(name)), latis.topic.get(name, "core")]
              for name in sorted([*latis.core, *latis.made], key=str.lower) if latis.topic.get(name) != "families" and signs.row(name)]
-    points, shapes = drawings()
+    points, texts, shapes = drawings()
     return {
         "lines": [[*a, *b] for a, b in glyphs.LINES],
-        "atoms": [[*pair, latis.takes[pair[0]]] for pair in latis.atoms],
-        "steps": [[step, x, y, glyphs.SAYS[step]] for step, (x, y) in glyphs.STEPS.items()],
         "points": points,
+        "says": texts,
         "glyphs": shapes,
-        "signs": [[name, kind, signs.says.get(name, ""), KEYS[signs.shape[name]]] for name, kind in signs.kind.items()],
+        "signs": [[name, kind, signs.says.get(name, ""), KEYS[signs.shape[name]], signs.family[name]] for name, kind in signs.kind.items()],
+        "pairs": [[name, other] for name, other in signs.other.items() if name < other and other in signs.kind and name in signs.kind],
+        "laws": len(set(signs.law.values())),
         "syllables": VOICE.all(),
         "slot": sounds.SLOT,
         "words": words,
-        "texts": [[title, [[english, [code(row)]] for row, english in lines]] for title, lines in glyphs.texts()],
+        "texts": {title: [[english, [code(row)], reading.tell(row)] for row, english in lines] for title, lines in glyphs.texts()},
         "samples": [[text, translated(it, text), translated(it, text, True)] for text in SAMPLES],
     }
 
