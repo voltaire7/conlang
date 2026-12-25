@@ -7584,6 +7584,8 @@ zucchini = long soft green vegetable
 blackbird = black bird
 koala = tree sleep animal
 
+giant = so big man
+
 ## The same thing, so the same sign
 # Latis has no word classes: "move" and "movement" are one sign, and a sunny day is a "sun day".
 

@@ -1238,7 +1238,7 @@ stream, brook, creek : food
 waterfall : food
 spring-water, source-water : food
 well : food two
-beach, shore, coast : two
+beach, shore, coast, seashore : two
 island : food
 peninsula
 continent
@@ -2365,7 +2365,7 @@ goldfish : folk
 eel : folk
 octopus : folk animal two
 jellyfish : folk animal two
-shell : part two
+shell, seashell : part two
 crab : folk animal two
 snail : folk animal two
 snake : folk animal two
@@ -3277,6 +3277,7 @@ orphan : folk two
 bachelor : folk two
 lover, sweetheart : folk two
 stranger : folk
+giant : folk two
 neighbour, neighbor : folk two
 host : folk two
 colleague, coworker : folk two
@@ -4220,7 +4221,7 @@ energetic : two
 engage : two
 engagement-promise : two
 enjoy : two
-enormous, huge, giant, gigantic, immense, colossal
+enormous, huge, gigantic, immense, colossal
 enrol, enroll, register : two
 ensure : two
 enterprise : two

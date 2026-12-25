@@ -377,7 +377,8 @@ class Say:
                 if than and isinstance(than[0], Np) and degree in ("as", "more"):
                     late = [*self.quality(word), "same" if degree == "as" else "than", *self.thing(than[0], True)]
                 else:
-                    how.append([*MUCH.get(degree, []), *self.quality(word)])
+                    said = self.quality(word)
+                    how.append([*MUCH.get(degree, []), *(said[:said.index("to>")] if "to>" in said[1:] else said)])  # tightly: strong, and not "strong to> tie"
         for np in c.times or []:
             links.append(("in", [*self.thing(np), "past"] if np.ago and np.words else ["far", "time"] if np.ago else self.thing(np)))
         way = {"where": "in", "when": "in", "how-long": "in", "how-often": "in", "why": "because", "how": "using"}.get(c.asks)
@@ -437,6 +438,8 @@ class Say:
         inner = None
         if c.inner:
             kind, tree = c.inner
+            if kind == "to" and verb in ("need", "must", "want") and isinstance(tree, (Group, Join)) and not never and not how:  # I want to stay and watch a film
+                return [*mods, "must" if verb != "want" else verb], self.clause(tree), links
             if kind == "to" and verb in ("need", "must") and isinstance(tree, Clause) and not how:
                 more, core, others = self.said(tree)
                 return [*mods, "must", *more], core, [*others, *links]
@@ -573,6 +576,8 @@ class Say:
         if ask:
             tree = tree.but(asks=ask)
         who = tree.subj
+        if tree.verb == "be" and tree.inner and tree.inner[0] == "who" and isinstance(tree.inner[1], Clause) and tree.inner[1].obj is not None and tree.inner[1].obj.gap and tree.inner[1].verb != "mean" and who is not None and not tree.neg and not ask:  # the mind is what the brain does: the brain does it
+            return self.clause(tree.inner[1].but(obj=who, fill=None), ask, mods)
         if tree.notall and isinstance(who, Np):  # not all birds can fly: some can't
             tree, who = tree.but(notall=None, neg=not tree.neg), who.but(det=None, whole=None, number="some")
         if isinstance(who, Np) and who.items and who.neg:  # neither the king nor the queen
