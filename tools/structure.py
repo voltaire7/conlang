@@ -19,7 +19,7 @@ from vocabulary import Vocabulary
 HERE = Path(__file__).resolve().parent.parent
 SMALL = set("a an the of on at around with that to than per from for between over after before against each everywhere any as is where there how another so its own it by across what but then yes nobody towards was are like way together through away itself for much other to since until some both".split())  # words that only seem to join others: they have no definition yet
 ARTICLES = {"a", "an", "the"}  # these really say nothing
-SIGNS = {"∈": "in", "=": "same", "∪": "union", "+": "sum", "×": "product", "^": "power", "<": "less", "⊆": "part", "∩": "overlap"}
+SIGNS = {"∈": "in", "=": "same", "∪": "union", "+": "sum", "×": "product", "^": "power", "<": "less", "⊆": "part", "∩": "intersection"}
 FORM = {}  # {word: how it's used}, such as "union a b"
 SAME = {}  # {other name: word}, for names that mean exactly the same
 NUMBERS = set("zero one two three four five six seven eight nine ten first second third fourth fifth sixth seventh eighth ninth tenth".split())

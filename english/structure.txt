@@ -18,7 +18,7 @@
 # words, what you may do, and what is always true. Everything is a set, numbers too.
 
 # {one, two} is a set: what's in it, in any order. {x in a} is the set of every x in a. (one, two) is in order. "…" means "and so on".
-# Signs stand for words: ∈ in, = same, ∪ union, + sum, × product, ^ power, < less, ⊆ part, ∩ overlap. Single letters
+# Signs stand for words: ∈ in, = same, ∪ union, + sum, × product, ^ power, < less, ⊆ part, ∩ intersection. Single letters
 # stand for any set.
 
 ## First words
@@ -105,7 +105,7 @@ point = (number, number, number) | (number, number)
 no = not
 all = every
 or a b, disjunction = not (not a and not b)
-union a b, merge = {x in a or b}
+union a b, join, merge = {x in a or b}
 without = not with
 empty = {}
 nothing, empty-set = {}
@@ -170,7 +170,7 @@ sum, addition, plus, add = a + nothing = a, a + next b = next (a + b)
 difference = opposite of a sum
 product, multiplication, times = a × nothing = nothing, a × next b = (a × b) + a
 power, exponentiation = a ^ nothing = one, a ^ next b = (a ^ b) × a | energy per duration
-part a b, subset = (overlap a b) = a
+part a b, subset = (intersection a b) = a
 ratio = opposite of a product | number per number
 fraction = (integer, integer) as a ratio | part
 root = opposite of a power | part of a plant below the ground
@@ -270,7 +270,7 @@ gluon = quantum of the strong-force
 gravity = curved space-time
 
 ## Relations
-overlap a b, intersection = {x in a and b}
+intersection a b, overlap = {x in a and b}
 share = one point in many sets
 whole = all parts
 connection = step between points
