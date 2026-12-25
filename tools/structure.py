@@ -80,7 +80,7 @@ def standing():
         if name not in words:
             return None
         if name not in level:
-            below = [go(part, (*above, name)) for part in used(words[name][1][0], names)]
+            below = [go(part, (*above, name)) for part in used(words[name][1][0], names) if part != name]  # a word may use itself, as number does
             level[name] = None if None in below else 1 + max(below, default=0)
         return level[name]
 

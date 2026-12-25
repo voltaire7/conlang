@@ -77,7 +77,7 @@ function build() {
     if (above.includes(name)) return { level: null, under: new Set(), circle: true };
     if (!words.has(name)) return { level: null, under: new Set() };
     const some = parts(words.get(name).some[0]), under = new Set(some); let level = 1, circle = false;
-    for (const one of some) { const its = go(one, [...above, name]); level = level === null || its.level === null ? null : Math.max(level, its.level + 1); circle ||= Boolean(its.circle); its.under.forEach((x) => under.add(x)); }
+    for (const one of some) if (one !== name) { const its = go(one, [...above, name]); level = level === null || its.level === null ? null : Math.max(level, its.level + 1); circle ||= Boolean(its.circle); its.under.forEach((x) => under.add(x)); }
     const out = { level, under, circle }; facts.set(name, out); return out;
   };
   for (const [name, { some }] of words) { go(name, []); for (const one of new Set([...some.flatMap(parts), ...some.flatMap((says) => says.toLowerCase().match(/[a-z][a-z-]*/g) ?? []).filter((one) => small.has(one))])) users.set(one, [...users.get(one) ?? [], name]); }
@@ -140,7 +140,7 @@ function branch(name, left, seen, path) {
   let open = inside.length > 0 && left > 0 && !again; if (open) seen.add(name);
   const arrow = el("button", { type: "button" }), fill = () => { below.replaceChildren(...(open ? inside.map((one) => branch(one, left - 1, seen, [...path, name])) : [])); below.hidden = !open; arrow.textContent = inside.length ? open ? "▾" : "▸" : ""; arrow.setAttribute("aria-expanded", String(open)); arrow.setAttribute("aria-label", `${open ? "Close" : "Open"} ${name}`); };
   arrow.disabled = !inside.length; arrow.onclick = () => { open = !open; left = Math.max(left, 1); fill(); };
-  node.append(el("div", { className: "row" }, arrow, el("span", {}, ...sentence(name), ...(some ? [el("span", { className: "small", textContent: " = " }), ...sentence(some[0])] : []), ...(path.includes(name) ? [el("span", { className: "circle", textContent: "  goes in a circle" })] : again && inside.length ? [el("span", { className: "small", textContent: "  (see above)" })] : []))), below);
+  node.append(el("div", { className: "row" }, arrow, el("span", {}, ...sentence(name), ...(some ? [el("span", { className: "small", textContent: " = " }), ...sentence(some[0])] : []), ...(path.at(-1) === name ? [el("span", { className: "small", textContent: "  (itself)" })] : path.includes(name) ? [el("span", { className: "circle", textContent: "  goes in a circle" })] : again && inside.length ? [el("span", { className: "small", textContent: "  (see above)" })] : []))), below);
   fill(); return node;
 }
 function drawWord() {
