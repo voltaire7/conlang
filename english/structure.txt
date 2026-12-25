@@ -59,6 +59,24 @@ i × i = -1 | Times i is a quarter turn. Do it twice, and it's a half turn, whic
 The square root of 2 is no fraction | Say it's a : b, with both as small as they can be. Then a × a is 2 × b × b, so a is even. Say a is 2 × c. Then b × b is 2 × c × c, so b is even, too. But then both could be smaller.
 The ladder ends | Eight dimensions work as well, the octonions. But there it makes a difference which steps you take together first, and that breaks what is always true.
 
+## A lesson
+# A teacher and a student talk without names: no "gravity", no "space-time", no "star". There
+# are only descriptions, and "->" means "is more precisely".
+Student | the dark above, with many small lights
+Teacher | the dark above, with many small lights -> three dimensions, with far points of energy
+Student | three dimensions -> three flat dimensions?
+Teacher | far from energy, yes. three dimensions near energy -> three curved dimensions
+Student | curved?
+Teacher | curved -> the same steps ahead, left, back and right, and then a different point
+Student | a stone falling -> a stone, and energy below that pulls it?
+Teacher | nobody pulls. a stone falling -> a straight line in four curved dimensions
+Student | but the stone was at rest. rest -> no line
+Teacher | rest -> a line in the one opposite dimension: from one moment to the next
+Student | and near energy, that line is curved?
+Teacher | the line is straight. the dimensions are curved. a straight line there -> less distance to the energy with every step
+Student | the same lights above again, after many days -> one ball in a cycle around a larger ball -> a straight line in four dimensions, curved by the energy of the larger ball
+Teacher | yes.
+
 ## Mathematics
 different = opposite of same
 order = one step after another
@@ -126,6 +144,9 @@ make = change to
 
 ## Space and time
 space = three real dimensions | three dimensions
+straight = without change of direction
+near = at less distance
+far = at more distance
 flat = steps in any order to the same point
 curved = opposite of flat
 euclidean-space = flat space

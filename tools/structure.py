@@ -16,7 +16,7 @@ from pathlib import Path
 from vocabulary import Vocabulary
 
 HERE = Path(__file__).resolve().parent.parent
-SMALL = set("a an the of in on at around with without that and or to than per from for between over after before against every each everywhere all any no not as is where there how another or so its own it by across no".split())
+SMALL = set("a an the of in on at around with without that and or to than per from for between over after before against every each everywhere all any no not as is where there how another or so its own it by across what but then yes nobody towards was are".split())
 NUMBERS = set("zero one two three four five six seven eight nine ten first second third fourth fifth sixth seventh eighth ninth tenth".split())
 
 
@@ -24,7 +24,7 @@ class Problem(Exception):
     pass
 
 
-RULES = {"What you may do": [], "What is always true": [], "Rules you can add": [], "The ladder of numbers": [], "What follows": []}
+RULES = {"What you may do": [], "What is always true": [], "Rules you can add": [], "The ladder of numbers": [], "What follows": [], "A lesson": []}
 
 
 def read():
@@ -63,7 +63,7 @@ def known(word, names):
 
 def used(definition, names):
     """The words of a definition, without those that only join the others."""
-    return [known(word, names) for word in re.findall(r"[a-z-]+", definition.lower()) if word not in SMALL]
+    return [known(word, names) for word in re.findall(r"[a-z][a-z-]*", definition.lower()) if word not in SMALL]
 
 
 def standing():
@@ -86,6 +86,8 @@ def standing():
     for name, (_, some) in words.items():
         go(name)
         missing.update({part for part in used(some[0], names) if part not in names and part not in NUMBERS})
+    for _, says in RULES["A lesson"]:  # what the teacher and the student say, and what isn't explained yet
+        missing.update({part for part in used(says, names) if part not in names and part not in NUMBERS})
     for name, *_ in former:
         if name not in words:
             raise Problem(f"{name} only has a definition from the past")
@@ -123,6 +125,10 @@ def page():
 def main(args):
     level, missing = standing()
     built = sum(one is not None for one in level.values())
+    if RULES["A lesson"]:
+        names = {*read()[0], *read()[1]}
+        gone = [len([part for part in used(one, names) if part not in names and part not in NUMBERS]) for _, says in RULES["A lesson"] for one in says.split(" -> ")[:1] if " -> " in says], [len([part for part in used(one, names) if part not in names and part not in NUMBERS]) for _, says in RULES["A lesson"] for one in says.split(" -> ")[-1:] if " -> " in says]
+        print(f"In the lesson, {sum(gone[0])} unexplained words stand before the arrows, and {sum(gone[1])} after them.")
     print(f"{built} words are explained down to the foundation, and {len(level) - built} are started. {len({*Vocabulary().kind, *level})} words in all.")
     for one, names in shared().items():
         print(f"  \"{one}\" can mean {', '.join(names)}")

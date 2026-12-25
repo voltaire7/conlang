@@ -54,6 +54,8 @@ button { cursor: pointer; }
 .ladder p { line-height: 1.4; } .ladder span { display: block; font: 13px var(--sans); color: var(--soft); } .ladder b { display: block; font-weight: 400; font-size: 23px; color: var(--ink); } .ladder svg { display: block; width: 100%; max-width: 260px; fill: var(--ink); } .ladder text { font: 13px var(--sans); fill: var(--soft); text-anchor: middle; }
 .ladder .step { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .ladder .real { fill: none; stroke: var(--soft); stroke-width: 1.6; } .ladder svg circle.step { fill: none; }
 .proofs { margin-top: 16px; } .proofs p { display: grid; grid-template-columns: 260px 1fr; gap: 4px 30px; padding: 13px 0; border-top: 1px solid var(--rule); color: var(--soft); } .proofs b { font-weight: 400; font-size: 20px; color: var(--text); }
+.lesson { display: grid; gap: 14px; margin-top: 20px; max-width: 860px; } .lesson > div { justify-self: start; max-width: 88%; padding: 14px 20px 16px; border: 1px solid var(--rule); border-radius: 16px; background: var(--lift); } .lesson > .teacher { justify-self: end; border-color: #38503a; }
+.lesson span { font: 13px var(--sans); color: var(--soft); } .lesson .said { font-size: 20px; } .lesson .said .gone { font: inherit; color: var(--half); } .lesson .then { position: relative; margin-top: 5px; padding-left: 30px; } .lesson .then::before { content: "→"; position: absolute; left: 0; top: 1px; color: var(--ink); font-size: 20px; } .lesson .said button { border-color: transparent; } .lesson .said button:hover, .lesson .said .on { border-color: var(--ink); }
 .kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: 18px; }
 .kinds figure { margin: 0; padding: 16px 20px 20px; border: 1px solid var(--rule); border-radius: 14px; background: var(--lift); } .kinds svg { display: block; width: 100%; max-width: 230px; margin: 0 auto 10px; fill: var(--ink); } .kinds .step { fill: none; stroke: var(--soft); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .kinds figcaption { color: var(--soft); line-height: 1.45; } .kinds b { display: block; font-weight: 400; font-size: 21px; color: var(--text); }
@@ -90,6 +92,10 @@ button { cursor: pointer; }
   <p class="soft">Proved with nothing but the definitions and the rules. By hand: no program has checked these yet.</p>
   <div class="proofs" id="proofs"></div>
 
+  <h2>A lesson without names</h2>
+  <p class="soft">A teacher and a student talk only in descriptions. An arrow means “is more precisely”. Tap a word to see what it means. Yellow words aren’t explained yet. They stand before the arrows, and mostly vanish after them.</p>
+  <div class="lesson" id="lesson"></div>
+
   <h2>What is built</h2>
   <p class="soft">Each level only uses the levels above it. Pick a word. Every word in its definition can be tapped, down to the foundation.</p>
   <div class="two">
@@ -98,7 +104,7 @@ button { cursor: pointer; }
   </div>
 
   <h2>What is missing next</h2>
-  <p class="soft">Words that a definition uses, and that have none yet.</p>
+  <p class="soft">Words that a definition or the lesson uses, and that have no definition yet.</p>
   <div id="next"></div>
 
   <h2>Every word</h2>
@@ -160,10 +166,13 @@ function sentence(text, path) {
     const word = part.toLowerCase(), name = known(word), at = `${path}/${i}`;
     if (i % 2 === 0 || small.has(word) || numbers.has(word)) return line.append(part);
     if (!words.has(name) && !base.has(name)) return line.append(el("span", { className: "gone", textContent: part, title: "no definition yet" }));
-    line.append(el("button", { type: "button", className: open.has(at) ? "on" : "", textContent: plain(part), onclick: () => { open.has(at) ? open.delete(at) : open.add(at); showWord(); } }));
+    line.append(el("button", { type: "button", className: open.has(at) ? "on" : "", textContent: plain(part), onclick: () => { open.has(at) ? open.delete(at) : open.add(at); at.startsWith("lesson") ? drawLesson() : showWord(); } }));
     if (open.has(at)) below.append(el("div", {}, el("b", { textContent: plain(name) }), words.has(name) ? sentence(words.get(name).says, at) : el("p", { className: "said soft", textContent: base.get(name) })));
   });
   return below.childNodes.length ? el("div", {}, line, below) : line;
+}
+function drawLesson() {
+  $("#lesson").replaceChildren(...data.rules["A lesson"].map(([who, says], i) => el("div", { className: who.toLowerCase() }, el("span", { textContent: who }), ...says.split(" -> ").map((one, k) => { const node = sentence(one, `lesson ${i} ${k}`); return k ? el("div", { className: "then" }, node) : node; }))));
 }
 function showWord() {
   const word = words.get(picked);
@@ -185,6 +194,7 @@ function draw(fresh) {
   const row = (label, some) => el("div", { className: "level" }, el("span", { textContent: label }), el("div", {}, ...some.map((w) => { const node = el("button", { type: "button", className: `word${w.level === null ? " half" : ""}${fresh.has(w.name) ? " new" : ""}`, textContent: plain(w.name), title: w.says, onclick: () => pick(w.name) }); node.dataset.name = w.name; return node; })));
   const top = Math.max(0, ...built.map((w) => w.level));
   $("#levels").replaceChildren(...Array.from({ length: top }, (_, i) => row(String(i + 1), built.filter((w) => w.level === i + 1))), ...(started.length ? [row("…", started)] : []));
+  drawLesson();
   $("#ladder").replaceChildren(...data.rules["The ladder of numbers"].map(([name, fresh, asked, lost], i) => el("div", {}, numbers_(i), el("p", { className: "who" }, el("b", { textContent: name }), fresh), el("p", {}, el("span", { textContent: "Needed for" }), asked), el("p", {}, el("span", { textContent: lost ? "What gets lost" : "" }), lost ?? ""))));
   $("#proofs").replaceChildren(...data.rules["What follows"].map(([name, says]) => el("p", {}, el("b", { textContent: name.replace(/-(?=\d)/g, "−") }), says.replace(/-(?=\d)/g, "−"))));
   const list = (title, some) => el("div", {}, el("h3", { textContent: title }), el("ul", {}, ...some.map((one) => el("li", { textContent: one }))));
