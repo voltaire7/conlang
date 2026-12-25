@@ -254,7 +254,14 @@ class Say:
         if lost:
             if rel.passive or not (mods or rest or rel.obj is not None or rel.inner):  # the broken cup, the sleeping dog
                 return [*mods, *core, *rest], []
-            return ([], [*mods, *core, *rest]) if after else ([], [*mods, *core, *rest, STOP])
+            if after:
+                return [], [*mods, *core, *rest]
+            if not mods and not rest and len(core) > 1 and STOP not in core and ASIDE not in core:
+                if core[0] == "have" and not any(self.signs.is_between(sign) for sign in core[1:]):  # the man who has a dog: dog belong man
+                    return [*core[1:], "belong"], []
+                if core[0] not in ("have", "belong", "become") and self.signs.is_between(core[0]) and self.signs.kind[core[0]] not in ("Links", "Comparing") and not self.signs.is_between(core[-1]):  # the dog that bit the man: bite man by> dog
+                    return [*core, "by>"], []
+            return [], [*mods, *core, *rest, STOP]
         who = self.thing(rel.subj)
         if after:  # the bread that you made
             return [], [ASIDE, *who, *mods, *core, HEAD, *rest, BACK]
@@ -658,35 +665,42 @@ class Say:
 
         But the sea takes from the house itself, so "sea take house" stays."""
         kind, out, at = self.signs.kind, [], 0
-        links = lambda sign: kind.get(sign) == "Links" or sign in LOOSE
         named = lambda sign: sign in STANDINS or not self.signs.is_small(sign) and not self.signs.is_between(sign)
+        words = []  # a word may be a whole phrase with a deed in it, such as a waiter: serve restaurant by> someone
         while at < len(row):
-            sign = row[at]
-            size = next((n for n in (4, 3, 2) if tuple(row[at:at + n]) in self.signs.meant), 1)  # "pay work" is a salary
-            if sign not in HANDS or size > 1:
-                out += row[at:at + size]
-                at += size
+            size = next((n for n in (6, 5, 4, 3, 2) if tuple(row[at:at + n]) in self.signs.meant), 1)
+            words.append(row[at:at + size])
+            at += size
+        links = lambda word: len(word) == 1 and (kind.get(word[0]) == "Links" or word[0] in LOOSE)
+        noun = lambda word: named(word[-1]) and word[0] not in ("belong", "have") and kind.get(word[0]) != "Links"
+        flat = lambda some: [sign for word in some for sign in word]
+        at = 0
+        while at < len(words):
+            word = words[at]
+            out.append(word)
+            at += 1
+            if len(word) > 1 or word[0] not in HANDS:  # "pay work" is a salary
                 continue
-            out.append(sign)
-            at = end = at + 1
-            while end < len(row) and not links(row[end]):
+            sign, end = word[0], at
+            while end < len(words) and not links(words[end]):
                 end += 1
-            if 0 < end - at < 6 and row[end:end + 1] in (["to>"], ["from>"]):
+            if 0 < len(flat(words[at:end])) < 6 and words[end:end + 1] in ([["to>"]], [["from>"]]):
                 last = end + 1
-                while last < len(row) and not links(row[last]):
+                while last < len(words) and not links(words[last]):
                     last += 1
-                who = row[end + 1:last]
+                who = flat(words[end + 1:last])
                 if who and (kind.get(who[-1]) in SOMEONE | {"Places"} or who[-1] in STANDINS):
-                    out += [*who, "have", *row[at:end]]
+                    out += [who, ["have"], *words[at:end]]
                     at = last
                     continue
             end = at
-            while end < len(row) and named(row[end]):
+            while end < len(words) and noun(words[end]):
                 end += 1
-            thing, who = row[at:end], next((one for one in reversed(out[:-1]) if named(one)), "someone")
+            thing, who = flat(words[at:end]), next((one[-1] for one in reversed(out[:-1]) if noun(one)), "someone")
             if thing and (kind.get(who) in SOMEONE or who in STANDINS) and not (kind.get(thing[-1]) in SOMEONE and sign in ("give", "pay", "offer", "lend") or thing[-1] in ("I", "you", "we", "people")):
-                out += ["have", *thing]
+                out += [["have"], thing]
                 at = end
+        out = flat(out)
         return out
 
     @staticmethod

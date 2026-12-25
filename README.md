@@ -72,11 +72,11 @@ Most pages turn into something that no human has a use for.
 
 ## Words
 
-**A sign is the fewest lines that say a word.** There are 957 of them, in [`words/glyphs.txt`](words/glyphs.txt), and [drawn here](pictures/glyphs.svg). A glyph that contains the lines of a word says that word too, and something more. That's so for more than 5,000 other glyphs. The rest are things that we don't have a word for, and some of them are used for names: Lena is the glyph that sounds like *lada*.
+**A sign is the fewest lines that say a word.** There are 958 of them, in [`words/glyphs.txt`](words/glyphs.txt), and [drawn here](pictures/glyphs.svg). A glyph that contains the lines of a word says that word too, and something more. That's so for more than 5,000 other glyphs. The rest are things that we don't have a word for, and some of them are used for names: Lena is the glyph that sounds like *lada*.
 
 **The lines are true but vague.** *Wolf* is whatever takes in something that went on by itself, so a spider is one too. Latis is oligosynthetic: it describes, and doesn't have an exact sign for everything.
 
-**The other 7,576 words are phrases** of a few signs. Each one narrows the ones after it, and the last one says what it is: a telescope is a *far see tool*. They're in [`words/phrases.txt`](words/phrases.txt).
+**The other 7,576 words are phrases** of a few signs. The last sign says what it is: a telescope is *see far by→ tool*, a tool that sees far. They're in [`words/phrases.txt`](words/phrases.txt).
 
 **Everything is a noun.** *Move* is *movement*, and *happy* is *happiness*.
 
@@ -190,7 +190,7 @@ To add a word, put a line into `words/phrases.txt`, or give it lines of its own 
 - **The deeper signs of mathematics get their meaning from axioms**, and not from their lines, as in other mathematics.
 - **No complete foundation is written out yet**, such as all of Peano's arithmetic or set theory.
 - **The physics is only a beginning.** Amounts, temperatures and speeds are only compared, and there are no measured numbers. So it can't say how strong a force is, that gravity gets weaker further away, or which way something is pushed.
-- **Some phrases leave open who does it.** A butcher is a *meat cut someone*, and by the lines that could also be meat that cuts someone. About 1,950 of the phrases have a sign like that in the middle.
+- **Words for what can be done to something are off.** *Washable* is *wash easy*, and by the lines the thing would wash something easy. About 100 phrases are like that.
 - **Texts use about 950 of the 12,098 glyphs**, and names use 250 more. The others mean something, but no text needs them yet. Only 1,143 glyphs follow one thing from side to side, and most words need one of those.
 - **It only finds some contradictions.** It doesn't know that a stone can't sing.
 - **Texts repeat some signs**, such as *have* and *belong*, and proofs repeat many.

@@ -139,7 +139,7 @@ function drawText(box, rows, best, over = () => {}) {
   box.replaceChildren(page);
   return page;
 }
-/** For each glyph of a sentence, its sign, and the word it's a part of: "far see tool" is a telescope. */
+/** For each glyph of a sentence, its sign, and the word it's a part of: "see far by> tool" is a telescope. */
 function wordsIn(code) {
   const keys = [...code], out = [], edge = (k) => k < 0 || k >= keys.length || ["Grammar", "Links", undefined].includes(kindOf(keys[k]));
   while (out.length < keys.length) {

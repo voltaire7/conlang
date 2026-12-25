@@ -36,6 +36,10 @@ Other signs don't go through. They stand between two things, and say what passes
 | woman fear dog bite man | the dog that the woman fears bites the man |
 | king give woman have book | the king gives the woman a book |
 | teacher know who break window | the teacher knows who broke the window |
+| bite man by→ dog escape | the dog that bit the man ran away |
+| dog belong man sleep | the man who has a dog is asleep |
+
+***By→* names the one who does it, at the end.** Its lines say that something in the right one goes into the left one. Whoever stands before the deed and whoever stands after *by→* are the same, so *bite man by→ dog* begins and ends with the dog and fits anywhere. Many words are made that way: a butcher is *cut meat by→ someone*.
 
 If a sentence begins with such a sign, it leaves open who does it: *break window* is "the window was broken".
 
@@ -43,7 +47,7 @@ What happens to only one thing has to be said of that one. "The man moves the st
 
 ## Links
 
-The arrow points at what is linked. *In→*, *to→*, *from→*, *with→*, *without→*, *using→*, *about→*, *after→*, *before→*, *because→*, *if→* and *although→* come before it, and *←in* and the others after it:
+The arrow points at what is linked. *In→*, *to→*, *from→*, *with→*, *without→*, *using→*, *by→*, *about→*, *after→*, *before→*, *because→*, *if→* and *although→* come before it, and *←in* and the others after it:
 
 | Latis | It says |
 |---|---|
@@ -118,5 +122,5 @@ If a sentence starts with what happens to one thing, it's still about the one fr
 ## What it can't do
 
 - **Some rows can be read in two ways.** *Woman song beautiful* is a woman who sings and is beautiful then. Say more if it's the song: *woman have song beautiful*.
-- **The end of a phrase isn't marked.** *Far see tool* is one word made of three signs, and nothing shows where it stops.
+- **The end of a phrase isn't marked.** *See far by→ tool* is one word made of four signs, and nothing shows where it stops.
 - **What gets a word** still follows English.

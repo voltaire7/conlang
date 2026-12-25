@@ -105,6 +105,7 @@ because> = 1-2 1-5 2-3 3-6 4-5 6-9 | what comes next is the reason
 because = 2-4 2-6 4-7 | it’s the reason for what comes next
 if> = 1-2 1-5 2-3 3-6 4-5 5-9 | only if what comes next is so
 if = 2-4 2-6 6-9 | if it is so, then what comes next
+by> = 2-6 4-5 5-7 6-9 7-8 8-9 | what comes next does it, or made it
 using> = 1-4 4-5 5-7 6-8 7-8 | what comes next is the tool or the way
 using = 2-4 2-5 4-7 5-6 | it’s the tool or the way for what comes next
 about> = 1-4 4-5 5-8 6-9 8-9 | what comes next is the topic
