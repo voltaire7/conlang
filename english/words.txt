@@ -4932,6 +4932,7 @@ venture : two
 voyage : food two
 waist : two
 weigh : two
+weigh-it : two
 whip : two
 whistle : two
 wilderness : two

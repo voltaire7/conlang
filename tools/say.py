@@ -91,7 +91,10 @@ class Say:
     def quality(self, name):
         return self.words(HOW.get(name) or translate.QUALITIES.get(name, name))
 
-    def deed(self, name):
+    def deed(self, name, to_something=False):
+        """What somebody does. To water something is to give it water, and not to be water."""
+        if to_something and name not in ("feel", "mix") and name not in DEEDS and name not in translate.DEEDS and f"{name}-it" in self.signs.phrase:
+            return self.front(self.word(f"{name}-it"))
         return self.front(self.words(DEEDS.get(name) or translate.DEEDS.get(name, name)))
 
     def front(self, row):
@@ -465,7 +468,7 @@ class Say:
             if verb in FELT and c.subj is not None and c.subj.pron == "it":
                 core = self.row([*how, self.deed(verb)])
             else:
-                deed = self.deed("become" if what and verb in ("get", "fall", "turn", "go", "grow") else verb)
+                deed = self.deed("become" if what and verb in ("get", "fall", "turn", "go", "grow") else verb, obj is not None and not what and not (verb == "weigh" and obj.number is not None))
                 if name[-len(deed):] == deed or verb == "make" and not what and obj is not None and obj.words and self.it.words.topic.get(obj.words[-1][0]) == "One idea":  # to sing a song is one thing, and so is to make a choice
                     deed = []
                 core = self.row([*how, *([name, deed] if before and deed[-1:] in (["end"], ["refuse"]) else [deed, name] if before else self.act(deed, name)), late])
@@ -556,6 +559,8 @@ class Say:
                 out.append(self.amount(word))
             else:
                 out.append([*MUCH.get("?" if kind == "how-old" else degree, []), *self.front(self.quality(word))])
+        if c.conj == "or":  # dead or alive
+            out = [["or", *one] if k else one for k, one in enumerate(out)]
         return out
 
     def about(self, c, doer, whole=False):
@@ -782,7 +787,8 @@ class Say:
                 while last < len(words) and not links(words[last]):
                     last += 1
                 who = flat(words[end + 1:last])
-                if who and (kind.get(who[-1]) in SOMEONE | {"Places"} or who[-1] in STANDINS):
+                head = who[who.index("belong") - 1] if "belong" in who[1:] else who[-1] if who else ""
+                if who and not any(len(one) == 1 and self.signs.is_between(one[0]) and one[0] not in ("belong", "have") for one in words[end + 1:last]) and (kind.get(head) in SOMEONE | {"Places"} or head in STANDINS):
                     out += [who, ["have"], *words[at:end]]
                     at = last
                     continue
@@ -790,7 +796,7 @@ class Say:
             while end < len(words) and noun(words[end]):
                 end += 1
             thing, who = flat(words[at:end]), next((one[-1] for one in reversed(out[:-1]) if noun(one)), "someone")
-            if thing and (kind.get(who) in SOMEONE or who in STANDINS) and not (kind.get(thing[-1]) in SOMEONE and sign in ("give", "pay", "offer", "lend") or thing[-1] in ("I", "you", "we", "people")):
+            if thing and not (sign in ("give", "take") and words[end:end + 1] == [["have"]]) and (kind.get(who) in SOMEONE or who in STANDINS) and not (kind.get(thing[-1]) in SOMEONE and sign in ("give", "pay", "offer", "lend") or thing[-1] in ("I", "you", "we", "people")):
                 out += [["have"], thing]
                 at = end
         out = flat(out)

@@ -657,7 +657,7 @@ class Reader:
                 deed.pps, tree.pps, ways = tree.pps, None, []  # thinking of moving to the countryside
             if isinstance(deed, Clause) and deed.verb == "live" and deed.obj is None:
                 deed.verb = "dwell"
-                if not deed.pps and "in" in ways:
+                if not deed.pps and set(ways) & {"in", "on", "at", "near", "by", "with"}:
                     deed.pps, tree.pps, ways = tree.pps, None, []
             if tree.verb == "live" and not tree.obj and (set(ways) - {"without", "for", "until", "since", "after", "before", "during", "like"} or tree.asks == "where" or any(a[0] in ("here", "there", "together", "alone", "far", "away", "near", "upstairs", "downstairs", "abroad", "nearby", "outside") for a in tree.advs or []) or tree.where):
                 tree.verb = "dwell"

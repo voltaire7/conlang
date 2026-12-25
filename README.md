@@ -193,6 +193,7 @@ To add a word, put a line into `words/phrases.txt`, or give it lines of its own 
 - **The axioms don't cover all of mathematics.** Peano's induction holds for any collection, but the page only says of one collection that it exists: the even numbers. A full set theory can be written, because laws need no variables (Tarski and Givant showed that). It would take about 75 laws and 20 signs whose lines say nothing, so it's left out.
 - **The physics is only a beginning.** Amounts, temperatures and speeds are only compared, and there are no measured numbers. So it can't say how strong a force is, that gravity gets weaker further away, or which way something is pushed.
 - **Texts use about 820 of the 12,098 glyphs**, and names use 250 more. The others mean something, but no text needs them yet. Only 1,143 glyphs follow one thing from side to side, and most words need one of those.
+- **The translator gets about 5 in 6 simple sentences right.** In a check with 120 sentences that it hadn't seen, 101 came out right. An AI wrote and judged them, not a person.
 - **It only finds some contradictions.** It doesn't know that a stone can't sing.
 - **Texts repeat some signs**, such as *have* and *belong*, and proofs repeat many.
 - **No person has read or heard it yet.**

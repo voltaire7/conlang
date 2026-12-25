@@ -1028,7 +1028,7 @@ carton = paper box
 cartoon = funny picture film
 cartoonist = draw funny by> someone
 cartridge = gun fire metal cup
-carve = cut shape in> wood
+carve = cut using> knife
 case-of-word = sentence in word place
 cash-desk = pay shop in> table
 cash-register = shop money machine
@@ -2307,7 +2307,7 @@ engaged = ready to> marry
 engagement-promise = marry promise
 engineer = plan machine by> someone
 engineering = build machine by> science
-engrave = cut line in> metal
+engrave = cut line in>
 engulf = swallow whole
 enlarge = make big
 enlighten = make wise
@@ -5615,7 +5615,7 @@ repairman = fix by> someone
 repay = borrow before> pay
 repent = guilty heart change
 rephrase = say same using> different word
-replace = old before> new put
+replace = come after>
 replaceable = can again buy
 replenish = again fill
 report-it = tell news
@@ -5915,7 +5915,7 @@ scrub = hard wash
 scrutinize = look all small part
 scrutiny = hard long look
 scuba = air carry deep swim
-sculpt = cut shape in> stone
+sculpt = cut using> hit tool
 sculptor = stone shape someone
 scurry = small fast run
 scythe = cut long grass by> knife
@@ -6974,7 +6974,7 @@ translucent = can light cross
 transmissible = can give sick
 transmit = across send
 transparent = light open
-transplant = put new part in> body
+transplant = put new in> body
 transport = far carry
 trap-tool = catch animal by> tool
 trauma = wound mind
@@ -7585,6 +7585,8 @@ blackbird = black bird
 koala = tree sleep animal
 
 giant = so big man
+
+weigh-it = measure weight
 
 ## The same thing, so the same sign
 # Latis has no word classes: "move" and "movement" are one sign, and a sunny day is a "sun day".
