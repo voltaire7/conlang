@@ -2,7 +2,7 @@
 
 ## The language
 
-These six rules don't change unless the owner of the project explicitly says so. If one of them gets in the way, say so and ask, but don't bend it, reword it or add to it.
+These seven rules don't change unless the owner of the project explicitly says so. If one of them gets in the way, say so and ask, but don't bend it, reword it or add to it.
 
 1. **Glyphs follow accelerando's rules.** They're listed below.
 2. **The meaning of a word can be inferred from the parts of its glyph.**
@@ -10,6 +10,7 @@ These six rules don't change unless the owner of the project explicitly says so.
 4. **Procedural is better than hand-picked.** Opposites and contradictions, for example, follow from the meanings and are never listed.
 5. **Reductionist.** Everything is described as physics and mathematics, built up from the simplest parts. Nothing counts as basic just because humans find it obvious.
 6. **Everything is a noun.** One idea is one sign, so *move* is *movement* and *happy* is *happiness*.
+7. **Proofs and sums are doable with the glyphs only.**
 
 Everything else about the language can change. How it works now is in `README.md` and `guide/`, and how text looks is in `guide/style.md`.
 

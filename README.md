@@ -13,7 +13,7 @@ These are two whole stories and some examples:
 
 ![The house by the sea, written in Latis](pictures/texts.svg)
 
-It's an experiment, and everything here can still change, except for the six rules in [`AGENTS.md`](AGENTS.md).
+It's an experiment, and everything here can still change, except for the seven rules in [`AGENTS.md`](AGENTS.md).
 
 ## The glyphs
 
