@@ -13,6 +13,8 @@
 # words, what you may do, and what is always true. Everything is a set, numbers too.
 
 # {one, two} is a set: what's in it, in any order. (one, two) is in order. "…" means "and so on".
+# Signs stand for words: ∈ in, = same, ∪ union, + sum, × product, ^ power, < less. Single letters
+# stand for any set.
 
 ## First words
 # Not explained at all. What you may do with them, and what is always true, is what they mean.
@@ -97,22 +99,24 @@ Teacher | yes.
 point = (number, number, number) | (number, number)
 no = not
 all = every
+or = not (not a and not b)
+union = {every x, x ∈ a or x ∈ b}
 without = not with
 empty = {}
 nothing = {}
-pair = (set, set)
+pair = {{a}, {a, b}} | (a, b)
 step = (point, point)
 opposite = same pair in the other order
-next = {number, and every number in it}
+next = a ∪ {a}
 
 ## Mathematics
 different = not same
 order = {pair, pair, …} | structure without chaos
 back = opposite step
 repeat = step after the same step
-number = {every number before it} | zero, one, two, three, … | how many
+number = nothing or next number | zero, one, two, three, … | how many
 more = opposite of less
-less = in the other number
+less = a ∈ b
 many = more than one
 smallest = without less
 change = step to a different point | step
@@ -156,10 +160,10 @@ eighth = one per eight | next after seventh
 ninth = one per nine | next after eighth
 tenth = one per ten | next after ninth
 integer = (number, number) as a difference | number or opposite number
-sum = repeated next
+sum = a + nothing = a, a + next b = next (a + b)
 difference = opposite of a sum
-product = repeated sum
-power = repeated product | energy per duration
+product = a × nothing = nothing, a × next b = (a × b) + a
+power = a ^ nothing = one, a ^ next b = (a ^ b) × a | energy per duration
 part = set with every point in another set
 ratio = opposite of a product | number per number
 fraction = (integer, integer) as a ratio | part
@@ -349,7 +353,7 @@ wolf = animal that hunts in packs | animate object
 rule = function
 calculate = steps of a function
 equal = same
-add = next | one step more
+add = a + b
 lifespan = energy as a number of steps
 reorder = same points in a different order
 animate = reordering itself

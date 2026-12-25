@@ -17,7 +17,9 @@ from pathlib import Path
 from vocabulary import Vocabulary
 
 HERE = Path(__file__).resolve().parent.parent
-SMALL = set("a an the of on at around with that or to than per from for between over after before against each everywhere any as is where there how another or so its own it by across what but then yes nobody towards was are like way together through away itself for much other to since until some both".split())
+SMALL = set("a an the of on at around with that to than per from for between over after before against each everywhere any as is where there how another so its own it by across what but then yes nobody towards was are like way together through away itself for much other to since until some both".split())  # words that only seem to join others: they have no definition yet
+ARTICLES = {"a", "an", "the"}  # these really say nothing
+SIGNS = {"∈": "in", "=": "same", "∪": "union", "+": "sum", "×": "product", "^": "power", "<": "less"}
 NUMBERS = set("zero one two three four five six seven eight nine ten first second third fourth fifth sixth seventh eighth ninth tenth".split())
 
 
@@ -63,13 +65,28 @@ def known(word, names):
 
 
 def used(definition, names):
-    """The words of a definition, without those that only join the others."""
-    return [known(word, names) for word in re.findall(r"[a-z][a-z-]*", definition.lower()) if word not in SMALL]
+    """The words of a definition, without those that only join the others. A sign is a word, a single letter isn't, and brackets with commas are pairs."""
+    found = [SIGNS.get(word) or known(word, names) for word in re.findall(r"[a-z][a-z-]+|[∈=∪+×^<]", definition.lower()) if word not in SMALL]
+    return found + ["pair"] * bool(re.match(r"\(.*,", definition))
+
+
+def hidden(name, words, seen=None):
+    """The words without a definition that a word needs somewhere below it."""
+    seen = {name} if seen is None else seen
+    if name not in words:
+        return {name} & SMALL
+    out = {word for word in re.findall(r"[a-z][a-z-]*", words[name][1][0].lower()) if word in SMALL - ARTICLES}
+    for part in used(words[name][1][0], {*words, *read()[0]}):
+        if part not in seen:
+            seen.add(part)
+            out |= hidden(part, words, seen)
+    return out
 
 
 def standing():
     """{word: how many levels it is above the foundation}, or None if a word in it has no definition yet, and those words."""
     foundation, words, former = read()
+    words = dict(words)
     names, level, missing = {*foundation, *words}, {}, Counter()
 
     def go(name, above=()):
@@ -136,7 +153,7 @@ def page():
         "words": [[name, branch, some, level[name]] for name, (branch, some) in words.items()],
         "former": former,
         "missing": sorted(missing.items(), key=lambda one: (-one[1], one[0])),
-        "small": sorted(SMALL), "good": sorted(good()), "numbers": sorted(NUMBERS),
+        "small": sorted(SMALL), "articles": sorted(ARTICLES), "signs": SIGNS, "good": sorted(good()), "numbers": sorted(NUMBERS),
         "every": sorted({*Vocabulary().kind, *words, *missing}, key=str.lower),
     }
     old = json.loads(path.read_text()) if path.exists() else {}
@@ -157,6 +174,7 @@ def main(args):
         print(f"In the lesson, {sum(gone[0])} unexplained words stand before the arrows, and {sum(gone[1])} after them.")
     print(f"{built} words are explained down to the foundation, and {len(level) - built} are started. {len({*Vocabulary().kind, *level})} words in all.")
     words = read()[1]
+    print(f"{sum(not hidden(name, words) for name in words)} of them without any undefined joining word below them.")
     print(f"{len(good())} are good, and {len({*words, *SMALL, *NUMBERS}) - len(good())} need work.")
     for one, names in shared().items():
         print(f"  \"{one}\" can mean {', '.join(names)}")

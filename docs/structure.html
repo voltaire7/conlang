@@ -30,13 +30,13 @@ td.n { text-align: right; font-variant-numeric: tabular-nums; color: var(--soft)
 tbody tr { cursor: pointer; } tbody tr:hover { background: var(--lift); } tbody tr.on { background: #1b2b1d; }
 td:first-child { white-space: nowrap; padding-left: 16px; } td:first-child button { color: var(--warn); } td:first-child button.good { color: var(--ink); }
 td.state { white-space: nowrap; color: var(--warn); } td.state.later { color: var(--soft); } td:first-child button.later { color: var(--text); } .go.base:not(.good):not(.number) { color: var(--text); } td.state.good, p .good { color: var(--ink); } p .todo { color: var(--warn); }
-.small { color: var(--soft); } .unknown, .circle { color: var(--bad); }
+.small { color: var(--soft); } .unknown, .circle { color: var(--bad); } p .unknown { margin-right: 10px; }
 #word h1 { margin: 0; font-size: 30px; line-height: 1.2; font-weight: 500; }
 #word h2 { margin: 26px 0 6px; font-size: 14px; font-weight: 400; color: var(--soft); }
 .def { display: flex; gap: 12px; align-items: baseline; margin-top: 6px; font-size: 20px; } .def > button { flex: none; width: 13px; height: 13px; border: 1px solid var(--soft); border-radius: 50%; } .def > [aria-pressed=true] { background: var(--ink); border-color: var(--ink); }
 .tree, .tree ul { list-style: none; margin: 0; padding: 0; } .tree ul { margin-left: 9px; padding-left: 15px; border-left: 1px solid var(--rule); }
 .row { display: grid; grid-template-columns: 20px 1fr; padding: 2px 0; } .row > button { color: var(--soft); } .row > button:hover { color: var(--ink); }
-.go { color: var(--warn); } .go.good { color: var(--ink); } .go.small { color: var(--soft); } .go:hover { text-decoration: underline; } .go.base { font-weight: 600; } .go.unknown { color: var(--bad); }
+.go { color: var(--warn); } .go.good { color: var(--ink); } .go.small { color: var(--bad); } .go.article { color: var(--soft); } .go:hover { text-decoration: underline; } .go.base { font-weight: 600; } .go.unknown { color: var(--bad); }
 .depth { display: inline-flex; gap: 4px; margin-left: 10px; } .depth button { padding: 0 9px; border: 1px solid var(--rule); border-radius: 6px; } .depth [aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .many { display: flex; flex-wrap: wrap; gap: 2px 14px; }
 #back { display: none; }
@@ -68,17 +68,20 @@ let data, good, first, small, numbers, words, facts, users, chosen = "", sort = 
 /** The word that a form belongs to: dimensions, changing. The same as in tools/structure.py. */
 const known = (word) => [word, word.replace(/s$/, ""), word.replace(/es$/, ""), word.replace(/ing$/, ""), word.replace(/ing$/, "") + "e", word.replace(/ed$/, ""), word.replace(/r$/, ""), word.replace(/er$/, ""), word.replace(/est$/, ""), word.replace(/(.)\1ing$/, "$1")].find((one) => words.has(one) || first.has(one) || numbers.has(one)) ?? word;
 /** The words that a definition is made of, each once, without those that only join the others. */
-const parts = (says) => [...new Set((says.toLowerCase().match(/[a-z][a-z-]*/g) ?? []).filter((one) => !small.has(one)).map(known))];
+const parts = (says) => [...new Set([...(says.toLowerCase().match(/[a-z][a-z-]+|[∈=∪+×^<]/g) ?? []).filter((one) => !small.has(one)).map((one) => data.signs[one] ?? known(one)), ...(/^\(.*,/.test(says) ? ["pair"] : [])])];
+/** The words in a definition that have no definition at all. */
+const joins = (says) => (says.toLowerCase().match(/[a-z][a-z-]*/g) ?? []).filter((one) => small.has(one) && !data.articles.includes(one));
 function build() {
   facts = new Map(); users = new Map();
   for (const name of [...first, ...numbers]) if (!words.has(name)) facts.set(name, { level: 0, under: new Set() });
+  for (const name of [...first, ...numbers]) if (facts.has(name)) facts.get(name).hidden = new Set();
   const go = (name, above) => {
     if (facts.has(name)) return facts.get(name);
     if (above.includes(name)) return { level: null, under: new Set(), circle: true };
     if (!words.has(name)) return { level: null, under: new Set() };
-    const some = parts(words.get(name).some[0]), under = new Set(some); let level = 1, circle = false;
-    for (const one of some) if (one !== name) { const its = go(one, [...above, name]); level = level === null || its.level === null ? null : Math.max(level, its.level + 1); circle ||= Boolean(its.circle); its.under.forEach((x) => under.add(x)); }
-    const out = { level, under, circle }; facts.set(name, out); return out;
+    const some = parts(words.get(name).some[0]), under = new Set(some), hidden = new Set(joins(words.get(name).some[0])); let level = 1, circle = false;
+    for (const one of some) if (one !== name) { const its = go(one, [...above, name]); level = level === null || its.level === null ? null : Math.max(level, its.level + 1); circle ||= Boolean(its.circle); its.under.forEach((x) => under.add(x)); its.hidden?.forEach((x) => hidden.add(x)); }
+    const out = { level, under, hidden, circle }; facts.set(name, out); return out;
   };
   for (const [name, { some }] of words) { go(name, []); for (const one of new Set([...some.flatMap(parts), ...some.flatMap((says) => says.toLowerCase().match(/[a-z][a-z-]*/g) ?? []).filter((one) => small.has(one))])) users.set(one, [...users.get(one) ?? [], name]); }
 }
@@ -87,7 +90,7 @@ function build() {
 // Follows from the definitions, and is never listed. A stone is an object, because it's a "hard
 // inanimate object". A triangle is a shape, because "three connected points" has all of
 // "connected points". So the less a definition says, the more a word could be.
-const NOT = new Set(["opposite", "no", "not", "less", "without", "zero", "but"]), FIRST = new Set(["update", "calculate", "add"]), SKIP = new Set(["a", "an", "the"]), CUT = new Set(["in", "and", "every", "all", "without"]);
+const NOT = new Set(["opposite", "no", "not", "less", "without", "zero", "but"]), FIRST = new Set(["update", "calculate", "add"]), SKIP = new Set(["a", "an", "the"]), CUT = new Set(["in", "or", "and", "every", "all", "without"]);
 let could, kinds;
 /** A definition as {the word it's about, whether it's many of them, all its words, what it denies}. */
 function shapeOf(says) {
@@ -119,13 +122,13 @@ function rows() {
   let some = [...first].filter((name) => !words.has(name)).map((name) => ({ name, says: "", topic: "First words" })).concat([...small].map((name) => ({ name, says: "", topic: "Joining words" })), [...numbers].filter((name) => !words.has(name)).map((name) => ({ name, says: "", topic: "Number words" })), [...words].map(([name, { topic, some }]) => ({ name, says: some.join(" | "), topic })));
   if (topic === "=none") some = data.every.filter((name) => !words.has(name) && !first.has(name)).map((name) => ({ name, says: "" }));
   some = some.map((one) => ({ ...one, state: first.has(one.name) ? "later" : good.has(one.name) ? "good" : "needs work", level: facts.get(one.name)?.level, could: could.get(one.name)?.length ?? 0, used: users.get(one.name)?.length ?? 0 }));
-  const ask = { "=good": (one) => one.state === "good", "=todo": (one) => one.state === "needs work", "=unused": (one) => !one.used, "=wrong": (one) => one.level === null }[topic] ?? ((one) => !topic || topic === "=none" || one.topic === topic);
+  const ask = { "=good": (one) => one.state === "good", "=todo": (one) => one.state === "needs work", "=clean": (one) => facts.get(one.name)?.hidden.size === 0, "=hidden": (one) => Boolean(facts.get(one.name)?.hidden.size), "=unused": (one) => !one.used, "=wrong": (one) => one.level === null }[topic] ?? ((one) => !topic || topic === "=none" || one.topic === topic);
   const [key, way] = sort;
   return some.filter((one) => ask(one) && (!look || one.name.toLowerCase().includes(look) || one.says.toLowerCase().includes(look) || look.includes(" ") && look.split(/\s+/).every((y) => parts(one.says).includes(known(y)) || kinds.get(one.name)?.has(known(y))))).sort((a, b) => (look && (b.name === look) - (a.name === look)) || way * (typeof a[key] === "string" ? a[key].localeCompare(b[key]) : (a[key] ?? 99) - (b[key] ?? 99)) || a.name.localeCompare(b.name));
 }
 /** A definition whose words can be tapped. */
-const sentence = (says) => (says.match(/[A-Za-z][A-Za-z-]*|[^A-Za-z]+/g) ?? []).map((one) => { const low = one.toLowerCase(); if (!/[a-z]/.test(low)) return el("span", { className: "small", textContent: one }); if (small.has(low)) return el("button", { type: "button", className: `go ${good.has(low) ? "good" : "small"}`, textContent: one, onclick: () => pick(low) }); const name = known(low), there = facts.has(name); return el("button", { type: "button", className: `go ${good.has(name) ? "good" : ""} ${there ? first.has(name) || numbers.has(name) ? `base ${numbers.has(name) ? "number" : ""}` : "" : "unknown"}`, textContent: one, title: words.get(name)?.some[0] ?? (there ? "not explained" : "no definition yet"), onclick: (e) => { e.stopPropagation(); pick(name); } }); });
-const plainly = (says) => (says.match(/[A-Za-z][A-Za-z-]*|[^A-Za-z]+/g) ?? []).map((one) => { const low = one.toLowerCase(); return el("span", { className: !/[a-z]/.test(low) || small.has(low) ? "small" : facts.has(known(low)) ? "" : "unknown", textContent: one }); });
+const sentence = (says) => (says.match(/[A-Za-z][A-Za-z-]*|[∈=∪+×^<]|[^A-Za-z∈=∪+×^<]+/g) ?? []).map((one) => { const low = data.signs[one] ?? one.toLowerCase(); if (!/[a-z]/.test(low) || low.length === 1 && !(says === one)) return el("span", { className: /[a-z]/.test(low) ? "letter" : "small", textContent: one }); if (small.has(low)) return el("button", { type: "button", className: `go ${good.has(low) ? "good" : data.articles.includes(low) ? "article" : "small"}`, textContent: one, onclick: () => pick(low) }); const name = known(low), there = facts.has(name); return el("button", { type: "button", className: `go ${good.has(name) ? "good" : ""} ${there ? first.has(name) || numbers.has(name) ? `base ${numbers.has(name) ? "number" : ""}` : "" : "unknown"}`, textContent: one, title: words.get(name)?.some[0] ?? (there ? "not explained" : "no definition yet"), onclick: (e) => { e.stopPropagation(); pick(name); } }); });
+const plainly = (says) => (says.match(/[A-Za-z][A-Za-z-]*|[∈=∪+×^<]|[^A-Za-z∈=∪+×^<]+/g) ?? []).map((one) => { const low = data.signs[one] ?? one.toLowerCase(); return el("span", { className: !/[a-z]/.test(low) || data.articles.includes(low) ? "small" : small.has(low) ? "unknown" : low.length === 1 || facts.has(known(low)) ? "" : "unknown", textContent: one }); });
 function drawTable() {
   const all = rows();
   $("#heads").replaceChildren(...HEADS.map(([key, text, kind, title]) => { const head = el("th", { className: kind, title: title ?? "" }, el("button", { type: "button", textContent: text + (sort[0] === key ? sort[1] > 0 ? " ↑" : " ↓" : ""), onclick: () => { sort = [key, sort[0] === key ? -sort[1] : key === "could" || key === "used" ? -1 : 1]; drawTable(); } })); if (sort[0] === key) head.setAttribute("aria-sort", sort[1] > 0 ? "ascending" : "descending"); return head; }));
@@ -157,6 +160,7 @@ function drawWord() {
   const same = some.flatMap((one) => [...words].filter(([other, w]) => other !== name && w.some.some((x) => x.toLowerCase() === one.toLowerCase())).map(([other]) => other));
   box.replaceChildren(el("button", { id: "back", type: "button", textContent: "← All words", onclick: () => { document.body.classList.remove("open"); } }), el("h1", { textContent: name }),
     el("p", { className: "soft", style: "margin: 2px 0 6px" }, el("span", { className: good.has(name) ? "good" : "todo", textContent: good.has(name) ? "Good. " : words.has(name) || small.has(name) || numbers.has(name) ? "Needs work. " : "" }), small.has(name) ? "It joins other words, and nothing explains it yet." : first.has(name) && !it ? "Part of the foundation, which comes later." : !it ? "No definition yet." : fact?.circle ? "Goes in a circle." : fact?.level === null ? "Uses a word without a definition." : `${it.topic}, level ${fact.level}`),
+    ...(fact?.hidden?.size ? [el("p", {}, el("span", { className: "small", textContent: "Undefined words in or below it: " }), ...[...fact.hidden].map((one) => el("button", { type: "button", className: "unknown", textContent: one, onclick: () => pick(one) })))] : []),
     fields,
     ...(could.get(name)?.length ? [el("h2", { textContent: `Could be ${could.get(name).length} ${could.get(name).length === 1 ? "thing" : "things"}` }), el("div", { className: "many" }, ...could.get(name).flatMap(sentence))] : []), ...(kinds.get(name)?.size ? [el("h2", { textContent: "Is a kind of" }), el("div", { className: "many" }, ...[...kinds.get(name)].flatMap(sentence))] : []),
     below, ...(same.length ? [el("h2", { textContent: "Has the same definition" }), el("div", { className: "many" }, ...[...new Set(same)].flatMap(sentence))] : []),
@@ -171,7 +175,7 @@ function show() { chosen = decodeURIComponent(location.hash.slice(1)); which = 0
 function take(fresh) {
   data = fresh; first = new Set(data.foundation); small = new Set(data.small.filter((one) => !data.words.some(([name]) => name === one))); good = new Set(data.good); numbers = new Set(data.numbers); words = new Map(data.words.map(([name, topic, some]) => [name, { topic, some }]));
   build(); relate();
-  const old = $("#topic").value; $("#topic").replaceChildren(...[["", "All words"], ["=todo", "Needs work"], ["=good", "Good"], ["=unused", "Used in nothing"], ["=wrong", "Not fully explained"], ["=none", "Without a definition"], ["First words", "First words"], ["Joining words", "Joining words"], ["Number words", "Number words"], ...[...new Set(data.words.map(([, topic]) => topic))].map((one) => [one, one])].map(([value, textContent]) => el("option", { value, textContent }))); $("#topic").value = old;
+  const old = $("#topic").value; $("#topic").replaceChildren(...[["", "All words"], ["=todo", "Needs work"], ["=good", "Good"], ["=clean", "Fully defined"], ["=hidden", "Uses undefined words"], ["=unused", "Used in nothing"], ["=wrong", "Not fully explained"], ["=none", "Without a definition"], ["First words", "First words"], ["Joining words", "Joining words"], ["Number words", "Number words"], ...[...new Set(data.words.map(([, topic]) => topic))].map((one) => [one, one])].map(([value, textContent]) => el("option", { value, textContent }))); $("#topic").value = old;
 }
 $("#find").oninput = drawTable; $("#topic").onchange = drawTable;
 onhashchange = show;
