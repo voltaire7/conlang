@@ -420,7 +420,7 @@ attic = roof above room
 attic-window = roof window
 attitude = always feel opinion
 attitude-good = good future believe
-attraction = far pull
+attraction = attract
 attractive = eye pull beautiful
 attribute = reason decide
 aubergine = big red blue vegetable
@@ -2736,7 +2736,7 @@ forage = wild food search
 forbid = law not allow
 force-field = energy wall
 force-it = obey make
-force-physical = push pull energy
+force-physical = push or attract
 forearm = hand near arm part
 forecast-weather = future weather say
 forehead = face top
@@ -3033,7 +3033,7 @@ gratify = hope thing give
 gravedigger = grave dig someone
 gravel = small road stone
 gravestone = grave name stone
-gravity = planet pull
+gravity = planet attract
 gravy = meat from thick liquid
 graze = animal grass eat
 great-grandchild = child child child
@@ -7584,7 +7584,6 @@ zucchini = long soft green vegetable
 ## The same thing, so the same sign
 # Latis has no word classes: "move" and "movement" are one sign, and a sunny day is a "sun day".
 
-attract = attraction
 begin-it = begin
 by = using
 beginning = begin

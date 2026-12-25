@@ -65,11 +65,11 @@ Most pages turn into something that no human has a use for.
 
 ## Words
 
-**A sign is the fewest lines that say a word.** There are 952 of them, in [`words/glyphs.txt`](words/glyphs.txt), and [drawn here](pictures/glyphs.svg). A glyph that contains the lines of a word says that word too, and something more. That's so for more than 5,000 other glyphs. The rest are things that we don't have a word for.
+**A sign is the fewest lines that say a word.** There are 957 of them, in [`words/glyphs.txt`](words/glyphs.txt), and [drawn here](pictures/glyphs.svg). A glyph that contains the lines of a word says that word too, and something more. That's so for more than 5,000 other glyphs. The rest are things that we don't have a word for.
 
 **The lines are true but vague.** *Wolf* is whatever takes in something that went on by itself, so a spider is one too. Latis is oligosynthetic: it describes, and doesn't have an exact sign for everything.
 
-**The other 7,577 words are phrases** of a few signs. Each one narrows the ones after it, and the last one says what it is: a telescope is a *far see tool*. They're in [`words/phrases.txt`](words/phrases.txt).
+**The other 7,576 words are phrases** of a few signs. Each one narrows the ones after it, and the last one says what it is: a telescope is a *far see tool*. They're in [`words/phrases.txt`](words/phrases.txt).
 
 **Everything is a noun.** *Move* is *movement*, and *happy* is *happiness*.
 
@@ -103,9 +103,10 @@ For a proof you may do two things: write what is already drawn, and use a law. A
 | There is no collection of everything that isn't in itself (Russell's paradox) | 14 |
 | No machine gives something and is the same afterwards | 2 |
 | Heat never reaches anything hotter, not even through something else | 11 |
+| Nothing gets past light, not even with something faster on top | 2 |
 | A wolf that lives on takes something in, or dies and stays dead | 2 |
 
-**The axioms aren't part of the language.** They're texts written in it, in [`words/axioms.txt`](words/axioms.txt), and [drawn here](pictures/axioms.svg). Anyone who prefers another foundation writes another page. There are 96: for counting, multiplying, more and less, any number, collections, matter, heat and life. Almost every axiom also holds in the mirror. From "what's lifeless stays lifeless" follows that what's alive was alive before.
+**The axioms aren't part of the language.** They're texts written in it, in [`words/axioms.txt`](words/axioms.txt), and [drawn here](pictures/axioms.svg). Anyone who prefers another foundation writes another page. There are 110: for counting, multiplying, more and less, any number, collections, matter, heat, forces, light and life. Almost every axiom also holds in the mirror. From "what's lifeless stays lifeless" follows that what's alive was alive before.
 
 ## Physics
 
@@ -117,11 +118,20 @@ An amount is energy: what goes in brings some along, and *one* is a portion of i
 - **What is as hot as something else** is as hot as whatever that is as hot as.
 - **Heat goes from the hotter one to the colder one**, if they're near each other, and never the other way.
 
+**Forces and light are exchanges.** *Heat*, *push*, *attract* and *illuminate* (one shines on the other) stand between two things, and each is its own mirror image:
+
+- **Whoever pushes is pushed back.** Newton's third law needs no axiom, because you see it in the glyph: a push looks the same from both sides. The same goes for attraction.
+- **What is near each other attracts each other.** What is above something is held by it or comes down.
+- **Heat goes by touch or by light**, and seeing takes light.
+- **Nothing is faster than light**, not even with something faster on top.
+
+*Attract* is *heat*, upside down. One spreads out, and the other pulls together. Only a few shapes can be exchanges, and this one was still free, so it was chosen for that.
+
 **Only heat knows the future from the past.** In the mirror, time runs backwards, and nearly every axiom still holds there. The laws of heat don't. The glyph for *heat* is its own mirror image, but *hotter* turns into *colder*, so in the mirror heat would flow from cold to hot. It's the same in real physics, and Carlo Rovelli's *The Order of Time* is about that. A third axiom only holds forwards as well: what lives on has to take something in, or it dies.
 
 ## Contradictions
 
-Nobody lists any opposites. Two sentences contradict each other if one is the other with *not* in it, if they compare things in a circle, if the laws of heat don't allow both, or if they say the same change the other way round and the axioms exclude that. *Big* and *small* are mirror images, one takes something in and the other loses it, and nothing can be more and less at once.
+Nobody lists any opposites. Two sentences contradict each other if one is the other with *not* in it, if they compare things in a circle, if the laws of heat and light don't allow it, or if they say the same change the other way round and the axioms exclude that. *Big* and *small* are mirror images, one takes something in and the other loses it, and nothing can be more and less at once.
 
 ```
 tools/contradictions.py "The house is big. The house is small."
@@ -172,7 +182,7 @@ To add a word, put a line into `words/phrases.txt`, or give it lines of its own 
 - **The words were chosen.** Which lines go with which English word was decided by the AI that made this version, and so were the axioms. What the lines say, what turns into what and what follows from the axioms is worked out by programs.
 - **The deeper signs of mathematics get their meaning from axioms**, and not from their lines, as in other mathematics.
 - **No complete foundation is written out yet**, such as all of Peano's arithmetic or set theory.
-- **The physics is only a beginning.** There's nothing about forces, light or gravity, and nothing with numbers from measurements. Amounts and temperatures are only compared.
+- **The physics is only a beginning.** Amounts, temperatures and speeds are only compared, and there are no measured numbers. So it can't say how strong a force is, that gravity gets weaker further away, or which way something is pushed.
 - **It only finds some contradictions.** It doesn't know that a stone can't sing.
 - **Texts repeat some signs**, such as *have* and *belong*, and proofs repeat many.
 - **No person has read or heard it yet.**

@@ -59,6 +59,11 @@ CLASHES = [  # part of what is said about it, or None
     ("The tea is as hot as the milk. The milk is hotter than the tea.", "at once"),
     ("The fire heats the water. The water is colder than the fire.", None),
     ("The milk is colder than the tea. The tea is hotter than the milk.", None),
+    ("The car is faster than light.", "light"),
+    ("Light is slower than the car.", "light"),
+    ("Light is faster than the car.", None),
+    ("The car is slower than light.", None),
+    ("The dog is faster than the cat. The cat is faster than the dog.", "at once"),
 ]
 WRITTEN = [  # what each rule of the grammar gives
     ("The old man sleeps.", "old man sleep"),
@@ -123,6 +128,9 @@ def test_meanings(failures):
         got = signs.images(name)
         for how, image in zip(("mirrored", "upside down", "both"), images):
             failures.expect(image is None or got.get(how) == image, f"lines: {name} should be {image} when it's {how}")
+    for name in contradictions.EXCHANGES:
+        failures.expect(glyphs.mirror(signs.shape[name]) == signs.shape[name], f"lines: {name} should be its own mirror image")
+    failures.expect(glyphs.over(signs.shape["heat"]) == signs.shape["attract"], "lines: heat should be attract, upside down")
     pages = dict(glyphs.texts())
     page, turned = ([signs.shapes(row) for row, _ in pages[title]] for title in ("A page that turns", "The page, turned"))
     failures.expect([[glyphs.mirror(glyphs.over(shape)) for shape in reversed(row)] for row in reversed(page)] == turned, "texts: the page that turns doesn't turn into the other one")

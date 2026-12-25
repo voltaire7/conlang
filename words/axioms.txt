@@ -143,6 +143,26 @@ twice the same: whole-the-same whole-the-same -> whole-the-same
 heat goes to the colder one: hotter, near => heat
 heat never goes to the hotter one: colder, heat =>
 
+## Forces
+# Newton's third law needs no axiom. "Push" and "attract" are their own mirror images, so
+# they are the same from both sides: whoever pushes is pushed back.
+what is in one space attracts each other: near -> attract
+what is above is held or comes down: above -> push, to>
+a push changes nothing for the whole: near, push -> whole-the-same
+
+## Light
+heat goes by touch or by light: heat -> touch, illuminate
+seeing takes light: see -> illuminate
+light changes nothing for the whole: near, illuminate -> whole-the-same
+faster still: faster faster -> faster
+as fast as what's faster: as-fast faster -> faster
+faster than what's as fast: faster as-fast -> faster
+as fast as what's as fast: as-fast as-fast -> as-fast
+never faster and slower: faster, slower ->
+never faster and as fast: faster, as-fast ->
+never as fast and slower: as-fast, slower ->
+nothing is faster than light: faster light ->
+
 ## Life
 alive goes on: alive -> still
 alive takes in: alive -> less

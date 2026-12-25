@@ -114,3 +114,13 @@ Heat only goes to what is colder or as hot:
       case as-hot as-hot
         as hot as what's as hot: as-hot
         never as hot and colder!
+
+## Nothing gets past light, not even with something faster on top
+faster faster light ->
+faster still: faster light
+nothing is faster than light!
+
+## What is faster than something as fast as light can't be
+faster as-fast light ->
+faster than what's as fast: faster light
+nothing is faster than light!

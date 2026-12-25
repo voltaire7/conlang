@@ -639,11 +639,12 @@ class Say:
                 if out[k] in ("few", "many", "less", "more"):
                     how = {"few": "less", "less": "less"}.get(out.pop(k), "more")
                     break
-            if out[-1:] and (warm := {"hot": "hotter", "warm": "hotter", "cold": "colder", "cool": "colder"}.get(out[-1])):
-                out[-1] = warm if how == "more" else {"hotter": "colder", "colder": "hotter"}[warm]
+            if out[-1:] and (warm := {"hot": "hotter", "warm": "hotter", "cold": "colder", "cool": "colder", "fast": "faster", "slow": "slower"}.get(out[-1])):
+                out[-1] = warm if how == "more" else {"hotter": "colder", "colder": "hotter", "faster": "slower", "slower": "faster"}[warm]
             else:
                 out.append(how)
-        return ["as-hot" if sign == "hot" and out[k + 1:k + 2] == ["same"] else sign for k, sign in enumerate(out) if not (sign == "same" and k and out[k - 1] == "hot")]
+        as_ = {"hot": "as-hot", "fast": "as-fast"}  # as hot as
+        return [as_[sign] if sign in as_ and out[k + 1:k + 2] == ["same"] else sign for k, sign in enumerate(out) if not (sign == "same" and k and out[k - 1] in as_)]
 
     def hands(self, row):
         """Next to "give" stands who gets it, and then what they have: "king give woman have book".

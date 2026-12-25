@@ -77,7 +77,7 @@ A sum is a law: *two two* above *4*. Multiplying lets a row of one kind pass a r
 | dog old more cat | the dog is older than the cat |
 | dog old less cat | the dog is less old than the cat |
 | dog old same cat | the dog is as old as the cat |
-| tea hotter milk | the tea is hotter than the milk. *Colder* and *as hot* are signs too |
+| tea hotter milk | the tea is hotter than the milk. *Colder*, *as hot*, *faster*, *slower* and *as fast* are signs too |
 | dog most old | the dog is the oldest |
 | dog many old | the dog is very old |
 | again dog | another dog |
