@@ -39,7 +39,7 @@ SAID = [  # what the lines of a sentence say
     ("mother", "Something comes out of it and goes on."),
     ("child", "It comes out of something that goes on."),
     ("prey", "It goes into something that goes on."),
-    ("fire burn wood", "Something comes out of the fire and goes into the wood."),
+    ("fire burn wood", "Something goes into the wood and is in the fire."),
 ]
 TURNS = [("wolf", "mother", "child", "prey"), ("big", "small", None, None), ("alive", "dead", None, None), ("father", None, None, "son"), ("give", None, None, "take"), ("make", None, None, "break"), ("sell", None, None, "buy"), ("find", None, None, "lose")]  # mirrored, upside down, both
 WRONG = [  # steps that no proof may take
@@ -108,6 +108,10 @@ class Failures(list):
             self.append(message)
 
 
+# Who does it, what they do, and whom they do it to: the same glyph, turned by a quarter each time.
+TRIPLES = [row.split() for row in ("teacher teach student", "doctor heal sick", "king rule-over slave", "fire burn wood", "soldier fight enemy", "mouth tell ear", "pen write paper")]
+
+
 def test_glyphs(failures):
     """The shapes, and turning them."""
     for problem, code in BROKEN:
@@ -133,7 +137,7 @@ def test_meanings(failures):
         got = signs.images(name)
         for how, image in zip(("mirrored", "upside down", "both"), images):
             failures.expect(image is None or got.get(how) == image, f"lines: {name} should be {image} when it's {how}")
-    for name, other in (("give", "make"), ("make", "take"), ("take", "break"), ("break", "give"), ("less", "one"), ("yardstick", "still")):
+    for name, other in (("give", "make"), ("make", "take"), ("take", "break"), ("break", "give"), ("less", "one"), ("yardstick", "still"), *((one, two) for row in TRIPLES for one, two in zip(row, row[1:]))):
         failures.expect(signs.shape[other] == glyphs.quarter(signs.shape[name]), f"lines: {name} should be {other} after a quarter turn")
     for shape in glyphs.shapes():  # only turned words can be signs of mathematics: what runs through them stands upright
         if glyphs.shape_of("2-5 5-8") <= shape and len(shape) == 4:

@@ -97,6 +97,12 @@ button.listen[aria-pressed]::before { content: "■"; }
 .at0 { left: 50%; top: 11%; transform: translate(-50%, -50%); } .at1 { left: 89%; top: 50%; transform: translate(-50%, -50%); } .at2 { left: 50%; top: 89%; transform: translate(-50%, -50%); } .at3 { left: 11%; top: 50%; transform: translate(-50%, -50%); }
 .wheel-says { text-align: center; max-width: 34em; margin: 12px auto 0; min-height: 3.4em; color: var(--soft); }
 
+h3.big { font-size: clamp(34px, 4vw, 60px); margin-top: clamp(70px, 9vw, 140px); }
+.triple { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(6px, 3vw, 50px); max-width: 980px; min-height: 180px; margin: 30px auto 10px; }
+.triple button { text-align: center; }
+.triple svg { width: 100%; overflow: visible; }
+.triple b { font-weight: 400; font-style: italic; font-size: clamp(24px, 3.4vw, 46px); letter-spacing: -.02em; color: var(--soft); transition: .2s; }
+.triple button:hover b { color: var(--ink); }
 .split { display: grid; grid-template-columns: 1fr minmax(0, 1.1fr); gap: clamp(30px, 7vw, 120px); align-items: center; margin-top: clamp(70px, 9vw, 140px); }
 .split h3 { margin-top: 0; font-size: clamp(34px, 4vw, 60px); }
 .split p { color: var(--soft); max-width: 27em; margin-bottom: 24px; }

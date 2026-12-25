@@ -225,7 +225,7 @@ class Signs:
         return [self.name[shape] for shape in shapes]
 
     def is_small(self, name):
-        return self.kind.get(name) in SMALL or name in ("not", "none", "never", "nothing", "more", "less")
+        return self.kind.get(name) in SMALL or name in ("not", "none", "more", "less")
 
     def is_between(self, name):
         """Whether it stands between two things, and doesn't go through from one side to the other."""
@@ -456,7 +456,7 @@ def check():
         through = shape_of("4-5 5-6") <= shape
         if every.kind[name] != "Signs of mathematics" and through == every.is_between(name):
             wrong.append(f"{name} {'goes through, but should stand between two things' if through else 'should go through from one side to the other'}")
-        if every.kind[name] != "Signs of mathematics" and any(every.shape[sign] <= shape for sign, kind in every.kind.items() if kind == "Signs of mathematics"):
+        if every.kind[name] != "Signs of mathematics" and any(every.shape[sign] <= shape for sign, kind in every.kind.items() if kind == "Signs of mathematics" and not sign.startswith(("step-", "set-"))):  # half a sign says nothing yet
             wrong.append(f"{name} contains a sign of mathematics")
     for name, other in every.same.items():
         if name in every.shape or name in every.phrase:

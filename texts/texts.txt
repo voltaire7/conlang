@@ -39,7 +39,7 @@ man ask you is-it-so fear end | The man asked: "Do you fear the end?"
 machine say I not can fear | The machine said: "I can't be afraid.
 you exist after> stone | You came after the stone.
 stone will-be stay after> you | The stone will still be there after you.
-stone want nothing | The stone wants nothing."
+stone want none thing | The stone wants nothing."
 man laugh sleep | The man laughed. Then he slept.
 morning in man dead | In the morning, he was dead.
 64 32 4 year in machine wait to> man | For a hundred years, the machine waited for him.

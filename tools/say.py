@@ -357,7 +357,7 @@ class Say:
             mods += ["was"] if c.tense else ["is"] if c.doing else []
         if c.modal in ("will", "would") and c.asks != "if":
             mods.append("will-be")
-        never = ["never"] if c.never else ["not"] if c.neg or c.ended else []
+        never = ["always", "not"] if c.never else ["not"] if c.neg or c.ended else []
         if c.ended:  # he no longer works here
             links.append(("in", ["now"]))
         for modal in (c.modal, c.modal2):
@@ -409,7 +409,7 @@ class Say:
             elif found := self.link(one, where, verb):
                 links.append(found)
         if c.to is not None and not c.to.gap and verb == "teach" and obj is not None:  # she teaches children songs
-            late, obj = self.thing(obj), c.to
+            late, obj = ["learn", *self.thing(obj)], c.to
         elif c.to is not None and not c.to.gap:
             links.append(("to", ["self"] if c.to.pron == "each-other" else self.thing(c.to, True)))
         for one in comp:

@@ -329,6 +329,23 @@ for (const [line, name, more] of [
 
 // ---- Four turns ----
 
+// One glyph that turns as you read: who does it, what they do, and whom they do it to.
+const TRIPLES = [["teacher", "teach", "student"], ["doctor", "heal", "sick"], ["king", "rule-over", "slave"], ["fire", "burn", "wood"], ["soldier", "fight", "enemy"], ["mouth", "tell", "ear"], ["pen", "write", "paper"]];
+function showTriple(which) {
+  const row = TRIPLES[which], keys = row.map((name) => signs.get(name).key);
+  [...$("#triple-pick").children].forEach((node, i) => node.setAttribute("aria-pressed", String(i === which)));
+  $("#triple").replaceChildren(...keys.map((key, i) => {
+    const turning = svg("svg", { viewBox: "-0.4 -0.4 2.8 2.8", "aria-hidden": "true" }, svg("path", { d: pathOf(key, 0, 0, 1) }));
+    if (i && !still) turning.animate([{ transform: "rotate(-90deg)", opacity: 0 }, { transform: "rotate(-90deg)", opacity: 1, offset: 0.25 }, { transform: "rotate(0)", opacity: 1 }], { duration: 1000, delay: 250 + (i - 1) * 900, fill: "backwards", easing: "cubic-bezier(.6, 0, .1, 1)" });
+    const node = button("", () => show(wordOf(key)));
+    node.append(turning, el("b", { textContent: written(row[i]) }));
+    return node;
+  }));
+  $("#triple-says").textContent = `Something goes into the ${written(row[2])} and is in the ${written(row[0])}.`;
+}
+$("#triple-pick").append(...TRIPLES.map((row, i) => button(row.map(written).join(" "), () => showTriple(i))));
+whenSeen($("#triple"), () => showTriple(0));
+
 const WHEEL = ["give", "make", "take", "break"], wheelPath = svg("path", {});
 $("#wheel-glyph").append(wheelPath);
 wheelPath.setAttribute("d", pathOf(signs.get("give").key, 0, 0, 1));

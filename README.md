@@ -5,7 +5,7 @@ Latis is a constructed language made of four kinds of line. A line says that som
 | Latis | It means | What its lines say |
 |---|---|---|
 | *dog eat meat* | The dog eats the meat. | Something goes into the dog, goes on and is in the meat. |
-| *fire burn wood* | The fire burns the wood. | Something comes out of the fire and goes into the wood. |
+| *fire burn wood* | The fire burns the wood. | Something goes into the wood and is in the fire. |
 | *wolf hunt sheep* | The wolf hunts a sheep. | The wolf goes into something, and the sheep is in it. Something else comes out of the wolf. |
 | *child* | a child | It comes out of something that goes on. |
 | *prey* | something's prey | It goes into something that goes on. |
@@ -58,6 +58,20 @@ In the mirror, time runs the other way. Upside down, what was in it is what it's
 
 **A quarter turn makes time and space change places:** "goes on as" becomes "is in", and "goes into" becomes "comes out of". So one glyph is four words, *give*, *make*, *take* and *break*, one after the other, and half a turn gives the opposite.
 
+**A thing, turned by a quarter, is what it does. Turned again, it's whom it does it to.** So in these sentences, one glyph turns as you read:
+
+| Who does it | A quarter turn: what they do | Half a turn: to whom |
+|---|---|---|
+| teacher | teach | student |
+| doctor | heal | sick |
+| king | rule | slave |
+| fire | burn | wood |
+| soldier | fight | enemy |
+| mouth | tell | ear |
+| pen | write | paper |
+
+What goes on in time stands upright after a quarter turn, so it can stand between two things. The lines of all seven deeds say that something that is in the first one goes into the second. There's room for only a few of these: in most other glyphs the turned lines would also say *less*, *hotter* or a number.
+
 **The signs of mathematics are words, turned.** What runs through a word from left to right stands upright in them. Turn *less* to the right, and it says *one*: something goes in. What makes a thing more in time makes it less than another in space. The *yardstick* is *still*, turned.
 
 A whole page can be turned too:
@@ -72,11 +86,11 @@ Most pages turn into something that no human has a use for.
 
 ## Words
 
-**A sign is the fewest lines that say a word.** There are 958 of them, in [`words/glyphs.txt`](words/glyphs.txt), and [drawn here](pictures/glyphs.svg). A glyph that contains the lines of a word says that word too, and something more. That's so for more than 5,000 other glyphs. The rest are things that we don't have a word for, and some of them are used for names: Lena is the glyph that sounds like *lada*.
+**A sign is the fewest lines that say a word.** There are 957 of them, in [`words/glyphs.txt`](words/glyphs.txt), and [drawn here](pictures/glyphs.svg). A glyph that contains the lines of a word says that word too, and something more. That's so for more than 5,000 other glyphs. The rest are things that we don't have a word for, and some of them are used for names: Lena is the glyph that sounds like *lada*.
 
 **The lines are true but vague.** *Wolf* is whatever takes in something that went on by itself, so a spider is one too. Latis is oligosynthetic: it describes, and doesn't have an exact sign for everything.
 
-**The other 7,583 words are phrases** of a few signs. The last sign says what it is: a telescope is *see far by→ tool*, a tool that sees far. A photon is *most small light energy*, mass is *still energy*, and an element is its number: carbon is the sixth atom. They're in [`words/phrases.txt`](words/phrases.txt).
+**The other 7,584 words are phrases** of a few signs. The last sign says what it is: a telescope is *see far by→ tool*, a tool that sees far. A photon is *most small light energy*, mass is *still energy*, and an element is its number: carbon is the sixth atom. They're in [`words/phrases.txt`](words/phrases.txt).
 
 **Everything is a noun.** *Move* is *movement*, and *happy* is *happiness*.
 
