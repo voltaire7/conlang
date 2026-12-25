@@ -12,6 +12,8 @@
 # The foundation is set theory (Zermelo and Fraenkel), written like Euclid's Elements: first
 # words, what you may do, and what is always true. Everything is a set, numbers too.
 
+# {one, two} is a set: what's in it, in any order. (one, two) is in order. "…" means "and so on".
+
 ## First words
 # Not explained at all. What you may do with them, and what is always true, is what they mean.
 # The first three are about sets, and the other three are logic, which every definition needs.
@@ -92,23 +94,23 @@ Student | the same lights above again, after many days -> one ball in a cycle ar
 Teacher | yes.
 
 ## Sets
-point = in a set | one number per dimension
+point = (number, number, number) | (number, number)
 no = not
 all = every
 without = not with
-empty = without points
-nothing = empty set
-pair = set of a point, and set of both
-step = pair of points
+empty = {}
+nothing = {}
+pair = (set, set) | set of a point, and set of both
+step = (point, point) | pair of points
 opposite = same pair in the other order
-next = set of a point and every point in it
+next = {number, and every number in it}
 
 ## Mathematics
 different = not same
-order = set of pairs | structure without chaos
+order = {pair, pair, …} | structure without chaos
 back = opposite step
 repeat = step after the same step
-number = point in every set with zero and every next | how many
+number = zero, one, two, three, … | how many | point in every set with zero and every next
 more = opposite of less
 less = in the other number
 many = more than one
@@ -119,30 +121,30 @@ new = different from all before
 dimension = new direction
 gap = no point
 real = with a real-number for every point
-collection = set | many as one
-object = set of points | set
-function = set of pairs, with one second for every first | goal of an object
+collection = {set, set, set, …} | many as one
+object = {point, point, point, …} | set
+function = {(set, set), (set, set), …} | set of pairs, with one second for every first | goal of an object
 multiple = product with a real-number
-line = one real dimension | one dimension | point, and every multiple of one step from it | two connected points
-segment = line between two points | two connected points
-plane = two real dimensions | two dimensions | point, and every multiple of two steps from it | flying hollow object
+line = one real dimension | one dimension | point, and every multiple of one step from it | two connected points | {every point + number × vector}
+segment = line between two points | two connected points | (point, point)
+plane = two real dimensions | two dimensions | point, and every multiple of two steps from it | flying hollow object | {every (number, number)}
 curve = line with changing direction
 symmetry = step to the same
 positive = more than zero
 negative = less than zero
 
 ## Numbers
-zero = empty set | step to the same point
-one = next of zero
-two = next of one
-three = next of two
-four = next of three
-five = next of four
-six = next of five
-seven = next of six
-eight = next of seven
-nine = next of eight
-ten = next of nine
+zero = {} | step to the same point
+one = {zero} | next of zero
+two = {zero, one} | next of one
+three = {zero, one, two} | next of two
+four = {zero, one, two, three} | next of three
+five = {zero, one, two, three, four} | next of four
+six = {zero, one, two, three, four, five} | next of five
+seven = {zero, one, two, three, four, five, six} | next of six
+eight = {zero, one, two, three, four, five, six, seven} | next of seven
+nine = {zero, one, two, three, four, five, six, seven, eight} | next of eight
+ten = {zero, one, two, three, four, five, six, seven, eight, nine} | next of nine
 first = without points before
 second = next after first
 third = one per three | next after second
@@ -153,16 +155,16 @@ seventh = one per seven | next after sixth
 eighth = one per eight | next after seventh
 ninth = one per nine | next after eighth
 tenth = one per ten | next after ninth
-integer = two numbers as a difference | number or opposite number
+integer = (number, number) as a difference | number or opposite number
 sum = repeated next
 difference = opposite of a sum
 product = repeated sum
 power = repeated product | energy per duration
 part = set with every point in another set
 ratio = opposite of a product | number per number
-fraction = two integers as a ratio | part
+fraction = (integer, integer) as a ratio | part
 root = opposite of a power | part of a plant below the ground
-real-number = set of all fractions less than it | number without gaps
+real-number = {every fraction less than it} | number without gaps
 irrational = real-number, but no fraction
 root-of-two = root of two | distance across a square
 pi = distance around a circle per distance across
@@ -171,25 +173,25 @@ turn = change of direction
 half-turn = turn to the opposite direction
 quarter-turn = turn that repeats to a half-turn
 imaginary-unit = quarter-turn | root of negative one
-complex-number = two real-numbers as a point | distance and turn | point in a plane
-quaternion = four real-numbers as a point | distance and turn in space
+complex-number = (real-number, real-number) | distance and turn | point in a plane
+quaternion = (real-number, real-number, real-number, real-number) | distance and turn in space
 end = point without a step after it
 infinite = without end
-infinity = set of all numbers | steps without end
+infinity = {zero, one, two, three, …} | steps without end
 prime = number that is no product
 even = product with two
 odd = even and one more
 clock-number = repeated steps back to the same point
 countable = with a number for every point
 uncountable = without a number for every point
-vector = same step from every point | one number per dimension | step in space
+vector = (number, number, number) | same step from every point | step in space
 matrix = vectors together
 transcendental = real-number that is no root
 probability = fraction of events
 make = change to
 
 ## Space and time
-space = three real dimensions | three dimensions | all points with three coordinates | distance between objects
+space = three real dimensions | three dimensions | all points with three coordinates | distance between objects | {every (number, number, number)}
 straight = without change of direction
 near = at less distance
 far = at more distance
@@ -205,7 +207,7 @@ moment = point in time
 event = point in space-time | place and moment
 distance = number between two points
 duration = distance in time
-coordinate = one number per dimension
+coordinate = one number of a point | one number per dimension
 update = change of a number
 motion = update coordinates over time
 movement = update coordinates over time
@@ -222,17 +224,17 @@ connected = with a step between
 full = with every point in it
 long = with more size in one direction
 growing = with more and more size
-shape = connected points
+shape = connected points | {point, point, …}
 side = line between two points | half of an object
 corner = point between two sides
-triangle = three connected points
-square = four connected points, with same sides and corners | four connected points
+triangle = three connected points | {point, point, point}
+square = four connected points, with same sides and corners | four connected points | {point, point, point, point}
 rectangle = four connected points, with same corners | four connected points
 rhombus = four connected points, with same sides | four connected points
 pentagon = five connected points
 hexagon = six connected points
 polygon = connected points
-circle = points at one distance from a point | points at one distance
+circle = points at one distance from a point | points at one distance | {every point at one distance}
 sphere = points in space at one distance from a point | points at one distance
 ball = full sphere
 oval = long circle

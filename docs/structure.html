@@ -76,7 +76,7 @@ function build() {
     if (facts.has(name)) return facts.get(name);
     if (above.includes(name)) return { level: null, under: new Set(), circle: true };
     if (!words.has(name)) return { level: null, under: new Set() };
-    const some = parts(words.get(name).some[0]), under = new Set(some); let level = 0, circle = false;
+    const some = parts(words.get(name).some[0]), under = new Set(some); let level = 1, circle = false;
     for (const one of some) { const its = go(one, [...above, name]); level = level === null || its.level === null ? null : Math.max(level, its.level + 1); circle ||= Boolean(its.circle); its.under.forEach((x) => under.add(x)); }
     const out = { level, under, circle }; facts.set(name, out); return out;
   };
@@ -94,6 +94,7 @@ function shapeOf(says) {
   const all = says.toLowerCase().match(/[a-z][a-z-]*|,/g) ?? [], about = [];
   for (const one of all) { if (SKIP.has(one) && !about.length) continue; if (one === "," || CUT.has(one) || small.has(one)) break; about.push(one); }
   const last = FIRST.has(about[0]) ? about[0] : about.at(-1), head = last && known(last);
+  if (/^[{(]/.test(says)) return { many: false, denied: true, parts: parts(says), not: "", join: [] };
   return { head, many: Boolean(head) && (head !== last && last.endsWith("s") || about.includes("many")), denied: about.some((one) => NOT.has(one)) || all[all.indexOf(about.at(-1)) + 1] === "and", parts: parts(says), not: all.filter((one) => NOT.has(one)).sort().join(" "), join: all.filter((one) => (CUT.has(one) || small.has(one)) && !SKIP.has(one)) };
 }
 /** The words that each definition of a word is a kind of. Behind the first step, only a word's first

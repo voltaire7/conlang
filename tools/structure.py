@@ -81,7 +81,7 @@ def standing():
             return None
         if name not in level:
             below = [go(part, (*above, name)) for part in used(words[name][1][0], names)]
-            level[name] = None if None in below else 1 + max(below)
+            level[name] = None if None in below else 1 + max(below, default=0)
         return level[name]
 
     for name, (_, some) in words.items():
