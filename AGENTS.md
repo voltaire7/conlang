@@ -2,7 +2,7 @@
 
 ## The language
 
-These twelve rules don't change unless the owner of the project explicitly says so. If one of them gets in the way, say so and ask, but don't bend it, reword it or add to it.
+These thirteen rules don't change unless the owner of the project explicitly says so. If one of them gets in the way, say so and ask, but don't bend it, reword it or add to it.
 
 1. **Glyphs follow accelerando's rules.** They're listed below. Every glyph the rules allow gets used.
 2. **The meaning of a word can be inferred from the parts of its glyph.**
@@ -16,6 +16,7 @@ These twelve rules don't change unless the owner of the project explicitly says 
 10. **Any shape you draw means something,** whether humans have a word for it or not.
 11. **The foundation matters most:** it has to carry the axioms of mathematics and also describe a wolf.
 12. **Mathematical elegance is more important than human understanding.**
+13. **Rotating glyphs and flipping them along the axes should make sense and be interesting.**
 
 Everything else about the language can change. How it works now is in `README.md` and `guide/`, and how text looks is in `guide/style.md`.
 

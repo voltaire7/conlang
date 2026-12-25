@@ -14,7 +14,7 @@ You can learn the glyphs by heart, as in Chinese, and see further into them as y
 
 ![The house by the sea, written in Latis](pictures/texts.svg)
 
-It's an experiment, and everything here can still change, except for the twelve rules in [`AGENTS.md`](AGENTS.md).
+It's an experiment, and everything here can still change, except for the thirteen rules in [`AGENTS.md`](AGENTS.md).
 
 ## The glyphs
 
