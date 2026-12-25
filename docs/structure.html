@@ -48,13 +48,16 @@ button { cursor: pointer; }
 .former { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--rule); } .former h4 { margin: 0 0 4px; font: 14px var(--sans); color: var(--half); } .former .said { font-size: 22px; } .former .soft { margin-top: 6px; font-size: 15px; } .below .said.soft, .shown .said.soft { margin: 0; font-size: 20px; }
 .gone { color: var(--half); }
 #next .gone { padding: 2px 10px; border: 1px solid #6b5a2e; border-radius: 7px; }
-.base-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); margin-top: 16px; gap: 0 40px; }
-.base-list p { padding: 9px 0; border-top: 1px solid var(--rule); color: var(--soft); } .base-list b { font-weight: 400; color: var(--ink); margin-right: 8px; }
+.base { display: grid; grid-template-columns: 1fr 1.25fr 1.25fr; gap: 26px 44px; margin-top: 20px; }
+.base h3 { margin: 0 0 8px; font: 14px var(--sans); color: var(--ink); } .base ul { margin: 0; padding: 0; list-style: none; } .base li { padding: 7px 0; border-top: 1px solid var(--rule); } .base .first { font-size: 30px; font-style: italic; line-height: 1.3; margin-bottom: 10px; }
+.kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: 18px; }
+.kinds figure { margin: 0; padding: 16px 20px 20px; border: 1px solid var(--rule); border-radius: 14px; background: var(--lift); } .kinds svg { display: block; width: 100%; max-width: 230px; margin: 0 auto 10px; fill: var(--ink); } .kinds .step { fill: none; stroke: var(--soft); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.kinds figcaption { color: var(--soft); line-height: 1.45; } .kinds b { display: block; font-weight: 400; font-size: 21px; color: var(--text); }
 #next { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 #field { display: block; width: 100%; margin-top: 18px; cursor: crosshair; }
 #name { min-height: 1.6em; margin-top: 10px; }
 #search { width: min(100%, 340px); margin-top: 14px; padding: 9px 15px; border: 1px solid var(--rule); border-radius: 30px; background: var(--lift); }
-@media (max-width: 860px) { .two { grid-template-columns: 1fr; } .shown { position: static; max-height: none; order: -1; } }
+@media (max-width: 860px) { .base { grid-template-columns: 1fr; } .two { grid-template-columns: 1fr; } .shown { position: static; max-height: none; order: -1; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -69,6 +72,13 @@ button { cursor: pointer; }
   </div>
   <div class="bar" aria-hidden="true"><span id="bar-built"></span><span id="bar-started"></span></div>
 
+  <h2>The foundation</h2>
+  <p class="soft">Built like Euclid’s Elements: a few first words, what you may do, and what is always true.</p>
+  <div class="base" id="base"></div>
+  <h2>Rules you can add</h2>
+  <p class="soft">These kinds of mathematics all have points and steps. Each adds rules of its own.</p>
+  <div class="kinds" id="kinds"></div>
+
   <h2>What is built</h2>
   <p class="soft">Each level only uses the levels above it. Pick a word. Every word in its definition can be tapped, down to the foundation.</p>
   <div class="two">
@@ -79,10 +89,6 @@ button { cursor: pointer; }
   <h2>What is missing next</h2>
   <p class="soft">Words that a definition uses, and that have none yet.</p>
   <div id="next"></div>
-
-  <h2>The foundation</h2>
-  <p class="soft">Every definition ends at these. None of them is final.</p>
-  <div class="base-list" id="foundation"></div>
 
   <h2>Every word</h2>
   <p class="soft">One dot for each word. Bright is built, yellow is started.</p>
@@ -96,6 +102,27 @@ const plain = (name) => name.replace(/-/g, " ");
 let data, words, base, picked = decodeURIComponent(location.hash.slice(1)) || "photon", open = new Set(), dots = [];
 
 let small, numbers;
+/** Points and steps: a picture for each kind of mathematics. A step is [from, to, how much it bends, dashed]. */
+const SKETCHES = [
+  { points: [[20, 60], [70, 60], [120, 60], [170, 60]], steps: [[0, 1], [1, 2], [2, 3]], more: [183, 60] },
+  { points: [[30, 20], [22, 60], [30, 100], [150, 60]], steps: [[0, 3], [1, 3], [2, 3]], big: 3 },
+  { points: [[30, 95], [100, 22], [170, 95]], steps: [[0, 1], [1, 2], [0, 2, 0, true]] },
+  { points: [[40, 60], [160, 60]], steps: [[0, 1, -26], [1, 0, -26]] },
+  { points: [[62, 98], [138, 98], [138, 22], [62, 22]], steps: [[0, 1], [1, 2], [2, 3], [3, 0]], big: 0 },
+  { points: [[52, 98], [142, 100], [132, 24], [70, 30], [76, 84]], steps: [[0, 1, 9], [1, 2, 9], [2, 3, 7], [3, 4, 7]], big: 0 },
+];
+function sketch(which) {
+  const { points, steps, more, big } = SKETCHES[which] ?? { points: [], steps: [] }, make = (tag, told) => { const node = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [k, v] of Object.entries(told)) node.setAttribute(k, v); return node; };
+  const page = make("svg", { viewBox: "0 0 200 120", "aria-hidden": "true" });
+  for (const [from, to, bend = 0, dashed] of steps) {
+    const [a, b] = [points[from], points[to]], [dx, dy] = [b[0] - a[0], b[1] - a[1]], size = Math.hypot(dx, dy), mid = [(a[0] + b[0]) / 2 - (dy / size) * bend * 2, (a[1] + b[1]) / 2 + (dx / size) * bend * 2];
+    const near = (p, q, far) => { const [x, y] = [q[0] - p[0], q[1] - p[1]], l = Math.hypot(x, y); return [p[0] + (x / l) * far, p[1] + (y / l) * far]; }, start = near(a, mid, 9), end = near(b, mid, 10), way = Math.atan2(b[1] - mid[1], b[0] - mid[0]);
+    page.append(make("path", { d: `M${start}Q${mid} ${end}`, class: "step", ...(dashed ? { "stroke-dasharray": "5 5" } : {}) }), make("path", { d: `M${[-0.5, 0.5].map((turn) => [end[0] - 9 * Math.cos(way + turn), end[1] - 9 * Math.sin(way + turn)]).join(`L${end}L`)}`, class: "step" }));
+  }
+  points.forEach(([x, y], i) => page.append(make("circle", { cx: x, cy: y, r: i === big ? 7 : 4.5 })));
+  if (more) [0, 6, 12].forEach((x) => page.append(make("circle", { cx: more[0] + x, cy: more[1], r: 1.4 })));
+  return page;
+}
 /** The word that a form belongs to: dimensions, changing, repeating. */
 const known = (word) => [word, word.replace(/s$/, ""), word.replace(/es$/, ""), word.replace(/ing$/, ""), word.replace(/ing$/, "e")].find((one) => words.has(one) || base.has(one) || numbers.has(one)) ?? word;
 /** The other words that a definition can mean. */
@@ -128,14 +155,16 @@ function pick(name) { picked = name; open = new Set(); history.replaceState(null
 
 function draw(fresh) {
   const every = data.words.map(([name, branch, [says, ...also], level]) => ({ name, branch, says, also, level }));
-  words = new Map(every.map((w) => [w.name, w])); base = new Map(data.foundation); small = new Set(data.small); numbers = new Set(data.numbers);
+  words = new Map(every.map((w) => [w.name, w])); base = new Map(data.foundation.map((name) => [name, "a first word, which isn’t explained"])); small = new Set(data.small); numbers = new Set(data.numbers);
   const built = every.filter((w) => w.level !== null), started = every.filter((w) => w.level === null), all = data.every.length;
   $("#built").textContent = built.length.toLocaleString("en"); $("#started").textContent = started.length.toLocaleString("en"); $("#left").textContent = (all - every.length).toLocaleString("en");
   $("#bar-built").style.width = `${Math.max(0.4, (built.length / all) * 100)}%`; $("#bar-started").style.width = `${(started.length / all) * 100}%`;
   const row = (label, some) => el("div", { className: "level" }, el("span", { textContent: label }), el("div", {}, ...some.map((w) => { const node = el("button", { type: "button", className: `word${w.level === null ? " half" : ""}${fresh.has(w.name) ? " new" : ""}`, textContent: plain(w.name), title: w.says, onclick: () => pick(w.name) }); node.dataset.name = w.name; return node; })));
   const top = Math.max(0, ...built.map((w) => w.level));
   $("#levels").replaceChildren(...Array.from({ length: top }, (_, i) => row(String(i + 1), built.filter((w) => w.level === i + 1))), ...(started.length ? [row("…", started)] : []));
-  $("#foundation").replaceChildren(...data.foundation.map(([name, says]) => el("p", {}, el("b", { textContent: name }), says)));
+  const list = (title, some) => el("div", {}, el("h3", { textContent: title }), el("ul", {}, ...some.map((one) => el("li", { textContent: one }))));
+  $("#base").replaceChildren(el("div", {}, el("h3", { textContent: "First words" }), el("p", { className: "first", textContent: data.foundation.join(", ") }), el("p", { className: "soft", textContent: "Nobody explains them. The rules are what they mean." })), list("What you may do", data.rules["What you may do"].flat()), list("What is always true", data.rules["What is always true"].flat()));
+  $("#kinds").replaceChildren(...data.rules["Rules you can add"].map(([name, says], i) => el("figure", {}, sketch(i), el("figcaption", {}, el("b", { textContent: name }), says))));
   $("#next").replaceChildren(...(data.missing.length ? data.missing.map(([name, n]) => el("span", { className: "gone", textContent: plain(name), title: `needed by ${n}` })) : [el("p", { className: "soft", textContent: "Nothing at the moment." })]));
   if (!words.has(picked)) picked = every[0].name;
   showWord(); field();

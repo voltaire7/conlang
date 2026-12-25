@@ -16,7 +16,7 @@ from pathlib import Path
 from vocabulary import Vocabulary
 
 HERE = Path(__file__).resolve().parent.parent
-SMALL = set("a an the of in on at around with without that and or to than per from for between over after against every each everywhere".split())
+SMALL = set("a an the of in on at around with without that and or to than per from for between over after before against every each everywhere all any no not as is where there how another".split())
 NUMBERS = set("zero one two three four five six seven eight nine ten first second third fourth fifth sixth seventh eighth ninth tenth".split())
 
 
@@ -24,18 +24,24 @@ class Problem(Exception):
     pass
 
 
+RULES = {"What you may do": [], "What is always true": [], "Rules you can add": []}
+
+
 def read():
-    """The foundation as {word: what it says}, and the rest as {word: (branch, [definitions])} and [(word, what people used to think, until when)]."""
+    """The foundation as {word: what it says} (the first words say nothing), its rules in RULES, and the rest as {word: (branch, [definitions])} and [(word, what people used to think, until when)]."""
     foundation, words, former, branch = {}, {}, [], ""
+    for some in RULES.values():
+        some.clear()
     for number, line in enumerate((HERE / "english/structure.txt").read_text().splitlines(), 1):
         if line.startswith("## "):
             branch = line[3:]
         elif line and line[0] != "#":
             name, equals, says = line.partition(" = ")
             some = says.split(" | ")
-            if branch == "Foundation" and not equals:
-                name, _, foundation_says = line.partition(": ")
-                foundation[name] = foundation_says
+            if branch == "First words":
+                foundation[line] = ""
+            elif branch in RULES:
+                RULES[branch].append(some if name != line else line.split(" | "))
             elif not equals:
                 raise Problem(f"structure.txt line {number} isn't 'word = definition'")
             elif name.endswith(" was"):
@@ -49,7 +55,7 @@ def read():
 
 def known(word, names):
     """The word that a form belongs to: dimensions, changing, repeating."""
-    for stem in (word, word.removesuffix("s"), word.removesuffix("es"), word.removesuffix("ing"), word.removesuffix("ing") + "e"):
+    for stem in (word, word.removesuffix("s"), word.removesuffix("es"), word.removesuffix("ing"), word.removesuffix("ing") + "e", word.removesuffix("ed")):
         if stem in names or stem in NUMBERS:
             return stem
     return word
@@ -101,7 +107,7 @@ def page():
     level, missing = standing()
     path = HERE / "docs/structure.json"
     new = {
-        "foundation": list(foundation.items()),
+        "foundation": list(foundation), "rules": RULES,
         "words": [[name, branch, some, level[name]] for name, (branch, some) in words.items()],
         "former": former,
         "missing": sorted(missing.items(), key=lambda one: (-one[1], one[0])),

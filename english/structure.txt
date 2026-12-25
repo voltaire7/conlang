@@ -8,39 +8,80 @@
 #
 # Every word in a definition has a definition too, down to the foundation. Those in SMALL in
 # tools/structure.py, such as "of" and "with", only join the others.
+#
+# The foundation is built like Euclid's Elements: first words, what you may do, and what is
+# always true.
 
-## Foundation
-number: how many
-real: without gaps
-dimension: a way to differ
-point: without a size
-same: no difference
-opposite: the other way round
-less: a smaller number
-more: a larger number
-smallest: nothing is less
-change: different than before
-repeat: the same again
-direction: where to
+## First words
+# Not explained at all. What you may do with them, and what is always true, is what they mean.
+point
+step
+same
+opposite
+
+## What you may do
+Take a point.
+Take a step from a point.
+Take one step after another, and call it one step.
+Stay where you are. That's a step, too.
+Turn a step around.
+Take points together, and call them one point.
+
+## What is always true
+What is the same as the same thing is the same.
+The same step from the same point leads to the same point.
+It makes no difference which steps you take together first.
+Staying changes nothing.
+
+## Rules you can add
+# These kinds of mathematics all take points and steps, and add rules of their own.
+Counting (Peano) | One point to start from, and one step from each point. You never come back, and nothing else exists.
+Collections (set theory) | A step means "is in". If the same points are in two collections, it's one collection. More rules say which collections there are.
+Structure (category theory) | No further rules. Points and steps are all there is, and a point is only known by its steps.
+Symmetry (groups) | Every step can be undone.
+Flat space (Euclid) | The order of steps makes no difference: ahead, left, back and right, and you're where you began.
+Curved space (not Euclid) | The order does make a difference: ahead, left, back and right, and you're somewhere else.
 
 ## Mathematics
+different = opposite of same
+order = one step after another
+back = opposite step
+repeat = step after the same step
+number = repeated steps from one point | how many
+more = after a number
+less = before a number
+many = more than one
+smallest = without less
+change = step to a different point | step
+direction = same step from every point
+new = different from all before
+dimension = new direction
+gap = steps to where there is no point
+real = without gaps
+set = points as one point
+function = step from every point of a set
 line = one real dimension | one dimension
 plane = two real dimensions | two dimensions
 curve = line with changing direction
-circle = points at the same distance from one point
-symmetry = change to the same
+symmetry = step to the same
 positive = more than zero
 negative = less than zero
 
 ## Space and time
 space = three real dimensions | three dimensions
+flat = steps in any order to the same point
+curved = opposite of flat
+euclidean-space = flat space
+spherical-space = curved space with every line back to the same point
+hyperbolic-space = curved space with more and more distance between lines
 time = one opposite dimension | one dimension
 space-time = space and time | four dimensions
 place = point in space
 moment = point in time
 event = point in space-time | place and moment
-distance = number between two places
-duration = number between two moments
+distance = number between two points
+duration = distance in time
+circle = points at the same distance from one point
 motion = change of place
 rest = zero motion
 speed = distance per duration
@@ -65,7 +106,7 @@ photon = quantum of the electromagnetic-field
 colour = photon energy in three dimensions | three dimensions
 strong-force = field of three circle symmetry
 gluon = quantum of the strong-force
-gravity = curve of space-time
+gravity = curved space-time
 
 ## Matter
 electron = particle with mass and negative charge | negative point
@@ -84,7 +125,6 @@ oxygen = atom with eight protons | eighth element
 molecule = atoms with the same electrons
 water = two hydrogen and one oxygen
 matter = many atoms
-many = more than one
 crystal = atoms repeating in space
 diamond = carbon crystal | hardest transparent stone | wedding ring stone
 
@@ -113,6 +153,7 @@ wolf = animal that hunts in packs
 ## What people used to think
 atom was = smallest matter | until the electron was found in 1897
 time was = one real dimension, the same everywhere | until 1905
+space was = flat space, and no other | until about 1830
 mass was = number conserved over every change | until 1905
 gravity was = force between masses | until 1915
 heat was = moving matter | until the middle of the 19th century
