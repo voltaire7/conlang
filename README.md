@@ -43,7 +43,7 @@ That's all there is to reading a glyph. [`tools/lines.py`](tools/lines.py) does 
 
 ### Turning a glyph
 
-In the mirror, time runs the other way. Upside down, what was in it is what it's in, and what went into it is what it comes out of.
+In the mirror, time runs the other way. Upside down, what was in it is what it's in, and what went into it is what it comes out of. Half a turn is both at once.
 
 | | Mirrored | Upside down | Both |
 |---|---|---|---|
@@ -52,13 +52,20 @@ In the mirror, time runs the other way. Upside down, what was in it is what it's
 | alive | dead | | |
 | father | | | son |
 | near | | | have |
+| sell, lend, find, build | | | buy, borrow, lose, destroy |
 
-The first three rows were planned, and the last two weren't. A whole page can be turned too:
+*Father / son* and *near / have* came out by themselves. The others were chosen so.
+
+**A quarter turn makes time and space change places:** "goes on as" becomes "is in", and "goes into" becomes "comes out of". So one glyph is four words, *give*, *make*, *take* and *break*, one after the other, and half a turn gives the opposite.
+
+**The signs of mathematics are words, turned.** What runs through a word from left to right stands upright in them. Turn *less* to the right, and it says *one*: something goes in. What makes a thing more in time makes it less than another in space. The *yardstick* is *still*, turned.
+
+A whole page can be turned too:
 
 | As written | Turned upside down |
 |---|---|
 | The wolf is near its prey. | The father searches for his son. |
-| The mother gives to her child. | The mother follows her child. |
+| The mother gives to her child. | The mother takes her child. |
 | The father loves his son. | The wolf has its prey. |
 
 Most pages turn into something that no human has a use for.

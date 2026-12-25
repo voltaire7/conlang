@@ -3,135 +3,131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Latis, a language whose lines mean something</title>
-<meta name="description" content="A constructed language. Four kinds of line carry words, sums and proofs.">
-<meta name="theme-color" content="#000000">
+<title>Latis: four strokes, and what happens when you turn them</title>
+<meta name="description" content="A constructed language. Four kinds of stroke carry words, sums, proofs and physics, and a glyph becomes another word when you turn it.">
+<meta name="theme-color" content="#0b0d0b">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=ac1f1c93ea">
-<script type="module" src="app.js?v=ac1f1c93ea"></script>
+<link rel="stylesheet" href="style.css?v=7f684fbddd">
+<script>try { document.documentElement.dataset.theme = localStorage.latisTheme || ""; } catch {}</script>
+<script type="module" src="app.js?v=7f684fbddd"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <a class="name" href="#top"><svg id="logo" aria-hidden="true"></svg>Latis</a>
-  <nav aria-label="Main">
-    <a href="#story">Story</a><a href="#write">Write</a><a href="#script">Glyphs</a><a href="#sentences">Sentences</a><a href="#proofs">Proofs</a><a href="#words">Words</a><a href="#how">How it works</a>
-  </nav>
+  <nav aria-label="Main"><a href="#strokes">Strokes</a><a href="#turns">Turns</a><a href="#draw">Draw</a><a href="#write">Write</a><a href="#proofs">Proofs</a><a href="#words">Words</a><a href="#about">About</a></nav>
+  <button type="button" id="theme" aria-label="Switch between dark and paper"><span></span></button>
 </header>
 
 <main id="main">
 <section class="hero" id="top">
-  <div class="pitch">
-    <h1>Four lines that <em>say everything</em>.</h1>
-    <p>Latis is a constructed language. A <i>wolf</i> goes on, and something that went on by itself goes into it. Turn the glyph, and it’s a mother, a child or the prey. The same lines also carry sums and proofs.</p>
-    <p class="actions"><a class="button" href="#script">Draw a glyph</a><a class="link" href="#write">Write something</a></p>
+  <div class="stage">
+    <svg id="guides" viewBox="-0.62 -0.62 3.24 3.24" aria-hidden="true"></svg>
+    <div id="turner"><svg id="big" viewBox="-0.62 -0.62 3.24 3.24" role="img"></svg></div>
+    <span class="axis later">later</span><span class="axis earlier">earlier</span><span class="axis holds">what holds</span><span class="axis held">what is held</span>
   </div>
-  <figure class="field">
-    <svg id="field" aria-hidden="true"></svg>
-    <figcaption><button id="lit" type="button"><b></b><span></span></button></figcaption>
-  </figure>
+  <div class="said">
+    <p class="eyebrow">Latis, a language you can turn</p>
+    <h1 id="big-name" aria-live="polite">wolf</h1>
+    <p id="big-says"></p>
+    <div class="turns" role="group" aria-label="Turn the glyph">
+      <button type="button" data-turn="mirror"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 8l-5 4 5 4M16 8l5 4-5 4"/></svg>Mirror</button>
+      <button type="button" data-turn="over"><svg viewBox="0 0 24 24"><path d="M3 12h18M8 8l4-5 4 5M8 16l4 5 4-5"/></svg>Upside down</button>
+      <button type="button" data-turn="quarter"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M17 2v4h-4"/></svg>Quarter turn</button>
+    </div>
+    <div id="starts" class="starts" role="group" aria-label="Another glyph"></div>
+  </div>
+  <a class="down" href="#strokes">How to read it</a>
 </section>
 
-<dl class="counts">
-  <div><dt>kinds of line</dt><dd>4</dd></div>
-  <div><dt>glyphs, and each says something</dt><dd>12,098</dd></div>
-  <div><dt>words made from <span id="many">900</span> signs</dt><dd id="count">8,529</dd></div>
-  <div><dt>axioms</dt><dd id="laws">78</dd></div>
-</dl>
+<section id="strokes">
+  <h2>Four strokes</h2>
+  <p class="lead">That’s the whole alphabet. Right is later, and up is what holds something. Everything Latis can say, from a wolf to a proof, is made of these.</p>
+  <div class="four" id="four"></div>
+</section>
 
-<section id="story">
-  <div class="head">
-    <h2>A page <em>that turns</em></h2>
-    <p>Turned upside down, time runs the other way, and what takes in becomes what goes in. So a page says something else, and here both make sense.</p>
+<section id="turns">
+  <h2>One glyph, four words</h2>
+  <p class="lead">Half a turn gives the opposite: <i>give</i> and <i>take</i>, <i>make</i> and <i>break</i>. A quarter turn makes time and space change places.</p>
+  <div class="wheel" id="wheel"><svg id="wheel-glyph" viewBox="-0.5 -0.5 3 3" aria-hidden="true"></svg></div>
+  <p id="wheel-says" class="wheel-says" aria-live="polite"></p>
+  <div class="split">
+    <div>
+      <h3>A page that turns</h3>
+      <p>Turn the whole page upside down, and it tells another story. Time runs the other way, and what takes in becomes what goes in.</p>
+      <p><button type="button" id="turn" class="button">Turn the page</button></p>
+      <ol id="leaf-says" aria-live="polite"></ol>
+    </div>
+    <div class="sheet"><svg id="leaf" viewBox="-0.9 -0.9 9.8 9.8" role="img" aria-label="A page of nine glyphs"></svg></div>
   </div>
-  <div class="leaf">
-    <svg id="leaf" viewBox="-0.5 -0.5 9 9" role="img" aria-label="A page of nine glyphs"></svg>
-    <div><ul id="leaf-says" aria-live="polite"></ul><p class="tools"><button type="button" id="turn">Turn it upside down</button></p></div>
+</section>
+
+<section id="thread">
+  <h2>Follow the thread</h2>
+  <p class="lead">Neighbours don’t touch, but points that face each other are the same thing. So you can follow one thing through a sentence, or see how it reaches another.</p>
+  <div id="threads" class="chips" role="group" aria-label="Sentences"></div>
+  <div class="strip"><svg id="strip" role="img"></svg></div>
+  <p id="strip-says" class="strip-says" aria-live="polite"></p>
+</section>
+
+<section id="draw">
+  <h2>Draw your own</h2>
+  <p class="lead">There are 12,098 glyphs, and each one means something, whether people have a word for it or not. Tap a line, or draw from point to point.</p>
+  <div class="lab">
+    <div class="pad"><svg id="pad" role="img" viewBox="-0.45 -0.45 2.9 2.9"></svg></div>
+    <div class="told">
+      <div id="means" aria-live="polite"></div>
+      <p class="tools"><button type="button" id="any">Surprise me</button><button type="button" id="clear">Clear</button><button type="button" id="say" class="listen"></button></p>
+      <div id="around" class="around"></div>
+    </div>
   </div>
-  <p class="aside">Most pages don’t turn into something sensible. But <i>father</i> turned into <i>son</i>, and <i>near</i> into <i>have</i>, without anybody planning it.</p>
-  <div class="head next">
-    <h2>The house <em>by the sea</em></h2>
-    <p>A short story. Below each sentence is how the lines of its glyphs put it. In a text, all glyphs lie on one big grid, and an empty cell ends a sentence.</p>
-    <p><button type="button" id="tell" class="listen">Listen to the story</button></p>
-  </div>
-  <div id="tale" class="tale"></div>
+  <details class="catalogue"><summary>All signs</summary><div id="signs"></div></details>
 </section>
 
 <section id="write">
-  <div class="head">
-    <h2>Write in <em>Latis</em></h2>
-    <p>Type English. The translator works by rules, so it never makes anything up, and it tells you what it had to leave out. Below each sentence is what its lines say.</p>
-  </div>
+  <h2>Write in Latis</h2>
+  <p class="lead">Type English. The translator works by rules, so it never makes anything up, and it says what it had to leave out.</p>
   <div class="studio">
     <div class="from">
       <label for="source">English</label>
       <textarea id="source" maxlength="1200" spellcheck="false"></textarea>
-      <p class="foot"><button type="button" id="sample">Try another text</button></p>
+      <p class="foot"><button type="button" id="sample">Try another text</button><button type="button" id="exact" aria-pressed="false" title="Also write when, and how many">Exact</button></p>
     </div>
     <div class="to">
-      <div class="bar"><span>Latis</span><span id="spot" aria-live="polite"></span><button type="button" id="exact" aria-pressed="false" title="Also write when, and how many">Exact</button></div>
+      <div class="bar"><span id="state" role="status"></span><span id="spot" aria-live="polite"></span></div>
       <div id="page" class="page"></div>
-      <p class="foot"><span id="state" role="status"></span><span class="does"><button type="button" id="listen" class="listen">Listen</button><button type="button" id="save">Save as SVG</button></span></p>
+      <p class="foot"><button type="button" id="listen" class="listen">Listen</button><button type="button" id="save">Save as SVG</button></p>
     </div>
   </div>
-  <ol id="gloss" class="gloss"></ol>
   <div id="notes" class="notes"></div>
+  <ol id="gloss" class="gloss"></ol>
 </section>
 
-<section id="script">
-  <div class="head">
-    <h2>Draw a glyph, and <em>read it</em></h2>
-    <p>Tap a line to take it away or put it back. All <span id="shapes">12,098</span> shapes that the rules allow mean something, whether people have a word for it or not.</p>
+<section id="proofs">
+  <h2>Below follows from above</h2>
+  <p class="lead">Two rows that both begin with an empty cell are a law: what stands below follows from what stands above, always. Nothing below means never. That’s enough for mathematics.</p>
+  <div class="proof">
+    <div class="chips" id="sum-pick" role="group" aria-label="Proofs"></div>
+    <div id="sum-proof" class="scroll" tabindex="0"></div>
+    <p class="note"><span id="sum-says"></span> <button type="button" id="again" class="listen">Run it again</button></p>
   </div>
-  <div class="reader">
-    <div class="glass">
-      <svg id="pad" role="img" viewBox="-0.3 -0.3 2.6 2.6"></svg>
-      <p class="tools"><button type="button" id="any">Any shape</button><button type="button" id="over">Mirror</button><button type="button" id="turnit">Upside down</button><button type="button" id="clear">Clear</button></p>
-    </div>
-    <div class="told">
-      <div id="means" aria-live="polite"></div>
-      <button type="button" id="say" class="listen"></button>
-    </div>
-  </div>
-  <div class="points rules">
-    <article><h3>Level: it goes on</h3><p>The left one and the right one are the same thing, and right is later.</p></article>
-    <article><h3>Upright: it’s in something</h3><p>The lower one is in the upper one.</p></article>
-    <article><h3>Slanting up: it goes into something</h3><p>The left one goes into the right one, which is later and higher.</p></article>
-    <article><h3>Slanting down: it comes out</h3><p>The right one comes out of the left one.</p></article>
-    <article><h3>Between glyphs</h3><p>Points that face each other are the same thing. So neighbours make one bigger shape, although they don’t touch.</p></article>
-    <article><h3>The shapes</h3><p>A glyph is joined up, touches all four sides, never crosses itself and never closes a loop. Only two glyphs together can do that.</p></article>
-  </div>
-  <div id="signs"></div>
+  <h3>Proved from the axioms</h3>
+  <div id="theorems" class="laws"></div>
 </section>
 
-<section id="sentences">
-  <div class="head">
-    <h2>More words, <em>more exact</em></h2>
-    <p>What stands before a thing narrows it, and what stands after it is what becomes of it: <i>old man</i>, <i>man old</i>. Say as much as you need.</p>
-  </div>
-  <div id="details" class="tale"></div>
-  <div class="head next">
-    <h2>What stands <em>in between</em></h2>
-    <p>Some signs don’t go through from one side to the other. They stand between two things, and say what passes from one to the other.</p>
-  </div>
-  <div id="doers" class="tale"></div>
-  <div class="head next">
-    <h2>Neighbours are <em>one thing</em></h2>
-    <p>Other signs follow one thing from the left to the right. Side by side, they tell what becomes of it: a whole life can be a sentence.</p>
-  </div>
-  <div id="kinds" class="tale"></div>
-  <div class="head next">
-    <h2>Leave <em>time</em> open</h2>
-    <p>Nobody has to say when something is. If it matters, write <i>was</i>, <i>is</i> or <i>will be</i>.</p>
-  </div>
-  <div id="times" class="tale"></div>
+<section id="time">
+  <h2>Run time backwards</h2>
+  <p class="lead">In the mirror, right becomes left, and later becomes earlier. Nearly every law still holds there. Only heat gives the direction away, and life, which runs on it.</p>
+  <p><button type="button" id="backwards" class="button" aria-pressed="false">Run it backwards</button></p>
+  <div id="clock" class="clock"></div>
+  <h3>All the axioms</h3>
+  <p>They aren’t part of the language. They’re texts written in it, and another page can take their place.</p>
+  <div id="axioms"></div>
 </section>
 
 <section id="words">
-  <div class="head">
-    <h2>Open <em>any word</em></h2>
-    <p>A word is one glyph, or a few that say it: a telescope is a <i>far see tool</i>.</p>
-  </div>
+  <h2><span id="count">8,500</span> words</h2>
+  <p class="lead">A sign is the fewest strokes that say a word. All other words are made of a few signs: a telescope is a <i>far see tool</i>.</p>
   <div class="controls">
     <input id="search" type="search" placeholder="Search a word" aria-label="Search the dictionary">
     <select id="topic" aria-label="Topic"></select>
@@ -142,54 +138,27 @@
   <p class="more"><button type="button" id="more">Show more words</button></p>
 </section>
 
-<section id="proofs">
-  <div class="head">
-    <h2>Below follows <em>from above</em></h2>
-    <p>Two rows that both begin with an empty cell are a law: what stands below follows from what stands above, always. Nothing below means never. That’s all it takes for “every”, “not” and mathematics.</p>
-  </div>
-  <p id="sum-says"></p>
-  <p class="tools" id="sum-pick"></p>
-  <div id="sum-proof" class="scroll"></div>
-  <div class="head next">
-    <h2>Theorems</h2>
-    <p>For a proof you may do two things: write what is already drawn, and use a law. A program has checked every step from the glyphs alone.</p>
-  </div>
-  <div id="theorems" class="lawbook"></div>
-  <div class="head next">
-    <h2>The axioms</h2>
-    <p>They aren’t part of the language. They’re texts in it, and another page of axioms can take their place. Nearly all of them also hold in the mirror, where time runs backwards. Only three don’t: two about heat, and one about life.</p>
-  </div>
-  <div id="axioms"></div>
+<section id="stories">
+  <h2>Two stories</h2>
+  <div class="chips" id="story-pick" role="group" aria-label="Stories"></div>
+  <p><button type="button" id="tell" class="listen">Listen to the story</button></p>
+  <div id="tale" class="tale"></div>
 </section>
 
-<section id="machine-story">
-  <div class="head">
-    <h2>The machine <em>in the house</em></h2>
-    <p>The first story that was ever written in Latis.</p>
-  </div>
-  <div id="machine" class="tale"></div>
-</section>
-
-<section id="how">
-  <div class="head">
-    <h2>What it’s <em>made of</em></h2>
-    <p>Time, being in something, going in and coming out. Mathematics, wolves and ships are all described with these four.</p>
-  </div>
-  <div class="points">
-    <article><h3>True, but vague</h3><p>The lines say what happens to a thing, and not which thing it is. Everything that takes in what went on by itself is a <i>wolf</i> as far as the lines go. The rest you learn by heart.</p></article>
-    <article><h3>More lines say more</h3><p>A sign is the fewest lines that say a word. A glyph that contains them says the word too, and something else. The others say things that people have no word for.</p></article>
-    <article><h3>Everything is a noun</h3><p>Words never change their form: <i>move</i> is <i>movement</i>. There’s no plural, no tense and no gender that you have to say.</p></article>
-    <article><h3>One is something that goes in</h3><p><i>Two</i> is two things that go in, and numbers side by side are added. The larger ones are twice, four times, eight times that: 21 is <i>16 4 one</i>.</p></article>
-    <article><h3>Opposites are mirror images</h3><p><i>Big</i> and <i>small</i> are the same change the other way round, and the axioms make it impossible to be both at once.</p></article>
-    <article><h3>Mirrored sounds</h3><p>A glyph is spoken as its upper and its lower half. In the mirror, <i>p</i> becomes <i>b</i> and <i>t</i> becomes <i>d</i>. So <i>wolf</i> is <span id="wolf"></span>, and <i>mother</i> is <span id="mother"></span>.</p></article>
-    <article><h3>What was chosen</h3><p>The axioms, and which lines go with which English word. The AI that made this version did that. What the lines say, what turns into what and what follows was worked out by programs.</p></article>
-    <article><h3>What doesn’t work well</h3><p>About 190 words, such as <i>stone</i>, <i>hour</i> and <i>you</i>, have lines that only say where they are and what’s in them. The deeper signs of mathematics get their meaning from axioms and not from their lines.</p></article>
-    <article><h3>Only heat knows the future</h3><p>In the mirror, time runs backwards, and nearly all axioms still hold. But there, heat would go from cold to hot. That’s how it is in physics too.</p></article>
-    <article><h3>Whoever pushes is pushed back</h3><p><i>Push</i> is its own mirror image, so it’s the same from both sides. Newton’s third law needs no axiom: you see it in the glyph. <i>Heat</i>, <i>attract</i> and <i>illuminate</i> are built like that too.</p></article>
-    <article><h3>What isn’t known</h3><p>No person has read it yet. All of Peano’s arithmetic or all of set theory hasn’t been written out, and the physics only compares: it can’t say how strong a force is, or which way it goes.</p></article>
+<section id="about">
+  <h2>What it is, and what it isn’t</h2>
+  <div class="columns">
+    <article><h3>True, but vague</h3><p>The strokes say what happens to a thing, and not which thing it is. Everything that takes in what went on by itself is a <i>wolf</i> as far as they go. The rest you learn by heart.</p></article>
+    <article><h3>Mathematics is words, turned</h3><p>Turn <i>less</i> by a quarter, and it says that something goes in. What makes a thing more in time is what makes it less than another in space.</p></article>
+    <article><h3>Whoever pushes is pushed back</h3><p><i>Push</i> is its own mirror image, so it’s the same from both sides. Newton’s third law needs no axiom: you see it in the glyph.</p></article>
+    <article><h3>Everything is a noun</h3><p>Words never change their form: <i>move</i> is <i>movement</i>. There’s no plural, no tense and no gender that you have to say. Quotes aren’t marked.</p></article>
+    <article><h3>Mirrored sounds</h3><p>In the mirror, <i>p</i> becomes <i>b</i> and <i>t</i> becomes <i>d</i>. So <i>wolf</i> is <span id="wolf"></span>, and <i>mother</i> is <span id="mother"></span>.</p></article>
+    <article><h3>What was chosen</h3><p>The axioms, and which strokes go with which English word. The AI that made this version did that. What the strokes say, and what follows, was worked out by programs.</p></article>
+    <article><h3>What doesn’t work well</h3><p>About 190 words, such as <i>stone</i> and <i>hour</i>, only say where something is and what’s in it. The physics only compares: it can’t say how strong a force is, or which way it goes.</p></article>
+    <article><h3>What isn’t known</h3><p>No person has read it yet, and nobody has judged the translations since the grammar changed. All of arithmetic or set theory hasn’t been written out.</p></article>
   </div>
   <ul class="files">
-    <li><a href="texts.svg" download>The stories and the examples as a drawing</a><span>SVG</span></li>
+    <li><a href="texts.svg" download>The stories and examples as a drawing</a><span>SVG</span></li>
     <li><a href="glyphs.svg" download>All signs</a><span>SVG</span></li>
     <li><a href="axioms.svg" download>The axioms and theorems</a><span>SVG</span></li>
     <li><a href="data.json" download>The whole dictionary</a><span>JSON</span></li>
@@ -199,7 +168,7 @@
 </main>
 
 <footer>
-  <p>The shapes follow the rules of <a href="https://gillverd.github.io/accelerando-8192/">accelerando-8192</a>, and this site was inspired by it. What the lines mean is different.</p>
+  <p>The shapes follow the rules of <a href="https://gillverd.github.io/accelerando-8192/">accelerando-8192</a>. What they mean is different.</p>
   <p>What you write stays in your browser.</p>
 </footer>
 
@@ -210,7 +179,7 @@
   <p id="entry-others"></p>
   <p id="entry-sound" class="sound"></p>
   <div id="entry-means"></div>
-  <p><button type="button" id="entry-pad" class="listen">Change its lines</button></p>
+  <p><button type="button" id="entry-pad" class="listen">Change its strokes</button></p>
   <p id="entry-inside" class="uses"></p>
 </dialog>
 <noscript><p class="notes">This page needs JavaScript to draw the glyphs.</p></noscript>

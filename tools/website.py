@@ -38,6 +38,8 @@ SAMPLES = [
     "Two plus three is five. Two times three is six. Two plus two is five.",
 ]
 
+THREADS = ["dog eat meat", "child man old dead", "mother wolf", "fire burn wood", "I have mother", "woman fear dog bite man"]  # as in app.js
+
 KEYS = {shape: chr(0x4E00 + i) for i, shape in enumerate(glyphs.shapes())}
 VOICE = sounds.Sounds()
 SYLLABLES = {sound: chr(0x100 + i) for i, sound in enumerate(VOICE.all())}
@@ -73,18 +75,14 @@ def translated(text, exact=False):
 
 
 def drawings():
-    """Every glyph as [the name of its sign, its lines, its outline, its syllables, the sentences that its lines say]. Without a sign, the name is empty."""
-    points, said, out, names = {}, {}, [], glyphs.signs().name
-
-    def edge(shape):
-        return "".join(chr(0x100 + points.setdefault(tuple(round(k, 3) for k in point), len(points))) for point in glyphs.outline(shape))
-
+    """Every glyph as [the name of its sign, its lines, its syllables, the sentences that its lines say]. Without a sign, the name is empty. The page draws them itself."""
+    said, out, names = {}, [], glyphs.signs().name
     for shape in KEYS:
         if wrong := glyphs.broken(shape):
             raise glyphs.Problem(f"a glyph {', '.join(wrong)}")
         says = "".join(chr(0x100 + said.setdefault(one, len(said))) for one in lines.tell([shape]))
-        out.append([names.get(shape, ""), "".join(chr(97 + i) for i, line in enumerate(glyphs.LINES) if line in shape), edge(shape), "".join(map(SYLLABLES.get, VOICE.glyph(shape))), says])
-    return list(points), list(said), out
+        out.append([names.get(shape, ""), "".join(chr(97 + i) for i, line in enumerate(glyphs.LINES) if line in shape), "".join(map(SYLLABLES.get, VOICE.glyph(shape))), says])
+    return list(said), out
 
 
 def data():
@@ -93,14 +91,14 @@ def data():
     for other, name in words.same.items():
         others.setdefault(name, []).append(other)
     listed = [[name, others.get(name, []), code(signs.row(name)), words.topic[name]] for name in sorted(words.kind, key=str.lower) if signs.row(name)]
-    points, said, shapes = drawings()
+    said, shapes = drawings()
     sums = {}
     for text in ("1 + 1 = 2", "2 + 3 = 5", "7 + 5 = 12", "2 * 3 = 6", "3 * 4 = 12"):
         rows, _, _ = axioms.prove(text)
         sums[text.replace("*", "×")] = law([every.row(row) for row in rows])
     return {
         "lines": [[*a, *b] for a, b in glyphs.LINES],
-        "points": points,
+        "half": glyphs.HALF,
         "says": said,
         "glyphs": shapes,
         "signs": [[name, kind, signs.says.get(name, ""), KEYS[signs.shape[name]]] for name, kind in signs.kind.items()],
@@ -111,14 +109,14 @@ def data():
         "theorems": [[name, *map(law, every.read(says)), steps] for name, says, steps in axioms.proved()],
         "sums": sums,
         "texts": {title: [[english, [code(row)], glyphs.told(row)] for row, english in some] for title, some in glyphs.texts()},
+        "told": {text: glyphs.told(text.split()) for text in THREADS},
         "samples": [[text, translated(text), translated(text, True)] for text in SAMPLES],
     }
 
 
 def icon():
-    """The logo: the glyph for "house"."""
-    path = "L".join(f"{5 + 11 * x:.2f} {5 + 11 * y:.2f}" for x, y in glyphs.outline(glyphs.signs().shape["house"]))
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#000"/><path d="M{path}Z" fill="#5dff62"/></svg>\n'
+    """The logo: the glyph for "wolf"."""
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0b0d0b"/><path d="{glyphs.path(glyphs.signs().shape["wolf"], 6, 6, 10)}" fill="#7dff8a"/></svg>\n'
 
 
 def stamp():

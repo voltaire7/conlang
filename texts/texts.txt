@@ -24,7 +24,7 @@ father love son | The father loves his son.
 
 # The page, turned
 father search son | The father searches for his son.
-mother follow child | The mother follows her child.
+mother take child | The mother takes her child.
 wolf have prey | The wolf has its prey.
 
 # The machine in the house

@@ -41,7 +41,7 @@ SAID = [  # what the lines of a sentence say
     ("prey", "It goes into something that goes on."),
     ("fire burn wood", "Something comes out of the fire and goes into the wood."),
 ]
-TURNS = [("wolf", "mother", "child", "prey"), ("big", "small", None, None), ("alive", "dead", None, None), ("father", None, None, "son")]  # mirrored, upside down, both
+TURNS = [("wolf", "mother", "child", "prey"), ("big", "small", None, None), ("alive", "dead", None, None), ("father", None, None, "son"), ("give", None, None, "take"), ("make", None, None, "break"), ("sell", None, None, "buy"), ("find", None, None, "lose")]  # mirrored, upside down, both
 WRONG = [  # steps that no proof may take
     ("one one", "one"), ("one one", "4"), ("two", "one"), ("one", "one one"), ("across along", "along across"), ("less less", "more"), ("dog", "wolf"), ("heat", "colder"), ("near", "heat"),
 ]
@@ -128,6 +128,11 @@ def test_meanings(failures):
         got = signs.images(name)
         for how, image in zip(("mirrored", "upside down", "both"), images):
             failures.expect(image is None or got.get(how) == image, f"lines: {name} should be {image} when it's {how}")
+    for name, other in (("give", "make"), ("make", "take"), ("take", "break"), ("break", "give"), ("less", "one"), ("yardstick", "still")):
+        failures.expect(signs.shape[other] == glyphs.quarter(signs.shape[name]), f"lines: {name} should be {other} after a quarter turn")
+    for shape in glyphs.shapes():  # only turned words can be signs of mathematics: what runs through them stands upright
+        if glyphs.shape_of("2-5 5-8") <= shape and len(shape) == 4:
+            failures.expect(glyphs.shape_of("4-5 5-6") <= glyphs.quarter(shape), f"lines: {glyphs.code_of(shape)} isn't a word when it's turned")
     for name in contradictions.EXCHANGES:
         failures.expect(glyphs.mirror(signs.shape[name]) == signs.shape[name], f"lines: {name} should be its own mirror image")
     failures.expect(glyphs.over(signs.shape["heat"]) == signs.shape["attract"], "lines: heat should be attract, upside down")

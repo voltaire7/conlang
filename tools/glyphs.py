@@ -148,6 +148,11 @@ def over(shape):
     return turned(shape, lambda p: (p[0], 2 - p[1]))
 
 
+def quarter(shape):
+    """A quarter turn to the right: time and space change places. "Goes on as" becomes "is in", and "goes into" becomes "comes out of"."""
+    return turned(shape, lambda p: (2 - p[1], p[0]))
+
+
 # ---- Signs ----
 
 
@@ -215,7 +220,7 @@ class Signs:
     def images(self, name):
         """The words that a sign turns into: {how: name}."""
         shape = self.shape[name]
-        some = {"mirrored": mirror(shape), "upside down": over(shape), "both": mirror(over(shape))}
+        some = {"mirrored": mirror(shape), "upside down": over(shape), "both": mirror(over(shape)), "a quarter to the right": quarter(shape)}
         return {how: self.own[one] for how, one in some.items() if one in self.own and self.own[one] != name}
 
     def inside(self, shape):
@@ -281,48 +286,43 @@ def read_page(page):
 # ---- Drawing ----
 
 
-def outline(shape, half=0.09):
-    """The edge of a shape whose lines have a width, as one row of points. It fits a square: what reaches the side lies flat against it."""
+HALF = 0.09  # half the width of a line
+
+
+def outline(shape, half=HALF):
+    """The edge of a glyph, as one row of points. All lines are equally wide, ends are cut straight across, and corners come to a point. The website draws them the same way."""
     ways = {p: sorted(some, key=lambda way: atan2(way[1], way[0])) for p, some in meeting(shape).items()}
     p = min(ways)
     start = here = p, ways[p][0]
     out = []
-    while True:  # walk around the shape, with the line always on the same side
+    while True:  # walk around the glyph, with the line always on the same side
         p, way = here
         q = p[0] + way[0], p[1] + way[1]
         size = hypot(*way)
         d = way[0] / size, way[1] / size
         back = -way[0], -way[1]
         after = ways[q][ways[q].index(back) - 1]
-        if after == back:  # a loose end
-            far = 4 * half if size > 1 and q != (1, 1) else half if size == 1 else 0
+        if after == back:  # an end: it reaches as far as the line is wide, and a slanted one a little less, or it would look longer
+            far = half if size == 1 else 0.6 * half
             out += [(q[0] + d[0] * far - side * d[1] * half, q[1] + d[1] * far + side * d[0] * half) for side in (1, -1)]
         else:
             e = after[0] / hypot(*after), after[1] / hypot(*after)
             turn = d[0] * e[1] - d[1] * e[0]
-            slip = 0 if not turn else (d[0] * e[0] + d[1] * e[1] - 1) / turn * half
+            slip = 0 if abs(turn) < 1e-9 else (d[0] * e[0] + d[1] * e[1] - 1) / turn * half
             out.append((q[0] - d[1] * half + d[0] * slip, q[1] + d[0] * half + d[1] * slip))
         here = q, after
         if here == start:
-            break
-    for axis, side, edge in ((0, -1, -half), (0, 1, 2 + half), (1, -1, -half), (1, 1, 2 + half)):  # cut off what is outside the square
-        new = []
-        for a, b in zip(out[-1:] + out[:-1], out):
-            inside = [side * (point[axis] - edge) <= 1e-9 for point in (a, b)]
-            if inside[0] != inside[1]:
-                part = (edge - a[axis]) / (b[axis] - a[axis])
-                new.append(tuple(a[k] + part * (b[k] - a[k]) for k in (0, 1)))
-            if inside[1]:
-                new.append(b)
-        out = new
-    return [point for a, point in zip(out[-1:] + out[:-1], out) if hypot(a[0] - point[0], a[1] - point[1]) > 1e-6]
+            return out
+
+
+def path(shape, x=0, y=0, step=1):
+    """The edge of a glyph as a path for SVG."""
+    return "M" + "L".join(f"{x + a * step:.2f} {y + b * step:.2f}" for a, b in outline(shape)) + "Z"
 
 
 def pen(out):
-    def put(x, y, step, shape, colour=INK, width=None):
-        parts = [outline(shape)] if width is None else [outline([line], width / 2) for line in shape]  # a glyph, or lines that aren't one
-        path = "".join("M" + "L".join(f"{x + a * step:.2f} {y + b * step:.2f}" for a, b in part) + "Z" for part in parts)
-        out.append(f'<path d="{path}" fill="{colour}"/>')
+    def put(x, y, step, shape, colour=INK):
+        out.append(f'<path d="{path(shape, x, y, step)}" fill="{colour}"/>')
 
     def text(x, y, words, size=15, colour=SOFT, anchor="start"):
         out.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" text-anchor="{anchor}" fill="{colour}">{words}</text>')
@@ -427,11 +427,6 @@ def checked(row):
 
 def check():
     wrong, every, allowed = [], signs(), set(shapes())
-    for shape in allowed:
-        edge = outline(shape)
-        for axis, side in product((0, 1), (-0.09, 2.09)):  # its square's four sides: something must lie flat along each
-            if not any(abs(a[axis] - side) + abs(b[axis] - side) < 1e-6 for a, b in zip(edge, edge[1:] + edge[:1])):
-                wrong.append(f"the shape {code_of(shape)} doesn't lie flat against its square")
     if len(every.own) != len(every.kind):
         wrong.append("two signs have the same lines")
     for name in every.kind:
