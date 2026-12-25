@@ -101,7 +101,7 @@ Student | the same lights above again, after many days -> one ball in a cycle ar
 Teacher | yes.
 
 ## Sets
-point = (number, number, number) | (number, number)
+point = (number, number, …)
 no = not
 all = every
 or a b, disjunction = not (not a and not b)
@@ -128,7 +128,7 @@ smallest = without less
 change = step to a different point | step
 direction = vector without its distance
 new = different from all before
-dimension = new direction
+dimension = new direction | dimension (number, number, number) = three
 gap = no point
 real = with a real-number for every point
 collection = {set, set, set, …} | many as one
@@ -194,7 +194,7 @@ odd = even and one more
 clock-number = repeated steps back to the same point
 countable = with a number for every point
 uncountable = without a number for every point
-vector = (number, number, number) | same step from every point | step in space
+vector = (number, number, …) | same step from every point | step in space
 matrix = vectors together
 transcendental = real-number that is no root
 probability = fraction of events
