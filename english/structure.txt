@@ -4,6 +4,9 @@
 # The same definition can stand under several words: "three dimensions" can be space, but
 # also colour or size. The context decides, or a longer definition.
 #
+#   word, other name = definition, for two names that mean exactly the same, such as "next,
+#   successor". The second one is what mathematicians say.
+#
 #   word was = what people used to think | until when
 #
 # Every word in a definition has a definition too, down to the foundation. Those in SMALL in
@@ -13,18 +16,18 @@
 # words, what you may do, and what is always true. Everything is a set, numbers too.
 
 # {one, two} is a set: what's in it, in any order. (one, two) is in order. "…" means "and so on".
-# Signs stand for words: ∈ in, = same, ∪ union, + sum, × product, ^ power, < less. Single letters
+# Signs stand for words: ∈ in, = same, ∪ union, + sum, × product, ^ power, < less, ⊆ part, ∩ overlap. Single letters
 # stand for any set.
 
 ## First words
 # Not explained at all. What you may do with them, and what is always true, is what they mean.
 # The first three are about sets, and the other three are logic, which every definition needs.
 set
-in
-same
-not
-and
-every
+in, member
+same, equal
+not, negation
+and, conjunction
+every, for-all
 
 ## What you may do
 Start with the empty set.
@@ -99,24 +102,25 @@ Teacher | yes.
 point = (number, number, number) | (number, number)
 no = not
 all = every
-or = not (not a and not b)
-union = a ∪ b = {every x, x ∈ a or x ∈ b}
+or, disjunction = not (not a and not b)
+union, merge = {every x, x ∈ a or x ∈ b}
 without = not with
 empty = {}
-nothing = {}
-pair = {{a}, {a, b}} | (a, b)
+nothing, empty-set = {}
+pair, ordered-pair = {{a}, {a, b}} | (a, b)
 step = (point, point)
-opposite = same pair in the other order
-next = next a = a ∪ {a}
+opposite, inverse = same pair in the other order
+next, successor = a ∪ {a}
 
 ## Mathematics
 different = not same
+relation = {pair, pair, …}
 order = {pair, pair, …} | structure without chaos
 back = opposite step
 repeat = step after the same step
-number = nothing or next number | zero, one, two, three, … | how many
-more = opposite of less
-less = a < b = a ∈ b
+number, natural-number = nothing or next number | zero, one, two, three, … | how many
+more, greater-than = opposite of less
+less, less-than = a ∈ b
 many = more than one
 smallest = without less
 change = step to a different point | step
@@ -160,11 +164,11 @@ eighth = one per eight | next after seventh
 ninth = one per nine | next after eighth
 tenth = one per ten | next after ninth
 integer = (number, number) as a difference | number or opposite number
-sum = a + b = a ∪ {every a + x, x ∈ b}
+sum, addition, plus, add = a + nothing = a, a + next b = next (a + b)
 difference = opposite of a sum
-product = a × b = {every (a × x) + y, x ∈ b and y ∈ a}
-power = a ^ nothing = one, a ^ next b = (a ^ b) × a | energy per duration
-part = set with every point in another set
+product, multiplication, times = a × nothing = nothing, a × next b = (a × b) + a
+power, exponentiation = a ^ nothing = one, a ^ next b = (a ^ b) × a | energy per duration
+part, subset = every x ∈ a, x ∈ b
 ratio = opposite of a product | number per number
 fraction = (integer, integer) as a ratio | part
 root = opposite of a power | part of a plant below the ground
@@ -264,8 +268,7 @@ gluon = quantum of the strong-force
 gravity = curved space-time
 
 ## Relations
-merge = set of all points in two sets | two sets to one set
-overlap = set of all points in both sets
+overlap, intersection = {every x, x ∈ a and x ∈ b}
 share = one point in many sets
 whole = all parts
 connection = step between points
@@ -352,8 +355,6 @@ wolf = animal that hunts in packs | animate object
 ## Objects
 rule = function
 calculate = steps of a function
-equal = same
-add = a + b
 lifespan = energy as a number of steps
 reorder = same points in a different order
 animate = reordering itself

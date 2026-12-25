@@ -19,7 +19,8 @@ from vocabulary import Vocabulary
 HERE = Path(__file__).resolve().parent.parent
 SMALL = set("a an the of on at around with that to than per from for between over after before against each everywhere any as is where there how another so its own it by across what but then yes nobody towards was are like way together through away itself for much other to since until some both".split())  # words that only seem to join others: they have no definition yet
 ARTICLES = {"a", "an", "the"}  # these really say nothing
-SIGNS = {"∈": "in", "=": "same", "∪": "union", "+": "sum", "×": "product", "^": "power", "<": "less"}
+SIGNS = {"∈": "in", "=": "same", "∪": "union", "+": "sum", "×": "product", "^": "power", "<": "less", "⊆": "part", "∩": "overlap"}
+SAME = {}  # {other name: word}, for names that mean exactly the same
 NUMBERS = set("zero one two three four five six seven eight nine ten first second third fourth fifth sixth seventh eighth ninth tenth".split())
 
 
@@ -35,14 +36,18 @@ def read():
     foundation, words, former, branch = {}, {}, [], ""
     for some in RULES.values():
         some.clear()
+    SAME.clear()
     for number, line in enumerate((HERE / "english/structure.txt").read_text().splitlines(), 1):
         if line.startswith("## "):
             branch = line[3:]
         elif line and line[0] != "#":
             name, equals, says = line.partition(" = ")
             some = says.split(" | ")
+            name, *others = name.split(", ")
             if branch == "First words":
-                foundation[line] = ""
+                name, *others = line.split(", ")
+                foundation[name] = ""
+                SAME.update(dict.fromkeys(others, name))
             elif branch in RULES:
                 RULES[branch].append([one.strip() for one in line.split("|")])
             elif not equals:
@@ -53,20 +58,23 @@ def read():
                 raise Problem(f"{name} is there twice")
             else:
                 words[name] = branch, some
+                SAME.update(dict.fromkeys(others, name))
+    if twice := {*SAME} & {*words, *foundation}:
+        raise Problem(f"{', '.join(twice)} is there twice")
     return foundation, words, former
 
 
 def known(word, names):
     """The word that a form belongs to: dimensions, changing, repeating."""
     for stem in (word, word.removesuffix("s"), word.removesuffix("es"), word.removesuffix("ing"), word.removesuffix("ing") + "e", word.removesuffix("ed"), word.removesuffix("r"), word.removesuffix("er"), word.removesuffix("est"), re.sub(r"(.)\1ing$", r"\1", word)):
-        if stem in names or stem in NUMBERS:
-            return stem
+        if stem in names or stem in NUMBERS or stem in SAME:
+            return SAME.get(stem, stem)
     return word
 
 
 def used(definition, names):
     """The words of a definition, without those that only join the others. A sign is a word, a single letter isn't, and brackets with commas are pairs."""
-    found = [SIGNS.get(word) or known(word, names) for word in re.findall(r"[a-z][a-z-]+|[∈=∪+×^<]", definition.lower()) if word not in SMALL]
+    found = [SIGNS.get(word) or known(word, names) for word in re.findall(r"[a-z][a-z-]+|[∈=∪+×^<⊆∩]", definition.lower()) if word not in SMALL]
     return found + ["pair"] * bool(re.match(r"\(.*,", definition))
 
 
@@ -153,8 +161,8 @@ def page():
         "words": [[name, branch, some, level[name]] for name, (branch, some) in words.items()],
         "former": former,
         "missing": sorted(missing.items(), key=lambda one: (-one[1], one[0])),
-        "small": sorted(SMALL), "articles": sorted(ARTICLES), "signs": SIGNS, "good": sorted(good()), "numbers": sorted(NUMBERS),
-        "every": sorted({*Vocabulary().kind, *words, *missing}, key=str.lower),
+        "small": sorted(SMALL), "articles": sorted(ARTICLES), "signs": SIGNS, "same": SAME, "good": sorted(good()), "numbers": sorted(NUMBERS),
+        "every": sorted({*Vocabulary().kind, *words, *missing, *SAME}, key=str.lower),
     }
     old = json.loads(path.read_text()) if path.exists() else {}
     if {k: v for k, v in old.items() if k != "changed"} != json.loads(json.dumps(new)):

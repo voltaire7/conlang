@@ -201,7 +201,8 @@ function sketch(which) {
   return page;
 }
 /** The word that a form belongs to: dimensions, changing, repeating. */
-const known = (word) => [word, word.replace(/s$/, ""), word.replace(/es$/, ""), word.replace(/ing$/, ""), word.replace(/ing$/, "e"), word.replace(/ed$/, ""), word.replace(/r$/, ""), word.replace(/er$/, ""), word.replace(/est$/, ""), word.replace(/(.)\1ing$/, "$1")].find((one) => words.has(one) || base.has(one) || numbers.has(one)) ?? word;
+let same = {};  // other names of a word
+const known = (word) => [word, word.replace(/s$/, ""), word.replace(/es$/, ""), word.replace(/ing$/, ""), word.replace(/ing$/, "e"), word.replace(/ed$/, ""), word.replace(/r$/, ""), word.replace(/er$/, ""), word.replace(/est$/, ""), word.replace(/(.)\1ing$/, "$1")].map((one) => same[one] ?? one).find((one) => words.has(one) || base.has(one) || numbers.has(one)) ?? word;
 /** The other words that a definition can mean. */
 function alsoMeans(text, name) {
   const others = [...words.values()].filter((w) => w.name !== name && [w.says, ...w.also].some((one) => one.toLowerCase() === text.toLowerCase()));
@@ -276,7 +277,7 @@ function pick(name) { picked = name; open = new Set(); history.replaceState(null
 
 function draw(fresh) {
   const every = data.words.map(([name, branch, [says, ...also], level]) => ({ name, branch, says, also, level }));
-  words = new Map(every.map((w) => [w.name, w])); base = new Map(data.foundation.map((name) => [name, "a first word, which isn’t explained"])); small = new Set(data.small); numbers = new Set(data.numbers);
+  words = new Map(every.map((w) => [w.name, w])); base = new Map(data.foundation.map((name) => [name, "a first word, which isn’t explained"])); small = new Set(data.small); numbers = new Set(data.numbers); same = data.same;
   const built = every.filter((w) => w.level !== null), started = every.filter((w) => w.level === null), all = data.every.length;
   $("#built").textContent = built.length.toLocaleString("en"); $("#started").textContent = started.length.toLocaleString("en"); $("#left").textContent = (all - every.length).toLocaleString("en");
   $("#bar-built").style.width = `${Math.max(0.4, (built.length / all) * 100)}%`; $("#bar-started").style.width = `${(started.length / all) * 100}%`;

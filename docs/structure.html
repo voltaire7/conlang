@@ -28,7 +28,7 @@ th button { padding: 8px 10px; width: 100%; } th button:hover, th[aria-sort] but
 td { padding: 6px 10px; border-bottom: 1px solid #171d17; vertical-align: top; }
 td.n { text-align: right; font-variant-numeric: tabular-nums; color: var(--soft); } th.n button { text-align: right; }
 tbody tr { cursor: pointer; } tbody tr:hover { background: var(--lift); } tbody tr.on { background: #1b2b1d; }
-td:first-child { white-space: nowrap; padding-left: 16px; } td:first-child button { color: var(--warn); } td:first-child button.good { color: var(--ink); }
+td:first-child { max-width: 190px; padding-left: 16px; } td:first-child button { color: var(--warn); } td:first-child button.good { color: var(--ink); }
 td.state { white-space: nowrap; color: var(--warn); } td.state.later { color: var(--soft); } td:first-child button.later { color: var(--text); } .go.base:not(.good):not(.number) { color: var(--text); } td.state.good, p .good { color: var(--ink); } p .todo { color: var(--warn); }
 .small { color: var(--soft); } .unknown, .circle { color: var(--bad); } p .unknown { margin-right: 10px; }
 #word h1 { margin: 0; font-size: 30px; line-height: 1.2; font-weight: 500; }
@@ -66,9 +66,11 @@ let data, good, first, small, numbers, words, facts, users, chosen = "", sort = 
 
 // ---- The words ----
 /** The word that a form belongs to: dimensions, changing. The same as in tools/structure.py. */
-const known = (word) => [word, word.replace(/s$/, ""), word.replace(/es$/, ""), word.replace(/ing$/, ""), word.replace(/ing$/, "") + "e", word.replace(/ed$/, ""), word.replace(/r$/, ""), word.replace(/er$/, ""), word.replace(/est$/, ""), word.replace(/(.)\1ing$/, "$1")].find((one) => words.has(one) || first.has(one) || numbers.has(one)) ?? word;
+const known = (word) => { const out = [word, word.replace(/s$/, ""), word.replace(/es$/, ""), word.replace(/ing$/, ""), word.replace(/ing$/, "") + "e", word.replace(/ed$/, ""), word.replace(/r$/, ""), word.replace(/er$/, ""), word.replace(/est$/, ""), word.replace(/(.)\1ing$/, "$1")].find((one) => words.has(one) || first.has(one) || numbers.has(one) || data.same[one]) ?? word; return data.same[out] ?? out; };
+/** A word with its other names, such as "next, successor". */
+const named = (name) => [name, ...Object.keys(data.same).filter((one) => data.same[one] === name)].join(", ");
 /** The words that a definition is made of, each once, without those that only join the others. */
-const parts = (says) => [...new Set([...(says.toLowerCase().match(/[a-z][a-z-]+|[∈=∪+×^<]/g) ?? []).filter((one) => !small.has(one)).map((one) => data.signs[one] ?? known(one)), ...(/^\(.*,/.test(says) ? ["pair"] : [])])];
+const parts = (says) => [...new Set([...(says.toLowerCase().match(/[a-z][a-z-]+|[∈=∪+×^<⊆∩]/g) ?? []).filter((one) => !small.has(one)).map((one) => data.signs[one] ?? known(one)), ...(/^\(.*,/.test(says) ? ["pair"] : [])])];
 /** The words in a definition that have no definition at all. */
 const joins = (says) => (says.toLowerCase().match(/[a-z][a-z-]*/g) ?? []).filter((one) => small.has(one) && !data.articles.includes(one));
 function build() {
@@ -97,7 +99,7 @@ function shapeOf(says) {
   const all = says.toLowerCase().match(/[a-z][a-z-]*|,/g) ?? [], about = [];
   for (const one of all) { if (SKIP.has(one) && !about.length) continue; if (one === "," || CUT.has(one) || small.has(one)) break; about.push(one); }
   const last = FIRST.has(about[0]) ? about[0] : about.at(-1), head = last && known(last);
-  if (/^[{(]|[∈=∪+×^<]/.test(says)) return { many: false, denied: true, parts: parts(says), not: "", join: [] };
+  if (/^[{(]|[∈=∪+×^<⊆∩]/.test(says)) return { many: false, denied: true, parts: parts(says), not: "", join: [] };
   return { head, many: Boolean(head) && (head !== last && last.endsWith("s") || about.includes("many")), denied: about.some((one) => NOT.has(one)) || all[all.indexOf(about.at(-1)) + 1] === "and", parts: parts(says), not: all.filter((one) => NOT.has(one)).sort().join(" "), join: all.filter((one) => (CUT.has(one) || small.has(one)) && !SKIP.has(one)) };
 }
 /** The words that each definition of a word is a kind of. Behind the first step, only a word's first
@@ -120,19 +122,19 @@ const HEADS = [["name", "Word", ""], ["says", "Definition", ""], ["state", "Stat
 function rows() {
   const look = $("#find").value.trim().toLowerCase(), topic = $("#topic").value;
   let some = [...first].filter((name) => !words.has(name)).map((name) => ({ name, says: "", topic: "First words" })).concat([...small].map((name) => ({ name, says: "", topic: "Joining words" })), [...numbers].filter((name) => !words.has(name)).map((name) => ({ name, says: "", topic: "Number words" })), [...words].map(([name, { topic, some }]) => ({ name, says: some.join(" | "), topic })));
-  if (topic === "=none") some = data.every.filter((name) => !words.has(name) && !first.has(name)).map((name) => ({ name, says: "" }));
+  if (topic === "=none") some = data.every.filter((name) => !words.has(name) && !first.has(name) && !data.same[name]).map((name) => ({ name, says: "" }));
   some = some.map((one) => ({ ...one, state: first.has(one.name) ? "later" : good.has(one.name) ? "good" : "needs work", level: facts.get(one.name)?.level, could: could.get(one.name)?.length ?? 0, used: users.get(one.name)?.length ?? 0 }));
   const ask = { "=good": (one) => one.state === "good", "=todo": (one) => one.state === "needs work", "=clean": (one) => facts.get(one.name)?.hidden.size === 0, "=hidden": (one) => Boolean(facts.get(one.name)?.hidden.size), "=unused": (one) => !one.used, "=wrong": (one) => one.level === null }[topic] ?? ((one) => !topic || topic === "=none" || one.topic === topic);
   const [key, way] = sort;
-  return some.filter((one) => ask(one) && (!look || one.name.toLowerCase().includes(look) || one.says.toLowerCase().includes(look) || look.includes(" ") && look.split(/\s+/).every((y) => parts(one.says).includes(known(y)) || kinds.get(one.name)?.has(known(y))))).sort((a, b) => (look && (b.name === look) - (a.name === look)) || way * (typeof a[key] === "string" ? a[key].localeCompare(b[key]) : (a[key] ?? 99) - (b[key] ?? 99)) || a.name.localeCompare(b.name));
+  return some.filter((one) => ask(one) && (!look || named(one.name).toLowerCase().includes(look) || one.says.toLowerCase().includes(look) || look.includes(" ") && look.split(/\s+/).every((y) => parts(one.says).includes(known(y)) || kinds.get(one.name)?.has(known(y))))).sort((a, b) => (look && (b.name === known(look)) - (a.name === known(look))) || way * (typeof a[key] === "string" ? a[key].localeCompare(b[key]) : (a[key] ?? 99) - (b[key] ?? 99)) || a.name.localeCompare(b.name));
 }
 /** A definition whose words can be tapped. */
-const sentence = (says) => (says.match(/[A-Za-z][A-Za-z-]*|[∈=∪+×^<]|[^A-Za-z∈=∪+×^<]+/g) ?? []).map((one) => { const low = data.signs[one] ?? one.toLowerCase(); if (!/[a-z]/.test(low) || low.length === 1 && says !== one && (!data.articles.includes(low) || /[{∈=∪+×^<(]/.test(says))) return el("span", { className: /[a-z]/.test(low) ? "letter" : "small", textContent: one }); if (small.has(low)) return el("button", { type: "button", className: `go ${good.has(low) ? "good" : data.articles.includes(low) ? "article" : "small"}`, textContent: one, onclick: () => pick(low) }); const name = known(low), there = facts.has(name); return el("button", { type: "button", className: `go ${good.has(name) ? "good" : ""} ${there ? first.has(name) || numbers.has(name) ? `base ${numbers.has(name) ? "number" : ""}` : "" : "unknown"}`, textContent: one, title: words.get(name)?.some[0] ?? (there ? "not explained" : "no definition yet"), onclick: (e) => { e.stopPropagation(); pick(name); } }); });
-const plainly = (says) => (says.match(/[A-Za-z][A-Za-z-]*|[∈=∪+×^<]|[^A-Za-z∈=∪+×^<]+/g) ?? []).map((one) => { const low = data.signs[one] ?? one.toLowerCase(); return el("span", { className: !/[a-z]/.test(low) || data.articles.includes(low) && !/[{∈=∪+×^<(]/.test(says) ? "small" : small.has(low) && low.length > 1 ? "unknown" : low.length === 1 || facts.has(known(low)) ? "" : "unknown", textContent: one }); });
+const sentence = (says) => (says.match(/[A-Za-z][A-Za-z-]*|[∈=∪+×^<⊆∩]|[^A-Za-z∈=∪+×^<⊆∩]+/g) ?? []).map((one) => { const low = data.signs[one] ?? one.toLowerCase(); if (!/[a-z]/.test(low) || low.length === 1 && says !== one && (!data.articles.includes(low) || /[{∈=∪+×^<⊆∩(]/.test(says))) return el("span", { className: /[a-z]/.test(low) ? "letter" : "small", textContent: one }); if (small.has(low)) return el("button", { type: "button", className: `go ${good.has(low) ? "good" : data.articles.includes(low) ? "article" : "small"}`, textContent: one, onclick: () => pick(low) }); const name = known(low), there = facts.has(name); return el("button", { type: "button", className: `go ${good.has(name) ? "good" : ""} ${there ? first.has(name) || numbers.has(name) ? `base ${numbers.has(name) ? "number" : ""}` : "" : "unknown"}`, textContent: one, title: words.get(name)?.some[0] ?? (there ? "not explained" : "no definition yet"), onclick: (e) => { e.stopPropagation(); pick(name); } }); });
+const plainly = (says) => (says.match(/[A-Za-z][A-Za-z-]*|[∈=∪+×^<⊆∩]|[^A-Za-z∈=∪+×^<⊆∩]+/g) ?? []).map((one) => { const low = data.signs[one] ?? one.toLowerCase(); return el("span", { className: !/[a-z]/.test(low) || data.articles.includes(low) && !/[{∈=∪+×^<⊆∩(]/.test(says) ? "small" : data.articles.includes(low) && low.length > 1 ? "small" : small.has(low) && low.length > 1 ? "unknown" : low.length === 1 || facts.has(known(low)) ? "" : "unknown", textContent: one }); });
 function drawTable() {
   const all = rows();
   $("#heads").replaceChildren(...HEADS.map(([key, text, kind, title]) => { const head = el("th", { className: kind, title: title ?? "" }, el("button", { type: "button", textContent: text + (sort[0] === key ? sort[1] > 0 ? " ↑" : " ↓" : ""), onclick: () => { sort = [key, sort[0] === key ? -sort[1] : key === "could" || key === "used" ? -1 : 1]; drawTable(); } })); if (sort[0] === key) head.setAttribute("aria-sort", sort[1] > 0 ? "ascending" : "descending"); return head; }));
-  $("#rows").replaceChildren(...all.slice(0, 600).map((one) => el("tr", { className: `${one.name === chosen ? "on" : ""}`, onclick: () => pick(one.name) }, el("td", {}, el("button", { type: "button", className: one.state, textContent: one.name })), el("td", {}, ...(one.says ? plainly(one.says) : [el("span", { className: "small", textContent: first.has(one.name) || small.has(one.name) || numbers.has(one.name) ? "not explained" : "" })])), el("td", { className: `state wide ${one.state}`, textContent: $("#topic").value === "=none" ? "" : one.state }), el("td", { className: `n wide ${one.level === null ? "circle" : ""}`, textContent: one.level ?? (words.has(one.name) ? "?" : "") }), el("td", { className: "n", textContent: one.could || "" }), el("td", { className: "n wide", textContent: one.used || "" }))));
+  $("#rows").replaceChildren(...all.slice(0, 600).map((one) => el("tr", { className: `${one.name === chosen ? "on" : ""}`, onclick: () => pick(one.name) }, el("td", {}, el("button", { type: "button", className: one.state, textContent: named(one.name) })), el("td", {}, ...(one.says ? plainly(one.says) : [el("span", { className: "small", textContent: first.has(one.name) || small.has(one.name) || numbers.has(one.name) ? "not explained" : "" })])), el("td", { className: `state wide ${one.state}`, textContent: $("#topic").value === "=none" ? "" : one.state }), el("td", { className: `n wide ${one.level === null ? "circle" : ""}`, textContent: one.level ?? (words.has(one.name) ? "?" : "") }), el("td", { className: "n", textContent: one.could || "" }), el("td", { className: "n wide", textContent: one.used || "" }))));
   const every = new Set([...small, ...numbers, ...words.keys()]).size; $("#count").textContent = `${all.length} words shown. ${good.size} good, ${every - good.size} need work`;
 }
 
@@ -158,7 +160,7 @@ function drawWord() {
     below.replaceChildren(el("h2", {}, "Made of", pickDepth), el("ul", { className: "tree" }, ...parts(says).map((one) => branch(one, depth - 1, seen, [name]))), el("h2", { textContent: `All ${under.size} words below it` }), el("div", { className: "many" }, ...byLevel.flatMap((one) => sentence(one))));
   };
   const same = some.flatMap((one) => [...words].filter(([other, w]) => other !== name && w.some.some((x) => x.toLowerCase() === one.toLowerCase())).map(([other]) => other));
-  box.replaceChildren(el("button", { id: "back", type: "button", textContent: "← All words", onclick: () => { document.body.classList.remove("open"); } }), el("h1", { textContent: name }),
+  box.replaceChildren(el("button", { id: "back", type: "button", textContent: "← All words", onclick: () => { document.body.classList.remove("open"); } }), el("h1", { textContent: named(name) }),
     el("p", { className: "soft", style: "margin: 2px 0 6px" }, el("span", { className: good.has(name) ? "good" : "todo", textContent: good.has(name) ? "Good. " : words.has(name) || small.has(name) || numbers.has(name) ? "Needs work. " : "" }), small.has(name) ? "It joins other words, and nothing explains it yet." : first.has(name) && !it ? "Part of the foundation, which comes later." : !it ? "No definition yet." : fact?.circle ? "Goes in a circle." : fact?.level === null ? "Uses a word without a definition." : `${it.topic}, level ${fact.level}`),
     ...(fact?.hidden?.size ? [el("p", {}, el("span", { className: "small", textContent: "Undefined words in or below it: " }), ...[...fact.hidden].map((one) => el("button", { type: "button", className: "unknown", textContent: one, onclick: () => pick(one) })))] : []),
     fields,
@@ -169,7 +171,7 @@ function drawWord() {
 }
 const draw = () => { drawTable(); drawWord(); };
 function pick(name) { if (decodeURIComponent(location.hash.slice(1)) === name) show(); else location.hash = name; }
-function show() { chosen = decodeURIComponent(location.hash.slice(1)); which = 0; document.body.classList.toggle("open", Boolean(chosen)); draw(); $("#word").scrollTop = 0; $("#rows .on")?.scrollIntoView({ block: "nearest" }); }
+function show() { chosen = decodeURIComponent(location.hash.slice(1)); chosen = data.same[chosen] ?? chosen; which = 0; document.body.classList.toggle("open", Boolean(chosen)); draw(); $("#word").scrollTop = 0; $("#rows .on")?.scrollIntoView({ block: "nearest" }); }
 
 // ---- Start ----
 function take(fresh) {
