@@ -271,10 +271,12 @@ planet = ball around a star
 sky = space around a planet
 
 ## Life
-life = matter reordering itself | matter against entropy
+life = animate-object with less energy after every step | matter against entropy
 cell = smallest life
-death = opposite of life
-eat = matter to life
+death = life at zero energy | opposite of life
+age = steps since the first one
+neighbour = point one step away
+eat = more energy from matter
 animal = life that eats | animate object
 hunt = moving after an animal
 pack = many animals

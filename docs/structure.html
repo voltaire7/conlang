@@ -56,7 +56,8 @@ button { cursor: pointer; }
 .proofs { margin-top: 16px; } .proofs p { display: grid; grid-template-columns: 260px 1fr; gap: 4px 30px; padding: 13px 0; border-top: 1px solid var(--rule); color: var(--soft); } .proofs b { font-weight: 400; font-size: 20px; color: var(--text); }
 .walk { display: grid; grid-template-columns: 230px 1fr; gap: 34px; align-items: center; margin: 14px 0 26px; } .walk svg, .fewer svg { display: block; width: 100%; fill: var(--ink); } .way { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; } .walk b { font-weight: 400; font-style: italic; font-size: 44px; line-height: 1.1; } .walk p { min-height: 2em; margin-bottom: 8px; color: var(--soft); max-width: 32em; } input[type=range] { width: min(100%, 420px); accent-color: var(--ink); }
 .fewer { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 16px 30px; margin-top: 14px; } .fewer > div { display: grid; grid-template-columns: 78px 1fr; gap: 14px; align-items: center; } .fewer p { color: var(--soft); line-height: 1.35; } .fewer b { display: block; font-weight: 400; color: var(--text); font-size: 20px; }
-.sets { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); gap: 20px 40px; margin-top: 16px; } .sets figure { margin: 0; } .sets svg { display: block; width: 100%; border: 1px solid var(--rule); border-radius: 14px; background: var(--lift); fill: var(--ink); } .sets .one { transition: transform 1.1s cubic-bezier(.5, 0, .2, 1); } .sets text { font: 9px var(--sans); fill: var(--bg); text-anchor: middle; } .sets figcaption { margin-top: 8px; color: var(--soft); text-align: center; }
+.sets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 20px 40px; margin-top: 16px; } .sets figure { margin: 0; } .sets svg { display: block; width: 100%; border: 1px solid var(--rule); border-radius: 14px; background: var(--lift); fill: var(--ink); } .sets .one { transition: transform 1.1s cubic-bezier(.5, 0, .2, 1); } .sets text { font: 9px var(--sans); fill: var(--bg); text-anchor: middle; } .sets figcaption { margin-top: 8px; color: var(--soft); text-align: center; }
+.sets .dead { fill: var(--soft); opacity: .55; } .sets figcaption .word { margin-left: 12px; font: 14px var(--sans); color: var(--text); } .does { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 12px; font: 15px var(--sans); color: var(--ink); } .sets + p { margin-top: 18px; } .conway { display: block; width: 100%; margin-top: 16px; border: 1px solid var(--rule); border-radius: 14px; background: var(--lift); cursor: crosshair; }
 .narrow { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; } .narrow .word { font-size: 18px; padding: 4px 14px; } .narrow .word:disabled { opacity: .3; cursor: default; } .how { margin: 18px 0 8px; font-size: 24px; } .fits { display: flex; flex-wrap: wrap; gap: 4px 20px; min-height: 60px; } .fits button { color: var(--soft); } .fits button:hover { color: var(--ink); }
 .rainbow { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; margin: 26px 0 100px; font: 13px/64px var(--sans); color: var(--soft); } .rainbow i { font-style: normal; } #rainbow { position: relative; height: 64px; border-radius: 8px; }
 #rainbow button { position: absolute; top: 72px; transform: translateX(-50%); font: 14px/1.3 var(--sans); color: var(--soft); text-align: center; } #rainbow button::before { content: ""; position: absolute; left: 50%; top: -20px; width: 2px; height: 17px; background: #fff; } #rainbow b { display: block; font: 22px/1.2 var(--serif); color: var(--text); } #rainbow .orange { transform: translateX(-88%); } #rainbow .orange::before { left: 88%; } #rainbow .yellow { transform: translateX(-12%); } #rainbow .yellow::before { left: 12%; } #rainbow button:hover { color: var(--ink); }
@@ -108,7 +109,12 @@ button { cursor: pointer; }
 
   <h2>The same set, in a different order</h2>
   <p class="soft">Both take a set of points and give back the same set. The animate one gives it back in a different order.</p>
-  <div class="sets"><figure><svg id="set-still" viewBox="0 0 200 110" aria-hidden="true"></svg><figcaption>inanimate object</figcaption></figure><figure><svg id="set-moving" viewBox="0 0 200 110" aria-hidden="true"></svg><figcaption>animate object</figcaption></figure></div>
+  <div class="sets"><figure><svg id="set-still" viewBox="0 0 200 110" aria-hidden="true"></svg><figcaption>inanimate object</figcaption></figure><figure><svg id="set-moving" viewBox="0 0 200 110" aria-hidden="true"></svg><figcaption>animate object</figcaption></figure><figure><svg id="set-life" viewBox="0 0 200 110" aria-hidden="true"></svg><figcaption><span id="energy" aria-live="polite"></span><button type="button" id="eat" class="word">Eat</button></figcaption></figure></div>
+  <p class="soft">Life is an animate object with a second number, its energy. Every step costs some. At zero, the order stays as it is.</p>
+  <h2>Conway’s game of life</h2>
+  <p class="soft">Nobody reorders these points. Each one only counts its neighbours: with two or three it lives on, with exactly three a new one is born, and otherwise it dies. Tap to add some.</p>
+  <canvas id="conway" class="conway" role="img" aria-label="Conway’s game of life"></canvas>
+  <p class="does"><button type="button" id="stop">Pause</button><button type="button" id="fresh">Start again</button><span id="count" class="soft"></span></p>
 
   <h2>Say more, and less is left</h2>
   <p class="soft">An object is a set of points. If it reorders itself, it’s animate. Add words until only one thing fits.</p>
@@ -215,12 +221,35 @@ function sentence(text, path) {
 }
 // Two sets of the same points. One keeps its order, and the other one passes itself through a function again and again.
 const SET = Array.from({ length: 15 }, (_, i) => [36 + (i % 5) * 32, 25 + Math.floor(i / 5) * 30]);
-for (const [id, moves] of [["#set-still", false], ["#set-moving", true]]) {
+let energy = 12;
+const tellEnergy = () => { $("#energy").textContent = energy ? `life, energy ${energy}` : "death"; $("#set-life").classList.toggle("dead", !energy); };
+$("#eat").onclick = () => { energy = Math.min(20, energy + 6); tellEnergy(); };
+tellEnergy();
+for (const [id, moves] of [["#set-still", false], ["#set-moving", true], ["#set-life", true]]) {
   const dots = SET.map(([x, y], i) => { const node = shape("g", { class: "one" }, shape("circle", { r: 9 }), shape("text", { y: 4 }, String(i + 1))); node.style.transform = `translate(${x}px, ${y}px)`; return node; });
   $(id).replaceChildren(...dots);
   let order = SET.map((_, i) => i);
-  if (moves) setInterval(() => { const next = [...order], at = Math.floor(Math.random() * 3) * 5; for (let k = 0; k < 5; k++) next[at + k] = order[at + ((k + 1) % 5)]; const a = Math.floor(Math.random() * 15), b = Math.floor(Math.random() * 15); [next[a], next[b]] = [next[b], next[a]]; order = next; order.forEach((which, place) => { dots[which].style.transform = `translate(${SET[place][0]}px, ${SET[place][1]}px)`; }); }, 1500);
+  if (moves) setInterval(() => { if (id === "#set-life") { if (!energy) return; energy--; tellEnergy(); } const next = [...order], at = Math.floor(Math.random() * 3) * 5; for (let k = 0; k < 5; k++) next[at + k] = order[at + ((k + 1) % 5)]; const a = Math.floor(Math.random() * 15), b = Math.floor(Math.random() * 15); [next[a], next[b]] = [next[b], next[a]]; order = next; order.forEach((which, place) => { dots[which].style.transform = `translate(${SET[place][0]}px, ${SET[place][1]}px)`; }); }, 1500);
 }
+// ---- Conway ----
+const CELL = 14, conway = { run: true, on: new Set(), wide: 0, high: 18, steps: 0 };
+const cellAt = (x, y) => ((y + conway.high) % conway.high) * conway.wide + ((x + conway.wide) % conway.wide);
+function seed() { conway.wide = Math.floor($("#conway").clientWidth / CELL); conway.on = new Set(); conway.steps = 0; for (let i = 0; i < conway.wide * conway.high; i++) if (Math.random() < 0.26) conway.on.add(i); drawConway(); }
+function stepConway() {
+  const near = new Map();
+  for (const i of conway.on) { const x = i % conway.wide, y = Math.floor(i / conway.wide); for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) if (a || b) near.set(cellAt(x + a, y + b), (near.get(cellAt(x + a, y + b)) ?? 0) + 1); }
+  conway.on = new Set([...near].filter(([i, n]) => n === 3 || n === 2 && conway.on.has(i)).map(([i]) => i)); conway.steps++; drawConway();
+}
+function drawConway() {
+  const canvas = $("#conway"), scale = devicePixelRatio || 1, pen = canvas.getContext("2d"); canvas.width = conway.wide * CELL * scale; canvas.height = conway.high * CELL * scale; canvas.style.height = `${conway.high * CELL * canvas.clientWidth / (conway.wide * CELL)}px`; pen.scale(scale, scale);
+  for (let i = 0; i < conway.wide * conway.high; i++) { pen.fillStyle = conway.on.has(i) ? "#7dff8a" : "#1a201a"; pen.beginPath(); pen.arc((i % conway.wide + 0.5) * CELL, (Math.floor(i / conway.wide) + 0.5) * CELL, conway.on.has(i) ? 5 : 1.6, 0, 7); pen.fill(); }
+  $("#count").textContent = `${conway.on.size} points after ${conway.steps} steps`;
+}
+$("#conway").onclick = (e) => { const box = $("#conway").getBoundingClientRect(), x = Math.floor((e.clientX - box.left) / box.width * conway.wide), y = Math.floor((e.clientY - box.top) / box.height * conway.high); for (const [a, b] of [[0, -1], [1, 0], [-1, 1], [0, 1], [1, 1]]) conway.on.add(cellAt(x + a, y + b)); drawConway(); };
+$("#stop").onclick = () => { conway.run = !conway.run; $("#stop").textContent = conway.run ? "Pause" : "Go on"; };
+$("#fresh").onclick = seed;
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) $("#stop").onclick();
+seed(); setInterval(() => conway.run && !document.hidden && stepConway(), 260);
 const NARROW = ["object", "inanimate", "animate", "hard", "soft", "large", "long", "thin", "hollow", "transparent", "metal", "water", "human"];
 let chosen = new Set(["object", "inanimate"]);
 /** What fits a few words: everything whose definitions have all of them. */
