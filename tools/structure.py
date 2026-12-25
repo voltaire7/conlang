@@ -20,6 +20,7 @@ HERE = Path(__file__).resolve().parent.parent
 SMALL = set("a an the of on at around with that to than per from for between over after before against each everywhere any as is where there how another so its own it by across what but then yes nobody towards was are like way together through away itself for much other to since until some both".split())  # words that only seem to join others: they have no definition yet
 ARTICLES = {"a", "an", "the"}  # these really say nothing
 SIGNS = {"∈": "in", "=": "same", "∪": "union", "+": "sum", "×": "product", "^": "power", "<": "less", "⊆": "part", "∩": "overlap"}
+FORM = {}  # {word: how it's used}, such as "union a b"
 SAME = {}  # {other name: word}, for names that mean exactly the same
 NUMBERS = set("zero one two three four five six seven eight nine ten first second third fourth fifth sixth seventh eighth ninth tenth".split())
 
@@ -37,13 +38,15 @@ def read():
     for some in RULES.values():
         some.clear()
     SAME.clear()
+    FORM.clear()
     for number, line in enumerate((HERE / "english/structure.txt").read_text().splitlines(), 1):
         if line.startswith("## "):
             branch = line[3:]
         elif line and line[0] != "#":
             name, equals, says = line.partition(" = ")
             some = says.split(" | ")
-            name, *others = name.split(", ")
+            form, *others = name.split(", ")
+            name = form if form.endswith(" was") else form.split()[0]
             if branch == "First words":
                 name, *others = line.split(", ")
                 foundation[name] = ""
@@ -58,6 +61,8 @@ def read():
                 raise Problem(f"{name} is there twice")
             else:
                 words[name] = branch, some
+                if form != name:
+                    FORM[name] = form
                 SAME.update(dict.fromkeys(others, name))
     if twice := {*SAME} & {*words, *foundation}:
         raise Problem(f"{', '.join(twice)} is there twice")
@@ -161,7 +166,7 @@ def page():
         "words": [[name, branch, some, level[name]] for name, (branch, some) in words.items()],
         "former": former,
         "missing": sorted(missing.items(), key=lambda one: (-one[1], one[0])),
-        "small": sorted(SMALL), "articles": sorted(ARTICLES), "signs": SIGNS, "same": SAME, "good": sorted(good()), "numbers": sorted(NUMBERS),
+        "small": sorted(SMALL), "articles": sorted(ARTICLES), "signs": SIGNS, "same": SAME, "form": FORM, "good": sorted(good()), "numbers": sorted(NUMBERS),
         "every": sorted({*Vocabulary().kind, *words, *missing, *SAME}, key=str.lower),
     }
     old = json.loads(path.read_text()) if path.exists() else {}
