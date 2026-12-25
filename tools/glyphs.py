@@ -32,7 +32,7 @@ POINTS = list(product(range(3), repeat=2))
 LINES = [(a, b) for a, b in combinations(POINTS, 2) if max(abs(a[0] - b[0]), abs(a[1] - b[1])) == 1]
 SMALL = ("Grammar", "Links")  # the parts of glyphs.txt with small words
 BETWEEN = ("Links", "Between two things")
-LONGEST = 6  # signs in a phrase
+LONGEST = 8  # signs in a phrase
 
 
 class Problem(Exception):

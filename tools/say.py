@@ -766,7 +766,7 @@ class Say:
         named = lambda sign: sign in STANDINS or not self.signs.is_small(sign) and not self.signs.is_between(sign)
         words = []  # a word may be a whole phrase with a deed in it, such as a waiter: serve restaurant by> someone
         while at < len(row):
-            size = next((n for n in (6, 5, 4, 3, 2) if tuple(row[at:at + n]) in self.signs.meant), 1)
+            size = next((n for n in range(glyphs.LONGEST, 1, -1) if tuple(row[at:at + n]) in self.signs.meant), 1)
             words.append(row[at:at + size])
             at += size
         links = lambda word: len(word) == 1 and (kind.get(word[0]) == "Links" or word[0] in LOOSE)

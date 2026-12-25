@@ -76,7 +76,7 @@ Most pages turn into something that no human has a use for.
 
 **The lines are true but vague.** *Wolf* is whatever takes in something that went on by itself, so a spider is one too. Latis is oligosynthetic: it describes, and doesn't have an exact sign for everything.
 
-**The other 7,576 words are phrases** of a few signs. The last sign says what it is: a telescope is *see far by→ tool*, a tool that sees far. They're in [`words/phrases.txt`](words/phrases.txt).
+**The other 7,583 words are phrases** of a few signs. The last sign says what it is: a telescope is *see far by→ tool*, a tool that sees far. A photon is *most small light energy*, mass is *still energy*, and an element is its number: carbon is the sixth atom. They're in [`words/phrases.txt`](words/phrases.txt).
 
 **Everything is a noun.** *Move* is *movement*, and *happy* is *happiness*.
 
