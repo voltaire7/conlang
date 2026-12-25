@@ -16,7 +16,7 @@ from pathlib import Path
 from vocabulary import Vocabulary
 
 HERE = Path(__file__).resolve().parent.parent
-SMALL = set("a an the of in on at around with without that and or to than per from for between over after before against every each everywhere all any no not as is where there how another or so its own it by across what but then yes nobody towards was are like way together through away itself for much other to since until".split())
+SMALL = set("a an the of in on at around with without that and or to than per from for between over after before against every each everywhere all any no not as is where there how another or so its own it by across what but then yes nobody towards was are like way together through away itself for much other to since until some".split())
 NUMBERS = set("zero one two three four five six seven eight nine ten first second third fourth fifth sixth seventh eighth ninth tenth".split())
 
 
