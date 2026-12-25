@@ -164,7 +164,10 @@ def test_proofs(failures):
     for a, b in ((2, 3), (4, 2), (3, 3), (1, 5)):
         rows, _, _ = axioms.prove(f"{a} * {b} = {a * b}")
         failures.expect(sum(axioms.NUMBER.get(sign, 0) for sign in rows[-1].split()) == a * b, f"axioms: {a} * {b} comes out as {rows[-1]}")
-    return len(axioms.theorems()) + len(WRONG) + len(sums) + 4
+    ones = axioms.run("busy beaver")[-1].split().count("one")
+    failures.expect(ones == 6, f"machines: the busy beaver writes {ones} ones, and not 6")
+    failures.expect(axioms.run("one more")[-1].split()[2:5] == ["zero", "zero", "one"], "machines: 3 and one more should be 4")
+    return len(axioms.theorems()) + len(WRONG) + len(sums) + 6
 
 
 def test_contradictions(failures):

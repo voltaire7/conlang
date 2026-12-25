@@ -96,6 +96,7 @@ def data():
     for text in ("1 + 1 = 2", "2 + 3 = 5", "7 + 5 = 12", "2 * 3 = 6", "3 * 4 = 12"):
         rows, _, _ = axioms.prove(text)
         sums[text.replace("*", "×")] = law([every.row(row) for row in rows])
+    sums["a machine"] = law([every.row(row) for row in axioms.run("busy beaver")])
     return {
         "lines": [[*a, *b] for a, b in glyphs.LINES],
         "half": glyphs.HALF,

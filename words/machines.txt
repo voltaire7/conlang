@@ -1,0 +1,27 @@
+# Machines, written as laws. A row is a tape: "one" is a mark, "zero" is an empty place, and
+# somewhere in it stands the state that the machine is in, before the place that it reads.
+#
+#   state, what it reads: what it writes, where it goes, the state after that
+#
+# tools/axioms.py turns every line into laws of the form "above -> below", and a run of the
+# machine is a proof from them. Any program can be written like this. So no program can tell
+# in advance everything that follows from a page of laws: it would have to know which
+# machines ever stop. The first four states are step-a step-a< to step-d step-d<.
+
+## busy beaver
+With three states, it writes as many ones as any machine that ever stops. Then it stops.
+start: a
+stop: d
+a, zero: one, right, b
+a, one: one, right, d
+b, zero: zero, right, c
+b, one: one, right, b
+c, zero: one, left, c
+c, one: one, left, a
+
+## one more
+Adds one to a number that's written with ones and zeros, the smallest place first: 3 is "one one".
+start: a one one
+stop: d
+a, one: zero, right, a
+a, zero: one, right, d

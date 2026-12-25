@@ -113,6 +113,8 @@ For a proof you may do two things: write what is already drawn, and use a law. A
 | Nothing gets past light, not even with something faster on top | 2 |
 | A wolf that lives on takes something in, or dies and stays dead | 2 |
 
+**Every program can be written as laws.** A row is a tape, one of its signs is the state that the machine is in, and a law says what that turns into. The run of a machine is then a proof. The *busy beaver* with three states writes six ones in 19 steps, and each step is checked from the shapes. The machines are in [`words/machines.txt`](words/machines.txt), and `tools/axioms.py run "busy beaver"` runs one. It follows that no program can tell in advance everything that follows from a page of laws, since it can't know which machines ever stop.
+
 **The axioms aren't part of the language.** They're texts written in it, in [`words/axioms.txt`](words/axioms.txt), and [drawn here](pictures/axioms.svg). Anyone who prefers another foundation writes another page. There are 110: for counting, multiplying, more and less, any number, collections, matter, heat, forces, light and life. Almost every axiom also holds in the mirror. From "what's lifeless stays lifeless" follows that what's alive was alive before.
 
 ## Physics
@@ -188,7 +190,7 @@ To add a word, put a line into `words/phrases.txt`, or give it lines of its own 
 - **The lines don't say which thing it is.** They say what happens to it. About 190 signs, such as *stone*, *hour* and *you*, only say where something is and what's in it.
 - **The words were chosen.** Which lines go with which English word was decided by the AI that made this version, and so were the axioms. What the lines say, what turns into what and what follows from the axioms is worked out by programs.
 - **The deeper signs of mathematics get their meaning from axioms**, and not from their lines, as in other mathematics.
-- **No complete foundation is written out yet**, such as all of Peano's arithmetic or set theory.
+- **The axioms don't cover all of mathematics.** Peano's induction holds for any collection, but the page only says of one collection that it exists: the even numbers. A full set theory can be written, because laws need no variables (Tarski and Givant showed that). It would take about 75 laws and 20 signs whose lines say nothing, so it's left out.
 - **The physics is only a beginning.** Amounts, temperatures and speeds are only compared, and there are no measured numbers. So it can't say how strong a force is, that gravity gets weaker further away, or which way something is pushed.
 - **Texts use about 820 of the 12,098 glyphs**, and names use 250 more. The others mean something, but no text needs them yet. Only 1,143 glyphs follow one thing from side to side, and most words need one of those.
 - **It only finds some contradictions.** It doesn't know that a stone can't sing.
@@ -199,7 +201,7 @@ To add a word, put a line into `words/phrases.txt`, or give it lines of its own 
 
 | Folder | What's in it |
 |---|---|
-| [`words/`](words) | the language: the lines of every sign (`glyphs.txt`), the words made from them (`phrases.txt`), the axioms (`axioms.txt`) and the proofs (`theorems.txt`) |
+| [`words/`](words) | the language: the lines of every sign (`glyphs.txt`), the words made from them (`phrases.txt`), the axioms (`axioms.txt`), the proofs (`theorems.txt`) and the machines (`machines.txt`) |
 | [`texts/`](texts) | the stories and the examples |
 | [`guide/`](guide) | the grammar, and how text looks |
 | [`tools/`](tools) | every program, see below |

@@ -4,6 +4,7 @@
   axioms.py                    check every axiom and every theorem
   axioms.py show NAME          an axiom or a theorem, and its proof
   axioms.py sum "2 * 3 = 6"    prove a sum, or show that it's a contradiction
+  axioms.py run "busy beaver"  run a machine from words/machines.txt: every step is a proof
   axioms.py draw               draw the axioms and the theorems (axioms.svg)
 
 The axioms are in words/axioms.txt, and the theorems in words/theorems.txt. How a proof works
@@ -18,7 +19,7 @@ import glyphs
 import lines
 from glyphs import HERE, Problem, mirror
 
-AXIOMS, THEOREMS = HERE / "words/axioms.txt", HERE / "words/theorems.txt"
+AXIOMS, THEOREMS, MACHINES = HERE / "words/axioms.txt", HERE / "words/theorems.txt", HERE / "words/machines.txt"
 
 
 def back(rows):
@@ -248,6 +249,46 @@ def prove(text):
     return rows, right, said == right
 
 
+# ---- Machines ----
+
+EDGE = "step-e step-e<"  # where the written part of the tape ends
+
+
+def machines():
+    """{name: (what it does, the row that it starts with, the state it stops in, its laws as {name: (above, below)})}"""
+    out = {}
+    state = lambda q: f"step-{q} step-{q}<"
+    for block in re.split(r"^## ", MACHINES.read_text(), flags=re.M)[1:]:
+        name, says, start, stop, *lines_ = [line for line in block.splitlines() if line.strip()]
+        laws = {}
+        for line in lines_:
+            when, _, then = line.partition(": ")
+            (q, read), (write, way, after) = when.split(", "), then.split(", ")
+            laws[f"{q} at the right edge"] = f"{state(q)} {EDGE}", f"{state(q)} zero {EDGE}"
+            if way == "right":
+                laws[when] = f"{state(q)} {read}", f"{write} {state(after)}"
+            else:
+                for left in ("zero", "one"):
+                    laws[f"{when}, after {left}"] = f"{left} {state(q)} {read}", f"{state(after)} {left} {write}"
+                laws[f"{when}, at the left edge"] = f"{EDGE} {state(q)} {read}", f"{EDGE} {state(after)} zero {write}"
+        first, *rest = start.removeprefix("start: ").split()
+        out[name] = says, " ".join([EDGE, state(first), *rest, EDGE]), state(stop.removeprefix("stop: ")), laws
+    return out
+
+
+def run(name, most=200):
+    """The rows of a run. Each follows from the one before it by one law, and that's checked from the shapes."""
+    _, row, stop, laws = machines()[name]
+    rows, shapes = [row], {law: tuple((axioms().row(side),) for side in sides) for law, sides in laws.items()}
+    while stop not in rows[-1]:
+        found = [(rows[-1].replace(above, below, 1)) for above, below in laws.values() if f" {above} " in f" {rows[-1]} "]
+        if not found or len(rows) > most:
+            raise Problem(f"{name} doesn't get any further" if not found else f"{name} takes more than {most} steps")
+        rows.append(found[0])
+    chain(rows, shapes)
+    return rows
+
+
 # ---- What the file runs ----
 
 
@@ -266,6 +307,11 @@ def report():
             wrong += [] if right else [f"{text} came out wrong"]
         except Problem as problem:
             wrong.append(f"{text}: {problem}")
+    for name in machines():
+        try:
+            print(f"  ran in {len(run(name)) - 1} steps, and each one is proved: {name}")
+        except Problem as problem:
+            wrong.append(f"{name}: {problem}")
     for problem in wrong:
         print(f"WRONG: {problem}")
     print(f"{len(wrong)} problems" if wrong else "Every step is right.")
@@ -314,6 +360,11 @@ def main(args):
         print("\n".join(rows))
         print(f"\n{len(rows) - 1} steps, and every one is right." if true else f"\nIt's {right}. Anything else would be a contradiction.")
         return 0 if true else 1
+    if args[0] == "run" and " ".join(args[1:]) in machines():
+        rows = run(" ".join(args[1:]))
+        print("\n".join(re.sub(r"step-(.) step-\1<", lambda m: "|" if m[1] == "e" else m[1], row) for row in rows))
+        print(f"\n{len(rows) - 1} steps, and every one is right.")
+        return 0
     if args[0] == "show" and len(args) > 1:
         name = " ".join(args[1:])
         if name in axioms().text:

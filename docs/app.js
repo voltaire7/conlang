@@ -628,7 +628,7 @@ let running = 0;
 async function showSum(which) {
   const [name, rows] = proofs[which], mine = ++running, step = 9, box = $("#sum-proof"), wide = Math.max(...rows.map((row) => row.length));
   [...$("#sum-pick").children].forEach((node, i) => node.setAttribute("aria-pressed", String(i === which)));
-  $("#sum-says").textContent = `${name}, in ${rows.length - 1} ${rows.length === 2 ? "step" : "steps"}. The marked glyphs are what changed, and every step uses one axiom.`;
+  $("#sum-says").textContent = `${name === "a machine" ? "A machine with three states writes six ones and stops" : name}, in ${rows.length - 1} ${rows.length === 2 ? "step" : "steps"}. The marked glyphs are what changed, and every step uses one axiom.`;
   $("#again").onclick = () => showSum(which);
   const page = svg("svg", { width: wide * 3 * step + step, height: rows.length * 3.4 * step + step, viewBox: `${-step / 2} ${-step / 2} ${wide * 3 * step + step} ${rows.length * 3.4 * step + step}` });
   box.replaceChildren(page);
